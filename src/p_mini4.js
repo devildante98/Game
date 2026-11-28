@@ -316,7 +316,7 @@ if(typeof MGHOW!=="undefined")Object.assign(MGHOW,{
   cue:["Cuanto antes encuentres al Pokémon, más puntos: 10 por cada segundo que sobre.","Mira la silueta de arriba antes de buscar.","No toques a lo loco: cada error te quita 2 segundos."]});
 // etiqueta «¡NUEVO!» en la lista de minijuegos durante las primeras semanas
 const MG_NEW=new Set(["ekn","bay","pdg","cue"]),MG_NEW_HASTA=Date.UTC(2026,11,23);
-{const _mu=mgUI;mgUI=function(){_mu.apply(this,arguments);if(Date.now()>MG_NEW_HASTA)return;document.querySelectorAll("#mgPB [data-mgo]").forEach(b=>{if(MG_NEW.has(b.dataset.mgo)&&!b.querySelector(".mgnew"))b.insertAdjacentHTML("beforeend",'<span class="mgnew">¡NUEVO!</span>')})}}
+{const _mu=mgUI;mgUI=function(){_mu.apply(this,arguments);if(Date.now()>MG_NEW_HASTA)return;document.querySelectorAll("#mgPB [data-mgo]").forEach(b=>{if(MG_NEW.has(b.dataset.mgo)&&!b.querySelector(".mgnew"))(b.querySelector(":scope>b")||b).insertAdjacentHTML("beforeend",' <span class="mgnew">¡NUEVO!</span>')})}}
 
 // ---------- rendimiento: con un minijuego abierto, el fondo se para ----------
 // El pueblo 3D y las animaciones de la pantalla principal seguían dibujándose ~60 veces por segundo debajo de la ventana

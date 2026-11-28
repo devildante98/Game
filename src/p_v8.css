@@ -329,4 +329,4 @@ body.exfsOn #toast{z-index:2147482000}
 .setcred summary{cursor:pointer;font-weight:800}
 .setcred small{display:block;margin-top:6px;line-height:1.5}
 /* lista de minijuegos: la etiqueta «¡NUEVO!» abajo a la derecha (antes tapaba el botón «Jugar») */
-#mgPB [data-mgo] .mgnew{top:auto;bottom:12px;right:10px;border-radius:8px;padding:3px 9px}
+#mgPB [data-mgo] .mgnew{position:static;display:inline-block;vertical-align:middle;margin-left:4px;border-radius:8px;padding:2px 8px;font-size:.62rem;line-height:1.3;white-space:nowrap}

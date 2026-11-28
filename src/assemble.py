@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.4.2";
+const GAME_VER="9.4.3";
 const NEWS=[
+{v:"2026-11-28-9.4.3",ver:"9.4.3",at:"2026-11-28T18:27",t:"🔧 Arreglos/Mejoras",tt:"Tu entrenador: más fluido y con todo en el mapa",l:["Tu entrenador: el editor ya no se traba al cambiar de prenda. La partida se guarda cuando paras de tocar, la vista previa no se rehace entera y las piezas 3D nuevas ya no hacen redibujar todo el juego.","Exploración: tu figura del mapa muestra ahora cada prenda: los 45 gorros con su forma (gorra al revés, orejas, halo, cuernos de reno, auriculares…), los 10 tipos de gafas, bufandas y collares, guantes, reloj, cinturón, prenda atada, cada tipo de mochila, chaquetas abiertas, estampados, faldas largas, botas, calcetines, barba, boca, mejillas, maquillaje, mechas, adornos del pelo y pendientes."]},
 {v:"2026-11-28-9.4.2",ver:"9.4.2",at:"2026-11-28T18:11",t:"🔧 Arreglos/Mejoras",tt:"Etiqueta ¡NUEVO! en su sitio",l:["Minijuegos: la etiqueta ¡NUEVO! sale ahora junto al nombre del juego y ya no tapa los tickets ni el botón Jugar."]},
 {v:"2026-11-28-9.4.1",ver:"9.4.1",at:"2026-11-28T18:09",t:"🔧 Arreglos/Mejoras",tt:"Edificios más bajitos",l:["Exploración: el Centro Pokémon, la Tienda, el Gimnasio y el Laboratorio son ahora más bajos y ya no tapan el camino de detrás ni a tu personaje."]},
 {v:"2026-11-28-9.4",ver:"9.4",at:"2026-11-28T18:05",t:"🏥 Edificios nuevos en los pueblos",tt:"Edificios nuevos en los pueblos",l:["Exploración: el Centro Pokémon, la Tienda, el Gimnasio y el Laboratorio tienen ahora el mismo estilo que las casas de los pueblos.","Centro con tejado rojo y cruz, Tienda azul, Gimnasio con franjas doradas y Laboratorio blanco de tres plantas, cada uno con su cartel. De noche se encienden sus ventanas."]},

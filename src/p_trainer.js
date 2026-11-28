@@ -579,9 +579,15 @@ const trSexTag=(k,v)=>{const x=trSex(k,v);return x==="m"?' <i class="trsx trsxm"
 function trUI(){
   const L=myLook(),box=$("trOpts");if(!box)return;
   const use3=typeof av3Attach==="function"&&av3Attach.ready&&!(AV3V.ed&&AV3V.ed.bad);
+  // (9.4.3) al cambiar una prenda no se rehace la vista previa entera: el muñeco 3D se actualiza solo y aquí basta
+  // con cambiar las imágenes de «De frente», «En combate» y «En el mapa»
+  const pv=$("trPrev");if(trUI.fast&&pv&&pv.querySelector(".trv")){trUI.fast=0;
+    pv.querySelectorAll(".trv:not(.trv3d):not(.trvmap) img.trimg").forEach((im,i,all)=>{const v=all.length>1&&i===0?"f":"b";im.src=trURL(L,v,"i")});
+    const ms=pv.querySelectorAll(".trvmap .trvsp img");if(ms.length&&typeof chSpriteURL==="function")["d","l","u","r"].forEach((d,i)=>{if(ms[i])ms[i].src=chSpriteURL(L,d)})}
+  else{trUI.fast=0;
   $("trPrev").innerHTML=(use3?'<div class="trv trv3d"><span>En 3D ↔ gírame</span><div class="trv3" id="trV3"></div><div class="trvz"><button type="button" onclick="av3Zoom(\'ed\',1.3)" aria-label="Acercar">＋</button><button type="button" onclick="av3Zoom(\'ed\',.77)" aria-label="Alejar">－</button><button type="button" onclick="av3Big(\'ed\')" aria-label="Ver en grande">⤢</button></div></div>':'<div class="trv"><span>De frente</span>'+trImg(L,"f","i","idle")+'</div>')+'<div class="trv"><span>En combate</span>'+trImg(L,"b","i","idle")+'</div>'+
     (typeof chSpriteImg==="function"?'<div class="trv trvmap"><span>En el mapa</span><div class="trvsp">'+["d","l","u","r"].map(d=>chSpriteImg(L,d)).join("")+'</div></div>':'');
-  if(use3&&!av3Attach($("trV3"),"ed",()=>myLook(),{yaw:.35})){const h=$("trV3");if(h)h.parentNode.outerHTML='<div class="trv"><span>De frente</span>'+trImg(L,"f","i","idle")+'</div>'}
+  if(use3&&!av3Attach($("trV3"),"ed",()=>myLook(),{yaw:.35})){const h=$("trV3");if(h)h.parentNode.outerHTML='<div class="trv"><span>De frente</span>'+trImg(L,"f","i","idle")+'</div>'}}
   const opts=TRO.filter(o=>o[3]===TRTAB),used=new Set();
   const sw=o=>{const v=L[o[0]];return '<div class="trcol"><small>'+o[1]+'</small><div class="trsw">'+TRP[o[2]].map((c,i)=>'<button style="background:'+c+'" class="'+(i===v?"on":"")+'" data-tr="'+o[0]+'" data-v="'+i+'" aria-label="'+o[1]+' '+(i+1)+'" title="'+o[1]+' '+(i+1)+'"></button>').join("")+'</div></div>'};
   const cards=[];
@@ -596,7 +602,9 @@ try{const f=localStorage.getItem("trF");if(f==="m"||f==="f")TRF=f}catch(x){}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#trOpts [data-trt]");if(!b)return;TRTAB=b.dataset.trt;snd("ui");trUI()});
 // el aspecto se publica a los demás jugadores cuando dejas de cambiar de ropa unos segundos (cada publicación cuesta una lectura por jugador conectado)
 let _trPubT=0;function trPubSoon(){clearTimeout(_trPubT);_trPubT=setTimeout(()=>{if(typeof pvPub==="function")pvPub()},6000)}
-function trSet(k,v){S.tr=Object.assign(myLook(),{[k]:v});save();trUI();trPubSoon()}
+// (9.4.3) guardar la partida entera en cada clic hacía que el editor se trabase: ahora se guarda cuando paras de tocar
+function trSet(k,v){S.tr=Object.assign(myLook(),{[k]:v});clearTimeout(trSet.t);trSet.t=setTimeout(()=>{try{save()}catch(e){}},700);trUI.fast=1;trUI();trPubSoon()}
+addEventListener("pagehide",()=>{if(trSet.t){clearTimeout(trSet.t);trSet.t=0;try{save()}catch(e){}}});
 async function trDemo(){
   // el lanzamiento se ve en el muñeco «En combate», de espaldas (como en los combates); los del mapa no cambian
   const L=myLook(),c=$("trPrev")&&$("trPrev").querySelector("img.trimg");if(!c||c._demo)return;c._demo=1;

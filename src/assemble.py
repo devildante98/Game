@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.4";
+const GAME_VER="9.4.1";
 const NEWS=[
+{v:"2026-11-28-9.4.1",ver:"9.4.1",at:"2026-11-28T18:09",t:"🔧 Arreglos/Mejoras",tt:"Edificios más bajitos",l:["Exploración: el Centro Pokémon, la Tienda, el Gimnasio y el Laboratorio son ahora más bajos y ya no tapan el camino de detrás ni a tu personaje."]},
 {v:"2026-11-28-9.4",ver:"9.4",at:"2026-11-28T18:05",t:"🏥 Edificios nuevos en los pueblos",tt:"Edificios nuevos en los pueblos",l:["Exploración: el Centro Pokémon, la Tienda, el Gimnasio y el Laboratorio tienen ahora el mismo estilo que las casas de los pueblos.","Centro con tejado rojo y cruz, Tienda azul, Gimnasio con franjas doradas y Laboratorio blanco de tres plantas, cada uno con su cartel. De noche se encienden sus ventanas."]},
 {v:"2026-11-28-9.3.5",ver:"9.3.5",at:"2026-11-28T17:53",t:"🔧 Arreglos/Mejoras",tt:"Árboles de las zonas de ceniza",l:["Exploración: las zonas de ceniza tienen ahora los mismos árboles que el resto del mapa, en versión volcánica (hojas oliva y ceniza gris en las copas).","Los arbustos, los árboles de bayas y los arbolitos de Corte también siguen ese estilo; los arbolitos de Corte de las zonas nevadas salen ahora con nieve."]},
 {v:"2026-11-28-9.3.4",ver:"9.3.4",at:"2026-11-28T17:46",t:"🔧 Arreglos/Mejoras",tt:"Árboles nevados y etiqueta ¡NUEVO!",l:["Exploración: las zonas nevadas tienen ahora los mismos árboles que el resto del mapa, con nieve en la copa y hojas de un verde más frío: árboles altos, arbolitos, arbustos y árboles de bayas (con sus bayas encima de la nieve)", "Minijuegos: la etiqueta «¡NUEVO!» ya no tapa el botón «Jugar»; ahora está abajo a la derecha de la tarjeta"]},

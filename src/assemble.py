@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.3.3";
+const GAME_VER="9.3.4";
 const NEWS=[
+{v:"2026-11-28-9.3.4",ver:"9.3.4",at:"2026-11-28T17:46",t:"🔧 Arreglos/Mejoras",tt:"Árboles nevados y etiqueta ¡NUEVO!",l:["Exploración: las zonas nevadas tienen ahora los mismos árboles que el resto del mapa, con nieve en la copa y hojas de un verde más frío: árboles altos, arbolitos, arbustos y árboles de bayas (con sus bayas encima de la nieve)", "Minijuegos: la etiqueta «¡NUEVO!» ya no tapa el botón «Jugar»; ahora está abajo a la derecha de la tarjeta"]},
 {v:"2026-11-28-9.3.3",ver:"9.3.3",at:"2026-11-28T17:28",t:"🔧 Arreglos/Mejoras",tt:"Árboles de bayas a juego",l:["Exploración: los árboles de bayas tienen ahora el mismo estilo que el resto de árboles. Cuando están maduros se ven las bayas en la copa, del color de su tipo (Aranja azul, Zidra amarilla, Meloc rosa, Zreza roja…); sin fruto, son un árbol más"]},
 {v:"2026-11-28-9.3.2",ver:"9.3.2",at:"2026-11-28T16:51",t:"🔧 Arreglos/Mejoras",tt:"NPC de la playa arreglados",l:["Exploración: los bañistas y nadadores que están en la arena ya se ven de cuerpo entero (antes solo se les veía la cabeza, como si estuvieran nadando). El sprite de nadador solo se usa para los que están en el agua", "Los vecinos sin un tipo concreto reciben siempre un aspecto de persona corriente"]},
 {v:"2026-11-28-9.3.1",ver:"9.3.1",at:"2026-11-28T16:45",t:"🔧 Arreglos/Mejoras",tt:"Tu entrenador, más redondo",l:["Exploración: tu entrenador tiene ahora las mismas proporciones que el resto de personajes: cabeza grande y redonda, cuerpo pequeño y contorno del color de cada parte, sin el aspecto recto y cortado", "Al caminar se mueve de forma más sutil: el cuerpo baja un poco con cada paso y, de lado, ya no abre las piernas"]},

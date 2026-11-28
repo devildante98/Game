@@ -158,3 +158,30 @@ const txSnowTile=(k,tx,ty,tw,th)=>{const key="TXSN"+k;if(XG[key])return XG[key];
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txSnowTile("tall",0,10,1,2);
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>g.drawImage(im,X,Y)})}
   }catch(e){}return r}}
+
+// =====================================================================================
+// ZONAS DE CENIZA: los mismos árboles (George_, CC BY 3.0) en versión volcánica (9.3.5)
+// Hojas de un verde oliva apagado y ceniza gris en la parte de arriba de cada copa.
+// =====================================================================================
+const txzAsh=()=>TX.ok&&TX.on&&EX.M&&EX.M.pal==="ash"&&EX.M.base!=="F"&&EX.M.base!=="c";
+function txAshy(c,w,h){const o=xc(w,h),g=o.getContext("2d");g.drawImage(c,0,0);const id=g.getImageData(0,0,w,h),d=id.data,a=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[(y*w+x)*4+3]>0,src=new Uint8ClampedArray(d);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(!src[i+3])continue;const r=src[i],G=src[i+1],b=src[i+2];
+    if(G>r+8&&G>=b){d[i]=r*.62+44|0;d[i+1]=G*.58+40|0;d[i+2]=b*.5+34|0}
+    let top=0;for(let k=1;k<=3;k++){if(!a(x,y-k)){top=k;break}}
+    if(G>r+8&&top&&y<h*.62){const t=top===1?[208,202,196]:top===2?[184,178,172]:[160,154,150];d[i]=t[0];d[i+1]=t[1];d[i+2]=t[2]}}
+  g.putImageData(id,0,0);return o}
+const txAshTile=(k,tx,ty,tw,th)=>{const key="TXAS"+k;if(XG[key])return XG[key];const c=xc(tw*32,th*32),g=c.getContext("2d");txT(g,tx,ty,0,0,tw,th);return XG[key]=txAshy(c,tw*32,th*32)};
+{const _o=xObj;xObj=function(c,x,y){try{if(TX.ok&&txzAsh()){
+    if(c==="#")return null;
+    if(c==="b"||c===";"){const ripe=c===";"&&typeof brRipe==="function"&&brRipe(EX.map,x,y),col=ripe?(BR_C[brType(EX.map,x,y)]||"#e84848"):"",k="TXASO"+c+col;if(XG[k])return XG[k];
+      const o=xc(32,48),g=o.getContext("2d");xdisc(g,16,44,12,3,"rgba(40,30,30,.25)");g.drawImage(txAshTile("small",1,10,1,1),0,16);
+      if(ripe){const D=tone(col,3),Lc=tone(col,0);[[4,4],[9,3],[11,7],[6,8],[2,8],[8,6]].forEach(([a,b])=>{const X=a*2,Y=16+b*2;g.fillStyle=D;g.fillRect(X-1,Y-1,6,6);g.fillStyle=col;g.fillRect(X,Y,4,4);g.fillStyle=Lc;g.fillRect(X,Y,2,2)})}
+      return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
+{const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzAsh()||EX.title)return r;
+    const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txAshTile("tall",0,10,1,2);
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>g.drawImage(im,X,Y)})}
+  }catch(e){}return r}}
+// Arbolitos de Corte ('j'): misma versión nevada/volcánica que el resto de árboles de la zona
+{const _o=xObj;xObj=function(c,x,y){try{if(c==="j"&&TX.ok&&typeof hmObjJ==="function"&&EX.M&&EX.M.base!=="F"){
+    if(txzAsh()){if(XG.TXASJ)return XG.TXASJ;const o=txAshy(hmObjJ(),32,48),g=o.getContext("2d"),id=g.getImageData(0,0,32,48),d=id.data;for(let i=0;i<d.length;i+=4){if(d[i+3]&&Math.abs(d[i]-d[i+1])+Math.abs(d[i+1]-d[i+2])>14){d[i]*=.8;d[i+1]*=.8;d[i+2]*=.8}}g.putImageData(id,0,0);return XG.TXASJ=o}
+    if(txzSnow()){return XG.TXSNJ||(XG.TXSNJ=txSnowy(hmObjJ(),32,48))}}}catch(e){}return _o.apply(this,arguments)}}

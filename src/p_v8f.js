@@ -92,7 +92,9 @@ async function cmuLoad(force){const F=window.FB;if(!F||!F.cmGet||!v8Uid())return
   try{const tasks=[F.cmMe(w).then(v=>CMU.me=v)];if(!CMU.unsub)tasks.push(F.cmGet(w).then(v=>CMU.n=v));
     if(CMU.pw!==pw){CMU.pw=pw;tasks.push(F.cmGet(pw).then(v=>CMU.pn=v),F.cmGet(ppw).then(v=>CMU.ppn=v),F.cmMe(pw).then(v=>CMU.pme=v))}
     if(nxOpen("cmuP"))tasks.push(F.cmTop(w).then(v=>CMU.top=v).catch(()=>{}));
-    await Promise.all(tasks)}catch(e){}
+    await Promise.all(tasks);
+    // tu puesto en el ranking de la semana (aunque no salgas entre los 10 primeros)
+    if(nxOpen("cmuP")&&F.cmPos&&(CMU.me|0)>0){try{CMU.pos=await F.cmPos(w,CMU.me|0)}catch(e){CMU.pos=null}}else if(!(CMU.me|0))CMU.pos=null}catch(e){}
   if(nxOpen("cmuP"))cmuUI()}
 const cmuInfo=(n,goalPrev)=>{const g=cmuGoal(goalPrev);return{g,n:n||0,pct:g?(n||0)/g*100:0}};
 const cmuCan=(w,info,me)=>me>=CMU_ME?CMU_MS.filter(m=>info.pct>=m[0]&&!cmuGot(w).includes(m[0])):[];
@@ -115,7 +117,8 @@ function cmuUI(){const b=$("cmuPB");if(!b)return;if(!v8Uid()){b.innerHTML='<p cl
     '<p class="cmume">🙋 Tu aportación esta semana: <b>'+fmt(me)+'</b> tirada'+(me===1?'':'s')+(me<CMU_ME?' · <span class="mut">Tira al menos '+CMU_ME+' veces para cobrar los premios.</span>':' · ✅ ¡Ya puedes cobrar los premios!')+'</p>'+
     '<div class="cmulist">'+row(w,info,me)+'</div>'+
     (pCan.length?'<div class="lgnow cmuprev"><b>🗓️ La semana pasada llegamos al '+Math.floor(pInfo.pct)+' %</b><small class="mut">Aún puedes cobrar lo que te falta:</small><div class="cmulist">'+row(CMU.pw,pInfo,CMU.pme|0)+'</div></div>':'')+
-    (CMU.top&&CMU.top.length?'<h3>🏅 Quién más está ayudando</h3><ol class="cmutop">'+CMU.top.map(x=>'<li'+(x.u===v8Uid()?' class="me"':'')+'><b class="plink" data-prof="'+esc(x.u)+'">'+esc(String(x.nk||"Entrenador").slice(0,20))+'</b><span>'+fmt(+x.n||0)+'</span></li>').join("")+'</ol>':'')+
+    (CMU.top&&CMU.top.length?'<h3>🏅 Quién más está ayudando</h3><ol class="cmutop">'+CMU.top.map((x,i)=>'<li'+(x.u===v8Uid()?' class="me"':'')+'><em class="cmurk">'+(["🥇","🥈","🥉"][i]||(i+1)+".")+'</em><b class="plink" data-prof="'+esc(x.u)+'">'+esc(String(x.nk||"Entrenador").slice(0,20))+'</b><span>'+fmt(+x.n||0)+'</span></li>').join("")+
+      (!CMU.top.some(x=>x.u===v8Uid())?((CMU.me|0)>0?'<li class="cmusep">⋯</li><li class="me"><em class="cmurk">'+(CMU.pos?CMU.pos+".":"…")+'</em><b>Tú'+(S.nick?' ('+esc(String(S.nick).slice(0,20))+')':'')+'</b><span>'+fmt(CMU.me|0)+'</span></li>':'<li class="cmusep cmunone">Aún no has tirado esta semana: ¡cada tirada te sube en el ranking!</li>'):'')+'</ol>':'')+
     '<small class="mut">La meta de cada semana es un 10 % más de lo que se tiró la anterior. Los premios crecen con tu pueblo.</small>'}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cmuc]");if(!b)return;const[w,p]=b.dataset.cmuc.split("|");cmuClaim(w,+p)});
 v8Tab("ret","cmuP","Meta de la comunidad","🌍 Meta de la comunidad","Una meta semanal para todos los entrenadores a la vez: cada tirada del gacha suma. ¡Al llegar a cada marca, todos los que hayan participado se llevan un premio!",()=>{cmuUI();cmuLoad(true)},0);

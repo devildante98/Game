@@ -384,3 +384,8 @@ details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14
 .qjrow em{background:#ffd23f;border-radius:8px;color:#2a1f4a}
 [data-theme="dark"] .qjbox{background:linear-gradient(160deg,#2b2440,#1f1a33);color:#f0ecff}[data-theme="dark"] .qjrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}[data-theme="dark"] .qjrow.pin{background:rgba(255,200,60,.12)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qjbox{background:linear-gradient(160deg,#2b2440,#1f1a33);color:#f0ecff}:root:not([data-theme="light"]) .qjrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}}
+
+/* 9.6.1 · ranking de la meta de la comunidad con puestos */
+.cmutop{list-style:none;padding:0!important}.cmutop li{align-items:center}.cmutop li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmurk{flex:none;width:2.4em;font-style:normal;font-weight:800;text-align:center;color:var(--mute,#8a8aa0)}.cmutop li.me .cmurk{color:#13a37f}
+.cmutop li.cmusep{justify-content:center;border-bottom:0;color:var(--mute,#8a8aa0);padding:0}.cmutop li.cmunone{font-size:.8rem;padding:6px 0}

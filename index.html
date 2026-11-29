@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1795949234">
+<meta name="game-build" content="1795949604">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3681,6 +3681,11 @@ details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14
 [data-theme="dark"] .qjbox{background:linear-gradient(160deg,#2b2440,#1f1a33);color:#f0ecff}[data-theme="dark"] .qjrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}[data-theme="dark"] .qjrow.pin{background:rgba(255,200,60,.12)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qjbox{background:linear-gradient(160deg,#2b2440,#1f1a33);color:#f0ecff}:root:not([data-theme="light"]) .qjrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}}
 
+/* 9.6.1 · ranking de la meta de la comunidad con puestos */
+.cmutop{list-style:none;padding:0!important}.cmutop li{align-items:center}.cmutop li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmurk{flex:none;width:2.4em;font-style:normal;font-weight:800;text-align:center;color:var(--mute,#8a8aa0)}.cmutop li.me .cmurk{color:#13a37f}
+.cmutop li.cmusep{justify-content:center;border-bottom:0;color:var(--mute,#8a8aa0);padding:0}.cmutop li.cmunone{font-size:.8rem;padding:6px 0}
+
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
 .nver{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#2f6fd8;color:#fff;font-style:normal;font-size:.72rem;font-weight:800;vertical-align:middle}
@@ -3745,7 +3750,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.6</small>
+    <small class="pcver">Versión 9.6.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8509,8 +8514,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.6";
+const GAME_VER="9.6.1";
 const NEWS=[
+{v:"2026-11-29-9.6.1",ver:"9.6.1",at:"2026-11-29T11:53",t:"🔧 Arreglos/Mejoras",tt:"Meta de la comunidad: puestos del ranking",l:["Meta de la comunidad: el ranking «Quién más está ayudando» muestra el puesto de cada entrenador (🥇🥈🥉 y 4., 5.…).","Si no estás entre los 10 primeros, ves tu puesto y tus tiradas al final de la lista."]},
 {v:"2026-11-29-9.6",ver:"9.6",at:"2026-11-29T11:47",t:"📜 Misiones secundarias en la Exploración",tt:"30 misiones secundarias y vecinos con vida",l:["Exploración: 30 misiones secundarias repartidas por las cinco regiones de Alba, con combates, objetos perdidos, recados entre pueblos y Pokémon que enseñar.","Historias en cadena: Iris, una aprendiz que se convierte en tu rival y te sigue por todas las regiones hasta una gran final; los tres fareros de Alba; y la Pokédex del laboratorio de Pueblo Brisa.","Marcadores ❗ (misión disponible) y ❓ (aquí avanza o se entrega) sobre los personajes, y objetos brillantes en el suelo cuando hay que buscar algo.","Nuevo diario de misiones en el menú (📜 Misiones): en curso, disponibles y completadas. La misión fijada aparece bajo el objetivo de la historia.","Los vecinos comentan lo que va pasando en la historia, tus medallas y la hora del día, y te avisan de quién necesita ayuda.","Arreglo: los árboles altos ya no tapan a los personajes que están justo encima de ellos."]},
 {v:"2026-11-29-9.5.1",ver:"9.5.1",at:"2026-11-29T11:14",t:"🔧 Arreglos/Mejoras",tt:"Gimnasios: entrenadores obligatorios que no tapan el paso",l:["Gimnasios: el Líder no acepta el reto hasta que hayas vencido a todos los entrenadores de su gimnasio, y te dice a quién te falta.","Los entrenadores ya vencidos se apartan: puedes pasar por su casilla y ya nunca te bloquean el camino.","Gimnasio de Pueblo Brisa: el Jardinero Musgo ya no está plantado en mitad del camino del laberinto; ahora vigila el pasillo de la derecha y te reta al pasar."]},
 {v:"2026-11-29-9.5",ver:"9.5",at:"2026-11-29T10:49",t:"🏆 Buscador de rival y Competitivo",tt:"Buscador de rival y Competitivo",l:["PVP: nuevo buscador de rival con dos colas. «Duelo normal» te empareja con alguien con un equipo de nivel parecido y no da puntos. «Clasificatoria» da puntos de temporada y premios.","Emparejamiento equilibrado: en la Clasificatoria solo te toca alguien de tu mismo rango (o del de al lado si los dos lleváis un rato esperando). Un Bronce nunca se cruza con un Oro.","Clasificatoria justa: todos los Pokémon luchan a Nv50 y con reglas Clásicas, como en el competitivo oficial. Gana quien mejor juega.","Rangos con divisiones (Bronce III → Maestro), puntos según la fuerza del rival y rachas de victorias con bonus.","Premios cada vez mayores: tickets por victoria (según tu rango y tu producción), Caramelos Raros en tu primera victoria del día, premio en cada ascenso (Master Ball, Cristales Supremos y, en Maestro, un legendario variocolor) y un premio de fin de temporada mucho mayor.","Títulos permanentes: Oro, Platino, Diamante y Maestro Clasificatorio.","Puedes seguir jugando mientras buscas: un aviso arriba te enseña el tiempo y te lleva al duelo en cuanto aparece rival.","Los retos directos y las salas 2 vs 2 pasan a ser amistosos y ya no dan puntos de temporada."]},
@@ -8996,7 +9002,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1795949234";
+const GAME_B="1795949604";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -24176,7 +24182,9 @@ async function cmuLoad(force){const F=window.FB;if(!F||!F.cmGet||!v8Uid())return
   try{const tasks=[F.cmMe(w).then(v=>CMU.me=v)];if(!CMU.unsub)tasks.push(F.cmGet(w).then(v=>CMU.n=v));
     if(CMU.pw!==pw){CMU.pw=pw;tasks.push(F.cmGet(pw).then(v=>CMU.pn=v),F.cmGet(ppw).then(v=>CMU.ppn=v),F.cmMe(pw).then(v=>CMU.pme=v))}
     if(nxOpen("cmuP"))tasks.push(F.cmTop(w).then(v=>CMU.top=v).catch(()=>{}));
-    await Promise.all(tasks)}catch(e){}
+    await Promise.all(tasks);
+    // tu puesto en el ranking de la semana (aunque no salgas entre los 10 primeros)
+    if(nxOpen("cmuP")&&F.cmPos&&(CMU.me|0)>0){try{CMU.pos=await F.cmPos(w,CMU.me|0)}catch(e){CMU.pos=null}}else if(!(CMU.me|0))CMU.pos=null}catch(e){}
   if(nxOpen("cmuP"))cmuUI()}
 const cmuInfo=(n,goalPrev)=>{const g=cmuGoal(goalPrev);return{g,n:n||0,pct:g?(n||0)/g*100:0}};
 const cmuCan=(w,info,me)=>me>=CMU_ME?CMU_MS.filter(m=>info.pct>=m[0]&&!cmuGot(w).includes(m[0])):[];
@@ -24199,7 +24207,8 @@ function cmuUI(){const b=$("cmuPB");if(!b)return;if(!v8Uid()){b.innerHTML='<p cl
     '<p class="cmume">🙋 Tu aportación esta semana: <b>'+fmt(me)+'</b> tirada'+(me===1?'':'s')+(me<CMU_ME?' · <span class="mut">Tira al menos '+CMU_ME+' veces para cobrar los premios.</span>':' · ✅ ¡Ya puedes cobrar los premios!')+'</p>'+
     '<div class="cmulist">'+row(w,info,me)+'</div>'+
     (pCan.length?'<div class="lgnow cmuprev"><b>🗓️ La semana pasada llegamos al '+Math.floor(pInfo.pct)+' %</b><small class="mut">Aún puedes cobrar lo que te falta:</small><div class="cmulist">'+row(CMU.pw,pInfo,CMU.pme|0)+'</div></div>':'')+
-    (CMU.top&&CMU.top.length?'<h3>🏅 Quién más está ayudando</h3><ol class="cmutop">'+CMU.top.map(x=>'<li'+(x.u===v8Uid()?' class="me"':'')+'><b class="plink" data-prof="'+esc(x.u)+'">'+esc(String(x.nk||"Entrenador").slice(0,20))+'</b><span>'+fmt(+x.n||0)+'</span></li>').join("")+'</ol>':'')+
+    (CMU.top&&CMU.top.length?'<h3>🏅 Quién más está ayudando</h3><ol class="cmutop">'+CMU.top.map((x,i)=>'<li'+(x.u===v8Uid()?' class="me"':'')+'><em class="cmurk">'+(["🥇","🥈","🥉"][i]||(i+1)+".")+'</em><b class="plink" data-prof="'+esc(x.u)+'">'+esc(String(x.nk||"Entrenador").slice(0,20))+'</b><span>'+fmt(+x.n||0)+'</span></li>').join("")+
+      (!CMU.top.some(x=>x.u===v8Uid())?((CMU.me|0)>0?'<li class="cmusep">⋯</li><li class="me"><em class="cmurk">'+(CMU.pos?CMU.pos+".":"…")+'</em><b>Tú'+(S.nick?' ('+esc(String(S.nick).slice(0,20))+')':'')+'</b><span>'+fmt(CMU.me|0)+'</span></li>':'<li class="cmusep cmunone">Aún no has tirado esta semana: ¡cada tirada te sube en el ranking!</li>'):'')+'</ol>':'')+
     '<small class="mut">La meta de cada semana es un 10 % más de lo que se tiró la anterior. Los premios crecen con tu pueblo.</small>'}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cmuc]");if(!b)return;const[w,p]=b.dataset.cmuc.split("|");cmuClaim(w,+p)});
 v8Tab("ret","cmuP","Meta de la comunidad","🌍 Meta de la comunidad","Una meta semanal para todos los entrenadores a la vez: cada tirada del gacha suma. ¡Al llegar a cada marca, todos los que hayan participado se llevan un premio!",()=>{cmuUI();cmuLoad(true)},0);
@@ -25844,6 +25853,7 @@ async function main(){
     cmWatch:(w,cb)=>S.onSnapshot(S.doc(db,"comunidad",w),s=>cb(s.exists()?(+s.data().n||0):0),()=>cb(null)),
     async cmGet(w){const s=await S.getDoc(S.doc(db,"comunidad",w));return s.exists()?(+s.data().n||0):0},
     async cmMe(w){const s=await S.getDoc(S.doc(db,"comunidad",w,"u",uid));return s.exists()?(+s.data().n||0):0},
+    async cmPos(w,n){const c=await S.getCountFromServer(S.query(S.collection(db,"comunidad",w,"u"),S.where("n",">",n)));return c.data().count+1},
     async cmTop(w){const sn=await S.getDocs(S.query(S.collection(db,"comunidad",w,"u"),S.orderBy("n","desc"),S.limit(10)));return sn.docs.map(d=>Object.assign({u:d.id},d.data()))},
     // título «💖 Pareja del Creador»: el creador elige a qué cuenta (por su nombre de jugador)
     async consGet(){const s=await S.getDoc(S.doc(db,"config","consorte"));return s.exists()?s.data():null},
@@ -26045,7 +26055,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.6";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.6.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

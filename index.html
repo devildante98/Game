@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1795949604">
+<meta name="game-build" content="1795950124">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3750,7 +3750,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.6.1</small>
+    <small class="pcver">Versión 9.6.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8514,8 +8514,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.6.1";
+const GAME_VER="9.6.2";
 const NEWS=[
+{v:"2026-11-29-9.6.2",ver:"9.6.2",at:"2026-11-29T12:02",t:"🔧 Arreglos/Mejoras",tt:"Imágenes de los entrenadores en combate",l:["Exploración: los Líderes de gimnasio, el Alto Mando, el Campeón y los personajes de las misiones (como Iris) salen en combate con una imagen de entrenador de la saga, igual que el resto, en vez del muñeco generado.","Cada Líder y miembro del Alto Mando usa la imagen de su tipo y su aspecto en el mapa coincide con quién es (ya no hay líderes con aspecto cambiado ni barbas fuera de lugar)."]},
 {v:"2026-11-29-9.6.1",ver:"9.6.1",at:"2026-11-29T11:53",t:"🔧 Arreglos/Mejoras",tt:"Meta de la comunidad: puestos del ranking",l:["Meta de la comunidad: el ranking «Quién más está ayudando» muestra el puesto de cada entrenador (🥇🥈🥉 y 4., 5.…).","Si no estás entre los 10 primeros, ves tu puesto y tus tiradas al final de la lista."]},
 {v:"2026-11-29-9.6",ver:"9.6",at:"2026-11-29T11:47",t:"📜 Misiones secundarias en la Exploración",tt:"30 misiones secundarias y vecinos con vida",l:["Exploración: 30 misiones secundarias repartidas por las cinco regiones de Alba, con combates, objetos perdidos, recados entre pueblos y Pokémon que enseñar.","Historias en cadena: Iris, una aprendiz que se convierte en tu rival y te sigue por todas las regiones hasta una gran final; los tres fareros de Alba; y la Pokédex del laboratorio de Pueblo Brisa.","Marcadores ❗ (misión disponible) y ❓ (aquí avanza o se entrega) sobre los personajes, y objetos brillantes en el suelo cuando hay que buscar algo.","Nuevo diario de misiones en el menú (📜 Misiones): en curso, disponibles y completadas. La misión fijada aparece bajo el objetivo de la historia.","Los vecinos comentan lo que va pasando en la historia, tus medallas y la hora del día, y te avisan de quién necesita ayuda.","Arreglo: los árboles altos ya no tapan a los personajes que están justo encima de ellos."]},
 {v:"2026-11-29-9.5.1",ver:"9.5.1",at:"2026-11-29T11:14",t:"🔧 Arreglos/Mejoras",tt:"Gimnasios: entrenadores obligatorios que no tapan el paso",l:["Gimnasios: el Líder no acepta el reto hasta que hayas vencido a todos los entrenadores de su gimnasio, y te dice a quién te falta.","Los entrenadores ya vencidos se apartan: puedes pasar por su casilla y ya nunca te bloquean el camino.","Gimnasio de Pueblo Brisa: el Jardinero Musgo ya no está plantado en mitad del camino del laberinto; ahora vigila el pasillo de la derecha y te reta al pasar."]},
@@ -9002,7 +9003,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1795949604";
+const GAME_B="1795950124";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -13130,7 +13131,7 @@ function exLoad(m,x,y,f){const M=EXM[m];EX.map=m;EX.M=M;EX.x=x;EX.y=y;EX.f=f||EX
   EX.grid=M.g.map(r=>r.split(""));for(const k in st.d.it)if(k.startsWith(m+":")){const[,xy]=k.split(":"),[ix,iy]=xy.split(",").map(Number);if(EX.grid[iy]&&EX.grid[iy][ix]==="I")EX.grid[iy][ix]=M.base}
   EX.npcs=(M.npc||[]).map((n,i)=>Object.assign({},n,{id:m+":"+i,beat:!!st.npc[m+":"+i],px:n.x,py:n.y,f0:n.f,look:exNpcLook(m+":"+i)}));
   EX.banner={t:M.n,t0:performance.now()};EX.cam=null;save()}
-function exNpcLook(id){const r=rngS(pvHash("npc"+id)),L={};TRO.forEach(o=>{const n=trN(o);L[o[0]]=Math.floor(r()*n)});L.brd=r()<.8?0:L.brd;L.mk=0;L.hat=r()<.4?0:L.hat;L.gl=r()<.7?0:L.gl;TRO.forEach(o=>{if(!trOk(o[0],L[o[0]]))L[o[0]]=0});return trEnc(L)}
+function exNpcLook(id){const r=rngS(pvHash("npc"+id)),L={};TRO.forEach(o=>{const n=trN(o);L[o[0]]=Math.floor(r()*n)});L.brd=r()<.8||L.b===1?0:L.brd;L.mk=0;L.hat=r()<.4?0:L.hat;L.gl=r()<.7?0:L.gl;TRO.forEach(o=>{if(!trOk(o[0],L[o[0]]))L[o[0]]=0});return trEnc(L)}
 const exAt=(x,y)=>EX.grid[y]&&EX.grid[y][x]!=null?EX.grid[y][x]:"#";
 function exBlocked(x,y){const c=exAt(x,y);if(EXBLK.includes(c))return true;if(EX.npcs.some(n=>n.px===x&&n.py===y))return true;return false}
 const EXDIR={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
@@ -25719,6 +25720,31 @@ function gossipLine(n){const s=stSt().s|0,b=xbCount(),r=Math.random();
   try{if(n&&!n.story&&!(n.t&&n.t.length)&&!EX.cut&&EX.dlg&&!EX.dlg._gs&&Math.random()<.6){const t=gossipLine(n);if(t){EX.dlg.l=EX.dlg.l.concat(["«"+t+"»"]);EX.dlg._gs=1}}}catch(e){}
   return r}}
 
+// =====================================================================================
+// IMAGEN EN COMBATE (9.6.2): los personajes de misión y los reclutas de la historia usan una imagen de entrenador de
+// la saga, como el resto (antes salía un muñeco 3D con su aspecto aleatorio).
+// =====================================================================================
+const QTRK=[[/^Aprendiz/,"acetrainerf"],[/^Recluta (Tempestad|Tormenta)/,"plasmagrunt"],[/^Investigador/,"scientist"],[/^Explorador/,"pokemonranger"],[/^Bañista/,"swimmerf"],[/^Cartero/,"worker"],[/^Ayudante/,"scientist"]];
+{const _k=exTrKey;exTrKey=function(nm){nm=String(nm||"");for(const r of QTRK)if(r[0].test(nm))return r[1];
+  if(/^Recluta$/.test(nm))return (stSt().s|0)<10?"galacticgrunt":"plasmagrunt";return _k.apply(this,arguments)}}
+try{["acetrainerf","pokemonranger","swimmerf","scientist","worker"].forEach(k=>{if(!CH_SPRK.includes(k))CH_SPRK.push(k)})}catch(e){}
+// Líderes de gimnasio, Alto Mando y Campeón de la Exploración: imagen de entrenador de su tipo (chico o chica según
+// cómo se ven en el mapa), igual que el resto de entrenadores, en vez del muñeco generado.
+// sexo de cada líder según su nombre (el aspecto aleatorio no lo respetaba): 1 = chica, 0 = chico
+const XSEX={"lider-brezo":1,"lider-marina":1,"lider-albo":0,"lider-pedro":0,"lider-ignea":1,"lider-voltio":0,"lider-sibila":1,"lider-drakon":0,
+  "alto-mando-umbra":0,"alto-mando-ferra":1,"alto-mando-lumen":1,"alto-mando-espectra":1,
+  "q-Aprendiz Iris":1,"q-Bañista Coral":1,"q-Explorador Teo":0,"q-Investigador Ramiro":0,"q-Cartero Ramón":0,"q-Ayudante Bruno":0,"q-Recluta Tempestad":0,"q-Recluta Tormenta":1};
+{const _l=exNpcLook;exNpcLook=function(id){const c=_l.apply(this,arguments);try{if(XSEX[id]==null)return c;const L=trDec(c),want=XSEX[id]?"f":"m",h=Math.abs(pvHash("sx"+id));L.b=XSEX[id];if(L.b===1){L.brd=0}else{L.mk=0}
+    // peinado y ropa que encajen: si la prenda es del otro sexo, se cambia por una del suyo (o unisex)
+    ["hs","top","bot","hat","ha","ear","shs","nk"].forEach((k,j)=>{if(trSex(k,L[k])!=="u"&&trSex(k,L[k])!==want){const o=TRO.find(x=>x[0]===k),n=Array.isArray(o[2])?o[2].length:0,ok=[];for(let v=0;v<n;v++){const sx=trSex(k,v);if((sx===want||(sx==="u"&&k!=="hs"))&&trOk(k,v))ok.push(v)}if(ok.length)L[k]=ok[(h>>j)%ok.length]}});
+    return trEnc(L)}catch(e){return c}}}
+{const sprOf=(o,i)=>{const pair=(typeof LGSPR!=="undefined"&&(LGSPR[o.ty]||LGSPR.normal))||["acetrainer","acetrainerf"];const fem=XSEX[o.lk]!=null?XSEX[o.lk]:i%2;return pair[fem]};
+  const _k=exTrKey;exTrKey=function(nm){nm=String(nm||"");
+    try{if(/^Líder /.test(nm)&&typeof XGYM!=="undefined"){const i=XGYM.findIndex(g=>g.n===nm);if(i>=0){const k=sprOf(XGYM[i],i);if(!CH_SPRK.includes(k))CH_SPRK.push(k);return k}}
+      if(/^Alto Mando /.test(nm)&&typeof XELITE!=="undefined"){const i=XELITE.findIndex(e=>e.n===nm);if(i>=0){const k=sprOf(XELITE[i],i);if(!CH_SPRK.includes(k))CH_SPRK.push(k);return k}}
+      if(/^Campe[oó]n Dani/.test(nm))return "hugh"}catch(e){}
+    return _k.apply(this,arguments)}}
+
 </script>
 <script>
 window.startGameOnce=function(){if(window.__gs)return;window.__gs=1;var sc=document.createElement("script"),code=document.getElementById("game").textContent,dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]wrap=1/.test(location.search);/* el juego va dentro de una función: los datos de la partida no se pueden tocar desde la consola (en localhost se deja abierto para probar) */sc.textContent=dev?code:"(function(){"+code+"\n}).call(window);";document.body.appendChild(sc)};
@@ -26055,7 +26081,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.6.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.6.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

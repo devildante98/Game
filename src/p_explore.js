@@ -59,7 +59,7 @@ function exLoad(m,x,y,f){const M=EXM[m];EX.map=m;EX.M=M;EX.x=x;EX.y=y;EX.f=f||EX
   EX.grid=M.g.map(r=>r.split(""));for(const k in st.d.it)if(k.startsWith(m+":")){const[,xy]=k.split(":"),[ix,iy]=xy.split(",").map(Number);if(EX.grid[iy]&&EX.grid[iy][ix]==="I")EX.grid[iy][ix]=M.base}
   EX.npcs=(M.npc||[]).map((n,i)=>Object.assign({},n,{id:m+":"+i,beat:!!st.npc[m+":"+i],px:n.x,py:n.y,f0:n.f,look:exNpcLook(m+":"+i)}));
   EX.banner={t:M.n,t0:performance.now()};EX.cam=null;save()}
-function exNpcLook(id){const r=rngS(pvHash("npc"+id)),L={};TRO.forEach(o=>{const n=trN(o);L[o[0]]=Math.floor(r()*n)});L.brd=r()<.8?0:L.brd;L.mk=0;L.hat=r()<.4?0:L.hat;L.gl=r()<.7?0:L.gl;TRO.forEach(o=>{if(!trOk(o[0],L[o[0]]))L[o[0]]=0});return trEnc(L)}
+function exNpcLook(id){const r=rngS(pvHash("npc"+id)),L={};TRO.forEach(o=>{const n=trN(o);L[o[0]]=Math.floor(r()*n)});L.brd=r()<.8||L.b===1?0:L.brd;L.mk=0;L.hat=r()<.4?0:L.hat;L.gl=r()<.7?0:L.gl;TRO.forEach(o=>{if(!trOk(o[0],L[o[0]]))L[o[0]]=0});return trEnc(L)}
 const exAt=(x,y)=>EX.grid[y]&&EX.grid[y][x]!=null?EX.grid[y][x]:"#";
 function exBlocked(x,y){const c=exAt(x,y);if(EXBLK.includes(c))return true;if(EX.npcs.some(n=>n.px===x&&n.py===y))return true;return false}
 const EXDIR={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};

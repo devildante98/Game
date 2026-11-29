@@ -187,3 +187,28 @@ function gossipLine(n){const s=stSt().s|0,b=xbCount(),r=Math.random();
   const r=_i.apply(this,arguments);
   try{if(n&&!n.story&&!(n.t&&n.t.length)&&!EX.cut&&EX.dlg&&!EX.dlg._gs&&Math.random()<.6){const t=gossipLine(n);if(t){EX.dlg.l=EX.dlg.l.concat(["«"+t+"»"]);EX.dlg._gs=1}}}catch(e){}
   return r}}
+
+// =====================================================================================
+// IMAGEN EN COMBATE (9.6.2): los personajes de misión y los reclutas de la historia usan una imagen de entrenador de
+// la saga, como el resto (antes salía un muñeco 3D con su aspecto aleatorio).
+// =====================================================================================
+const QTRK=[[/^Aprendiz/,"acetrainerf"],[/^Recluta (Tempestad|Tormenta)/,"plasmagrunt"],[/^Investigador/,"scientist"],[/^Explorador/,"pokemonranger"],[/^Bañista/,"swimmerf"],[/^Cartero/,"worker"],[/^Ayudante/,"scientist"]];
+{const _k=exTrKey;exTrKey=function(nm){nm=String(nm||"");for(const r of QTRK)if(r[0].test(nm))return r[1];
+  if(/^Recluta$/.test(nm))return (stSt().s|0)<10?"galacticgrunt":"plasmagrunt";return _k.apply(this,arguments)}}
+try{["acetrainerf","pokemonranger","swimmerf","scientist","worker"].forEach(k=>{if(!CH_SPRK.includes(k))CH_SPRK.push(k)})}catch(e){}
+// Líderes de gimnasio, Alto Mando y Campeón de la Exploración: imagen de entrenador de su tipo (chico o chica según
+// cómo se ven en el mapa), igual que el resto de entrenadores, en vez del muñeco generado.
+// sexo de cada líder según su nombre (el aspecto aleatorio no lo respetaba): 1 = chica, 0 = chico
+const XSEX={"lider-brezo":1,"lider-marina":1,"lider-albo":0,"lider-pedro":0,"lider-ignea":1,"lider-voltio":0,"lider-sibila":1,"lider-drakon":0,
+  "alto-mando-umbra":0,"alto-mando-ferra":1,"alto-mando-lumen":1,"alto-mando-espectra":1,
+  "q-Aprendiz Iris":1,"q-Bañista Coral":1,"q-Explorador Teo":0,"q-Investigador Ramiro":0,"q-Cartero Ramón":0,"q-Ayudante Bruno":0,"q-Recluta Tempestad":0,"q-Recluta Tormenta":1};
+{const _l=exNpcLook;exNpcLook=function(id){const c=_l.apply(this,arguments);try{if(XSEX[id]==null)return c;const L=trDec(c),want=XSEX[id]?"f":"m",h=Math.abs(pvHash("sx"+id));L.b=XSEX[id];if(L.b===1){L.brd=0}else{L.mk=0}
+    // peinado y ropa que encajen: si la prenda es del otro sexo, se cambia por una del suyo (o unisex)
+    ["hs","top","bot","hat","ha","ear","shs","nk"].forEach((k,j)=>{if(trSex(k,L[k])!=="u"&&trSex(k,L[k])!==want){const o=TRO.find(x=>x[0]===k),n=Array.isArray(o[2])?o[2].length:0,ok=[];for(let v=0;v<n;v++){const sx=trSex(k,v);if((sx===want||(sx==="u"&&k!=="hs"))&&trOk(k,v))ok.push(v)}if(ok.length)L[k]=ok[(h>>j)%ok.length]}});
+    return trEnc(L)}catch(e){return c}}}
+{const sprOf=(o,i)=>{const pair=(typeof LGSPR!=="undefined"&&(LGSPR[o.ty]||LGSPR.normal))||["acetrainer","acetrainerf"];const fem=XSEX[o.lk]!=null?XSEX[o.lk]:i%2;return pair[fem]};
+  const _k=exTrKey;exTrKey=function(nm){nm=String(nm||"");
+    try{if(/^Líder /.test(nm)&&typeof XGYM!=="undefined"){const i=XGYM.findIndex(g=>g.n===nm);if(i>=0){const k=sprOf(XGYM[i],i);if(!CH_SPRK.includes(k))CH_SPRK.push(k);return k}}
+      if(/^Alto Mando /.test(nm)&&typeof XELITE!=="undefined"){const i=XELITE.findIndex(e=>e.n===nm);if(i>=0){const k=sprOf(XELITE[i],i);if(!CH_SPRK.includes(k))CH_SPRK.push(k);return k}}
+      if(/^Campe[oó]n Dani/.test(nm))return "hugh"}catch(e){}
+    return _k.apply(this,arguments)}}

@@ -19,6 +19,8 @@ const HOOK = () => ({
   eventos: process.env.DISCORD_WEBHOOK_EVENTOS || process.env.DISCORD_WEBHOOK_SORTEOS || "",
 });
 const ROL = () => String(process.env.DISCORD_ROL_AVISOS || "").replace(/\D/g, "");
+// canal de eventos: si hay un rol propio (DISCORD_ROL_EVENTOS, p. ej. «🔔 Eventos») se menciona ese; si no, el de avisos
+const ROL_EV = () => String(process.env.DISCORD_ROL_EVENTOS || "").replace(/\D/g, "") || ROL();
 const ok = (u) => /^https:\/\/(discord\.com|discordapp\.com|canary\.discord\.com|ptb\.discord\.com)\/api\/webhooks\/\d+\/[\w-]+$/.test(u);
 
 const OBJ = {mb: "Master Ball", crys: "Cristal Supremo", cand: "Caramelo Raro", ppmax: "PP máximos", tshard: "Teralito",
@@ -45,7 +47,7 @@ function premio(d) {
 async function enviar(tipo, payload) {
   const url = HOOK()[tipo];
   if (!ok(url)) return false;
-  const rol = ROL();
+  const rol = tipo === "eventos" ? ROL_EV() : ROL();
   const body = Object.assign({username: "Poke Gacha Online", avatar_url: WEB + "/icon-192.png",
     allowed_mentions: {parse: [], roles: rol ? [rol] : []}}, payload);
   if (rol && tipo !== "torneo") body.content = "<@&" + rol + ">" + (body.content ? " " + body.content : "");
@@ -226,4 +228,52 @@ async function eventosV8(db, ahora) {
   } catch (e) { /* sin aviso */ }
 }
 
-module.exports = {avisar, torneoSemanal, eventosV8, merSlots, enviar, premio, limpio};
+// ======================= 9.5: horas felices, Día de la Comunidad y temporadas de la Clasificatoria =======================
+// Las mismas cuentas que el juego (src/p_extra.js: hhSlots/cdMon) para que el aviso diga el bonus correcto.
+const HH_KINDS = [["shiny", "✨ Variocolores ×3", "Los variocolores salen **3 veces más** en tiradas y combates."],
+  ["tk", "🎟️ Tickets ×2", "Ganas el **doble de tickets** por toque."], ["xp", "⭐ Experiencia ×2", "Tus Pokémon ganan el **doble de experiencia**."],
+  ["leg", "🌟 Lluvia de legendarios", "**Más probabilidad de legendarios** en las tiradas."], ["mg", "🎮 Minijuegos ×2", "Los premios de los minijuegos **se duplican**."]];
+const hashJ = (s) => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) | 0; return h; };
+function cdMon(key) { const pool = (D8.P || []).filter((p) => p[2] === "R" || p[2] === "E"); return pool.length ? pool[Math.abs(hashJ("cd" + key)) % pool.length][0] : ""; }
+const MESES9 = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const FOOT = {text: "Poke Gacha Online · pokegachaonline.es"};
+async function eventos95(db, ahora) {
+  const M = mad(ahora), key = M.day.replace(/-/g, ""), h = Math.abs(hashJ(key));
+  // horas felices: 13:00-14:00 y 20:00-21:00
+  for (const [hi, k] of [[13, HH_KINDS[h % HH_KINDS.length]], [20, HH_KINDS[(h >> 3) % HH_KINDS.length]]]) {
+    const a = madTs(M.y, M.m, M.d, hi, 0), b = a + 36e5;
+    if (ahora >= a && ahora < b - 5 * 6e4) {
+      await unaVez(db, "horafeliz_" + M.day + "_" + hi, () => enviar("eventos", {embeds: [{color: 0xff8a3d, title: "🎉 ¡Hora feliz! " + k[1], url: WEB,
+        description: k[2] + "\n\nTermina " + ts(b, "R") + " (a las " + ts(b, "t") + "). ¡Aprovéchala!", footer: FOOT}]}));
+    }
+  }
+  // Día de la Comunidad: sábados de 16:00 a 19:00 (aviso por la mañana y al empezar)
+  if (M.wd === 5) {
+    const mon = cdMon(key), a = madTs(M.y, M.m, M.d, 16, 0), b = madTs(M.y, M.m, M.d, 19, 0);
+    if (mon && M.h >= 10 && ahora < a) {
+      await unaVez(db, "comunidad_dia_pre_" + M.day, () => enviar("eventos", {embeds: [{color: 0x7b4bd8, title: "📅 Hoy es el Día de la Comunidad", url: WEB,
+        description: "Empieza " + ts(a, "R") + " (de " + ts(a, "t") + " a " + ts(b, "t") + ").\n\nProtagonista: **" + limpio(mon, 60) + "**. Saldrá muchísimo en tiradas y combates, ¡y con variocolores ×5 para él!", footer: FOOT}]}));
+    }
+    if (mon && ahora >= a && ahora < b - 10 * 6e4) {
+      await unaVez(db, "comunidad_dia_" + M.day, () => enviar("eventos", {embeds: [{color: 0x7b4bd8, title: "🎉 ¡Empieza el Día de la Comunidad!", url: WEB,
+        description: "**" + limpio(mon, 60) + "** aparece muchísimo en tiradas y combates, con **variocolores ×5** para él. Además, todos los variocolores salen el doble.\n\nTermina " + ts(b, "R") + ".", footer: FOOT}]}));
+    }
+  }
+  // Clasificatoria: temporada nueva (día 1) y último día de la temporada
+  if (M.h >= 10 && M.d === 1) {
+    await unaVez(db, "temporada_" + M.y + "-" + M.m, () => enviar("eventos", {embeds: [{color: 0xe63950, title: "🏆 ¡Nueva temporada de la Clasificatoria!", url: WEB,
+      description: "Empieza la temporada de **" + MESES9[M.m - 1] + "**. Todos empezáis en 🥉 Bronce.\n\nPulsa **Online › PVP › 🏆 Buscar Clasificatoria**: emparejamiento por rango, todos los Pokémon a Nv50 y premios en cada ascenso (Master Ball, Cristales Supremos y un legendario variocolor en 👑 Maestro).", footer: FOOT}]}));
+  }
+  const manana = mad(ahora + 864e5);
+  if (M.h >= 18 && manana.d === 1) {
+    const fin = madTs(manana.y, manana.m, manana.d, 0, 0);
+    await unaVez(db, "temporada_fin_" + M.y + "-" + M.m, () => enviar("eventos", {embeds: [{color: 0xe63950, title: "⏳ Último día de la temporada clasificatoria", url: WEB,
+      description: "La temporada de **" + MESES9[M.m - 1] + "** termina " + ts(fin, "R") + ". El premio de fin de temporada depende del rango con el que acabes: ¡aún estás a tiempo de subir uno más!", footer: FOOT}]}));
+  }
+}
+{
+  const _ev = eventosV8;
+  // se llama desde index.js como eventosV8: se añaden los avisos nuevos con el mismo límite de una vez por minuto
+  module.exports = {avisar, torneoSemanal, merSlots, enviar, premio, limpio,
+    eventosV8: async (db, ahora) => { const antes = V8_VISTO; await _ev(db, ahora); if (V8_VISTO !== antes) { try { await eventos95(db, ahora); } catch (e) { /* sin aviso */ } } }};
+}

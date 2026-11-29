@@ -35,7 +35,7 @@ function xvCanopy(o){return o&&o.height>=48?o:null}
     // 1) bosques compactos
     if(M.base!=="F"&&M.base!=="c"){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!xvTree(exAt(x,y)))continue;
         const sw=Math.round(Math.sin(ts/1300+x*.9+y*1.7)*.75+Math.sin(ts/470+x)*.25);
-        if(xvTree(exAt(x+1,y))){const o=xvCanopy(xObj("#",x+1,y));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy-16;ents.push({y:y-.0006,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}
+        if(xvTree(exAt(x+1,y))){const o=xvCanopy(xObj("#",x+1,y));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy-16;ents.push({y:y-1.0006,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}
         if(xvTree(exAt(x+1,y))&&xvTree(exAt(x,y+1))&&xvTree(exAt(x+1,y+1))){const o=xvCanopy(xObj("#",x,y+1));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy;ents.push({y:y+.4,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}}}
     // 2) hierba alta sobre los pies de los NPC y del compañero
     const gr=(x,y)=>{const c=exAt(Math.round(x),Math.round(y));return c==="T"||c==="d"||c==="g"};

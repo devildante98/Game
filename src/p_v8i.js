@@ -56,7 +56,7 @@ const TX_PATH={o:[0,1],i:null},TX_WG={o:[0,4],i:null},TX_WS={o:[0,7],i:[3,7]};
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!txUse())return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2;
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;
-      ents.push({y:y-.001,d:()=>txT(g,0,10,X,Y,1,2)})}
+      ents.push({y:y-1.002,d:()=>txT(g,0,10,X,Y,1,2)})}
   }catch(e){}return r}}
 // al pasar entre zonas con y sin estos gráficos, la caché de casillas se rehace
 {const _l=exLoad;exLoad=function(){const r=_l.apply(this,arguments);try{const u=txUse();if(TX.last!==u){TX.last=u;Object.keys(XG).forEach(k=>delete XG[k]);Object.keys(EXTILE).forEach(k=>delete EXTILE[k])}}catch(e){}return r}}

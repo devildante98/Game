@@ -309,7 +309,7 @@ const txSnowTile=(k,tx,ty,tw,th)=>{const key="TXSN"+k;if(XG[key])return XG[key];
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzSnow()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txSnowTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
   }catch(e){}return r}}
 
 // =====================================================================================
@@ -332,7 +332,7 @@ const txAshTile=(k,tx,ty,tw,th)=>{const key="TXAS"+k;if(XG[key])return XG[key];c
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzAsh()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txAshTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
   }catch(e){}return r}}
 // Arbolitos de Corte ('j'): misma versión nevada/volcánica que el resto de árboles de la zona
 {const _o=xObj;xObj=function(c,x,y){try{if(c==="j"&&TX.ok&&typeof hmObjJ==="function"&&EX.M&&EX.M.base!=="F"){

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.5.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1795947291">
+<meta name="game-build" content="1795949234">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3664,6 +3664,22 @@ details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14
 .cmqvs{display:flex;align-items:center;gap:14px}.cmqvs>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px}.cmqvs img{width:76px;height:76px;object-fit:contain}
 .cmqvs>i{font:900 1.7rem/1 sans-serif;font-style:normal;color:#ffe46a}.cmqvs em{font-style:normal;font-size:.74rem;background:rgba(0,0,0,.25);padding:1px 8px;border-radius:8px}.cmqvs span{font-weight:800}
 .cmqpromo .cmqbig{font-size:76px;line-height:1;animation:cmqpop .6s cubic-bezier(.2,1.6,.4,1)}.cmqpromo button{margin-top:6px}
+/* ===== 9.6 · misiones secundarias de la Exploración ===== */
+.exqban{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:11;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:220px;max-width:min(86%,460px);padding:8px 18px;border-radius:14px;
+  background:linear-gradient(135deg,#2a1f4a,#3d2a6b);color:#fff;border:3px solid #ffd23f;box-shadow:0 6px 18px rgba(0,0,0,.35);text-align:center;pointer-events:none;font-family:"Pixelify Sans",system-ui,sans-serif}
+.exqban[hidden]{display:none}.exqban small{font-size:.72rem;opacity:.9}.exqban b{font-size:.98rem;line-height:1.2}
+.exqban.upd{border-color:#5ab4ff}.exqban.done{border-color:#3ecf8e;background:linear-gradient(135deg,#1b3a2c,#245e4a)}
+.exqban.in{animation:exqin .35s cubic-bezier(.2,1.5,.4,1)}@keyframes exqin{from{transform:translate(-50%,-14px);opacity:0}}
+.exobj .xquest{display:block;margin-top:3px;padding-top:3px;border-top:1px dashed rgba(255,255,255,.35);color:#bfe3ff;font-size:.7rem;line-height:1.25}
+.qjbox{width:min(560px,96%);max-height:92%;overflow:auto;border-radius:18px;padding:12px 14px;color:#1c2240;background:linear-gradient(160deg,#fff8e6,#ffe9b8);border:4px solid #2a1f4a;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.qjhd{display:flex;align-items:center;gap:10px;margin-bottom:6px}.qjhd b{font-size:1.1rem;letter-spacing:1px}.qjhd small{flex:1;opacity:.75}.qjhd button{padding:3px 10px;min-height:0}
+.qjsec h4{margin:10px 0 4px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;opacity:.75}
+.qjrow{position:relative;display:flex;flex-direction:column;gap:1px;padding:7px 10px;margin:5px 0;border-radius:12px;background:rgba(255,255,255,.75);border:2px solid rgba(42,31,74,.15)}
+.qjrow b{font-size:.92rem;padding-right:80px}.qjrow small{font-size:.74rem}.qjrow.pin{border-color:#ffb43a;background:#fff}.qjrow.done{opacity:.7}
+.qjrow .qjreg{font-size:.66rem;opacity:.8}.qjrow button,.qjrow em{position:absolute;top:7px;right:8px;font-size:.7rem;padding:2px 8px;min-height:0;font-style:normal}
+.qjrow em{background:#ffd23f;border-radius:8px;color:#2a1f4a}
+[data-theme="dark"] .qjbox{background:linear-gradient(160deg,#2b2440,#1f1a33);color:#f0ecff}[data-theme="dark"] .qjrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}[data-theme="dark"] .qjrow.pin{background:rgba(255,200,60,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qjbox{background:linear-gradient(160deg,#2b2440,#1f1a33);color:#f0ecff}:root:not([data-theme="light"]) .qjrow{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3729,7 +3745,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.5.1</small>
+    <small class="pcver">Versión 9.6</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8493,8 +8509,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.5.1";
+const GAME_VER="9.6";
 const NEWS=[
+{v:"2026-11-29-9.6",ver:"9.6",at:"2026-11-29T11:47",t:"📜 Misiones secundarias en la Exploración",tt:"30 misiones secundarias y vecinos con vida",l:["Exploración: 30 misiones secundarias repartidas por las cinco regiones de Alba, con combates, objetos perdidos, recados entre pueblos y Pokémon que enseñar.","Historias en cadena: Iris, una aprendiz que se convierte en tu rival y te sigue por todas las regiones hasta una gran final; los tres fareros de Alba; y la Pokédex del laboratorio de Pueblo Brisa.","Marcadores ❗ (misión disponible) y ❓ (aquí avanza o se entrega) sobre los personajes, y objetos brillantes en el suelo cuando hay que buscar algo.","Nuevo diario de misiones en el menú (📜 Misiones): en curso, disponibles y completadas. La misión fijada aparece bajo el objetivo de la historia.","Los vecinos comentan lo que va pasando en la historia, tus medallas y la hora del día, y te avisan de quién necesita ayuda.","Arreglo: los árboles altos ya no tapan a los personajes que están justo encima de ellos."]},
 {v:"2026-11-29-9.5.1",ver:"9.5.1",at:"2026-11-29T11:14",t:"🔧 Arreglos/Mejoras",tt:"Gimnasios: entrenadores obligatorios que no tapan el paso",l:["Gimnasios: el Líder no acepta el reto hasta que hayas vencido a todos los entrenadores de su gimnasio, y te dice a quién te falta.","Los entrenadores ya vencidos se apartan: puedes pasar por su casilla y ya nunca te bloquean el camino.","Gimnasio de Pueblo Brisa: el Jardinero Musgo ya no está plantado en mitad del camino del laberinto; ahora vigila el pasillo de la derecha y te reta al pasar."]},
 {v:"2026-11-29-9.5",ver:"9.5",at:"2026-11-29T10:49",t:"🏆 Buscador de rival y Competitivo",tt:"Buscador de rival y Competitivo",l:["PVP: nuevo buscador de rival con dos colas. «Duelo normal» te empareja con alguien con un equipo de nivel parecido y no da puntos. «Clasificatoria» da puntos de temporada y premios.","Emparejamiento equilibrado: en la Clasificatoria solo te toca alguien de tu mismo rango (o del de al lado si los dos lleváis un rato esperando). Un Bronce nunca se cruza con un Oro.","Clasificatoria justa: todos los Pokémon luchan a Nv50 y con reglas Clásicas, como en el competitivo oficial. Gana quien mejor juega.","Rangos con divisiones (Bronce III → Maestro), puntos según la fuerza del rival y rachas de victorias con bonus.","Premios cada vez mayores: tickets por victoria (según tu rango y tu producción), Caramelos Raros en tu primera victoria del día, premio en cada ascenso (Master Ball, Cristales Supremos y, en Maestro, un legendario variocolor) y un premio de fin de temporada mucho mayor.","Títulos permanentes: Oro, Platino, Diamante y Maestro Clasificatorio.","Puedes seguir jugando mientras buscas: un aviso arriba te enseña el tiempo y te lleva al duelo en cuanto aparece rival.","Los retos directos y las salas 2 vs 2 pasan a ser amistosos y ya no dan puntos de temporada."]},
 {v:"2026-11-28-9.4.3",ver:"9.4.3",at:"2026-11-28T18:27",t:"🔧 Arreglos/Mejoras",tt:"Tu entrenador: más fluido y con todo en el mapa",l:["Tu entrenador: el editor ya no se traba al cambiar de prenda. La partida se guarda cuando paras de tocar, la vista previa no se rehace entera y las piezas 3D nuevas ya no hacen redibujar todo el juego.","Exploración: tu figura del mapa muestra ahora cada prenda: los 45 gorros con su forma (gorra al revés, orejas, halo, cuernos de reno, auriculares…), los 10 tipos de gafas, bufandas y collares, guantes, reloj, cinturón, prenda atada, cada tipo de mochila, chaquetas abiertas, estampados, faldas largas, botas, calcetines, barba, boca, mejillas, maquillaje, mechas, adornos del pelo y pendientes."]},
@@ -8979,7 +8996,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1795947291";
+const GAME_B="1795949234";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -24596,7 +24613,7 @@ function xvCanopy(o){return o&&o.height>=48?o:null}
     // 1) bosques compactos
     if(M.base!=="F"&&M.base!=="c"){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!xvTree(exAt(x,y)))continue;
         const sw=Math.round(Math.sin(ts/1300+x*.9+y*1.7)*.75+Math.sin(ts/470+x)*.25);
-        if(xvTree(exAt(x+1,y))){const o=xvCanopy(xObj("#",x+1,y));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy-16;ents.push({y:y-.0006,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}
+        if(xvTree(exAt(x+1,y))){const o=xvCanopy(xObj("#",x+1,y));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy-16;ents.push({y:y-1.0006,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}
         if(xvTree(exAt(x+1,y))&&xvTree(exAt(x,y+1))&&xvTree(exAt(x+1,y+1))){const o=xvCanopy(xObj("#",x,y+1));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy;ents.push({y:y+.4,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}}}
     // 2) hierba alta sobre los pies de los NPC y del compañero
     const gr=(x,y)=>{const c=exAt(Math.round(x),Math.round(y));return c==="T"||c==="d"||c==="g"};
@@ -24756,7 +24773,7 @@ const TX_PATH={o:[0,1],i:null},TX_WG={o:[0,4],i:null},TX_WS={o:[0,7],i:[3,7]};
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!txUse())return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2;
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;
-      ents.push({y:y-.001,d:()=>txT(g,0,10,X,Y,1,2)})}
+      ents.push({y:y-1.002,d:()=>txT(g,0,10,X,Y,1,2)})}
   }catch(e){}return r}}
 // al pasar entre zonas con y sin estos gráficos, la caché de casillas se rehace
 {const _l=exLoad;exLoad=function(){const r=_l.apply(this,arguments);try{const u=txUse();if(TX.last!==u){TX.last=u;Object.keys(XG).forEach(k=>delete XG[k]);Object.keys(EXTILE).forEach(k=>delete EXTILE[k])}}catch(e){}return r}}
@@ -25113,7 +25130,7 @@ const txSnowTile=(k,tx,ty,tw,th)=>{const key="TXSN"+k;if(XG[key])return XG[key];
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzSnow()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txSnowTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
   }catch(e){}return r}}
 
 // =====================================================================================
@@ -25136,7 +25153,7 @@ const txAshTile=(k,tx,ty,tw,th)=>{const key="TXAS"+k;if(XG[key])return XG[key];c
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzAsh()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txAshTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
   }catch(e){}return r}}
 // Arbolitos de Corte ('j'): misma versión nevada/volcánica que el resto de árboles de la zona
 {const _o=xObj;xObj=function(c,x,y){try{if(c==="j"&&TX.ok&&typeof hmObjJ==="function"&&EX.M&&EX.M.base!=="F"){
@@ -25359,6 +25376,338 @@ if(typeof STX!=="undefined"&&STX.gymL){const _g=STX.gymL;STX.gymL=function(i){
   return _g.apply(this,arguments)}}
 {const _b=exBlocked;exBlocked=function(x,y){const r=_b.apply(this,arguments);
   try{if(r&&typeof gymOn==="function"&&gymOn()&&!EXBLK.includes(exAt(x,y))&&!(x===EX.x&&y===EX.y)){const n=EX.npcs.find(q=>q.px===x&&q.py===y);if(n&&n.beat&&gymTrs().includes(n))return false}}catch(e){}
+  return r}}
+
+// =====================================================================================
+// MISIONES SECUNDARIAS DE LA EXPLORACIÓN (9.6) · motor
+// Cada misión la da un personaje (a menudo un vecino que ya existía) y tiene varias etapas:
+//  talk  → hablar con alguien (puede estar en otro mapa o incluso en otra región)
+//  fight → combatir contra alguien
+//  find  → encontrar algo brillante en el suelo (no tapa el paso: se examina mirando hacia ello)
+//  visit → llegar a un mapa
+//  have  → enseñar un Pokémon de cierta especie o tipo de tu equipo
+//  dex   → tener registradas N especies · badge → tener N medallas
+//  back  → volver con quien te dio la misión (recompensa)
+// Los personajes nuevos se colocan solos en la casilla libre más cercana a la indicada, lejos de puertas y de
+// otros personajes, para no tapar caminos. El progreso se guarda junto al de la historia (stSt().q).
+// Marcadores: ❗ amarillo = misión disponible · ❓ azul = aquí avanza o se entrega una misión.
+// =====================================================================================
+const QD={};// se rellena en p_v8n.js
+const qSt=()=>{const s=stSt();s.q=s.q&&typeof s.q==="object"?s.q:{};return s.q};
+const qOf=id=>qSt()[id]||null;
+const qDone=id=>!!(qOf(id)&&qOf(id).r);
+const qActive=id=>{const o=qOf(id);return !!(o&&!o.r)};
+const qReqOk=q=>{const r=q.req||{};if((stSt().s|0)<(r.s||0))return false;if(r.b&&xbCount()<r.b)return false;if(r.q&&!(Array.isArray(r.q)?r.q:[r.q]).every(qDone))return false;return true};
+const qStage=id=>{const o=qOf(id),q=QD[id];return o&&!o.r&&q?q.st[o.s]:null};
+const qGiver=q=>Object.assign({k:"giver"},q.g);
+// quién hace falta para la etapa actual (si es «back» o «have» sin sitio, es quien da la misión)
+const qWho=(q,st)=>st.at?st.at:(["back","have","dex","badge","fight","talk"].includes(st.k)?q.g:null);
+const qSame=(a,b)=>a&&b&&a.m===b.m&&a.n===b.n;
+// ---------- colocación segura de los personajes nuevos ----------
+const QFREE=c=>!EXBLK.includes(c)&&!(EX.M.w&&EX.M.w[c])&&!"~TdgIHY".includes(c);
+// casillas a las que se llega andando desde donde has entrado (sin Surf, Corte ni Fuerza)
+function qReach(){const k=EX.map+":"+EX.grid.length;if(EX._qr&&EX._qr.k===k&&EX._qr.has(EX.y*999+EX.x))return EX._qr;const H=EX.grid.length,W=EX.grid[0].length,S0=new Set([EX.y*999+EX.x]),Q=[[EX.x,EX.y]];
+  while(Q.length){const[x,y]=Q.shift();for(const[dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy,kk=b*999+a;if(a<0||b<0||a>=W||b>=H||S0.has(kk))continue;const c=EX.grid[b][a];if(EXBLK.includes(c)||c==="~"||(EX.M.w&&EX.M.w[c]))continue;S0.add(kk);Q.push([a,b])}}
+  S0.k=k;EX._qr=S0;return S0}
+function qSpot(x,y){const R=qReach(),H=EX.grid.length,W=EX.grid[0].length,taken=(a,b)=>EX.npcs.some(n=>n.px===a&&n.py===b)||(a===EX.x&&b===EX.y);
+  const nearDoor=(a,b)=>[[0,1],[0,-1],[1,0],[-1,0],[0,2]].some(([dx,dy])=>{const c=(EX.grid[b+dy]||[])[a+dx];return c&&EX.M.w&&EX.M.w[c]});
+  const roomy=(a,b)=>[[0,1],[0,-1],[1,0],[-1,0]].filter(([dx,dy])=>{const c=(EX.grid[b+dy]||[])[a+dx];return c&&QFREE(c)}).length>=3;
+  for(let r=0;r<12;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;const a=x+dx,b=y+dy;
+    if(a<1||b<1||a>=W-1||b>=H-1)continue;const c=EX.grid[b][a];if(!QFREE(c)||!R.has(b*999+a)||taken(a,b)||nearDoor(a,b)||!roomy(a,b))continue;return[a,b]}
+  return null}
+// los objetos de las etapas «find» se colocan una vez en una casilla libre cerca de la indicada y se recuerdan
+function qFP(id){const st=qStage(id),o=qOf(id);if(!st||st.k!=="find"||!st.at||st.at.m!==EX.map)return null;
+  if(o.fp&&o.fp[0]===EX.map&&o.fp[3]===o.s)return o.fp;const p=qSpot(st.at.x,st.at.y);if(!p)return null;o.fp=[EX.map,p[0],p[1],o.s];save();return o.fp}
+// ---------- personajes de misión en el mapa actual ----------
+function qNPCsFor(m){const L=[],seen=new Set(),add=(qid,who,role)=>{if(!who||who.m!==m||seen.has(who.n))return;
+    if(EX.npcs.some(n=>!n.qst&&n.n===who.n))return;// ya existe en el mapa (un vecino de siempre): se usa ese
+    const p=qSpot(who.x,who.y);if(!p)return;seen.add(who.n);
+    L.push({sid:"q:"+qid+":"+role,qst:1,x:p[0],y:p[1],f:who.f||"d",n:who.n,look:exNpcLook("q-"+who.n),t:[],sight:0,txt:"",id:"q:"+m+":"+who.n,story:1,still:1,beat:true,px:p[0],py:p[1],f0:who.f||"d"})};
+  for(const id in QD){const q=QD[id],o=qOf(id);
+    if(!o){if(qReqOk(q))add(id,q.g,"g");continue}
+    if(o.r){if(q.stay)add(id,q.g,"g");continue}
+    add(id,q.g,"g");const st=q.st[o.s];if(st&&st.at&&st.k!=="find")add(id,st.at,"s"+o.s)}
+  return L}
+{const _n=stNPCs;stNPCs=function(m){const L=_n.apply(this,arguments);try{if(EX.M&&EX.map===m){const keep=EX.npcs;EX.npcs=keep.filter(n=>!n.story).concat(L);const Q=qNPCsFor(m);EX.npcs=keep;return L.concat(Q)}}catch(e){console.error(e)}return L}}
+// ---------- qué marcador lleva cada personaje ----------
+function qMark(n){let mk=null;const me={m:EX.map,n:n.n};
+  for(const id in QD){const q=QD[id],o=qOf(id);
+    if(!o){if(qReqOk(q)&&qSame(q.g,me))mk=mk||"!";continue}
+    if(o.r)continue;const st=q.st[o.s];if(!st||st.k==="find"||st.k==="visit")continue;
+    if(qSame(qWho(q,st),me))return "?"}
+  return mk}
+// ---------- dibujo: marcadores ❗/❓ y objetos brillantes de las etapas «find» ----------
+{const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);
+  try{if(!EX.M||EX.title)return r;const t=performance.now();
+    EX.npcs.forEach(n=>{const mk=qMark(n);if(!mk)return;const p=exNpcPos(n),X=p.x*EXTL-cx+16,Y=p.y*EXTL-cy-22+Math.sin(t/260)*2;
+      ents.push({y:p.y+.9,d:()=>{g.save();g.textAlign="center";g.textBaseline="middle";g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(X,Y+11,7,2.5,0,0,7);g.fill();
+        g.fillStyle=mk==="!"?"#ffd23f":"#5ab4ff";g.strokeStyle="#1d1530";g.lineWidth=3;g.beginPath();g.arc(X,Y,9,0,7);g.fill();g.stroke();
+        g.fillStyle="#1d1530";g.font="bold 13px sans-serif";g.fillText(mk,X,Y+1);g.restore()}})});
+    for(const id in QD){const fp=qFP(id);if(!fp)continue;const X=fp[1]*EXTL-cx+16,Y=fp[2]*EXTL-cy+16;
+      ents.push({y:fp[2]-.01,d:()=>{const k=Math.sin(t/180),a=.65+.35*k,r=7+2*k;g.save();g.globalAlpha=.35*a;g.fillStyle="#fff7a0";g.beginPath();g.arc(X,Y,r+5,0,7);g.fill();g.globalAlpha=a;g.fillStyle="#ffe46a";
+        g.beginPath();g.moveTo(X,Y-r-4);g.lineTo(X+3,Y-3);g.lineTo(X+r+4,Y);g.lineTo(X+3,Y+3);g.lineTo(X,Y+r+4);g.lineTo(X-3,Y+3);g.lineTo(X-r-4,Y);g.lineTo(X-3,Y-3);g.closePath();g.fill();
+        g.strokeStyle="rgba(120,80,0,.6)";g.lineWidth=1;g.stroke();g.fillStyle="#fff";g.fillRect(X-1.5,Y-1.5,3,3);g.restore()}})}
+  }catch(e){}return r}}
+// ---------- avisos ----------
+function qBanner(t1,t2,cls){const sc=(EX.cv&&EX.cv.closest(".exscr"))||document.querySelector(".exwrap .exscr");if(!sc)return;let b=$("exQBan");
+  if(!b){b=document.createElement("div");b.id="exQBan";b.className="exqban";sc.appendChild(b)}
+  b.className="exqban "+(cls||"");b.innerHTML='<small>'+esc(t1)+'</small><b>'+esc(t2)+'</b>';b.hidden=false;b.classList.remove("in");void b.offsetWidth;b.classList.add("in");clearTimeout(b._t);b._t=setTimeout(()=>{b.hidden=true},3200)}
+const qTxt=(arr,o)=>(arr||[]).map(x=>typeof x==="function"?x(o):x);
+const qSay=(nm,lines)=>sSay(nm?S_(nm,...lines):lines);
+// ---------- avanzar ----------
+async function qAdvance(id){const q=QD[id],o=qOf(id);o.s++;o.t=Date.now();qSt()._pin=id;save();
+  const st=q.st[o.s];if(st){qBanner("📜 "+q.n,"🧭 "+st.o,"upd");if(st.k==="dex"||st.k==="badge")await qCheckAuto(id)}else await qFinish(id);stRefresh();qHud()}
+async function qFinish(id){const q=QD[id],o=qOf(id);if(o.r)return;o.r=1;o.t=Date.now();save();
+  const txt=sGive(q.rw||{t:20000});let extra="";if(q.mon&&PM[q.mon.n]){await pkGive({n:q.mon.n,l:q.mon.l||20,s:q.mon.s?1:0},false);extra=" y a "+q.mon.n+(q.mon.s?" ✨":"")}
+  qBanner("✅ Misión completada",q.n,"done");await sSay(["¡Misión completada: «"+q.n+"»!","Recibes "+txt+extra+"."]);qHud()}
+// etapas que se cumplen solas (número de especies o de medallas)
+async function qCheckAuto(id){const st=qStage(id);if(!st)return;if(st.k==="dex"&&qDexN()>=st.n){await qAdvance(id)}else if(st.k==="badge"&&xbCount()>=st.n){await qAdvance(id)}}
+const qDexN=()=>P.filter(p=>hasP(p[0])).length;
+const qHasOk=st=>{const T=(S.team||[]).filter(n=>n&&S.owned[n]&&PM[n]);if(st.sp)return (Array.isArray(st.sp)?st.sp:[st.sp]).some(s=>T.includes(s));if(st.ty)return T.some(n=>tys(PM[n]).includes(st.ty));return false};
+// ---------- hablar con alguien de una misión ----------
+async function qTalk(n){const me={m:EX.map,n:n.n};
+  // 1) etapas activas que se resuelven con esta persona
+  for(const id in QD){const q=QD[id],o=qOf(id);if(!o||o.r)continue;const st=q.st[o.s];if(!st||st.k==="find"||st.k==="visit")continue;if(!qSame(qWho(q,st),me))continue;
+    if(st.k==="talk"||st.k==="back"){await qSay(n.n,qTxt(st.say,o));await qAdvance(id);return true}
+    if(st.k==="have"){if(qHasOk(st)){await qSay(n.n,qTxt(st.say,o));await qAdvance(id)}else await qSay(n.n,qTxt(st.need||["Todavía no llevas en tu equipo lo que te pedí."],o));return true}
+    if(st.k==="dex"){if(qDexN()>=st.n){await qSay(n.n,qTxt(st.say,o));await qAdvance(id)}else await qSay(n.n,["Llevas "+qDexN()+" especies registradas. ¡Necesito ver "+st.n+"!"]);return true}
+    if(st.k==="badge"){if(xbCount()>=st.n){await qSay(n.n,qTxt(st.say,o));await qAdvance(id)}else await qSay(n.n,qTxt(st.need||["Vuelve cuando tengas "+st.n+" medallas."],o));return true}
+    if(st.k==="fight"){await qSay(n.n,qTxt(st.say,o));const r=await sBattle(sTr(st.team,st.b||0,n.n),"trainer");
+      if(r===true){await qSay(n.n,qTxt(st.win||["¡Qué combate!"],o));await qAdvance(id)}else if(r===false)await qSay(n.n,qTxt(st.lose||["¡Vuelve cuando quieras la revancha!"],o));return true}}
+  // 2) misión disponible
+  for(const id in QD){const q=QD[id];if(qOf(id)||!qReqOk(q)||!qSame(q.g,me))continue;
+    await qSay(n.n,qTxt(q.intro));const c=await sChoice("«"+q.n+"»",[{t:"✅ Aceptar la misión"},{t:"Ahora no"}]);
+    if(c!==0){await qSay(n.n,["Vale… Si cambias de idea, aquí estaré."]);return true}
+    qSt()[id]={s:0,t:Date.now()};qSt()._pin=id;save();snd("lvl");qBanner("📜 Nueva misión",q.n,"new");
+    const st=q.st[0];if(st&&st.k!=="back"&&st.k!=="talk"&&st.k!=="fight")await sSay(["🧭 "+st.o]);
+    if(st&&(st.k==="dex"||st.k==="badge"))await qCheckAuto(id);
+    return true}
+  // 3) misión ya hecha: frase de después
+  for(const id in QD){const q=QD[id];if(qDone(id)&&qSame(q.g,me)&&q.after){await qSay(n.n,qTxt([exPick(q.after)]));return true}}
+  return false}
+// ---------- buscar objetos: se examinan mirando hacia ellos (o pisándolos) ----------
+async function qFind(x,y){for(const id in QD){const st=qStage(id),fp=qFP(id);if(!fp||fp[1]!==x||fp[2]!==y)continue;
+  snd("lvl");await qSay(null,qTxt(st.say,qOf(id)));await qAdvance(id);return true}return false}
+{const _i=exInteract;exInteract=function(){if(!EX.dlg&&!EX.mv&&!EX.trans&&!EX.cut&&!EX.choice&&EX.M){const[dx,dy]=EXDIR[EX.f],x=EX.x+dx,y=EX.y+dy,n=EX.npcs.find(q=>q.px===x&&q.py===y);
+    if(n&&n.n&&(qMark(n)||n.qst||Object.keys(QD).some(id=>qDone(id)&&qSame(QD[id].g,{m:EX.map,n:n.n})&&QD[id].after&&Math.random()<.5))){n.f=OPP[EX.f];let used=false;stRun(async()=>{used=await qTalk(n)}).then(()=>{if(!used&&!n.qst){EX.cut=0;_i.apply(this,[])}});return}
+    if(!n&&Object.keys(QD).some(id=>{const fp=qFP(id);return fp&&fp[1]===x&&fp[2]===y})){stRun(()=>qFind(x,y));return}}
+  return _i.apply(this,arguments)}}
+{const _a=exArrive;exArrive=function(){const r=_a.apply(this,arguments);try{if(!EX.cut&&!EX.dlg&&EX.M)for(const id in QD){const fp=qFP(id);if(fp&&fp[1]===EX.x&&fp[2]===EX.y){stRun(()=>qFind(EX.x,EX.y));break}}}catch(e){}return r}}
+// etapas «visit»: al entrar en el mapa
+{const _l=exLoad;exLoad=function(m){const r=_l.apply(this,arguments);try{setTimeout(()=>{if(EX.map!==m||EX.title)return;for(const id in QD){const st=qStage(id);if(st&&st.k==="visit"&&st.m===m){stRun(async()=>{await qSay(null,qTxt(st.say,qOf(id)));await qAdvance(id)});break}}},900)}catch(e){}return r}}
+// ---------- objetivo de la misión fijada debajo del de la historia ----------
+function qPinned(){const q=qSt(),ids=Object.keys(QD).filter(qActive);if(!ids.length)return null;const id=ids.includes(q._pin)?q._pin:ids.sort((a,b)=>(qOf(b).t||0)-(qOf(a).t||0))[0];return id}
+function qHud(){try{const o=$("exObj");if(!o||o.hidden)return;let m=o.querySelector(".xquest");const id=qPinned();
+  if(!id){if(m)m.remove();return}if(!m){m=document.createElement("small");m.className="xquest";o.appendChild(m)}const st=qStage(id),t="🧭 "+QD[id].n+": "+(st?st.o:"");if(m.textContent!==t)m.textContent=t}catch(e){}}
+{const _h=stHud;stHud=function(){const r=_h.apply(this,arguments);qHud();return r}}
+// ---------- diario de misiones (menú lateral → 📜 Misiones) ----------
+const QREG={pra:"🌿 Pradera",esc:"❄️ Escarcha",bra:"🌋 Brasa",tor:"⚡ Tormenta",cel:"🌙 Celeste"};
+function qJournal(){const sc=(EX.cv&&EX.cv.closest(".exscr"))||document.querySelector(".exwrap .exscr");if(!sc)return;let o=$("exQuest");
+  if(!o){o=document.createElement("div");o.id="exQuest";o.className="extcard";sc.appendChild(o);o.addEventListener("click",e=>{if(e.target===o||e.target.closest("[data-qx]"))qJClose();const p=e.target.closest("[data-qpin]");if(p){qSt()._pin=p.dataset.qpin;save();qHud();qJournal()}})}
+  const ids=Object.keys(QD),act=ids.filter(qActive),done=ids.filter(qDone),avail=ids.filter(id=>!qOf(id)&&qReqOk(QD[id])),pin=qPinned();
+  const row=(id,kind)=>{const q=QD[id],st=qStage(id);return '<div class="qjrow '+kind+(id===pin?' pin':'')+'"><span class="qjreg">'+(QREG[q.reg]||"")+'</span><b>'+esc(q.n)+'</b>'+
+    (kind==="act"?'<small>🧭 '+esc(st?st.o:"")+'</small><small class="mut">Etapa '+(qOf(id).s+1)+' de '+q.st.length+' · de '+esc(q.g.n)+'</small>'+(id===pin?'<em>📌 Fijada</em>':'<button type="button" data-qpin="'+id+'">📌 Fijar</button>'):
+     kind==="av"?'<small>❗ Habla con '+esc(q.g.n)+' en '+esc((EXM[q.g.m]||{}).n||q.g.m)+'</small>':'<small class="mut">✅ Completada</small>')+'</div>'};
+  o.innerHTML='<div class="qjbox" role="dialog" aria-label="Misiones"><div class="qjhd"><b>📜 MISIONES</b><small>'+done.length+' / '+ids.length+' completadas</small><button type="button" class="alt" data-qx="1" aria-label="Cerrar">✕</button></div>'+
+    '<div class="qjsec"><h4>En curso ('+act.length+')</h4>'+(act.length?act.map(id=>row(id,"act")).join(""):'<small class="mut">No tienes misiones en curso. Busca a los personajes con ❗ encima.</small>')+'</div>'+
+    (avail.length?'<div class="qjsec"><h4>Disponibles ('+avail.length+')</h4>'+avail.map(id=>row(id,"av")).join("")+'</div>':'')+
+    (done.length?'<div class="qjsec"><h4>Completadas ('+done.length+')</h4>'+done.map(id=>row(id,"done")).join("")+'</div>':'')+'</div>';
+  o.hidden=false;EX.keys={};EX.kst=[];snd("ui")}
+function qJClose(){const o=$("exQuest");if(o&&!o.hidden){o.hidden=true;snd("ui");try{EX.cv.focus({preventScroll:true})}catch(e){}}}
+try{XOV_IDS.push("exQuest")}catch(e){}
+window.addEventListener("keydown",e=>{const o=$("exQuest");if(!o||o.hidden)return;if(e.key==="Escape"||(typeof exAct==="function"&&["b","menu"].includes(exAct(e.key)))){e.preventDefault();e.stopPropagation();qJClose()}else if(!/^Tab$/.test(e.key))e.stopPropagation()},true);
+setInterval(()=>{const o=$("exQuest");if(o&&!o.hidden){EX.keys={};EX.kst=[]}},100);
+try{if(!EXM_IT.some(x=>x[0]==="quest"))EXM_IT.splice(Math.max(0,EXM_IT.findIndex(x=>x[0]==="map")),0,["quest","📜","Misiones"])}catch(e){}
+{const _md=exMenuDo;exMenuDo=function(k){if(k==="quest"){try{exMenuClose(true)}catch(e){}qJournal();return}return _md.apply(this,arguments)}}
+
+// =====================================================================================
+// MISIONES SECUNDARIAS DE LA EXPLORACIÓN (9.6) · las misiones
+// Cadenas que cruzan regiones (Iris, la aprendiz que te sigue por todo Alba; la red de fareros; la Pokédex de la
+// Profesora Vega) y misiones de cada pueblo y ruta, con vecinos que ya vivían allí.
+// req.s: paso mínimo de la historia (2 Ruta 1 · 3 Bosque · 4 Cueva · 5 Playa · 11 Escarcha · 16 Brasa · 21 Tormenta
+// · 25 Celeste · 28 Campeón) · req.b: medallas · req.q: misiones que hay que haber terminado antes
+// =====================================================================================
+Object.assign(QD,{
+// ---------------------------------------------------------------- PRADERA ----------------------------------------------------------------
+rosa:{n:"El collar de la abuela",reg:"pra",req:{s:2},g:{m:"pueblo",n:"Abuela Rosa"},
+  intro:["¡Ay, cielo! ¿Tienes un momento?","Ayer paseé por la Ruta 1, junto al estanque, y se me cayó el collar que me regaló mi marido.","Mis rodillas ya no son lo que eran… ¿Podrías buscarlo por mí?"],
+  st:[{o:"Busca el collar de la Abuela Rosa junto al estanque de la Ruta 1",k:"find",at:{m:"ruta",x:7,y:4},say:["Entre la hierba brilla algo plateado…","¡Es el collar de la Abuela Rosa! Tiene grabado: «Para Rosa, con cariño»."]},
+    {o:"Devuélvele el collar a la Abuela Rosa (Pueblo Brisa)",k:"back",say:["¡Mi collar! ¡Lo has encontrado!","Llevaba cincuenta años sin quitármelo… Gracias, de corazón.","Toma, para tus Pokémon. Y ven a verme cuando quieras: siempre tengo galletas."]}],
+  rw:{t:30000,it:{pot:5}},after:["¿Ya has merendado? Tengo galletas recién hechas.","Mi marido también fue entrenador, ¿sabes? Le habría encantado conocerte."]},
+tomas:{n:"Semillas del Bosque Verde",reg:"pra",req:{s:3},g:{m:"pueblo",n:"Jardinero Tomás"},
+  intro:["Hola, joven. Mi jardín está triste este año…","En lo más profundo del Bosque Verde crecen unas flores que dan semillas mágicas.","Si me traes un puñado, el pueblo entero lucirá precioso."],
+  st:[{o:"Recoge semillas en lo más profundo del Bosque Verde",k:"find",at:{m:"bosque",x:38,y:8},say:["Al pie de un árbol hay flores azules que brillan con luz propia.","Recoges un puñado de semillas. Huelen a lluvia."]},
+    {o:"Lleva las semillas al Jardinero Tomás (Pueblo Brisa)",k:"back",say:["¡Semillas de flor celeste! ¡Hacía años que no veía una!","Las plantaré junto a la fuente. Cuando florezcan, acuérdate de que fue gracias a ti."]}],
+  rw:{t:40000,it:{spot:3,"leaf-stone":1}},after:["Las flores celestes ya han brotado. ¡Mira qué bonitas!","Un jardín es como un equipo Pokémon: hay que cuidarlo cada día."]},
+lia_n:{n:"La primera Pokédex de Lía",reg:"pra",req:{s:2},g:{m:"pueblo",n:"Niña Lía"},
+  intro:["¡Hola! ¡Yo también quiero ser entrenadora como tú!","Estoy haciendo mi propia Pokédex de dibujos, pero nunca he visto un Pokémon Bicho de cerca…","¿Me enseñas uno? ¡Porfa, porfa!"],
+  st:[{o:"Enséñale a la Niña Lía un Pokémon de tipo Bicho de tu equipo",k:"have",ty:"bug",say:["¡Hala! ¡Qué antenas! ¡Qué patitas!","Ya está dibujado. ¡Es el mejor dibujo de toda mi Pokédex!"],need:["Todavía no llevas ningún Pokémon de tipo Bicho en tu equipo…","¡En la hierba alta de la Ruta 1 y en el Bosque Verde hay muchos!"]}],
+  rw:{t:20000,it:{pb:10}},after:["¡Mira mi Pokédex! Ya tengo veinte dibujos.","Cuando sea mayor, ¡te retaré a un combate!"]},
+iris1:{n:"Iris, la aprendiz",reg:"pra",req:{s:2},g:{m:"ruta",n:"Aprendiz Iris",x:24,y:12,f:"l"},
+  intro:["¡Eh, tú! Te he visto salir del laboratorio de la Profesora Vega.","Me llamo Iris y voy a ser la mejor entrenadora de Alba. ¡Empezando por ganarte a ti!","¿Aceptas mi reto?"],
+  st:[{o:"Combate contra la Aprendiz Iris (Ruta 1)",k:"fight",team:["Pidgey","Rattata"],b:0,say:["¡Allá vamos! ¡No me lo pongas fácil!"],win:["¡Grr! ¡Me has ganado!","Vale… Eres bueno de verdad. Pero esto no se queda así."],lose:["¡Jaja! ¡Gané! Vuelve cuando hayas entrenado."]},
+    {o:"Consigue la Medalla Brote y enséñasela a Iris (Ruta 1)",k:"badge",n:1,say:["¿Eso es… la Medalla Brote? ¡Increíble!","Muy bien. Me voy de viaje a entrenar. La próxima vez que nos veamos, ¡no tendrás ninguna oportunidad!"],need:["¿Aún no tienes la Medalla Brote? El gimnasio de Brezo está en Pueblo Brisa.","¡Vuelve cuando la tengas!"]}],
+  rw:{t:35000,it:{spot:2,ub:3}}},
+teo:{n:"El Caterpie perdido",reg:"pra",req:{s:3},g:{m:"bosque",n:"Explorador Teo",x:9,y:30,f:"u"},
+  intro:["¡Snif…! Mi Caterpie se ha perdido en el bosque.","Se asustó con un Beedrill y salió corriendo hacia el norte.","Si lo encuentras, ¿me lo traerás?"],
+  st:[{o:"Encuentra al Caterpie de Teo en el Bosque Verde",k:"find",at:{m:"bosque",x:30,y:20},say:["Entre unas hojas asoma una carita verde y temblorosa.","¡Es el Caterpie de Teo! Se sube a tu hombro sin dudarlo."]},
+    {o:"Devuélvele su Caterpie a Teo (Bosque Verde)",k:"back",say:["¡Caterpie! ¡Estás bien!","Gracias, gracias, gracias. Toma, son mis mejores Poké Balls."]}],
+  rw:{t:30000,it:{ub:3}},after:["Caterpie y yo ya no nos separamos nunca.","¡Algún día será un Butterfree precioso!"]},
+ramiro:{n:"Las notas del Equipo Ocaso",reg:"pra",req:{s:5},g:{m:"cueva",n:"Investigador Ramiro",x:6,y:16,f:"r"},
+  intro:["Soy Ramiro, investigador. El Equipo Ocaso pasó por esta cueva…","Dejaron unas notas por aquí. Si las encontramos, sabremos qué tramaban con la Escama Celeste.","Mis gafas no ven bien en la oscuridad. ¿Me ayudas?"],
+  st:[{o:"Busca las notas del Equipo Ocaso en la Cueva Roca",k:"find",at:{m:"cueva",x:22,y:6},say:["Bajo una roca hay unas hojas arrugadas con el sello del Equipo Ocaso.","«…la Piedra Aurora despertará a los tres guardianes… el Doctor Ícaro paga bien…»","¿Doctor Ícaro? Ese nombre no suena nada bien."]},
+    {o:"Lleva las notas a la Profesora Vega (laboratorio de Pueblo Brisa)",k:"talk",at:{m:"lab",n:"Profesora Vega"},say:["¿Notas del Equipo Ocaso? Déjame ver…","«Doctor Ícaro»… Conozco ese nombre. Un científico brillante que perdió el rumbo.","Gracias. Guardaré esto. Algo me dice que volveremos a oír hablar de él."]},
+    {o:"Cuéntaselo al Investigador Ramiro (Cueva Roca)",k:"back",say:["¿La Profesora Vega lo conoce? Entonces no me equivocaba.","Has hecho un gran trabajo. Toma, te lo has ganado."]}],
+  rw:{t:60000,it:{rev:2,ppup:1}},after:["Sigo estudiando estas cuevas. ¡Hay inscripciones antiquísimas!"]},
+coral:{n:"Mensaje en una botella",reg:"pra",req:{s:5},g:{m:"playa",n:"Bañista Coral",x:22,y:24,f:"d"},
+  intro:["¡Hola! ¿Has visto eso que brilla en la orilla?","Parece una botella con un mensaje dentro, pero me da miedo acercarme a los Tentacool.","¿La recoges tú?"],
+  st:[{o:"Recoge la botella de la orilla de la Playa Coral",k:"find",at:{m:"playa",x:22,y:12},say:["Una botella de cristal azul con un papel enrollado dentro.","«Si alguien lee esto: el faro de Puerto Escarcha necesita ayuda. Firmado: N.»"]},
+    {o:"Lleva el mensaje al faro de Puerto Escarcha (región de Escarcha)",k:"talk",at:{m:"pe",n:"Farero Nilo"},say:["¿Mi botella? ¡La lancé hace meses! Pensé que nadie la encontraría.","Gracias por traerla hasta aquí. El faro ya funciona, pero tu gesto vale más que mil luces."]},
+    {o:"Cuéntale a la Bañista Coral quién escribió el mensaje (Playa Coral)",k:"back",say:["¿Un farero de la región de Escarcha? ¡Qué romántico!","Toma, por ser tan valiente. ¡Y saluda a Nilo de mi parte la próxima vez!"]}],
+  rw:{t:80000,it:{"water-stone":1,hpot:3}},after:["Cada mañana miro el mar por si llega otra botella."]},
+cartero:{n:"Cartas de casa",reg:"pra",req:{s:11},g:{m:"pueblo",n:"Cartero Ramón",x:27,y:20,f:"d"},
+  intro:["¡Por fin te encuentro! Llevo días buscándote.","Tengo una carta para tu madre, pero dice que solo la abra si se la entregas tú.","¿Me haces el favor?"],
+  st:[{o:"Entrégale la carta a Mamá (tu casa, Pueblo Brisa)",k:"talk",at:{m:"casa",n:"Mamá"},say:["¿Una carta? ¡Es de tu padre!","Dice que está muy orgulloso de ti… y que vio tu combate en la televisión.","Ay, cariño. Ve a darle las gracias al cartero de mi parte, ¿vale?"]},
+    {o:"Dale las gracias al Cartero Ramón (Pueblo Brisa)",k:"back",say:["¿Era de tu padre? ¡Qué bonito!","Me alegra que haya llegado a buen puerto. Toma, me sobran unos sellos… digo, ¡unos caramelos!"]}],
+  rw:{t:50000,it:{cand:1}},after:["Hoy reparto en Puerto Escarcha. ¡Hace un frío que pela!"]},
+// ---------------------------------------------------------------- ESCARCHA ----------------------------------------------------------------
+nilo:{n:"El faro apagado",reg:"esc",req:{s:13},g:{m:"pe",n:"Farero Nilo"},
+  intro:["La lente del faro se ha agrietado con el frío…","En la Caverna Glaciar hay un cristal de hielo eterno que nunca se derrite.","Con él podría arreglarla. ¿Me lo traes?"],
+  st:[{o:"Consigue un cristal de hielo eterno en la Caverna Glaciar",k:"find",at:{m:"glaciar",x:8,y:8},say:["Incrustado en la pared hay un cristal que brilla como una estrella.","Al tocarlo se desprende solo, como si quisiera ir contigo."]},
+    {o:"Lleva el cristal al Farero Nilo (Puerto Escarcha)",k:"back",say:["¡Un cristal de hielo eterno! ¡Es perfecto!","Esta noche el faro volverá a guiar a los barcos. Gracias, grumete."]}],
+  rw:{t:120000,it:{"ice-stone":1,ub:5}},after:["Desde arriba del faro se ve hasta el Pico Escarcha.","¿Sabes que hay otros fareros en Brasa y Celeste? Nos escribimos cartas."]},
+polo:{n:"El muñeco de nieve de Polo",reg:"esc",req:{s:11},g:{m:"pe",n:"Niño Polo"},
+  intro:["¡Estoy haciendo el muñeco de nieve más grande de Escarcha!","Pero le falta la bufanda… Se la llevó el viento hacia la Ruta 2.","¿Me la traes? ¡Es roja y muy larga!"],
+  st:[{o:"Encuentra la bufanda roja de Polo en la Ruta 2",k:"find",at:{m:"ruta2",x:20,y:30},say:["Enganchada en un arbusto nevado ondea una bufanda roja larguísima.","¡Es la bufanda de Polo!"]},
+    {o:"Devuélvele la bufanda a Polo (Puerto Escarcha)",k:"back",say:["¡Mi bufanda! ¡Ahora sí que es perfecto!","¡Mira, mira! Le hemos puesto nombre: se llama Don Copito."]}],
+  rw:{t:70000,it:{hpot:2,ub:3}},after:["¡Don Copito te saluda!","Mañana le haré una novia a Don Copito."]},
+marco:{n:"El rey de las pistas",reg:"esc",req:{s:12},g:{m:"pn",n:"Esquiador Marco"},
+  intro:["Dicen que eres rápido… pero nadie es más rápido que yo en la nieve.","Si me ganas en un combate, te enseño mi rincón secreto de entrenamiento."],
+  st:[{o:"Gana al Esquiador Marco (Pueblo Nevado)",k:"fight",team:["Swinub","Snorunt","Sneasel"],b:2,say:["¡Tres, dos, uno… ¡a deslizarse!"],win:["¡Uf! Me has adelantado en la última curva.","Mi rincón secreto está en lo alto del Pico Escarcha. ¡Ve a verlo!"]},
+    {o:"Visita el rincón secreto de Marco en el Pico Escarcha",k:"visit",m:"pico_e",say:["Desde aquí arriba se ve toda la región de Escarcha.","Entiendes por qué Marco entrena aquí: el viento helado templa el espíritu."]},
+    {o:"Cuéntale a Marco que has estado en su rincón (Pueblo Nevado)",k:"back",say:["¿A que es increíble? Ahí arriba me siento invencible.","Toma, este caramelo me lo dio mi maestra. Te lo has ganado."]}],
+  rw:{t:130000,it:{cand:2}},after:["¡La próxima vez te ganaré bajando por la ladera norte!"]},
+copo:{n:"El Pokémon de hielo de Copo",reg:"esc",req:{s:12},g:{m:"pn",n:"Niña Copo"},
+  intro:["En Pueblo Nevado todos tienen un Pokémon de hielo menos yo…","Mi abuelo dice que para elegir bien hay que ver uno de cerca.","¿Me enseñas el tuyo?"],
+  st:[{o:"Enséñale a la Niña Copo un Pokémon de tipo Hielo de tu equipo",k:"have",ty:"ice",say:["¡Ooooh! ¡Es tan bonito como la nieve recién caída!","Ya sé cuál voy a querer. ¡Gracias!"],need:["¿No llevas ninguno de tipo Hielo? En la Ruta 2 y en la Caverna Glaciar hay muchos."]}],
+  rw:{t:60000,it:{"ice-stone":1}},after:["¡Mi abuelo me va a regalar un Snorunt por mi cumpleaños!"]},
+iris2:{n:"Iris en la nieve",reg:"esc",req:{s:12,q:"iris1"},g:{m:"ruta2",n:"Aprendiz Iris",x:24,y:18,f:"d"},
+  intro:["¡Sabía que te encontraría aquí!","He entrenado sin parar desde la Ruta 1. Mis Pokémon han evolucionado… ¡y yo también!","¿Revancha?"],
+  st:[{o:"Combate contra Iris en la Ruta 2",k:"fight",team:["Pidgeotto","Raticate","Snorunt"],b:2,say:["¡Esta vez va en serio!"],win:["…Otra vez. ¿Cómo lo haces?","Vale, lo reconozco: eres mi rival. Mi auténtico rival."],lose:["¡SÍ! ¡Por fin! …Aunque no cuenta si no vuelves a intentarlo."]},
+    {o:"Habla con Iris (Ruta 2)",k:"back",say:["Oye… Gracias. Por no tomártelo a broma.","Toma esto. Me voy hacia Brasa a entrenar con calor. ¡Nos vemos allí!"]}],
+  rw:{t:120000,it:{hpot:3,ppup:1}}},
+// ---------------------------------------------------------------- BRASA ----------------------------------------------------------------
+candela:{n:"Cartas entre faros",reg:"bra",req:{s:16,q:"nilo"},g:{m:"pb",n:"Farera Candela"},
+  intro:["¿Vienes de Escarcha? ¿Conoces a Nilo, el farero?","Le escribo cartas, pero el barco correo lleva semanas sin salir por las cenizas del volcán.","¿Le llevarías esta?"],
+  st:[{o:"Lleva la carta de Candela al Farero Nilo (Puerto Escarcha)",k:"talk",at:{m:"pe",n:"Farero Nilo"},say:["¡Una carta de Candela! Por fin…","Dile que el faro funciona de maravilla gracias a ti. Y que… que la echo de menos."]},
+    {o:"Llévale la respuesta a la Farera Candela (Puerto Brasa)",k:"back",say:["¿Que me echa de menos? ¿Eso ha dicho?","…Gracias. Toma, era de mi abuela. A ella también le gustaban las historias con final feliz."]}],
+  rw:{t:200000,it:{"fire-stone":1,mpot:2}},after:["Nilo y yo vamos a vernos en Puerto Celeste. ¡Qué nervios!"]},
+hugo:{n:"Piedras de la ceniza",reg:"bra",req:{s:17},g:{m:"pb",n:"Vendedor Hugo"},
+  intro:["Psst… ¿Te interesan los negocios?","Por la Ruta 3 aparecen piedras de fuego entre la ceniza. Los turistas pagan una fortuna.","Tráeme una y repartimos."],
+  st:[{o:"Busca una piedra de fuego entre la ceniza de la Ruta 3",k:"find",at:{m:"ruta3",x:30,y:14},say:["Entre la ceniza asoma una piedra roja que quema al tocarla.","¡Es una Piedra Fuego auténtica!"]},
+    {o:"Lleva la piedra al Vendedor Hugo (Puerto Brasa)",k:"back",say:["¡Perfecta! Brilla como el mismísimo volcán.","Trato es trato: aquí tienes tu parte. ¡Y una piedra para ti, socio!"]}],
+  rw:{t:180000,it:{"fire-stone":1}},after:["Los negocios van viento en popa, socio."]},
+sol:{n:"Aguas termales",reg:"bra",req:{s:17},g:{m:"vv",n:"Bañista Sol"},
+  intro:["Las aguas termales de la villa se están enfriando…","Un Pokémon de tipo Agua bien entrenado sabría remover las corrientes calientes.","¿Tienes alguno?"],
+  st:[{o:"Enséñale a la Bañista Sol un Pokémon de tipo Agua de tu equipo",k:"have",ty:"water",say:["¡Mira cómo burbujea el agua otra vez!","Ahhh… Perfecta. Gracias, de verdad. ¡Date un baño cuando quieras!"],need:["Necesito un Pokémon de tipo Agua. ¿Has probado a pescar?"]}],
+  rw:{t:150000,it:{mpot:2,rev:2}},after:["Nada como un baño caliente después de un día de combates."]},
+fumarola:{n:"El huevo del volcán",reg:"bra",req:{s:19},g:{m:"vv",n:"Anciano Fumarola"},
+  intro:["Hace cien años, mi abuelo encontró un huevo en el Cráter. De él nació el Pokémon más leal que he conocido.","Dicen que cada siglo aparece otro igual…","¿Irías a buscarlo? Mis piernas ya no aguantan el calor."],
+  st:[{o:"Busca el huevo del volcán dentro del Cráter",k:"find",at:{m:"crater",x:22,y:14},say:["Entre las rocas calientes hay un huevo moteado que late suavemente.","Está calentito. Algo se mueve dentro."]},
+    {o:"Lleva el huevo al Anciano Fumarola (Villa Volcán)",k:"back",say:["¡Es igual que el de mi abuelo!","Escucha… Quiero que lo cuides tú. Este Pokémon te necesita más que a un viejo como yo."]}],
+  rw:{t:250000,it:{cand:2}},mon:{n:"Larvesta",l:30},after:["¿Cómo está el pequeño Larvesta? Cuídalo mucho."]},
+iris3:{n:"Iris y el fuego",reg:"bra",req:{s:18,q:"iris2"},g:{m:"ruta3",n:"Aprendiz Iris",x:22,y:24,f:"u"},
+  intro:["¡Por fin llegas! El calor de Brasa me ha hecho más fuerte.","He oído que el Equipo Tempestad anda detrás de las aves legendarias… Y tú estás en medio.","Antes de que te enfrentes a ellos, ¡enfréntate a mí!"],
+  st:[{o:"Combate contra Iris en la Ruta 3",k:"fight",team:["Pidgeot","Raticate","Glalie","Arcanine"],b:3,say:["¡Con todo lo que tengo!"],win:["…Eres increíble. Lo digo en serio.","Ve a por el Equipo Tempestad. Yo cuidaré de Villa Volcán mientras tanto."],lose:["¿Lo ves? ¡Ya estoy a tu nivel!"]},
+    {o:"Habla con Iris (Ruta 3)",k:"back",say:["Prométeme que tendrás cuidado con ese Doctor Ícaro.","Toma. Mi madre me lo dio para un momento importante. Creo que es este."]}],
+  rw:{t:250000,it:{cand:2,mpot:2}}},
+// ---------------------------------------------------------------- TORMENTA ----------------------------------------------------------------
+rayo:{n:"Rezagados del Equipo Tempestad",reg:"tor",req:{s:21},g:{m:"ct",n:"Guardia Rayo"},
+  intro:["Alto ahí… ¡Ah, eres tú! Menos mal.","Dos reclutas del Equipo Tempestad se esconden en la Ruta 4 y asaltan a los viajeros.","No puedo dejar la ciudad sola. ¿Te encargas tú?"],
+  st:[{o:"Derrota al primer recluta del Equipo Tempestad en la Ruta 4",k:"fight",at:{m:"ruta4",n:"Recluta Tempestad",x:14,y:30,f:"r"},team:["Electabuzz","Raichu"],b:2,say:["¿Qué miras? ¡Esta ruta es nuestra!"],win:["¡Grr! ¡Mi compañero te dará tu merecido!"]},
+    {o:"Derrota a la segunda recluta del Equipo Tempestad en la Ruta 4",k:"fight",at:{m:"ruta4",n:"Recluta Tormenta",x:30,y:12,f:"l"},team:["Magneton","Jolteon","Manectric"],b:3,say:["¿Has vencido a mi compañero? ¡No volverá a pasar!"],win:["¡Retirada! ¡El Doctor Ícaro se va a enfadar muchísimo!"]},
+    {o:"Informa al Guardia Rayo (Ciudad Trueno)",k:"back",say:["¿Los dos? ¡Impresionante!","La Ruta 4 vuelve a ser segura gracias a ti. Toma, en nombre de toda Ciudad Trueno."]}],
+  rw:{t:300000,it:{rev:3,mpot:2,"thunder-stone":1}},after:["La ruta está tranquila desde que te encargaste de esos dos."]},
+trueno:{n:"El Pichu asustado",reg:"tor",req:{s:22},g:{m:"ct",n:"Niño Trueno"},
+  intro:["Durante la tormenta de anoche vi un Pichu temblando bajo un árbol de la Ruta 4…","Seguro que sigue allí, solito y con miedo.","¿Vas a buscarlo? Yo no puedo salir con este tiempo."],
+  st:[{o:"Busca al Pichu asustado en la Ruta 4",k:"find",at:{m:"ruta4",x:38,y:26},say:["Bajo las raíces de un árbol, un Pichu chispea de miedo.","Le hablas con calma y, poco a poco, salta a tus brazos."]},
+    {o:"Lleva al Pichu con el Niño Trueno (Ciudad Trueno)",k:"back",say:["¡Pichu! ¡Estás a salvo!","…Mira cómo te mira. Creo que te ha elegido a ti. Llévatelo, cuidará de ti tanto como tú de él."]}],
+  rw:{t:200000,it:{"thunder-stone":1}},mon:{n:"Pichu",l:35},after:["¿Cómo está Pichu? ¡Dale muchos mimos!"]},
+chispa:{n:"Baterías para la ciudad",reg:"tor",req:{s:21},g:{m:"ct",n:"Vendedora Chispa"},
+  intro:["¡Ciudad Trueno se queda sin luz con cada tormenta!","Un Pokémon de tipo Eléctrico podría recargar las baterías de emergencia.","¿Nos echas una mano… o una chispa?"],
+  st:[{o:"Enséñale a la Vendedora Chispa un Pokémon de tipo Eléctrico de tu equipo",k:"have",ty:"electric",say:["¡Las baterías están al cien por cien! ¡Mira cómo brilla todo!","Te debo una. Bueno, te debo varias. Toma."],need:["Necesito un Pokémon de tipo Eléctrico. ¡En la Ruta 4 abundan con las tormentas!"]}],
+  rw:{t:220000,it:{hpot:5,ppup:1}},after:["¡Desde que recargaste las baterías no se ha ido la luz ni una vez!"]},
+// ---------------------------------------------------------------- CELESTE ----------------------------------------------------------------
+lola:{n:"El sombrero de Lola",reg:"cel",req:{s:25},g:{m:"pc",n:"Paseante Lola"},
+  intro:["¡Ay, mi sombrero! ¡Se lo llevó un Pidgeot por la Ruta 5!","Era de paja, con una cinta azul. Mi favorito…","¿Me ayudas a recuperarlo?"],
+  st:[{o:"Busca el sombrero de Lola en la Ruta 5",k:"find",at:{m:"ruta5",x:12,y:22},say:["En lo alto de un arbusto hay un sombrero de paja con una cinta azul.","¡Es el de Lola! Está intacto."]},
+    {o:"Devuélvele el sombrero a la Paseante Lola (Puerto Celeste)",k:"back",say:["¡Mi sombrero! ¡Gracias, gracias!","Toma, te lo has ganado. Y ten cuidado con los Pidgeot: ¡les encantan los sombreros!"]}],
+  rw:{t:250000,it:{mpot:3}},after:["¡Ahora lo llevo atado con un lazo!"]},
+celso:{n:"La red de los faros",reg:"cel",req:{s:25,q:"candela"},g:{m:"pc",n:"Farero Celso"},
+  intro:["Así que tú eres quien ha unido a Nilo y a Candela. ¡Se habla de ti en todos los faros!","Soy Celso, el farero más viejo de Alba. Quiero que los tres faros se enciendan a la vez por primera vez en cien años.","Necesito que hables con los tres… y con el capitán del barco."],
+  st:[{o:"Avisa al Farero Nilo (Puerto Escarcha)",k:"talk",at:{m:"pe",n:"Farero Nilo"},say:["¿Celso quiere encender los tres faros a la vez? ¡Cuenta conmigo!"]},
+    {o:"Avisa a la Farera Candela (Puerto Brasa)",k:"talk",at:{m:"pb",n:"Farera Candela"},say:["¿Los tres faros? ¿Y Nilo estará? …¡Por supuesto que sí!"]},
+    {o:"Vuelve con el Farero Celso (Puerto Celeste)",k:"back",say:["¡Ya están todos!","Esta noche, por primera vez en un siglo, la luz de los tres faros cruzará el mar de Alba.","Esto es para ti. Lo guardé toda la vida esperando a alguien que lo mereciera."]}],
+  rw:{t:500000,it:{mb:1,cand:3}},after:["¿Viste los tres faros encendidos anoche? Fue precioso."]},
+dalia:{n:"Flores para los campeones",reg:"cel",req:{s:25},g:{m:"cl",n:"Florista Dalia"},
+  intro:["¡Mañana llegan visitantes a la Liga y no tengo flores lunares!","Solo crecen en la Ruta 5, donde da la luz de la luna.","¿Me traes una? Te haré el ramo más bonito de Alba."],
+  st:[{o:"Recoge una flor lunar en la Ruta 5",k:"find",at:{m:"ruta5",x:34,y:10},say:["Una flor plateada se abre lentamente al notar tu presencia.","Huele a noche estrellada."]},
+    {o:"Lleva la flor lunar a la Florista Dalia (Ciudad Lunar)",k:"back",say:["¡Es perfecta! La pondré en el centro del ramo.","Y esto es para ti. Ojalá algún día te lleve flores a la Liga como campeón."]}],
+  rw:{t:250000,it:{"moon-stone":1,hpot:3}},after:["Mis ramos ya adornan el vestíbulo de la Liga."]},
+sabio:{n:"La danza de la luna",reg:"cel",req:{s:25},g:{m:"cl",n:"Sabio Lunar"},
+  intro:["Dicen que los Clefairy bailan en este círculo de piedras bajo la luna llena.","Llevo cuarenta años esperando ver uno de cerca.","Si me enseñas un Clefairy, Cleffa o Clefable, te contaré un secreto."],
+  st:[{o:"Enséñale al Sabio Lunar un Cleffa, Clefairy o Clefable de tu equipo",k:"have",sp:["Cleffa","Clefairy","Clefable"],say:["Por fin… Es tal y como lo imaginaba.","El secreto: la Piedra Lunar cae del cielo cada noche de luna llena en este círculo. Toma la de anoche."],need:["Aún no llevas ninguno… Se dice que los Clefairy viven en lugares tranquilos y llenos de magia."]}],
+  rw:{t:300000,it:{"moon-stone":2}},after:["Esta noche hay luna llena. ¿Te quedas a ver la danza?"]},
+vela:{n:"El capitán y el grumete",reg:"cel",req:{s:25},g:{m:"pc",n:"Niño Vela"},
+  intro:["¡De mayor quiero ser marinero!","El marinero del muelle es el mejor capitán de Alba. ¿Le preguntas si me deja ser su grumete?"],
+  st:[{o:"Pregúntale al marinero del muelle de Puerto Celeste",k:"talk",at:{m:"pc",n:"Marinero"},say:["¿Un grumete? Ja, ja. Dile que primero tiene que aprender a hacer nudos.","…Y que el sábado le espero en el muelle. Todo buen marinero empezó con un nudo."]},
+    {o:"Dale la respuesta al Niño Vela (Puerto Celeste)",k:"back",say:["¿EN SERIO? ¡Voy a practicar nudos ahora mismo!","¡Toma! ¡Es mi tesoro! Ahora que voy a ser marinero, ya no lo necesito."]}],
+  rw:{t:200000,it:{ub:10}},after:["¡Ya sé hacer el nudo de ocho y el as de guía!"]},
+iris4:{n:"La gran final de Iris",reg:"cel",req:{s:28,q:"iris3"},g:{m:"cl",n:"Aprendiz Iris",x:28,y:22,f:"d"},
+  intro:["Campeón… o campeona. Qué raro suena, ¿verdad?","Desde la Ruta 1 he soñado con este momento.","Una última vez. Sin excusas, sin miedo. ¿Me concedes la gran final?"],
+  st:[{o:"Combate contra Iris en la gran final (Ciudad Lunar)",k:"fight",team:["Pidgeot","Glalie","Arcanine","Raichu","Dragonite"],b:5,say:["¡Todo lo que he aprendido viajando contigo está en este combate!"],win:["…Lo sabía. Y aun así, ha sido el mejor combate de mi vida.","Gracias por ser mi rival. Por ti he llegado hasta aquí."],lose:["¡LO HE CONSEGUIDO! …Pero quiero que me ganes la próxima vez, ¿eh?"]},
+    {o:"Habla con Iris (Ciudad Lunar)",k:"back",say:["Me voy a la región de al lado a desafiar su Liga. Algún día volveré como Campeona.","Toma. Lo he llevado desde la Ruta 1 para dártelo cuando me ganaras de verdad."]}],
+  rw:{t:1000000,it:{mb:1,cand:5}},stay:1,after:["¡Algún día volveremos a combatir, rival!"]},
+// ---------------------------------------------------------------- LA POKÉDEX DE LA PROFESORA VEGA ----------------------------------------------------------------
+dex1:{n:"Investigación Pokémon I",reg:"pra",req:{s:11},g:{m:"lab",n:"Ayudante Bruno",x:3,y:6,f:"r"},
+  intro:["¡Hola! Soy Bruno, el nuevo ayudante de la Profesora Vega.","Ahora que la región está a salvo, la profesora quiere terminar su gran proyecto: la Pokédex de Alba.","Necesitamos datos de muchas especies distintas. ¿Empiezas registrando 40?"],
+  st:[{o:"Registra 40 especies de Pokémon",k:"dex",n:40,say:["¡40 especies! Tus datos son increíbles."]},{o:"Vuelve con el Ayudante Bruno (laboratorio de Pueblo Brisa)",k:"back",say:["Con esto ya puedo publicar mi primer estudio. Toma, te lo has ganado."]}],
+  rw:{t:100000,it:{ppup:2}},stay:1},
+dex2:{n:"Investigación Pokémon II",reg:"pra",req:{s:11,q:"dex1"},g:{m:"lab",n:"Ayudante Bruno",x:3,y:6,f:"r"},
+  intro:["Mi estudio ha causado sensación. ¡Todos quieren más datos!","¿Llegamos a las 120 especies?"],
+  st:[{o:"Registra 120 especies de Pokémon",k:"dex",n:120,say:["¡120! Esto supera a cualquier investigador de Alba."]},{o:"Vuelve con el Ayudante Bruno (laboratorio de Pueblo Brisa)",k:"back",say:["Me han invitado a dar una conferencia en Ciudad Lunar gracias a ti. ¡Toma!"]}],
+  rw:{t:400000,it:{ppmax:2,cand:3}},stay:1},
+dex3:{n:"Investigación Pokémon III",reg:"pra",req:{s:11,q:"dex2"},g:{m:"lab",n:"Ayudante Bruno",x:3,y:6,f:"r"},
+  intro:["Hay quien dice que nadie puede registrar 300 especies.","Yo creo que tú sí. ¿Lo intentamos?"],
+  st:[{o:"Registra 300 especies de Pokémon",k:"dex",n:300,say:["¡300 especies! Esto es histórico."]},{o:"Vuelve con el Ayudante Bruno (laboratorio de Pueblo Brisa)",k:"back",say:["Tu nombre aparecerá en la portada de la Pokédex de Alba. Y esto… es lo más valioso que tengo en el laboratorio."]}],
+  rw:{t:1500000,it:{mb:2,cand:10}},stay:1}
+});
+
+// =====================================================================================
+// VECINOS CON VIDA (9.6): después de su frase de siempre, a veces añaden un comentario sobre lo que está pasando en
+// la historia, tus medallas, la hora del día o alguien que necesita ayuda (así se descubren misiones).
+// =====================================================================================
+const GOSSIP=[
+ [0,4,["Dicen que hay gente vestida de morado rondando la Ruta 1. Se hacen llamar Equipo Ocaso…","La Profesora Vega trabaja día y noche en su laboratorio. ¡Algo importante está investigando!","Mi abuelo dice que en la Cima Aurora duerme un Pokémon legendario."]],
+ [4,9,["¿Te has enterado? El Equipo Ocaso busca unas escamas antiguas por toda la Pradera.","Anoche vi luces raras en la Cima Aurora… Me dio escalofríos.","Dicen que el jefe del Equipo Ocaso se llama Noctis. ¡Qué nombre más siniestro!"]],
+ [9,15,["En la región de Escarcha ha nevado como nunca. Dicen que algo pasa en el Pico Escarcha…","Ahora salen barcos desde el muelle de la Playa Coral hacia el norte.","He oído hablar de un tal Equipo Tempestad. ¿Será peor que el Equipo Ocaso?"]],
+ [15,20,["El volcán de Brasa no para de rugir. Cuentan que un ave de fuego vive en la cumbre.","¡Has salvado al ave de hielo! Todo el mundo habla de ti.","La ceniza llega hasta aquí con el viento del sur. Qué cosas…"]],
+ [20,24,["Las tormentas no paran en Ciudad Trueno. Dicen que el Equipo Tempestad está detrás.","El Doctor Ícaro… dicen que construyó una torre para atrapar al ave del trueno.","Ya van dos aves legendarias a salvo gracias a ti. ¡Ánimo con la última!"]],
+ [24,28,["¡Las tres aves legendarias vuelan libres! Alba entera te lo agradece.","La Liga Pokémon está al norte de Ciudad Lunar, pasando la Calle Victoria.","Dicen que el Campeón de la Liga no ha perdido nunca. ¿Serás tú quien lo consiga?"]],
+ [28,99,["¡Eres el Campeón de la Liga! ¿Me firmas un autógrafo?","Desde que eres Campeón, los niños del pueblo quieren ser entrenadores.","Dicen que el Campeón anterior entrena cada día para recuperar el título…"]]];
+const NIGHT=["Uy, qué tarde es. ¿No deberías estar descansando?","De noche salen Pokémon que no verás de día. ¡Explora con cuidado!","Me encanta el silencio del pueblo por la noche."];
+const DAWN=["Me encanta madrugar: los Pokémon salen a desayunar a la hierba.","Buenos días. ¿Ya has desayunado? Un buen entrenador no combate con el estómago vacío."];
+function gossipLine(n){const s=stSt().s|0,b=xbCount(),r=Math.random();
+  // pista de una misión disponible en otro sitio
+  const av=Object.keys(QD).filter(id=>!qOf(id)&&qReqOk(QD[id])&&QD[id].g.n!==n.n);
+  if(av.length&&r<.3){const q=QD[exPick(av)];return "Por cierto, "+q.g.n+" anda buscando a alguien que le ayude en "+((EXM[q.g.m]||{}).n||"algún sitio")+"."}
+  const ph=typeof dayPhase==="function"?dayPhase():"day";
+  if(ph==="night"&&r<.45)return exPick(NIGHT);if(ph==="dawn"&&r<.45)return exPick(DAWN);
+  if(b>=2&&r<.55)return exPick(["¡Llevas "+b+" medallas! Se nota que tus Pokémon te quieren.","¿"+b+" medallas ya? ¡Qué envidia me das!"]);
+  const g=GOSSIP.find(x=>s>=x[0]&&s<x[1]);return g?exPick(g[2]):null}
+{const _i=exInteract;exInteract=function(){let n=null;if(!EX.dlg&&!EX.mv&&!EX.trans&&!EX.cut&&EX.M){const[dx,dy]=EXDIR[EX.f];n=EX.npcs.find(q=>q.px===EX.x+dx&&q.py===EX.y+dy)||null}
+  const r=_i.apply(this,arguments);
+  try{if(n&&!n.story&&!(n.t&&n.t.length)&&!EX.cut&&EX.dlg&&!EX.dlg._gs&&Math.random()<.6){const t=gossipLine(n);if(t){EX.dlg.l=EX.dlg.l.concat(["«"+t+"»"]);EX.dlg._gs=1}}}catch(e){}
   return r}}
 
 </script>
@@ -25696,7 +26045,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.5.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.6";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

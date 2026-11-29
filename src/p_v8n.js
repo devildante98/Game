@@ -212,3 +212,25 @@ const XSEX={"lider-brezo":1,"lider-marina":1,"lider-albo":0,"lider-pedro":0,"lid
       if(/^Alto Mando /.test(nm)&&typeof XELITE!=="undefined"){const i=XELITE.findIndex(e=>e.n===nm);if(i>=0){const k=sprOf(XELITE[i],i);if(!CH_SPRK.includes(k))CH_SPRK.push(k);return k}}
       if(/^Campe[oó]n Dani/.test(nm))return "hugh"}catch(e){}
     return _k.apply(this,arguments)}}
+
+// =====================================================================================
+// ASPECTO EN EL MAPA = IMAGEN DEL COMBATE (9.6.3): los personajes de misión, los Líderes y el Alto Mando usan en el
+// mapa el aspecto de la clase de entrenador de su imagen de combate (y sus colores, si se pueden leer de la imagen),
+// igual que los entrenadores de las rutas. Iris lleva las coletas azules y la ropa oscura de su imagen.
+// =====================================================================================
+try{CH_CLS.unshift(
+  [/^acetrainerf$/,{b:1,hs:4,hc:7,top:11,tc:16,ac:1,bot:5,bc:16,sh:12,shs:4,hat:0,gl:0}],
+  [/^galacticgrunt/,{b:0,hs:0,hc:14,top:9,tc:22,ac:10,bot:0,bc:10,sh:11,hat:0}],
+  [/^plasmagrunt/,{b:0,hs:0,hc:11,hat:3,hac:6,top:2,tc:22,ac:6,bot:0,bc:6,sh:11}],
+  [/^jupiter/,{b:1,hs:16,hc:8,top:0,tc:27,ac:26,bot:2,bc:26,shs:4,sh:26,hat:0}],
+  [/^cyrus/,{b:0,hs:1,hc:7,top:8,tc:10,ac:11,bot:0,bc:11,sh:11,hat:0}],
+  [/^mars/,{b:1,hs:11,hc:5,top:0,tc:27,ac:0,bot:12,bc:26,shs:4,sh:26,hat:0}],
+  [/^saturn/,{b:0,hs:0,hc:14,top:18,tc:27,ac:26,bot:11,bc:26,sh:26,hat:0}],
+  [/^colress/,{b:0,hs:11,hc:3,mch:2,mcc:7,gl:1,top:12,tc:27,ac:11,bot:0,bc:11,sh:11,hat:0}])}catch(e){}
+{const _n=stNPCs;stNPCs=function(m){const L=_n.apply(this,arguments);try{L.forEach(n=>{if(!(n.qst||/^(Líder |Alto Mando |Recluta)/.test(n.n||"")||/^(Bruma|Noctis|Comandante|Líder Noctis|Gélida|Ascua|Doctor Ícaro|Ícaro)/.test(n.n||"")))return;const k=exTrKey(n.n);if(k)n.look=chClassLook(k,n.id||n.n)})}catch(e){}return L}}
+// cuando llegan los colores de una imagen, se vuelve a dibujar el sprite de ese entrenador
+{let seen=0;setInterval(()=>{try{const ks=Object.keys(CH_SAMPLED);if(ks.length===seen)return;seen=ks.length;Object.keys(CH_CLSOF).forEach(cd=>{if(CH_SAMPLED[CH_CLSOF[cd]])delete OVS[cd]})}catch(e){}},1500)}
+// sprites de Tuxemon del mapa elegidos para que se parezcan a su imagen de combate
+const TXN_NAMED=[[/^Aprendiz Iris/,"florist_blue"],[/^Noctis|^Líder Noctis/,"cooldude_blue"],[/^Gélida|^Comandante Gélida/,"homemaker_fiery"],[/^Ascua|^Comandante Ascua/,"tennisplayer_lapi"],
+  [/Ícaro/,"professor"],[/^Bruma|^Comandante Bruma/,"magician"],[/^Investigador/,"scientist_black"],[/^Ayudante Bruno/,"scientist_brown"],[/^Cartero/,"postboy"],[/^Bañista Coral/,"tennisplayer"]];
+if(typeof txnFor==="function"){const _t=txnFor;txnFor=function(n){try{const nm=String(n.pn||n.n||"");if(!(EX.M&&exAt(n.px!=null?n.px:n.x,n.py!=null?n.py:n.y)==="~"))for(const r of TXN_NAMED)if(r[0].test(nm))return r[1]}catch(e){}return _t.apply(this,arguments)}}

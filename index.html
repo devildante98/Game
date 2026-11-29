@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.2"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.3"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1795950124">
+<meta name="game-build" content="1795952068">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3750,7 +3750,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.6.2</small>
+    <small class="pcver">Versión 9.6.3</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8514,8 +8514,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.6.2";
+const GAME_VER="9.6.3";
 const NEWS=[
+{v:"2026-11-29-9.6.3",ver:"9.6.3",at:"2026-11-29T12:34",t:"🔧 Arreglos/Mejoras",tt:"Personajes que se parecen a su imagen de combate",l:["Exploración: los personajes de las misiones (como Iris) y de la historia (Bruma, Noctis, Gélida, Ascua, el Doctor Ícaro y los reclutas) se parecen en el mapa a su imagen de combate.","Los Líderes y el Alto Mando visten en el mapa como la clase de entrenador de su imagen de combate.","Los árboles altos vuelven a tapar a quien está justo detrás (como en la saga), pero su copa se vuelve semitransparente para que se le siga viendo."]},
 {v:"2026-11-29-9.6.2",ver:"9.6.2",at:"2026-11-29T12:02",t:"🔧 Arreglos/Mejoras",tt:"Imágenes de los entrenadores en combate",l:["Exploración: los Líderes de gimnasio, el Alto Mando, el Campeón y los personajes de las misiones (como Iris) salen en combate con una imagen de entrenador de la saga, igual que el resto, en vez del muñeco generado.","Cada Líder y miembro del Alto Mando usa la imagen de su tipo y su aspecto en el mapa coincide con quién es (ya no hay líderes con aspecto cambiado ni barbas fuera de lugar)."]},
 {v:"2026-11-29-9.6.1",ver:"9.6.1",at:"2026-11-29T11:53",t:"🔧 Arreglos/Mejoras",tt:"Meta de la comunidad: puestos del ranking",l:["Meta de la comunidad: el ranking «Quién más está ayudando» muestra el puesto de cada entrenador (🥇🥈🥉 y 4., 5.…).","Si no estás entre los 10 primeros, ves tu puesto y tus tiradas al final de la lista."]},
 {v:"2026-11-29-9.6",ver:"9.6",at:"2026-11-29T11:47",t:"📜 Misiones secundarias en la Exploración",tt:"30 misiones secundarias y vecinos con vida",l:["Exploración: 30 misiones secundarias repartidas por las cinco regiones de Alba, con combates, objetos perdidos, recados entre pueblos y Pokémon que enseñar.","Historias en cadena: Iris, una aprendiz que se convierte en tu rival y te sigue por todas las regiones hasta una gran final; los tres fareros de Alba; y la Pokédex del laboratorio de Pueblo Brisa.","Marcadores ❗ (misión disponible) y ❓ (aquí avanza o se entrega) sobre los personajes, y objetos brillantes en el suelo cuando hay que buscar algo.","Nuevo diario de misiones en el menú (📜 Misiones): en curso, disponibles y completadas. La misión fijada aparece bajo el objetivo de la historia.","Los vecinos comentan lo que va pasando en la historia, tus medallas y la hora del día, y te avisan de quién necesita ayuda.","Arreglo: los árboles altos ya no tapan a los personajes que están justo encima de ellos."]},
@@ -9003,7 +9004,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1795950124";
+const GAME_B="1795952068";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -24623,7 +24624,7 @@ function xvCanopy(o){return o&&o.height>=48?o:null}
     // 1) bosques compactos
     if(M.base!=="F"&&M.base!=="c"){for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!xvTree(exAt(x,y)))continue;
         const sw=Math.round(Math.sin(ts/1300+x*.9+y*1.7)*.75+Math.sin(ts/470+x)*.25);
-        if(xvTree(exAt(x+1,y))){const o=xvCanopy(xObj("#",x+1,y));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy-16;ents.push({y:y-1.0006,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}
+        if(xvTree(exAt(x+1,y))){const o=xvCanopy(xObj("#",x+1,y));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy-16;ents.push({y:y-.0006,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}
         if(xvTree(exAt(x+1,y))&&xvTree(exAt(x,y+1))&&xvTree(exAt(x+1,y+1))){const o=xvCanopy(xObj("#",x,y+1));if(o){const X=x*EXTL-cx+16,Y=y*EXTL-cy;ents.push({y:y+.4,d:()=>g.drawImage(o,0,0,32,34,X+sw,Y+2,32,34)})}}}}
     // 2) hierba alta sobre los pies de los NPC y del compañero
     const gr=(x,y)=>{const c=exAt(Math.round(x),Math.round(y));return c==="T"||c==="d"||c==="g"};
@@ -24783,7 +24784,7 @@ const TX_PATH={o:[0,1],i:null},TX_WG={o:[0,4],i:null},TX_WS={o:[0,7],i:[3,7]};
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!txUse())return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2;
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;
-      ents.push({y:y-1.002,d:()=>txT(g,0,10,X,Y,1,2)})}
+      ents.push({y:y-.001,d:()=>{if(txBehind(x,y)){g.save();g.globalAlpha=.5;txT(g,0,10,X,Y,1,1);g.restore();txT(g,0,11,X,Y+32,1,1)}else txT(g,0,10,X,Y,1,2)}})}
   }catch(e){}return r}}
 // al pasar entre zonas con y sin estos gráficos, la caché de casillas se rehace
 {const _l=exLoad;exLoad=function(){const r=_l.apply(this,arguments);try{const u=txUse();if(TX.last!==u){TX.last=u;Object.keys(XG).forEach(k=>delete XG[k]);Object.keys(EXTILE).forEach(k=>delete EXTILE[k])}}catch(e){}return r}}
@@ -24816,6 +24817,9 @@ function txHouse(b){const v=b.k==="house2"?3:(b.x%3),h=v===3?122:90,flip=b.door*
     for(let i=0;i<P.length;i+=4){if(!P[i+3])continue;const w=TXH_WIN[P[i]+","+P[i+1]+","+P[i+2]];if(w){P[i]=w[0];P[i+1]=w[1];P[i+2]=w[2]}else{P[i]=P[i]*.55|0;P[i+1]=P[i+1]*.55|0;P[i+2]=Math.min(255,P[i+2]*.7+18)|0}}
     q.putImageData(D,0,0);c._n=n;o=XG[k]={c,dc:flip?22:54}}
   return {c:o.c,ox:((b.door*16+8)-o.dc)*2}}
+// (9.6.3) el árbol alto tapa a quien está justo detrás (como en la saga), pero entonces su copa se vuelve
+// semitransparente para que se le siga viendo
+const txBehind=(x,y)=>{try{if(EX.x===x&&EX.y===y-1)return true;return (EX.npcs||[]).some(n=>n.px===x&&n.py===y-1)}catch(e){return false}};
 const TX_BLANK=xc(1,1);
 {const _b=xBld;xBld=function(b){if(TX.hb&&TXH.ok&&b&&/^house2?$/.test(b.k))return TX_BLANK;return _b.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const on=txUse()&&TXH.ok&&!EX.title;TX.hb=on;let r;try{r=_x.apply(this,arguments)}finally{TX.hb=false}
@@ -24901,6 +24905,8 @@ const TXN_ROW={d:0,l:1,r:2,u:3};
   ovSprite=function(code){if(OVS[code])return OVS[code];const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0],CL=i=>P("cl",i);
   const C={sk:P("skin",L.sk),hc:P("hair",L.hc),tc:CL(L.tc),ac:CL(L.ac),bc:CL(L.bc),sh:CL(L.sh),ht:CL(L.hac),bp:CL(L.bpc),ey:P("eye",L.ec),
     nk:CL(L.nkc),gv:CL(L.glc),wr:CL(L.wrc),pc:CL(L.pc),sc:CL(L.sckc),ws:CL(L.wsc),mk:CL(L.mkc),mc:P("hair",L.mcc)};
+  // (9.6.3) entrenadores con imagen de combate de la saga: pelo y ropa con los colores sacados de esa imagen
+  try{const ck=typeof CH_CLSOF!=="undefined"&&CH_CLSOF[code],sm=ck&&CH_SAMPLED[ck];if(sm){if(sm.top)C.tc=sm.top;if(sm.bot)C.bc=sm.bot;if(sm.hair&&!L.hat)C.hc=sm.hair}}catch(e){}
   const hair=ovHair(L.hs),girl=L.b===1,dress=[4,23,26].includes(L.top),longSk=L.bot===4||L.top===26,skirt=[2,4,9,12,13].includes(L.bot)||dress,shorts=[1,7,15].includes(L.bot),
     h=L.hat,bare=HATBARE.includes(h);
   const D=t=>tone(t,2),Lt=t=>tone(t,0);
@@ -25140,7 +25146,7 @@ const txSnowTile=(k,tx,ty,tw,th)=>{const key="TXSN"+k;if(XG[key])return XG[key];
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzSnow()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txSnowTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>{if(txBehind(x,y)){g.save();g.globalAlpha=.5;g.drawImage(im,0,0,32,32,X,Y,32,32);g.restore();g.drawImage(im,0,32,32,32,X,Y+32,32,32)}else g.drawImage(im,X,Y)}})}
   }catch(e){}return r}}
 
 // =====================================================================================
@@ -25163,7 +25169,7 @@ const txAshTile=(k,tx,ty,tw,th)=>{const key="TXAS"+k;if(XG[key])return XG[key];c
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzAsh()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txAshTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>{if(txBehind(x,y)){g.save();g.globalAlpha=.5;g.drawImage(im,0,0,32,32,X,Y,32,32);g.restore();g.drawImage(im,0,32,32,32,X,Y+32,32,32)}else g.drawImage(im,X,Y)}})}
   }catch(e){}return r}}
 // Arbolitos de Corte ('j'): misma versión nevada/volcánica que el resto de árboles de la zona
 {const _o=xObj;xObj=function(c,x,y){try{if(c==="j"&&TX.ok&&typeof hmObjJ==="function"&&EX.M&&EX.M.base!=="F"){
@@ -25745,6 +25751,28 @@ const XSEX={"lider-brezo":1,"lider-marina":1,"lider-albo":0,"lider-pedro":0,"lid
       if(/^Campe[oó]n Dani/.test(nm))return "hugh"}catch(e){}
     return _k.apply(this,arguments)}}
 
+// =====================================================================================
+// ASPECTO EN EL MAPA = IMAGEN DEL COMBATE (9.6.3): los personajes de misión, los Líderes y el Alto Mando usan en el
+// mapa el aspecto de la clase de entrenador de su imagen de combate (y sus colores, si se pueden leer de la imagen),
+// igual que los entrenadores de las rutas. Iris lleva las coletas azules y la ropa oscura de su imagen.
+// =====================================================================================
+try{CH_CLS.unshift(
+  [/^acetrainerf$/,{b:1,hs:4,hc:7,top:11,tc:16,ac:1,bot:5,bc:16,sh:12,shs:4,hat:0,gl:0}],
+  [/^galacticgrunt/,{b:0,hs:0,hc:14,top:9,tc:22,ac:10,bot:0,bc:10,sh:11,hat:0}],
+  [/^plasmagrunt/,{b:0,hs:0,hc:11,hat:3,hac:6,top:2,tc:22,ac:6,bot:0,bc:6,sh:11}],
+  [/^jupiter/,{b:1,hs:16,hc:8,top:0,tc:27,ac:26,bot:2,bc:26,shs:4,sh:26,hat:0}],
+  [/^cyrus/,{b:0,hs:1,hc:7,top:8,tc:10,ac:11,bot:0,bc:11,sh:11,hat:0}],
+  [/^mars/,{b:1,hs:11,hc:5,top:0,tc:27,ac:0,bot:12,bc:26,shs:4,sh:26,hat:0}],
+  [/^saturn/,{b:0,hs:0,hc:14,top:18,tc:27,ac:26,bot:11,bc:26,sh:26,hat:0}],
+  [/^colress/,{b:0,hs:11,hc:3,mch:2,mcc:7,gl:1,top:12,tc:27,ac:11,bot:0,bc:11,sh:11,hat:0}])}catch(e){}
+{const _n=stNPCs;stNPCs=function(m){const L=_n.apply(this,arguments);try{L.forEach(n=>{if(!(n.qst||/^(Líder |Alto Mando |Recluta)/.test(n.n||"")||/^(Bruma|Noctis|Comandante|Líder Noctis|Gélida|Ascua|Doctor Ícaro|Ícaro)/.test(n.n||"")))return;const k=exTrKey(n.n);if(k)n.look=chClassLook(k,n.id||n.n)})}catch(e){}return L}}
+// cuando llegan los colores de una imagen, se vuelve a dibujar el sprite de ese entrenador
+{let seen=0;setInterval(()=>{try{const ks=Object.keys(CH_SAMPLED);if(ks.length===seen)return;seen=ks.length;Object.keys(CH_CLSOF).forEach(cd=>{if(CH_SAMPLED[CH_CLSOF[cd]])delete OVS[cd]})}catch(e){}},1500)}
+// sprites de Tuxemon del mapa elegidos para que se parezcan a su imagen de combate
+const TXN_NAMED=[[/^Aprendiz Iris/,"florist_blue"],[/^Noctis|^Líder Noctis/,"cooldude_blue"],[/^Gélida|^Comandante Gélida/,"homemaker_fiery"],[/^Ascua|^Comandante Ascua/,"tennisplayer_lapi"],
+  [/Ícaro/,"professor"],[/^Bruma|^Comandante Bruma/,"magician"],[/^Investigador/,"scientist_black"],[/^Ayudante Bruno/,"scientist_brown"],[/^Cartero/,"postboy"],[/^Bañista Coral/,"tennisplayer"]];
+if(typeof txnFor==="function"){const _t=txnFor;txnFor=function(n){try{const nm=String(n.pn||n.n||"");if(!(EX.M&&exAt(n.px!=null?n.px:n.x,n.py!=null?n.py:n.y)==="~"))for(const r of TXN_NAMED)if(r[0].test(nm))return r[1]}catch(e){}return _t.apply(this,arguments)}}
+
 </script>
 <script>
 window.startGameOnce=function(){if(window.__gs)return;window.__gs=1;var sc=document.createElement("script"),code=document.getElementById("game").textContent,dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]wrap=1/.test(location.search);/* el juego va dentro de una función: los datos de la partida no se pueden tocar desde la consola (en localhost se deja abierto para probar) */sc.textContent=dev?code:"(function(){"+code+"\n}).call(window);";document.body.appendChild(sc)};
@@ -26081,7 +26109,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.6.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.6.3";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

@@ -56,7 +56,7 @@ const TX_PATH={o:[0,1],i:null},TX_WG={o:[0,4],i:null},TX_WS={o:[0,7],i:[3,7]};
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!txUse())return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2;
     for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;
-      ents.push({y:y-1.002,d:()=>txT(g,0,10,X,Y,1,2)})}
+      ents.push({y:y-.001,d:()=>{if(txBehind(x,y)){g.save();g.globalAlpha=.5;txT(g,0,10,X,Y,1,1);g.restore();txT(g,0,11,X,Y+32,1,1)}else txT(g,0,10,X,Y,1,2)}})}
   }catch(e){}return r}}
 // al pasar entre zonas con y sin estos gráficos, la caché de casillas se rehace
 {const _l=exLoad;exLoad=function(){const r=_l.apply(this,arguments);try{const u=txUse();if(TX.last!==u){TX.last=u;Object.keys(XG).forEach(k=>delete XG[k]);Object.keys(EXTILE).forEach(k=>delete EXTILE[k])}}catch(e){}return r}}
@@ -89,6 +89,9 @@ function txHouse(b){const v=b.k==="house2"?3:(b.x%3),h=v===3?122:90,flip=b.door*
     for(let i=0;i<P.length;i+=4){if(!P[i+3])continue;const w=TXH_WIN[P[i]+","+P[i+1]+","+P[i+2]];if(w){P[i]=w[0];P[i+1]=w[1];P[i+2]=w[2]}else{P[i]=P[i]*.55|0;P[i+1]=P[i+1]*.55|0;P[i+2]=Math.min(255,P[i+2]*.7+18)|0}}
     q.putImageData(D,0,0);c._n=n;o=XG[k]={c,dc:flip?22:54}}
   return {c:o.c,ox:((b.door*16+8)-o.dc)*2}}
+// (9.6.3) el árbol alto tapa a quien está justo detrás (como en la saga), pero entonces su copa se vuelve
+// semitransparente para que se le siga viendo
+const txBehind=(x,y)=>{try{if(EX.x===x&&EX.y===y-1)return true;return (EX.npcs||[]).some(n=>n.px===x&&n.py===y-1)}catch(e){return false}};
 const TX_BLANK=xc(1,1);
 {const _b=xBld;xBld=function(b){if(TX.hb&&TXH.ok&&b&&/^house2?$/.test(b.k))return TX_BLANK;return _b.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const on=txUse()&&TXH.ok&&!EX.title;TX.hb=on;let r;try{r=_x.apply(this,arguments)}finally{TX.hb=false}

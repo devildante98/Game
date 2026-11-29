@@ -70,6 +70,8 @@ const TXN_ROW={d:0,l:1,r:2,u:3};
   ovSprite=function(code){if(OVS[code])return OVS[code];const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0],CL=i=>P("cl",i);
   const C={sk:P("skin",L.sk),hc:P("hair",L.hc),tc:CL(L.tc),ac:CL(L.ac),bc:CL(L.bc),sh:CL(L.sh),ht:CL(L.hac),bp:CL(L.bpc),ey:P("eye",L.ec),
     nk:CL(L.nkc),gv:CL(L.glc),wr:CL(L.wrc),pc:CL(L.pc),sc:CL(L.sckc),ws:CL(L.wsc),mk:CL(L.mkc),mc:P("hair",L.mcc)};
+  // (9.6.3) entrenadores con imagen de combate de la saga: pelo y ropa con los colores sacados de esa imagen
+  try{const ck=typeof CH_CLSOF!=="undefined"&&CH_CLSOF[code],sm=ck&&CH_SAMPLED[ck];if(sm){if(sm.top)C.tc=sm.top;if(sm.bot)C.bc=sm.bot;if(sm.hair&&!L.hat)C.hc=sm.hair}}catch(e){}
   const hair=ovHair(L.hs),girl=L.b===1,dress=[4,23,26].includes(L.top),longSk=L.bot===4||L.top===26,skirt=[2,4,9,12,13].includes(L.bot)||dress,shorts=[1,7,15].includes(L.bot),
     h=L.hat,bare=HATBARE.includes(h);
   const D=t=>tone(t,2),Lt=t=>tone(t,0);
@@ -309,7 +311,7 @@ const txSnowTile=(k,tx,ty,tw,th)=>{const key="TXSN"+k;if(XG[key])return XG[key];
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzSnow()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txSnowTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>{if(txBehind(x,y)){g.save();g.globalAlpha=.5;g.drawImage(im,0,0,32,32,X,Y,32,32);g.restore();g.drawImage(im,0,32,32,32,X,Y+32,32,32)}else g.drawImage(im,X,Y)}})}
   }catch(e){}return r}}
 
 // =====================================================================================
@@ -332,7 +334,7 @@ const txAshTile=(k,tx,ty,tw,th)=>{const key="TXAS"+k;if(XG[key])return XG[key];c
       return XG[k]=o}}}catch(e){}return _o.apply(this,arguments)}}
 {const _x=exExtraEnts;exExtraEnts=function(ents,g,cx,cy,ts){const r=_x.apply(this,arguments);try{if(!TX.ok||!txzAsh()||EX.title)return r;
     const W=g.canvas.width/EXS,H=g.canvas.height/EXS,x0=Math.floor(cx/EXTL)-1,y0=Math.floor(cy/EXTL)-1,x1=Math.ceil((cx+W)/EXTL)+1,y1=Math.ceil((cy+H)/EXTL)+2,im=txAshTile("tall",0,10,1,2);
-    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-1.002,d:()=>g.drawImage(im,X,Y)})}
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(exAt(x,y)!=="#")continue;const X=x*EXTL-cx,Y=y*EXTL-cy-32;ents.push({y:y-.001,d:()=>{if(txBehind(x,y)){g.save();g.globalAlpha=.5;g.drawImage(im,0,0,32,32,X,Y,32,32);g.restore();g.drawImage(im,0,32,32,32,X,Y+32,32,32)}else g.drawImage(im,X,Y)}})}
   }catch(e){}return r}}
 // Arbolitos de Corte ('j'): misma versión nevada/volcánica que el resto de árboles de la zona
 {const _o=xObj;xObj=function(c,x,y){try{if(c==="j"&&TX.ok&&typeof hmObjJ==="function"&&EX.M&&EX.M.base!=="F"){

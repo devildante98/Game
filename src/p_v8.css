@@ -330,3 +330,41 @@ body.exfsOn #toast{z-index:2147482000}
 .setcred small{display:block;margin-top:6px;line-height:1.5}
 /* lista de minijuegos: la etiqueta «¡NUEVO!» abajo a la derecha (antes tapaba el botón «Jugar») */
 #mgPB [data-mgo] .mgnew{position:static;display:inline-block;vertical-align:middle;margin-left:4px;border-radius:8px;padding:2px 8px;font-size:.62rem;line-height:1.3;white-space:nowrap}
+/* ===== 9.5 · buscador de rival y competitivo ===== */
+.cmqhub{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cmqhero{--a:#c98a4b;--b:#7a4520;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 18px rgba(0,0,0,.18);position:relative;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cmqhero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-100%);animation:cmqshine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes cmqshine{60%,100%{transform:translateX(100%)}}
+.cmqhero.t1,.cmqfbox.t1{--a:#b9c3d0;--b:#5f6a7a}.cmqhero.t2,.cmqfbox.t2{--a:#f5c94e;--b:#b97a0c}.cmqhero.t3,.cmqfbox.t3{--a:#52d6c8;--b:#23808f}
+.cmqhero.t4,.cmqfbox.t4{--a:#6fb0ff;--b:#6a3fd0}.cmqhero.t5,.cmqfbox.t5{--a:#ff5f8f;--b:#6b25c9}.cmqfbox.t0{--a:#c98a4b;--b:#7a4520}
+.cmqemb{font-size:54px;line-height:1;display:flex;flex-direction:column;align-items:center;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}.cmqemb small{font-size:.85rem;font-weight:900;margin-top:2px}
+.cmqinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cmqinfo small{font-size:.74rem}.cmqname{font-size:1.45rem;line-height:1.1}
+.cmqbar{height:10px;border-radius:6px;background:rgba(0,0,0,.28);overflow:hidden;margin:2px 0}.cmqbar i{display:block;height:100%;background:linear-gradient(90deg,#fff,#ffe9a0);border-radius:6px;transition:width .6s}
+.cmqdaily{background:rgba(255,255,255,.2);border-radius:8px;padding:2px 8px;align-self:flex-start}
+.cmqbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:560px){.cmqbtns{grid-template-columns:1fr}}
+.cmqbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;border-radius:16px;text-align:left;border:0;color:#fff;cursor:pointer;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .12s,filter .12s;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cmqbtn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.cmqbtn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.cmqbr{background:linear-gradient(135deg,#ff9a3c,#e63950)}.cmqbn{background:linear-gradient(135deg,#3f86f0,#5a4bd8)}
+.cmqbtn b{font-size:1.06rem}.cmqbtn small{opacity:.92;font-size:.72rem}.cmqbtn em{position:absolute;top:8px;right:10px;font-style:normal;font-size:.66rem;background:rgba(0,0,0,.25);padding:1px 7px;border-radius:8px}
+.cmqsearch{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--bg);border:2px solid #3f86f0;flex-wrap:wrap}.cmqsearch.cmqr{border-color:#e63950}
+.cmqradar{position:relative;width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#3f86f0;background:radial-gradient(circle,rgba(63,134,240,.18),transparent 70%)}
+.cmqr .cmqradar{color:#e63950;background:radial-gradient(circle,rgba(230,57,80,.18),transparent 70%)}
+.cmqradar i{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;animation:cmqping 1.8s ease-out infinite;opacity:0}.cmqradar i+i{animation-delay:.9s}
+@keyframes cmqping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.cmqsi{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.cmqsi small{font-size:.74rem}.cmqtime{font:900 1.3rem/1.1 ui-monospace,Menlo,monospace}
+details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px}details.cmqrw summary{cursor:pointer;font-weight:800}
+.cmqrules{padding:6px 0}.cmqrules small{display:block;font-size:.74rem;margin:2px 0}
+.cmqrow{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-top:1px solid var(--line)}.cmqrow small{display:block;font-size:.72rem}.cmqrow.cur{background:rgba(255,200,60,.14);border-radius:10px}.cmqrow.past{opacity:.72}.cmqrow .ok{color:#2fa36b}
+.cmqre{font-size:28px;line-height:1;flex:none;width:34px;text-align:center}
+.cmqbadge{font-size:.95rem;margin-left:2px}
+#cmqFloat{position:fixed;top:74px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:8px;background:#1d2b53;color:#fff;padding:6px 8px 6px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:.85rem;max-width:calc(100vw - 24px)}
+#cmqFloat[hidden]{display:none}#cmqFloat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cmqFloat button{padding:3px 10px;border-radius:999px;font-size:.78rem;min-height:0}
+.cmqfdot{width:9px;height:9px;flex:none;border-radius:50%;background:#3ecf8e;animation:cmqblink 1s infinite}@keyframes cmqblink{50%{opacity:.3}}
+.cmqfound{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:rgba(10,12,30,.55);animation:cmqfin .25s ease-out;padding:16px}.cmqfound.out{opacity:0;transition:opacity .45s}
+@keyframes cmqfin{from{opacity:0}}
+.cmqfbox{--a:#3f86f0;--b:#5a4bd8;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-radius:22px;padding:18px 26px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.4);animation:cmqpop .4s cubic-bezier(.2,1.6,.4,1);max-width:min(92vw,470px);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cmqfbox.cmqr{--a:#ff9a3c;--b:#e63950}.cmqfbox>b{font-size:1.6rem;line-height:1.15}
+@keyframes cmqpop{from{transform:scale(.6)}}
+.cmqvs{display:flex;align-items:center;gap:14px}.cmqvs>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px}.cmqvs img{width:76px;height:76px;object-fit:contain}
+.cmqvs>i{font:900 1.7rem/1 sans-serif;font-style:normal;color:#ffe46a}.cmqvs em{font-style:normal;font-size:.74rem;background:rgba(0,0,0,.25);padding:1px 8px;border-radius:8px}.cmqvs span{font-weight:800}
+.cmqpromo .cmqbig{font-size:76px;line-height:1;animation:cmqpop .6s cubic-bezier(.2,1.6,.4,1)}.cmqpromo button{margin-top:6px}

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.4.3"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.5"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1795886841">
+<meta name="game-build" content="1795945741">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3626,6 +3626,44 @@ body.exfsOn #toast{z-index:2147482000}
 .setcred small{display:block;margin-top:6px;line-height:1.5}
 /* lista de minijuegos: la etiqueta «¡NUEVO!» abajo a la derecha (antes tapaba el botón «Jugar») */
 #mgPB [data-mgo] .mgnew{position:static;display:inline-block;vertical-align:middle;margin-left:4px;border-radius:8px;padding:2px 8px;font-size:.62rem;line-height:1.3;white-space:nowrap}
+/* ===== 9.5 · buscador de rival y competitivo ===== */
+.cmqhub{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.cmqhero{--a:#c98a4b;--b:#7a4520;display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 6px 18px rgba(0,0,0,.18);position:relative;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cmqhero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 45%,transparent 60%);transform:translateX(-100%);animation:cmqshine 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes cmqshine{60%,100%{transform:translateX(100%)}}
+.cmqhero.t1,.cmqfbox.t1{--a:#b9c3d0;--b:#5f6a7a}.cmqhero.t2,.cmqfbox.t2{--a:#f5c94e;--b:#b97a0c}.cmqhero.t3,.cmqfbox.t3{--a:#52d6c8;--b:#23808f}
+.cmqhero.t4,.cmqfbox.t4{--a:#6fb0ff;--b:#6a3fd0}.cmqhero.t5,.cmqfbox.t5{--a:#ff5f8f;--b:#6b25c9}.cmqfbox.t0{--a:#c98a4b;--b:#7a4520}
+.cmqemb{font-size:54px;line-height:1;display:flex;flex-direction:column;align-items:center;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}.cmqemb small{font-size:.85rem;font-weight:900;margin-top:2px}
+.cmqinfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.cmqinfo small{font-size:.74rem}.cmqname{font-size:1.45rem;line-height:1.1}
+.cmqbar{height:10px;border-radius:6px;background:rgba(0,0,0,.28);overflow:hidden;margin:2px 0}.cmqbar i{display:block;height:100%;background:linear-gradient(90deg,#fff,#ffe9a0);border-radius:6px;transition:width .6s}
+.cmqdaily{background:rgba(255,255,255,.2);border-radius:8px;padding:2px 8px;align-self:flex-start}
+.cmqbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media (max-width:560px){.cmqbtns{grid-template-columns:1fr}}
+.cmqbtn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 16px;border-radius:16px;text-align:left;border:0;color:#fff;cursor:pointer;position:relative;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .12s,filter .12s;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cmqbtn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.cmqbtn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.cmqbr{background:linear-gradient(135deg,#ff9a3c,#e63950)}.cmqbn{background:linear-gradient(135deg,#3f86f0,#5a4bd8)}
+.cmqbtn b{font-size:1.06rem}.cmqbtn small{opacity:.92;font-size:.72rem}.cmqbtn em{position:absolute;top:8px;right:10px;font-style:normal;font-size:.66rem;background:rgba(0,0,0,.25);padding:1px 7px;border-radius:8px}
+.cmqsearch{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--bg);border:2px solid #3f86f0;flex-wrap:wrap}.cmqsearch.cmqr{border-color:#e63950}
+.cmqradar{position:relative;width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:26px;color:#3f86f0;background:radial-gradient(circle,rgba(63,134,240,.18),transparent 70%)}
+.cmqr .cmqradar{color:#e63950;background:radial-gradient(circle,rgba(230,57,80,.18),transparent 70%)}
+.cmqradar i{position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;animation:cmqping 1.8s ease-out infinite;opacity:0}.cmqradar i+i{animation-delay:.9s}
+@keyframes cmqping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+.cmqsi{flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px}.cmqsi small{font-size:.74rem}.cmqtime{font:900 1.3rem/1.1 ui-monospace,Menlo,monospace}
+details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px}details.cmqrw summary{cursor:pointer;font-weight:800}
+.cmqrules{padding:6px 0}.cmqrules small{display:block;font-size:.74rem;margin:2px 0}
+.cmqrow{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-top:1px solid var(--line)}.cmqrow small{display:block;font-size:.72rem}.cmqrow.cur{background:rgba(255,200,60,.14);border-radius:10px}.cmqrow.past{opacity:.72}.cmqrow .ok{color:#2fa36b}
+.cmqre{font-size:28px;line-height:1;flex:none;width:34px;text-align:center}
+.cmqbadge{font-size:.95rem;margin-left:2px}
+#cmqFloat{position:fixed;top:74px;left:50%;transform:translateX(-50%);z-index:9000;display:flex;align-items:center;gap:8px;background:#1d2b53;color:#fff;padding:6px 8px 6px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:.85rem;max-width:calc(100vw - 24px)}
+#cmqFloat[hidden]{display:none}#cmqFloat b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cmqFloat button{padding:3px 10px;border-radius:999px;font-size:.78rem;min-height:0}
+.cmqfdot{width:9px;height:9px;flex:none;border-radius:50%;background:#3ecf8e;animation:cmqblink 1s infinite}@keyframes cmqblink{50%{opacity:.3}}
+.cmqfound{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:rgba(10,12,30,.55);animation:cmqfin .25s ease-out;padding:16px}.cmqfound.out{opacity:0;transition:opacity .45s}
+@keyframes cmqfin{from{opacity:0}}
+.cmqfbox{--a:#3f86f0;--b:#5a4bd8;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-radius:22px;padding:18px 26px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;box-shadow:0 10px 40px rgba(0,0,0,.4);animation:cmqpop .4s cubic-bezier(.2,1.6,.4,1);max-width:min(92vw,470px);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cmqfbox.cmqr{--a:#ff9a3c;--b:#e63950}.cmqfbox>b{font-size:1.6rem;line-height:1.15}
+@keyframes cmqpop{from{transform:scale(.6)}}
+.cmqvs{display:flex;align-items:center;gap:14px}.cmqvs>div{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:104px}.cmqvs img{width:76px;height:76px;object-fit:contain}
+.cmqvs>i{font:900 1.7rem/1 sans-serif;font-style:normal;color:#ffe46a}.cmqvs em{font-style:normal;font-size:.74rem;background:rgba(0,0,0,.25);padding:1px 8px;border-radius:8px}.cmqvs span{font-weight:800}
+.cmqpromo .cmqbig{font-size:76px;line-height:1;animation:cmqpop .6s cubic-bezier(.2,1.6,.4,1)}.cmqpromo button{margin-top:6px}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3691,7 +3729,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.4.3</small>
+    <small class="pcver">Versión 9.5</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8455,8 +8493,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.4.3";
+const GAME_VER="9.5";
 const NEWS=[
+{v:"2026-11-29-9.5",ver:"9.5",at:"2026-11-29T10:49",t:"🏆 Buscador de rival y Competitivo",tt:"Buscador de rival y Competitivo",l:["PVP: nuevo buscador de rival con dos colas. «Duelo normal» te empareja con alguien con un equipo de nivel parecido y no da puntos. «Clasificatoria» da puntos de temporada y premios.","Emparejamiento equilibrado: en la Clasificatoria solo te toca alguien de tu mismo rango (o del de al lado si los dos lleváis un rato esperando). Un Bronce nunca se cruza con un Oro.","Clasificatoria justa: todos los Pokémon luchan a Nv50 y con reglas Clásicas, como en el competitivo oficial. Gana quien mejor juega.","Rangos con divisiones (Bronce III → Maestro), puntos según la fuerza del rival y rachas de victorias con bonus.","Premios cada vez mayores: tickets por victoria (según tu rango y tu producción), Caramelos Raros en tu primera victoria del día, premio en cada ascenso (Master Ball, Cristales Supremos y, en Maestro, un legendario variocolor) y un premio de fin de temporada mucho mayor.","Títulos permanentes: Oro, Platino, Diamante y Maestro Clasificatorio.","Puedes seguir jugando mientras buscas: un aviso arriba te enseña el tiempo y te lleva al duelo en cuanto aparece rival.","Los retos directos y las salas 2 vs 2 pasan a ser amistosos y ya no dan puntos de temporada."]},
 {v:"2026-11-28-9.4.3",ver:"9.4.3",at:"2026-11-28T18:27",t:"🔧 Arreglos/Mejoras",tt:"Tu entrenador: más fluido y con todo en el mapa",l:["Tu entrenador: el editor ya no se traba al cambiar de prenda. La partida se guarda cuando paras de tocar, la vista previa no se rehace entera y las piezas 3D nuevas ya no hacen redibujar todo el juego.","Exploración: tu figura del mapa muestra ahora cada prenda: los 45 gorros con su forma (gorra al revés, orejas, halo, cuernos de reno, auriculares…), los 10 tipos de gafas, bufandas y collares, guantes, reloj, cinturón, prenda atada, cada tipo de mochila, chaquetas abiertas, estampados, faldas largas, botas, calcetines, barba, boca, mejillas, maquillaje, mechas, adornos del pelo y pendientes."]},
 {v:"2026-11-28-9.4.2",ver:"9.4.2",at:"2026-11-28T18:11",t:"🔧 Arreglos/Mejoras",tt:"Etiqueta ¡NUEVO! en su sitio",l:["Minijuegos: la etiqueta ¡NUEVO! sale ahora junto al nombre del juego y ya no tapa los tickets ni el botón Jugar."]},
 {v:"2026-11-28-9.4.1",ver:"9.4.1",at:"2026-11-28T18:09",t:"🔧 Arreglos/Mejoras",tt:"Edificios más bajitos",l:["Exploración: el Centro Pokémon, la Tienda, el Gimnasio y el Laboratorio son ahora más bajos y ya no tapan el camino de detrás ni a tu personaje."]},
@@ -8939,7 +8978,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1795886841";
+const GAME_B="1795945741";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25137,6 +25176,174 @@ if(typeof av3mFresh==="function"){const _f=av3mFresh;let pend=false,iv=0;
     clearTimeout(AV3M.t);AV3M.t=setTimeout(()=>{try{AV3S.url={};AV3S.n=0;if(AV3V.ed)AV3V.ed.sig=null;trUI.fast=1;trUI()}catch(e){}},150);
     pend=true;if(!iv)iv=setInterval(()=>{if(edOpen())return;clearInterval(iv);iv=0;if(pend){pend=false;_f()}},800)}}
 
+// =====================================================================================
+// BUSCADOR DE RIVAL Y MODO COMPETITIVO (9.5)
+// Dos colas: «Duelo normal» (sin puntos, rivales con un equipo de nivel parecido) y «Clasificatoria» (da puntos de
+// temporada y premios). El emparejamiento va por el mismo vestíbulo del PVP: cada jugador que busca publica su
+// búsqueda y todos calculan las mismas parejas; el de identificador menor reta automáticamente al otro y este acepta
+// solo. En Clasificatoria solo se empareja a jugadores del mismo rango (o del rango de al lado si los dos llevan un
+// rato esperando): un Bronce nunca se cruza con un Oro. Los combates clasificatorios son con reglas Clásicas y todos
+// los Pokémon a Nv50, como en el competitivo oficial, para que gane quien mejor juega y no quien más nivel tiene.
+// Los retos directos y las salas 2 vs 2 pasan a ser amistosos: no dan puntos (así nadie sube haciéndose ganar).
+// =====================================================================================
+const RKQ={q:null,pend:null,cur:null,lv50:false,bad:{},iv:0,last:null};
+const RKQ_DIV=["III","II","I"];
+const cmqTierEm=t=>TIERS[t][1].split(" ")[0],cmqTierNm=t=>TIERS[t][1].split(" ").slice(1).join(" ");
+const cmqDiv=p=>{const t=tierIdx(p);if(t>=TIERS.length-1)return "";const a=TIERS[t][0],b=TIERS[t+1][0];return RKQ_DIV[Math.min(2,Math.floor((p-a)/((b-a)/3)))]};
+const cmqName=p=>TIERS[tierIdx(p)][1]+(cmqDiv(p)?" "+cmqDiv(p):"");
+const cmqMyP=()=>{seasonCheck();return S.ssn.p|0};
+const cmqTk=m=>Math.max(5e5,Math.round((typeof tps==="function"?tps():0)*60*m));
+// premios: m = minutos de tu producción en tickets · it = objetos · mon = un legendario variocolor
+const RK_PROMO=[null,{m:10,it:{cand:5,ub:10}},{m:30,it:{cand:10,mb:1}},{m:60,it:{cand:15,mb:2,ppmax:3}},{m:120,it:{cand:25,mb:3,crys:1}},{m:240,it:{cand:40,mb:5,crys:2},mon:1}];
+const RK_END=[{m:30,it:{cand:3}},{m:60,it:{cand:8,mb:1}},{m:120,it:{cand:15,mb:2}},{m:240,it:{cand:25,mb:3,crys:1}},{m:480,it:{cand:40,mb:4,crys:2}},{m:720,it:{cand:60,mb:6,crys:3},mon:1}];
+const RK_WIN=[3,4,6,8,10,15],RK_WCAP=20;
+const cmqRwTxt=r=>[fmt(cmqTk(r.m))+" 🎟️"].concat(Object.keys(r.it||{}).map(k=>r.it[k]+" "+IN(k))).concat(r.mon?["✨ un legendario variocolor"]:[]).join(" + ");
+async function cmqGrant(r){S.t+=cmqTk(r.m);Object.keys(r.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+r.it[k]});let mon=null;
+  if(r.mon){const pool=P.filter(p=>p[2]==="L");if(pool.length){mon=pool[Math.floor(Math.random()*pool.length)][0];await pkGive({n:mon,l:50,s:1},false);qEv("shiny")}}return mon}
+// ---- temporada: el premio final ahora depende de tu producción y es mucho mayor ----
+seasonCheck=function(){
+  const k=seasonKey();if(!S.ssn){S.ssn={k:k,p:0,w:0,l:0};return}
+  if(S.ssn.k!==k){const o=S.ssn,ti=tierIdx(o.p);S.ssn={k:k,p:0,w:0,l:0};S.ssnH=(S.ssnH||[]).concat({k:o.k,p:o.p}).slice(-12);
+    if(o.w+o.l>0){const r=RK_END[ti];cmqGrant(r).then(mon=>{save();setTimeout(()=>cmqFx("🏁 Fin de la temporada","Has terminado en <b>"+esc(cmqName(o.p))+"</b>",cmqRwTxt(r)+(mon?" ("+esc(mon)+")":""),ti),1500)})}
+    save()}
+};
+// títulos permanentes por el mejor rango alcanzado
+if(typeof TITLES!=="undefined")[[2,"cmqg","🥇 Oro Clasificatorio"],[3,"cmqp","💠 Platino Clasificatorio"],[4,"cmqd","💎 Diamante Clasificatorio"],[5,"cmqm","👑 Maestro Clasificatorio"]].forEach(([t,id,n])=>TITLES.push([id,n,()=>(S.cmqBest|0)>=t]));
+// ---- resultado de un duelo clasificatorio ----
+const cmqClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function cmqResult(win){
+  seasonCheck();const s=S.ssn,m=RKQ.cur||{},op=m.op||{},myP=s.p|0,diff=(op.p|0)-myP,d=today(),ti0=tierIdx(myP);
+  s.vs=s.vs&&s.vs.d===d?s.vs:{d:d};const uk=String(op.u||"?").slice(0,40),nvs=s.vs[uk]=(s.vs[uk]||0)+1,cuenta=nvs<=3;
+  let dp=0,tk=0,cand=0;
+  if(win){s.w++;s.st=(s.st|0)+1;s.bst=Math.max(s.bst|0,s.st);if(cuenta)dp=20+cmqClamp(Math.round(diff/25),-8,10)+(s.st>=3?5:0)}
+  else{s.l++;s.st=0;if(cuenta){dp=-(15+cmqClamp(Math.round(-diff/25),-7,8));if(ti0===0)dp=Math.round(dp/2)}}
+  s.p=Math.max(0,myP+dp);s.best=Math.max(s.best||0,s.p);stt().ssnb=Math.max(stt().ssnb||0,s.p);
+  if(win){const dw=s.dw&&s.dw.d===d?s.dw:(s.dw={d:d,n:0});dw.n++;
+    if(dw.n<=RK_WCAP){tk=cmqTk(RK_WIN[ti0]);if(s.st>=3)tk=Math.round(tk*1.5);S.t+=tk}
+    if(dw.n===1){cand=ti0+1;S.bag.cand=(S.bag.cand||0)+cand}}
+  const ti1=tierIdx(s.p);S.cmqBest=Math.max(S.cmqBest|0,ti1);
+  RKQ.last={dp,tk,cand,cuenta,st:s.st,p:s.p,promo:[]};
+  if(ti1>(s.pr|0)){for(let t=(s.pr|0)+1;t<=ti1;t++)RKQ.last.promo.push(t);s.pr=ti1}
+  save();
+}
+seasonRes=function(win){if(RKQ.cur&&RKQ.cur.k==="r")cmqResult(win)};
+// ---- vestíbulo: se publica la búsqueda y el rango ----
+pvPub=function(){if(!PR)return;if(!nickOk()){PR.presence({pvp:null}).catch(()=>{});return}
+  PR.presence({pvp:{v:3,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null,
+    q:RKQ.q,rk:{p:cmqMyP(),b:S.cmqBest|0}}}).catch(()=>{})};
+// en la Clasificatoria todos los Pokémon (los tuyos y los del rival) van a Nv50
+// (los dos equipos pasan por pvOkTeam justo antes de crear el combate: ahí se igualan, igual en los dos navegadores)
+{const _o=pvOkTeam;pvOkTeam=function(t){const ok=_o.apply(this,arguments);if(ok&&RKQ.lv50)t.forEach(x=>{x.l=50});return ok}}
+// los retos automáticos del buscador no salen como «X te reta»: se aceptan solos
+{const _i=pvIncoming;pvIncoming=function(){const r=_i.apply(this,arguments);r.ch=r.ch.filter(p=>!(p.presence.pvp.ch&&p.presence.pvp.ch.auto));return r}}
+const cmqOkQ=q=>q&&(q.k==="r"||q.k==="n")&&typeof q.t0==="number"&&typeof q.hb==="number"&&Number.isFinite(+q.p)&&Number.isFinite(+q.lv)&&q.ti>=0&&q.ti<TIERS.length;
+function cmqCompat(a,b,now){if(a.k!==b.k)return false;const w=Math.min(now-a.t0,now-b.t0);
+  if(a.k==="r"){const d=Math.abs(a.ti-b.ti);return d===0||(d===1&&w>=30000)}
+  if(a.md!==b.md)return false;return w>=60000||Math.abs(a.lv-b.lv)<=10+w/3000}
+const cmqScore=(a,b)=>a.k==="r"?Math.abs(a.p-b.p):Math.abs(a.lv-b.lv);
+function cmqPairs(list,now){const used=new Set(),pr={};
+  for(const x of list){if(used.has(x.peer))continue;let best=null,bs=1e9;
+    for(const y of list){if(y===x||used.has(y.peer)||!cmqCompat(x.q,y.q,now))continue;const s=cmqScore(x.q,y.q);if(s<bs){bs=s;best=y}}
+    if(best){used.add(x.peer);used.add(best.peer);pr[x.peer]=best.peer;pr[best.peer]=x.peer}}
+  return pr}
+const cmqQueued=now=>pvOthers().filter(p=>{const v=p.presence.pvp;return v.st==="queue"&&cmqOkQ(v.q)&&now-v.q.hb<45000});
+function cmqSearch(k){
+  if(!PR){toast("El buscador de rival necesita una cuenta iniciada.");return}
+  if(!nickOk()){toast("Registra tu apodo para jugar al PVP.");return}
+  if(PV.st!=="idle"||D||(typeof R2!=="undefined"&&R2)){toast("Termina o cancela lo que estás haciendo en el PVP.");return}
+  if(fcd){toast("Termina tu combate actual para buscar rival.");return}
+  if(typeof capBlock==="function"&&capBlock())return;
+  const tm=pvTeamData();if(k==="r"&&tm.length<3){toast("Para la Clasificatoria necesitas al menos 3 Pokémon en tu equipo de combate.");return}
+  if(!tm.length){toast("Elige un equipo de combate para buscar rival.");return}
+  const now=pvT(),p=cmqMyP();
+  RKQ.q={k:k,md:k==="r"?"c":pvMd(),p:p,ti:tierIdx(p),lv:Math.round(tm.reduce((a,x)=>a+x.l,0)/tm.length),t0:now,hb:now};RKQ.bad={};
+  PV.st="queue";PV.ch=null;PV.ok=null;pvPub();snd("ui");
+  clearInterval(RKQ.iv);RKQ.iv=setInterval(cmqTick,1000);cmqUI(true);
+}
+function cmqCancel(silent){RKQ.q=null;RKQ.pend=null;clearInterval(RKQ.iv);RKQ.iv=0;if(PV.st==="queue"||(PV.st==="wait"&&PV.ch&&PV.ch.auto)){PV.st="idle";PV.ch=null}pvPub();if(!silent)snd("ui");cmqUI(true)}
+function cmqTick(){
+  if(!RKQ.q||!PR){if(RKQ.iv){clearInterval(RKQ.iv);RKQ.iv=0}cmqUI();return}
+  const me=pvMe(),now=pvT();if(!me)return;
+  if(D||PV.st==="duel"){RKQ.q=null;clearInterval(RKQ.iv);RKQ.iv=0;cmqUI(true);return}
+  if(now-RKQ.q.hb>15000){RKQ.q.hb=now;pvPub()}
+  cmqFloat();const tEl=$("cmqTime");if(tEl)tEl.textContent=cmqClock(now-RKQ.q.t0);
+  if(fcd)return;
+  if(PV.st==="queue"){// ¿me ha retado el buscador de otro jugador? → aceptar
+    const inc=pvOthers().find(p=>{const v=p.presence.pvp,c=v.ch;return v.st==="wait"&&c&&c.auto&&c.to===me.peer&&c.q===RKQ.q.k&&now-(c.t||0)<12000&&cmqOkQ(v.q)&&cmqCompat(RKQ.q,v.q,now)});
+    if(inc){const v=inc.presence.pvp;RKQ.pend={k:RKQ.q.k,op:{u:inc.peer,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};cmqFoundFx();PV.st="idle";pvAccept(inc.peer);if(PV.st==="idle"){PV.st="queue";RKQ.pend=null}return}}
+  if(PV.st==="wait"&&PV.ch&&PV.ch.auto){const ch=PV.ch,acc=pvOthers().find(p=>{const o=p.presence.pvp.ok;return o&&o.from===me.peer&&o.room===ch.room});if(acc){pvStart("A",ch.room,ch.seed);return}if(now-PV.ch.t>9000){RKQ.bad[PV.ch.to]=now;RKQ.pend=null;PV.st="queue";PV.ch=null;pvPub()}return}
+  if(PV.st!=="queue")return;
+  const list=[{peer:me.peer,q:RKQ.q}].concat(cmqQueued(now).map(p=>({peer:p.peer,q:p.presence.pvp.q,v:p.presence.pvp}))).sort((a,b)=>a.q.t0-b.q.t0||(a.peer<b.peer?-1:1));
+  const mate=cmqPairs(list,now)[me.peer];
+  if(mate&&me.peer<mate&&!(RKQ.bad[mate]&&now-RKQ.bad[mate]<30000)){const o=list.find(x=>x.peer===mate),v=o.v;
+    RKQ.pend={k:RKQ.q.k,op:{u:mate,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};
+    PV.st="wait";PV.t0=Date.now();PV.dmd=RKQ.q.md;PV.ch={md:PV.dmd,to:mate,room:"d"+Math.floor(Math.random()*1e9).toString(36)+Date.now().toString(36),seed:Math.floor(Math.random()*2147483647),t:pvT(),auto:1,q:RKQ.q.k};PV.ok=null;pvPub()}
+  cmqUI();
+}
+// al empezar el duelo se fija si es clasificatorio (Nv50) y se abre el PVP si estabas en otro sitio
+{const _s=pvStart;pvStart=async function(role,room,seed){
+  const auto=role==="A"?!!(PV.ch&&PV.ch.auto&&PV.ch.room===room):!!RKQ.pend;
+  RKQ.cur=auto?RKQ.pend:null;RKQ.pend=null;RKQ.lv50=!!(RKQ.cur&&RKQ.cur.k==="r");
+  if(RKQ.q){RKQ.q=null;clearInterval(RKQ.iv);RKQ.iv=0}cmqFloat();
+  if(auto){try{const p=$("pvpP");if(p&&p.offsetParent===null&&typeof hubOpen==="function")hubOpen("onl","pvpP")}catch(e){}if(role==="A")cmqFoundFx()}
+  const out=_s.apply(this,arguments);cmqUI(true);return out}}
+{const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.cur){const v=$("pvVs");v.textContent=(RKQ.cur.k==="r"?"🏆 Clasificatoria · ":"⚔️ Duelo normal · ")+v.textContent}}catch(e){}return r}}
+{const _e=pvEnd;pvEnd=function(r){const cur=RKQ.cur;RKQ.last=null;const out=_e.apply(this,arguments);
+  try{if(cur&&cur.k==="r"&&RKQ.last){const L=RKQ.last,m=$("fmsg");
+      let t=" · 🏆 "+(L.cuenta?(L.dp>=0?"+":"")+L.dp+" puntos":"sin puntos (ya habéis jugado 3 veces hoy)")+" → "+cmqName(L.p);
+      if(L.tk)t+=" · +"+fmt(L.tk)+" 🎟️"+(L.st>=3?" (racha 🔥"+L.st+")":"");if(L.cand)t+=" · 1.ª victoria del día: +"+L.cand+" Caramelo Raro";
+      if(m)m.textContent+=t;
+      L.promo.forEach((ti,i)=>setTimeout(async()=>{const rw=RK_PROMO[ti],mon=await cmqGrant(rw);save();render();cmqFx("⬆️ ¡Has ascendido!","Ahora eres <b>"+esc(TIERS[ti][1])+"</b>",cmqRwTxt(rw)+(mon?" ("+esc(mon)+")":""),ti)},1200+i*3500))}
+  }catch(e){}
+  RKQ.cur=null;cmqUI(true);return out}}
+{const _x=pvExit;pvExit=function(){RKQ.lv50=false;RKQ.cur=null;const r=_x.apply(this,arguments);cmqUI(true);return r}}
+// ---- interfaz ----
+const cmqClock=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+let _rkk="";
+function cmqUI(force){
+  const b=$("ssnBox");if(!b)return;b.hidden=!!D;if(D)return;seasonCheck();const s=S.ssn,p=s.p|0,ti=tierIdx(p),nx=TIERS[ti+1],d=new Date(),end=new Date(d.getFullYear(),d.getMonth()+1,1),left=Math.ceil((end-d)/864e5);
+  const now=pvT(),qd=PR?cmqQueued(now):[],nr=qd.filter(x=>x.presence.pvp.q.k==="r").length,nn=qd.length-nr;
+  const key=JSON.stringify([s,left,!!RKQ.q,RKQ.q&&RKQ.q.k,PV.st,nr,nn,pvMd(),!!PR,S.cmqBest|0]);if(!force&&key===_rkk)return;_rkk=key;
+  const a=TIERS[ti][0],span=nx?nx[0]-a:1,pct=nx?Math.min(100,(p-a)/span*100):100,dw=s.dw&&s.dw.d===today()?s.dw.n:0;
+  let q;
+  if(RKQ.q){const r=RKQ.q.k==="r",w=now-RKQ.q.t0;
+    q='<div class="cmqsearch'+(r?' cmqr':'')+'"><div class="cmqradar"><i></i><i></i><span>'+(r?cmqTierEm(ti):"⚔️")+'</span></div><div class="cmqsi"><b>'+(PV.st==="wait"?"¡Rival encontrado! Conectando…":"Buscando rival "+(r?"clasificatorio":"normal")+"…")+'</b><span class="cmqtime" id="cmqTime">'+cmqClock(w)+'</span>'+
+      '<small>'+(r?(w>=30000?"Rivales de "+cmqTierNm(ti)+(ti>0?", "+cmqTierNm(ti-1):"")+(nx?" o "+cmqTierNm(ti+1):""):"Solo rivales de tu rango: "+cmqTierNm(ti))+" · Nv50 · reglas Clásicas":"Rivales con un equipo de nivel parecido (Nv"+RKQ.q.lv+") · modo "+(RKQ.q.md==="l"?"Libre":"Clásico"))+'</small>'+
+      '<small class="mut">👥 '+(r?nr:nn)+' buscando ahora contigo · puedes seguir jugando: te avisamos al encontrarlo</small></div><button class="alt" data-cmqx="1">Cancelar</button></div>'}
+  else q='<div class="cmqbtns"><button class="cmqbtn cmqbr" data-cmqq="r"'+(PR?'':' disabled')+'><b>🏆 Buscar Clasificatoria</b><small>Da puntos y premios · todos a Nv50 · reglas Clásicas</small><em>'+nr+' buscando</em></button>'+
+    '<button class="cmqbtn cmqbn" data-cmqq="n"'+(PR?'':' disabled')+'><b>⚔️ Buscar duelo normal</b><small>Sin puntos · rivales de nivel parecido · modo '+(pvMd()==="l"?"Libre":"Clásico")+'</small><em>'+nn+' buscando</em></button></div>'+
+    (PR?'':'<small class="mut">El buscador necesita una cuenta iniciada.</small>');
+  const rows=TIERS.map((t,i)=>{const got=i<=(s.pr|0)&&i>0,cur=i===ti;return '<div class="cmqrow'+(cur?' cur':'')+(i<ti?' past':'')+'"><span class="cmqre t'+i+'">'+cmqTierEm(i)+'</span><div><b>'+cmqTierNm(i)+'</b> <small class="mut">desde '+t[0]+' pts</small>'+
+    (i?'<small>⬆️ Al ascender: '+esc(cmqRwTxt(RK_PROMO[i]))+(got?' <b class="ok">✅</b>':'')+'</small>':'')+'<small>🏁 Fin de temporada: '+esc(cmqRwTxt(RK_END[i]))+'</small><small class="mut">⚔️ Cada victoria: '+fmt(cmqTk(RK_WIN[i]))+' 🎟️</small></div></div>'}).join("");
+  b.innerHTML='<div class="cmqhub"><div class="cmqhero t'+ti+'"><div class="cmqemb">'+cmqTierEm(ti)+'<small>'+cmqDiv(p)+'</small></div><div class="cmqinfo"><small>🏆 Competitivo · Temporada '+MESES[d.getMonth()]+' '+d.getFullYear()+' · quedan '+left+' día'+(left===1?'':'s')+'</small>'+
+    '<b class="cmqname">'+esc(cmqName(p))+'</b><div class="cmqbar"><i style="width:'+pct+'%"></i></div><small>'+p+' puntos · '+(s.w|0)+' V / '+(s.l|0)+' D'+((s.st|0)>=2?' · racha 🔥'+s.st:'')+(nx?' · te faltan '+(nx[0]-p)+' para '+nx[1]:' · ¡rango máximo!')+'</small>'+
+    '<small class="cmqdaily">'+(dw?'Hoy: '+dw+' victoria'+(dw===1?'':'s')+(dw>=RK_WCAP?' (tickets del día completos)':''):'🎁 Tu primera victoria clasificatoria de hoy da +'+(ti+1)+' Caramelo Raro')+'</small></div></div>'+q+
+    '<details class="cmqrw"><summary>🎁 Premios y reglas de la Clasificatoria</summary><div class="cmqrules"><small>· Victoria: +20 puntos (más si el rival tiene más puntos que tú, hasta +30) · racha de 3 o más: +5 puntos y +50 % de tickets.</small><small>· Derrota: −15 (menos si el rival era más fuerte) · en Bronce solo pierdes la mitad.</small><small>· Contra un mismo rival solo cuentan 3 duelos al día. Los retos directos y las salas 2 vs 2 son amistosos: no dan puntos.</small><small>· Premios de ascenso: se consiguen una vez por temporada en cada rango. Cada mes empieza una temporada nueva.</small><small>· Títulos permanentes al llegar a Oro, Platino, Diamante y Maestro.</small></div>'+rows+'</div></details></div>';
+  cmqFloat();
+}
+seasonUI=function(){cmqUI()};
+// aviso flotante mientras buscas y estás en otro apartado
+function cmqFloat(){let f=$("cmqFloat");const pv=$("pvpP"),show=!!RKQ.q&&!(pv&&pv.offsetParent!==null);
+  if(!show){if(f)f.hidden=true;return}
+  if(!f){f=document.createElement("div");f.id="cmqFloat";f.innerHTML='<span class="cmqfdot"></span><b></b><button type="button" data-cmqgo="1">Ver</button><button type="button" class="alt" data-cmqx="1" aria-label="Cancelar búsqueda">✕</button>';document.body.appendChild(f)}
+  f.hidden=false;f.querySelector("b").textContent=(PV.st==="wait"?"¡Rival encontrado!":"🔍 Buscando rival"+(RKQ.q.k==="r"?" clasificatorio":""))+" · "+cmqClock(pvT()-RKQ.q.t0)}
+function cmqFoundFx(){try{snd("lvl");const o=RKQ.pend||RKQ.cur;if(!o)return;const r=o.k==="r",op=o.op||{};const el=document.createElement("div");el.className="cmqfound";
+  el.innerHTML='<div class="cmqfbox'+(r?' cmqr':'')+'"><small>'+(r?"🏆 Clasificatoria":"⚔️ Duelo normal")+'</small><b>¡Rival encontrado!</b><div class="cmqvs"><div>'+trImg(myLook(),"f","i")+'<span>'+esc(pvClean(pvNick()))+'</span>'+(r?'<em>'+esc(cmqName(cmqMyP()))+'</em>':'')+'</div><i>VS</i><div>'+(op.tr?trImg(trDec(op.tr),"f","i"):"")+'<span>'+esc(op.n||"Rival")+'</span>'+(r?'<em>'+esc(cmqName(op.p|0))+'</em>':'')+'</div></div></div>';
+  document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),2300);setTimeout(()=>el.remove(),2800)}catch(e){}}
+function cmqFx(title,sub,rw,ti){const el=document.createElement("div");el.className="cmqfound cmqpromo";
+  el.innerHTML='<div class="cmqfbox t'+ti+'"><small>'+title+'</small><div class="cmqbig">'+cmqTierEm(ti)+'</div><b>'+sub+'</b><small>🎁 '+esc(rw)+'</small><button type="button">¡Genial!</button></div>';
+  document.body.appendChild(el);el.querySelector("button").onclick=()=>el.remove();snd("lvl");setTimeout(()=>snd("win"),700);try{mgConfetti()}catch(e){}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-cmqq],[data-cmqx],[data-cmqgo]");if(!t)return;
+  if(t.dataset.cmqq)cmqSearch(t.dataset.cmqq);else if(t.dataset.cmqx)cmqCancel();else if(t.dataset.cmqgo){try{hubOpen("onl","pvpP")}catch(x){}}});
+// la lista de jugadores muestra su rango y quién está buscando rival; el reto automático no sale como «Reto enviado»
+{const _r=pvRender;pvRender=function(){const r=_r.apply(this,arguments);
+  try{if(PV.ch&&PV.ch.auto){const c=document.querySelector("#pvIn [data-pvcancel]");if(c)c.closest(".lgnow").remove()}
+    const os=pvOthers();document.querySelectorAll("#pvList .pvrow").forEach(row=>{const l=row.querySelector("[data-prof]");if(!l||row._rk)return;const o=os.find(p=>p.peer===l.dataset.prof);if(!o)return;row._rk=1;const v=o.presence.pvp;
+      if(v.rk&&Number.isFinite(+v.rk.p)){const t=tierIdx(+v.rk.p);l.insertAdjacentHTML("afterend",'<span class="cmqbadge t'+t+'" title="'+esc(cmqName(+v.rk.p))+'">'+cmqTierEm(t)+'</span>')}
+      if(v.st==="queue"){const m=row.querySelector("small.mut");if(m)m.textContent="🔍 Buscando rival"}})}catch(e){}
+  cmqUI();return r}}
+addEventListener("pagehide",()=>{if(RKQ.q){RKQ.q=null;PV.st="idle";PV.ch=null;try{pvPub()}catch(e){}}});
+
 </script>
 <script>
 window.startGameOnce=function(){if(window.__gs)return;window.__gs=1;var sc=document.createElement("script"),code=document.getElementById("game").textContent,dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]wrap=1/.test(location.search);/* el juego va dentro de una función: los datos de la partida no se pueden tocar desde la consola (en localhost se deja abierto para probar) */sc.textContent=dev?code:"(function(){"+code+"\n}).call(window);";document.body.appendChild(sc)};
@@ -25472,7 +25679,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.4.3";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.5";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

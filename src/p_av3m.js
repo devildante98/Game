@@ -6,6 +6,7 @@
 // pinta pegada al relieve de la cabeza, y el pelo, los gorros y los complementos se acoplan encima.
 // Las figuras pequeñas del mapa siguen saliendo del modelo de siempre: a ese tamaño no se nota y no descarga nada.
 // =====================================================================================
+const LONGSL3=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28];
 const AV3M={meta:null,st:{},pc:{},q:[],busy:0,base:"models/",ver:"9",t:0};
 // versión ligera (models/lo: las mismas piezas con menos polígonos) en móviles, tabletas, equipos con poca memoria y en modo ligero.
 // El editor del entrenador (donde se puede acercar mucho) usa siempre la versión completa.
@@ -146,10 +147,17 @@ function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3
     for(const s of[-1,1]){if(one&&s>0)continue;const M=m4RY(m4T(MH,s*.08,EY,gz),s*.22);
       if(L.gl===5){E.disc(M,.056,.05,K,16);E.box(m4RZ(m4T(MH,0,EY+.07,gz),-.35),.17,.006,.003,K);continue}
       if(shades)E.disc(m4T(M,0,0,-.003),.06,.05,[.1,.1,.14],L.gl===2||L.gl===8?4:16);
-      if(L.gl===2||L.gl===8){for(const[a,b,w,h]of[[0,.05,.064,.005],[0,-.05,.064,.005],[-.06,0,.005,.05],[.06,0,.005,.05]])E.box(m4T(M,a,b,0),w,h,.005,gc)}
-      else for(let k=0;k<14;k++){const a=k/14*Math.PI*2;E.box(m4RZ(m4T(M,Math.cos(a)*.058,Math.sin(a)*.05,0),a+Math.PI/2),.0135,.005,.005,gc)}
+      if(L.gl===9)E.disc(m4T(M,0,0,-.003),.06,.05,[.98,.82,.2],5);
+      if(L.gl===2||L.gl===8){const t=L.gl===8?.011:.005;for(const[a,b,w,h]of[[0,.05,.064,t],[0,-.05,.064,t],[-.06,0,t,.05],[.06,0,t,.05]])E.box(m4T(M,a,b,0),w,h,t,gc)}
+      else for(let k=0;k<14;k++){const a=k/14*Math.PI*2;if(L.gl===4&&Math.sin(a)<-.05)continue;E.box(m4RZ(m4T(M,Math.cos(a)*.058,Math.sin(a)*.05,0),a+Math.PI/2),.0135,L.gl===4?.008:.005,.005,L.gl===9?[.95,.75,.1]:gc)}
       E.box(m4T(MH,s*hr[0]*.985,EY+.008,.07),.005,.006,.1,gc)}
     if(!one)E.box(m4T(MH,0,EY+.006,gz+.004),.024,.006,.005,gc)}
+  // pendientes (9.6.4): aros, bolitas, estrellas, perlas o un solo aro
+  if(L.ear>0){const eg={1:[.92,.76,.26],2:[.92,.76,.26],3:[.98,.84,.12],4:[.97,.97,.99],5:[.86,.86,.9]}[L.ear]||[.92,.76,.26],EY2=hcy-.5*hr[2];
+    for(const s of[-1,1]){if(L.ear===5&&s<0)continue;const x=s*hr[0]*1.01,z=-.01;
+      if(L.ear===1||L.ear===5){for(let k=0;k<12;k++){const a=k/12*Math.PI*2;E.box(m4T(MH,x,EY2-.03+Math.sin(a)*.026,z+Math.cos(a)*.026),.005,.008,.008,eg)}}
+      else if(L.ear===3){E.box(m4RZ(m4T(MH,x,EY2-.025,z),.0),.006,.03,.012,eg);E.box(m4T(MH,x,EY2-.025,z),.006,.012,.03,eg)}
+      else E.ell(m4T(MH,x,EY2-.022,z),.015,.015,.015,eg)}}
   // ----- complementos sobre el cuerpo -----
   const fz=TP.fz,bz=TP.bz,T=(x,y,z)=>m4T(G,x,y,z);
   if([1,4,6].includes(L.bp)){E.ell(T(0,1.15,bz-.062),.135,.17,.085,bpc);E.ell(T(0,1.08,bz-.132),.095,.082,.034,dk(bpc,.12));
@@ -166,8 +174,8 @@ function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3
   // prenda atada a la cintura: banda, nudo con las mangas por delante y la prenda cayendo por detrás
   if(L.wst>0){const wc=P("cl",L.wsc),w2=dk(wc,.14),Q=T(0,0,-.008);E.lathe(Q,[[1.035,.2,.136,wc],[.95,.206,.142,wc]],24);E.lathe(Q,[[.97,.208,.144,wc],[.76,.245,.185,wc],[.745,.235,.178,w2]],18,null,Math.PI+.25,Math.PI*2-.25);
     E.ell(T(0,.99,.136),.044,.034,.026,w2,null,1);for(const s of[-1,1])E.lathe(m4RZ(T(s*.032,.975,.142),s*.3),[[0,.032,.022,wc],[-.15,.036,.024,wc],[-.16,.03,.02,L.wst===2?w2:lt(wc,.4)]],10,true)}
-  if(L.pat>1&&!open)E.disc(T(0,1.2,fz+.006),.046,.046,pcc,L.pat===2?5:L.pat===4?3:12);
-  const wl=J("wrL");if(L.wr>0)E.lathe(m4T(MS.armL2,wl[0],wl[1]+.03,wl[2]),[[.016,.04,.043,wrc],[-.014,.039,.042,wrc]],12);
+  if(L.pat>1)E.disc(T(0,1.2,fz+(open?.012:.006)),open?.034:.046,open?.034:.046,pcc,L.pat===2?5:L.pat===4?3:12);
+  const wl=J("wrL");if(L.wr>0){const lg=LONGSL3.includes(top);E.lathe(m4T(MS.armL2,wl[0],wl[1]+(lg?.012:.03),wl[2]),[[.016,lg?.05:.04,lg?.053:.043,wrc],[-.014,lg?.049:.039,lg?.052:.042,wrc]],12);E.box(m4T(MS.armL2,wl[0],wl[1]+(lg?.012:.03),wl[2]+(lg?.05:.042)),.018,.016,.006,[.85,.9,.95])}
   if(L.glv===3)for(const s of[-1,1])E.lathe(m4T(s>0?MS.armL2:MS.armR2,s*wl[0],wl[1]+.04,wl[2]),[[.03,.04,.044,glc],[-.03,.036,.04,glc]],12);
   // calcetines (si la pierna se ve por abajo y no se va con sandalias)
   if(!hide.shin&&!ms.foot&&L.sck!==3){const top2=L.sck===1?.44:L.sck===2?.36:.21,lg=meta.leg,at=y=>{for(let i=1;i<lg.length;i++)if(y>=lg[i][0]){const a=lg[i-1],b=lg[i],k=(a[0]-y)/(a[0]-b[0]);return a.map((v,j)=>v+(b[j]-v)*k)}return lg[lg.length-1]};

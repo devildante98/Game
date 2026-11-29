@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.3"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.4"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1795952068">
+<meta name="game-build" content="1795952410">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3750,7 +3750,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.6.3</small>
+    <small class="pcver">Versión 9.6.4</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -7261,6 +7261,8 @@ function trUI(){
   // (9.4.3) al cambiar una prenda no se rehace la vista previa entera: el muñeco 3D se actualiza solo y aquí basta
   // con cambiar las imágenes de «De frente», «En combate» y «En el mapa»
   const pv=$("trPrev");if(trUI.fast&&pv&&pv.querySelector(".trv")){trUI.fast=0;
+    // la vista 3D no se rehace: hay que avisarle de que el aspecto ha cambiado (si no, en modo ligero se queda con la imagen anterior)
+    try{if(typeof AV3V!=="undefined"&&AV3V.ed)AV3V.ed.sig=null}catch(e){}
     pv.querySelectorAll(".trv:not(.trv3d):not(.trvmap) img.trimg").forEach((im,i,all)=>{const v=all.length>1&&i===0?"f":"b";im.src=trURL(L,v,"i")});
     const ms=pv.querySelectorAll(".trvmap .trvsp img");if(ms.length&&typeof chSpriteURL==="function")["d","l","u","r"].forEach((d,i)=>{if(ms[i])ms[i].src=chSpriteURL(L,d)})}
   else{trUI.fast=0;
@@ -8514,8 +8516,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.6.3";
+const GAME_VER="9.6.4";
 const NEWS=[
+{v:"2026-11-29-9.6.4",ver:"9.6.4",at:"2026-11-29T12:40",t:"🔧 Arreglos/Mejoras",tt:"Accesorios en el modelo 3D",l:["Tu entrenador: la vista 3D del editor se actualiza siempre al cambiar de prenda (en modo ligero se quedaba con la imagen anterior y no se veían, por ejemplo, las gafas).","Modelo 3D: nuevos pendientes (aros, bolitas, estrellas, perlas y un solo aro); el estampado también se ve con chaqueta abierta; las gafas de media montura, de pasta y de estrella tienen ahora su propia forma; el reloj asoma bajo las mangas largas."]},
 {v:"2026-11-29-9.6.3",ver:"9.6.3",at:"2026-11-29T12:34",t:"🔧 Arreglos/Mejoras",tt:"Personajes que se parecen a su imagen de combate",l:["Exploración: los personajes de las misiones (como Iris) y de la historia (Bruma, Noctis, Gélida, Ascua, el Doctor Ícaro y los reclutas) se parecen en el mapa a su imagen de combate.","Los Líderes y el Alto Mando visten en el mapa como la clase de entrenador de su imagen de combate.","Los árboles altos vuelven a tapar a quien está justo detrás (como en la saga), pero su copa se vuelve semitransparente para que se le siga viendo."]},
 {v:"2026-11-29-9.6.2",ver:"9.6.2",at:"2026-11-29T12:02",t:"🔧 Arreglos/Mejoras",tt:"Imágenes de los entrenadores en combate",l:["Exploración: los Líderes de gimnasio, el Alto Mando, el Campeón y los personajes de las misiones (como Iris) salen en combate con una imagen de entrenador de la saga, igual que el resto, en vez del muñeco generado.","Cada Líder y miembro del Alto Mando usa la imagen de su tipo y su aspecto en el mapa coincide con quién es (ya no hay líderes con aspecto cambiado ni barbas fuera de lugar)."]},
 {v:"2026-11-29-9.6.1",ver:"9.6.1",at:"2026-11-29T11:53",t:"🔧 Arreglos/Mejoras",tt:"Meta de la comunidad: puestos del ranking",l:["Meta de la comunidad: el ranking «Quién más está ayudando» muestra el puesto de cada entrenador (🥇🥈🥉 y 4., 5.…).","Si no estás entre los 10 primeros, ves tu puesto y tus tiradas al final de la lista."]},
@@ -9004,7 +9007,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1795952068";
+const GAME_B="1795952410";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -21133,6 +21136,7 @@ function prof3d(box,d,mine){const av=box&&box.querySelector(".profav");if(!av||!
 // pinta pegada al relieve de la cabeza, y el pelo, los gorros y los complementos se acoplan encima.
 // Las figuras pequeñas del mapa siguen saliendo del modelo de siempre: a ese tamaño no se nota y no descarga nada.
 // =====================================================================================
+const LONGSL3=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28];
 const AV3M={meta:null,st:{},pc:{},q:[],busy:0,base:"models/",ver:"9",t:0};
 // versión ligera (models/lo: las mismas piezas con menos polígonos) en móviles, tabletas, equipos con poca memoria y en modo ligero.
 // El editor del entrenador (donde se puede acercar mucho) usa siempre la versión completa.
@@ -21273,10 +21277,17 @@ function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3
     for(const s of[-1,1]){if(one&&s>0)continue;const M=m4RY(m4T(MH,s*.08,EY,gz),s*.22);
       if(L.gl===5){E.disc(M,.056,.05,K,16);E.box(m4RZ(m4T(MH,0,EY+.07,gz),-.35),.17,.006,.003,K);continue}
       if(shades)E.disc(m4T(M,0,0,-.003),.06,.05,[.1,.1,.14],L.gl===2||L.gl===8?4:16);
-      if(L.gl===2||L.gl===8){for(const[a,b,w,h]of[[0,.05,.064,.005],[0,-.05,.064,.005],[-.06,0,.005,.05],[.06,0,.005,.05]])E.box(m4T(M,a,b,0),w,h,.005,gc)}
-      else for(let k=0;k<14;k++){const a=k/14*Math.PI*2;E.box(m4RZ(m4T(M,Math.cos(a)*.058,Math.sin(a)*.05,0),a+Math.PI/2),.0135,.005,.005,gc)}
+      if(L.gl===9)E.disc(m4T(M,0,0,-.003),.06,.05,[.98,.82,.2],5);
+      if(L.gl===2||L.gl===8){const t=L.gl===8?.011:.005;for(const[a,b,w,h]of[[0,.05,.064,t],[0,-.05,.064,t],[-.06,0,t,.05],[.06,0,t,.05]])E.box(m4T(M,a,b,0),w,h,t,gc)}
+      else for(let k=0;k<14;k++){const a=k/14*Math.PI*2;if(L.gl===4&&Math.sin(a)<-.05)continue;E.box(m4RZ(m4T(M,Math.cos(a)*.058,Math.sin(a)*.05,0),a+Math.PI/2),.0135,L.gl===4?.008:.005,.005,L.gl===9?[.95,.75,.1]:gc)}
       E.box(m4T(MH,s*hr[0]*.985,EY+.008,.07),.005,.006,.1,gc)}
     if(!one)E.box(m4T(MH,0,EY+.006,gz+.004),.024,.006,.005,gc)}
+  // pendientes (9.6.4): aros, bolitas, estrellas, perlas o un solo aro
+  if(L.ear>0){const eg={1:[.92,.76,.26],2:[.92,.76,.26],3:[.98,.84,.12],4:[.97,.97,.99],5:[.86,.86,.9]}[L.ear]||[.92,.76,.26],EY2=hcy-.5*hr[2];
+    for(const s of[-1,1]){if(L.ear===5&&s<0)continue;const x=s*hr[0]*1.01,z=-.01;
+      if(L.ear===1||L.ear===5){for(let k=0;k<12;k++){const a=k/12*Math.PI*2;E.box(m4T(MH,x,EY2-.03+Math.sin(a)*.026,z+Math.cos(a)*.026),.005,.008,.008,eg)}}
+      else if(L.ear===3){E.box(m4RZ(m4T(MH,x,EY2-.025,z),.0),.006,.03,.012,eg);E.box(m4T(MH,x,EY2-.025,z),.006,.012,.03,eg)}
+      else E.ell(m4T(MH,x,EY2-.022,z),.015,.015,.015,eg)}}
   // ----- complementos sobre el cuerpo -----
   const fz=TP.fz,bz=TP.bz,T=(x,y,z)=>m4T(G,x,y,z);
   if([1,4,6].includes(L.bp)){E.ell(T(0,1.15,bz-.062),.135,.17,.085,bpc);E.ell(T(0,1.08,bz-.132),.095,.082,.034,dk(bpc,.12));
@@ -21293,8 +21304,8 @@ function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3
   // prenda atada a la cintura: banda, nudo con las mangas por delante y la prenda cayendo por detrás
   if(L.wst>0){const wc=P("cl",L.wsc),w2=dk(wc,.14),Q=T(0,0,-.008);E.lathe(Q,[[1.035,.2,.136,wc],[.95,.206,.142,wc]],24);E.lathe(Q,[[.97,.208,.144,wc],[.76,.245,.185,wc],[.745,.235,.178,w2]],18,null,Math.PI+.25,Math.PI*2-.25);
     E.ell(T(0,.99,.136),.044,.034,.026,w2,null,1);for(const s of[-1,1])E.lathe(m4RZ(T(s*.032,.975,.142),s*.3),[[0,.032,.022,wc],[-.15,.036,.024,wc],[-.16,.03,.02,L.wst===2?w2:lt(wc,.4)]],10,true)}
-  if(L.pat>1&&!open)E.disc(T(0,1.2,fz+.006),.046,.046,pcc,L.pat===2?5:L.pat===4?3:12);
-  const wl=J("wrL");if(L.wr>0)E.lathe(m4T(MS.armL2,wl[0],wl[1]+.03,wl[2]),[[.016,.04,.043,wrc],[-.014,.039,.042,wrc]],12);
+  if(L.pat>1)E.disc(T(0,1.2,fz+(open?.012:.006)),open?.034:.046,open?.034:.046,pcc,L.pat===2?5:L.pat===4?3:12);
+  const wl=J("wrL");if(L.wr>0){const lg=LONGSL3.includes(top);E.lathe(m4T(MS.armL2,wl[0],wl[1]+(lg?.012:.03),wl[2]),[[.016,lg?.05:.04,lg?.053:.043,wrc],[-.014,lg?.049:.039,lg?.052:.042,wrc]],12);E.box(m4T(MS.armL2,wl[0],wl[1]+(lg?.012:.03),wl[2]+(lg?.05:.042)),.018,.016,.006,[.85,.9,.95])}
   if(L.glv===3)for(const s of[-1,1])E.lathe(m4T(s>0?MS.armL2:MS.armR2,s*wl[0],wl[1]+.04,wl[2]),[[.03,.04,.044,glc],[-.03,.036,.04,glc]],12);
   // calcetines (si la pierna se ve por abajo y no se va con sandalias)
   if(!hide.shin&&!ms.foot&&L.sck!==3){const top2=L.sck===1?.44:L.sck===2?.36:.21,lg=meta.leg,at=y=>{for(let i=1;i<lg.length;i++)if(y>=lg[i][0]){const a=lg[i-1],b=lg[i],k=(a[0]-y)/(a[0]-b[0]);return a.map((v,j)=>v+(b[j]-v)*k)}return lg[lg.length-1]};
@@ -26109,7 +26120,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.6.3";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.6.4";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

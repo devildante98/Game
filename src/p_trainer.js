@@ -582,6 +582,8 @@ function trUI(){
   // (9.4.3) al cambiar una prenda no se rehace la vista previa entera: el muñeco 3D se actualiza solo y aquí basta
   // con cambiar las imágenes de «De frente», «En combate» y «En el mapa»
   const pv=$("trPrev");if(trUI.fast&&pv&&pv.querySelector(".trv")){trUI.fast=0;
+    // la vista 3D no se rehace: hay que avisarle de que el aspecto ha cambiado (si no, en modo ligero se queda con la imagen anterior)
+    try{if(typeof AV3V!=="undefined"&&AV3V.ed)AV3V.ed.sig=null}catch(e){}
     pv.querySelectorAll(".trv:not(.trv3d):not(.trvmap) img.trimg").forEach((im,i,all)=>{const v=all.length>1&&i===0?"f":"b";im.src=trURL(L,v,"i")});
     const ms=pv.querySelectorAll(".trvmap .trvsp img");if(ms.length&&typeof chSpriteURL==="function")["d","l","u","r"].forEach((d,i)=>{if(ms[i])ms[i].src=chSpriteURL(L,d)})}
   else{trUI.fast=0;

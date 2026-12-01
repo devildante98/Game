@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.4"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.5"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1795952410">
+<meta name="game-build" content="1796113664">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3750,7 +3750,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.6.4</small>
+    <small class="pcver">Versión 9.6.5</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8516,8 +8516,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.6.4";
+const GAME_VER="9.6.5";
 const NEWS=[
+{v:"2026-12-01-9.6.5",ver:"9.6.5",at:"2026-12-01T09:27",t:"🔧 Arreglos/Mejoras",tt:"Misiones en el minimapa",l:["Exploración: el minimapa (pequeño y ampliado) muestra los personajes con misión: ❗ si tienen una para ti y ❓ si ahí avanza o se entrega una, y una ★ donde hay que buscar algo."]},
 {v:"2026-11-29-9.6.4",ver:"9.6.4",at:"2026-11-29T12:40",t:"🔧 Arreglos/Mejoras",tt:"Accesorios en el modelo 3D",l:["Tu entrenador: la vista 3D del editor se actualiza siempre al cambiar de prenda (en modo ligero se quedaba con la imagen anterior y no se veían, por ejemplo, las gafas).","Modelo 3D: nuevos pendientes (aros, bolitas, estrellas, perlas y un solo aro); el estampado también se ve con chaqueta abierta; las gafas de media montura, de pasta y de estrella tienen ahora su propia forma; el reloj asoma bajo las mangas largas."]},
 {v:"2026-11-29-9.6.3",ver:"9.6.3",at:"2026-11-29T12:34",t:"🔧 Arreglos/Mejoras",tt:"Personajes que se parecen a su imagen de combate",l:["Exploración: los personajes de las misiones (como Iris) y de la historia (Bruma, Noctis, Gélida, Ascua, el Doctor Ícaro y los reclutas) se parecen en el mapa a su imagen de combate.","Los Líderes y el Alto Mando visten en el mapa como la clase de entrenador de su imagen de combate.","Los árboles altos vuelven a tapar a quien está justo detrás (como en la saga), pero su copa se vuelve semitransparente para que se le siga viendo."]},
 {v:"2026-11-29-9.6.2",ver:"9.6.2",at:"2026-11-29T12:02",t:"🔧 Arreglos/Mejoras",tt:"Imágenes de los entrenadores en combate",l:["Exploración: los Líderes de gimnasio, el Alto Mando, el Campeón y los personajes de las misiones (como Iris) salen en combate con una imagen de entrenador de la saga, igual que el resto, en vez del muñeco generado.","Cada Líder y miembro del Alto Mando usa la imagen de su tipo y su aspecto en el mapa coincide con quién es (ya no hay líderes con aspecto cambiado ni barbas fuera de lugar)."]},
@@ -9007,7 +9008,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1795952410";
+const GAME_B="1796113664";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25546,6 +25547,16 @@ window.addEventListener("keydown",e=>{const o=$("exQuest");if(!o||o.hidden)retur
 setInterval(()=>{const o=$("exQuest");if(o&&!o.hidden){EX.keys={};EX.kst=[]}},100);
 try{if(!EXM_IT.some(x=>x[0]==="quest"))EXM_IT.splice(Math.max(0,EXM_IT.findIndex(x=>x[0]==="map")),0,["quest","📜","Misiones"])}catch(e){}
 {const _md=exMenuDo;exMenuDo=function(k){if(k==="quest"){try{exMenuClose(true)}catch(e){}qJournal();return}return _md.apply(this,arguments)}}
+// ---------- marcadores de misión también en el minimapa (pequeño y ampliado) (9.6.5) ----------
+if(typeof exMiniDraw==="function"){const _m=exMiniDraw;exMiniDraw=function(){const r=_m.apply(this,arguments);
+  try{const w=$("exMini"),cv=$("exMiniCv");if(!w||w.hidden||!cv||!EX.M)return r;const k=EXMM.big?3:2,Z=EXMM.S*k,g=cv.getContext("2d"),t=performance.now();
+    const pin=(x,y,mk,col)=>{const R=Math.max(EXMM.big?9:7.5,Z*.7),X=(x+.5)*Z,Y=(y+.5)*Z-R*1.15+Math.sin(t/260)*Math.max(.6,Z*.08);
+      g.save();g.beginPath();g.moveTo(X-R*.45,Y+R*.7);g.lineTo(X,Y+R*1.35);g.lineTo(X+R*.45,Y+R*.7);g.closePath();g.fillStyle="#1d1530";g.fill();
+      g.beginPath();g.arc(X,Y,R,0,7);g.fillStyle=col;g.fill();g.lineWidth=Math.max(1.5,k*.8);g.strokeStyle="#1d1530";g.stroke();
+      g.fillStyle="#1d1530";g.font="bold "+Math.round(R*1.35)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(mk,X,Y+R*.08);g.restore()};
+    (EX.npcs||[]).forEach(n=>{if(n.hide||n.gone)return;const mk=qMark(n);if(mk)pin(n.px,n.py,mk,mk==="!"?"#ffd23f":"#5ab4ff")});
+    for(const id in QD){const fp=qFP(id);if(fp)pin(fp[1],fp[2],"★","#fff0a0")}
+  }catch(e){}return r}}
 
 // =====================================================================================
 // MISIONES SECUNDARIAS DE LA EXPLORACIÓN (9.6) · las misiones
@@ -26120,7 +26131,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.6.4";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.6.5";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

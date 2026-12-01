@@ -139,3 +139,13 @@ window.addEventListener("keydown",e=>{const o=$("exQuest");if(!o||o.hidden)retur
 setInterval(()=>{const o=$("exQuest");if(o&&!o.hidden){EX.keys={};EX.kst=[]}},100);
 try{if(!EXM_IT.some(x=>x[0]==="quest"))EXM_IT.splice(Math.max(0,EXM_IT.findIndex(x=>x[0]==="map")),0,["quest","📜","Misiones"])}catch(e){}
 {const _md=exMenuDo;exMenuDo=function(k){if(k==="quest"){try{exMenuClose(true)}catch(e){}qJournal();return}return _md.apply(this,arguments)}}
+// ---------- marcadores de misión también en el minimapa (pequeño y ampliado) (9.6.5) ----------
+if(typeof exMiniDraw==="function"){const _m=exMiniDraw;exMiniDraw=function(){const r=_m.apply(this,arguments);
+  try{const w=$("exMini"),cv=$("exMiniCv");if(!w||w.hidden||!cv||!EX.M)return r;const k=EXMM.big?3:2,Z=EXMM.S*k,g=cv.getContext("2d"),t=performance.now();
+    const pin=(x,y,mk,col)=>{const R=Math.max(EXMM.big?9:7.5,Z*.7),X=(x+.5)*Z,Y=(y+.5)*Z-R*1.15+Math.sin(t/260)*Math.max(.6,Z*.08);
+      g.save();g.beginPath();g.moveTo(X-R*.45,Y+R*.7);g.lineTo(X,Y+R*1.35);g.lineTo(X+R*.45,Y+R*.7);g.closePath();g.fillStyle="#1d1530";g.fill();
+      g.beginPath();g.arc(X,Y,R,0,7);g.fillStyle=col;g.fill();g.lineWidth=Math.max(1.5,k*.8);g.strokeStyle="#1d1530";g.stroke();
+      g.fillStyle="#1d1530";g.font="bold "+Math.round(R*1.35)+"px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(mk,X,Y+R*.08);g.restore()};
+    (EX.npcs||[]).forEach(n=>{if(n.hide||n.gone)return;const mk=qMark(n);if(mk)pin(n.px,n.py,mk,mk==="!"?"#ffd23f":"#5ab4ff")});
+    for(const id in QD){const fp=qFP(id);if(fp)pin(fp[1],fp[2],"★","#fff0a0")}
+  }catch(e){}return r}}

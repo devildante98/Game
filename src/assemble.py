@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.7.1";
+const GAME_VER="9.7.2";
 const NEWS=[
+{v:"2026-12-01-9.7.2",ver:"9.7.2",at:"2026-12-01T09:51",t:"🔧 Arreglos/Mejoras",tt:"Formas especiales en la Pokédex y formas supremas en el Taller",l:["📚 Al filtrar la Pokédex por generación ya salen también sus formas especiales (Megas, Gigamax, formas regionales y supremas como Necrozma Melena Crepuscular, Alas del Alba o Ultra-Necrozma) junto a su Pokémon.","💠 Las formas supremas explican cómo se consiguen: no salen en el gacha; se desbloquean transformando a su forma base en combate con un Cristal Supremo.","🔨 Nuevo en el Taller de repetidos: ya se pueden fabricar las formas supremas (5.000 ✨) si tienes su forma base. Comparten el límite de una mega por semana.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.7.1",ver:"9.7.1",at:"2026-12-01T09:48",t:"🔧 Arreglos/Mejoras",tt:"La Poké Ball de la barra ya no tapa los paneles",l:["🎯 Los paneles (Pokédex, Social, Combate…) terminan justo encima de la Poké Ball central de la barra, así ya no tapa su borde ni su contenido.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.7",ver:"9.7",at:"2026-12-01T09:36",t:"🧪 Centro de Investigación e hitos",tt:"Más ingresos pasivos: investigación, hitos de nivel y mejoras más baratas",l:["🧪 Nueva mejora: Centro de Investigación. Cada nivel suma +10 % a la producción de TODOS los edificios (hasta +300 % en el nivel 30). Está en «Mejoras», debajo de los guantes.","⭐ Nuevos hitos en todas las mejoras: desde el nivel 25 cada edificio produce el doble, desde el 50 ×4 y desde el 100 ×8.","💡 Subir edificios baratos hasta el siguiente hito vuelve a merecer la pena; en «Mejoras» verás el multiplicador actual y el próximo hito.","🔬 El Laboratorio del Profesor sube de precio más despacio (×1,20 por nivel en vez de ×1,25) y el Estadio también (×1,16 en vez de ×1,18).","🙏 Gracias por la sugerencia sobre los ingresos pasivos."]},
 {v:"2026-12-01-9.6.5",ver:"9.6.5",at:"2026-12-01T09:27",t:"🔧 Arreglos/Mejoras",tt:"Misiones en el minimapa",l:["Exploración: el minimapa (pequeño y ampliado) muestra los personajes con misión: ❗ si tienen una para ti y ❓ si ahí avanza o se entrega una, y una ★ donde hay que buscar algo."]},
@@ -1033,6 +1034,10 @@ exec(open(W+'add_hub.py',encoding='utf-8').read())
 exec(open(W+'add_new.py',encoding='utf-8').read())
 H=H.replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+open(W+'p_lang.html',encoding='utf-8').read(),1)
 H=H.replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+open(W+'p_clock.html',encoding='utf-8').read(),1)
+# (9.7.2) filtro de generación: las formas especiales (Megas, Gigamax, formas supremas…) salen también en la generación de su número de Pokédex
+assert H.count('function fok(p){')==1 and H.count('p[3]===+$("fg").value')==1 and H.count('p[3]===+g)')==2
+H=H.replace('function fok(p){','function genOk(p,g){g=+g;if(!g||p[3]===g)return true;if(g>9||p[3]!==10)return false;const n=p[4]|0,E=[0,151,251,386,493,649,721,809,905,1025];return n>E[g-1]&&n<=E[g]}\nfunction fok(p){',1)
+H=H.replace('p[3]===+$("fg").value','genOk(p,$("fg").value)').replace('p[3]===+g)','genOk(p,g))')
 H=H.replace('__GAMEVER__',re.search(r'const GAME_VER="([^"]+)"',H).group(1))
 open(W + 'index.html', 'w', encoding='utf-8').write(H)
 print('OK', len(H.encode()))

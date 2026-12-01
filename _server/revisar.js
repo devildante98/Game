@@ -84,6 +84,7 @@ function revisar(prevIn, next, dtSeg, extra, op) {
   const g = Array.isArray(next.g) ? next.g : [];
   g.forEach((v, i) => { if (!esEntero(v, 0, 5000)) marca("imposible", "edificio " + i + " con nivel no válido (" + v + ")"); });
   if (next.cl != null && !esEntero(next.cl, 0, 30)) marca("imposible", "guantes con nivel no válido (" + next.cl + ")");
+  if (next.rs != null && !esEntero(next.rs, 0, E.RSMAX)) marca("imposible", "investigación con nivel no válido (" + next.rs + ")");
   if (next.prs != null && !esEntero(next.prs, 0, 500)) marca("imposible", "prestigio no válido (" + next.prs + ")");
   if (next.lv && typeof next.lv === "object") {
     for (const k in next.lv) {
@@ -104,6 +105,7 @@ function revisar(prevIn, next, dtSeg, extra, op) {
     const reinicio = g1.every((v) => !n(v)) && !n(next.cl) && total(next.owned) <= Math.max(10, total(prev.owned) * 0.2) && n(next.pulls) < n(prev.pulls) + 1;
     for (let i = 0; i < Math.max(g0.length, g1.length); i++) if (n(g1[i]) > n(g0[i])) { marca("imposible", "edificio " + i + " mejorado fuera del servidor (" + n(g0[i]) + " → " + n(g1[i]) + ")"); break; }
     if (n(next.cl) > n(prev.cl)) marca("imposible", "guantes mejorados fuera del servidor (" + n(prev.cl) + " → " + n(next.cl) + ")");
+    if (n(next.rs) > n(prev.rs)) marca("imposible", "investigación mejorada fuera del servidor (" + n(prev.rs) + " → " + n(next.rs) + ")");
     if (n(next.np) > n(prev.np) || n(next.sp) > n(prev.sp)) marca("imposible", "tiradas hechas fuera del servidor");
     if (!reinicio) {
       if (n(next.np) < n(prev.np) || n(next.sp) < n(prev.sp)) marca("imposible", "tiradas deshechas (" + n(prev.np) + "+" + n(prev.sp) + " → " + n(next.np) + "+" + n(next.sp) + ")");
@@ -137,6 +139,7 @@ function revisar(prevIn, next, dtSeg, extra, op) {
   if (mismoPrs) {
     for (let i = 0; i < E.G.length; i++) { const a = n(g0[i]), b = n(g[i]); if (b > a) gasto += E.costeEdificio(i, a, b); }
     if (n(next.cl) > n(prev.cl)) gasto += E.costeGuantes(n(prev.cl), n(next.cl));
+    if (n(next.rs) > n(prev.rs)) gasto += E.costeInvest(n(prev.rs), n(next.rs));
     if (n(next.np) > n(prev.np)) gasto += E.costeTiradas(n(prev.np), n(next.np), false, prev);
     if (n(next.sp) > n(prev.sp)) gasto += E.costeTiradas(n(prev.sp), n(next.sp), true, prev);
     // lo ganado sin premios, según el tiempo: producción (×3 por eventos), toques a 40 por segundo y el regalo automático

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.6.5"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.7"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796113664">
+<meta name="game-build" content="1796114334">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3685,6 +3685,7 @@ details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14
 .cmutop{list-style:none;padding:0!important}.cmutop li{align-items:center}.cmutop li b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cmurk{flex:none;width:2.4em;font-style:normal;font-weight:800;text-align:center;color:var(--mute,#8a8aa0)}.cmutop li.me .cmurk{color:#13a37f}
 .cmutop li.cmusep{justify-content:center;border-bottom:0;color:var(--mute,#8a8aa0);padding:0}.cmutop li.cmunone{font-size:.8rem;padding:6px 0}
+#upgM .upgmx{color:#ffd23f;font-weight:800}#upgM .upgm small .upgnx{color:#8fe3a8}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3750,7 +3751,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.6.5</small>
+    <small class="pcver">Versión 9.7</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -4336,7 +4337,7 @@ const NF0=new Intl.NumberFormat("es"),NF1=new Intl.NumberFormat("es",{maximumFra
 const PRS=()=>S.prs||0,PMUL=()=>1+.5*PRS(),RMUL=()=>1+.25*PRS(),PDISC=()=>Math.max(.5,1-.05*PRS()),PITY=()=>PRS()>=6?20:PRS()>=3?25:30;
 const cpc=()=>.1*Math.pow(2,S.cl)*PMUL()*(typeof hhMul==="function"?hhMul("tk"):1),clc=()=>glc(S.cl|0);/* guantes: ×3 por nivel hasta el 20 y ×2,3 desde ahí (igual que el servidor) */function glc(l){return Math.round(25*Math.pow(3,Math.min(l,20))*Math.pow(2.3,Math.max(0,l-20)))}
 var gc=i=>Math.ceil(G[i][1]*Math.pow(1.15,S.g[i]));
-const tps=()=>G.reduce((a,g,i)=>a+g[2]*S.g[i],0)*PMUL();
+const tps=()=>G.reduce((a,g,i)=>{const n=S.g[i]||0;return a+g[2]*n*(n>=100?8:n>=50?4:n>=25?2:1)},0)*PMUL()*(1+.1*Math.min(30,Math.max(0,S.rs|0)));
 const gift=()=>{const n=Math.min(60,S.dg||0);return Math.round((15000+4500*n+450*n*n)*RMUL())};
 const cost=(n,sup)=>{const b=sup?100:1,st=sup?300:30,q=sup?30:3,c=(sup?S.sp:S.np)||0;let t=0;for(let k=0;k<n;k++){const s=Math.floor((c+k)/10);t+=b+st*s+q*s*s}return Math.round(t*PDISC()*10)/10};
 const GI=["🧢","🐄","🏥","🥚","🏆"];
@@ -8516,8 +8517,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.6.5";
+const GAME_VER="9.7";
 const NEWS=[
+{v:"2026-12-01-9.7",ver:"9.7",at:"2026-12-01T09:36",t:"🧪 Centro de Investigación e hitos",tt:"Más ingresos pasivos: investigación, hitos de nivel y mejoras más baratas",l:["🧪 Nueva mejora: Centro de Investigación. Cada nivel suma +10 % a la producción de TODOS los edificios (hasta +300 % en el nivel 30). Está en «Mejoras», debajo de los guantes.","⭐ Nuevos hitos en todas las mejoras: desde el nivel 25 cada edificio produce el doble, desde el 50 ×4 y desde el 100 ×8.","💡 Subir edificios baratos hasta el siguiente hito vuelve a merecer la pena; en «Mejoras» verás el multiplicador actual y el próximo hito.","🔬 El Laboratorio del Profesor sube de precio más despacio (×1,20 por nivel en vez de ×1,25) y el Estadio también (×1,16 en vez de ×1,18).","🙏 Gracias por la sugerencia sobre los ingresos pasivos."]},
 {v:"2026-12-01-9.6.5",ver:"9.6.5",at:"2026-12-01T09:27",t:"🔧 Arreglos/Mejoras",tt:"Misiones en el minimapa",l:["Exploración: el minimapa (pequeño y ampliado) muestra los personajes con misión: ❗ si tienen una para ti y ❓ si ahí avanza o se entrega una, y una ★ donde hay que buscar algo."]},
 {v:"2026-11-29-9.6.4",ver:"9.6.4",at:"2026-11-29T12:40",t:"🔧 Arreglos/Mejoras",tt:"Accesorios en el modelo 3D",l:["Tu entrenador: la vista 3D del editor se actualiza siempre al cambiar de prenda (en modo ligero se quedaba con la imagen anterior y no se veían, por ejemplo, las gafas).","Modelo 3D: nuevos pendientes (aros, bolitas, estrellas, perlas y un solo aro); el estampado también se ve con chaqueta abierta; las gafas de media montura, de pasta y de estrella tienen ahora su propia forma; el reloj asoma bajo las mangas largas."]},
 {v:"2026-11-29-9.6.3",ver:"9.6.3",at:"2026-11-29T12:34",t:"🔧 Arreglos/Mejoras",tt:"Personajes que se parecen a su imagen de combate",l:["Exploración: los personajes de las misiones (como Iris) y de la historia (Bruma, Noctis, Gélida, Ascua, el Doctor Ícaro y los reclutas) se parecen en el mapa a su imagen de combate.","Los Líderes y el Alto Mando visten en el mapa como la clase de entrenador de su imagen de combate.","Los árboles altos vuelven a tapar a quien está justo detrás (como en la saga), pero su copa se vuelve semitransparente para que se le siga viendo."]},
@@ -9008,7 +9010,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796113664";
+const GAME_B="1796114334";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -11893,7 +11895,7 @@ function supSig(fname,m){try{return (SUPSIG[fname]||[]).map(n=>{const k=Object.k
 // ---------- dos mejoras nuevas en la tienda ----------
 G.push(["Estadio Pokémon",400000,500],["Laboratorio del Profesor",6000000,2500]);GI.push("🏟️","🔬");
 // las dos últimas mejoras suben de precio más rápido (×1,18 y ×1,25)
-const GGR=[1.15,1.15,1.15,1.15,1.15,1.18,1.25];
+const GGR=[1.15,1.15,1.15,1.15,1.15,1.16,1.2];
 gc=i=>Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,S.g[i]||0));
 function gPad(){S.g=S.g||[];while(S.g.length<G.length)S.g.push(0)}
 gPad();
@@ -12404,11 +12406,14 @@ function megaDup(n){if(!isMegaF(n))return null;S.owned[n]=Math.max(1,(S.owned[n]
 const GLMAX=30;
 if((S.cl|0)>GLMAX){S.cl=GLMAX;save()}
 let SHQ=(()=>{try{return localStorage.getItem("pg_shq")||"1"}catch(e){return "1"}})();
-function shopN(i){const lv0=i<0?(S.cl|0):(S.g[i]|0),unit=k=>i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k));
+// nivel de cada mejora: -1 guantes, -2 Centro de Investigación, 0.. edificios
+const lvOf=i=>i===-2?(S.rs|0):i<0?(S.cl|0):(S.g[i]|0),lvMax=i=>i===-2?RSMAX:i<0?GLMAX:1e9;
+function lvSet(i,v){if(i===-2)S.rs=v;else if(i<0){S.cl=v;window._fk=null}else S.g[i]=v;window._gk=null}
+function shopN(i){const lv0=lvOf(i),unit=k=>i===-2?rsc(lv0+k):i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k));
   const mx=SHQ==="max",lim=mx?100000:+SHQ;let n=0,c=0;
-  while(n<lim){if(i<0&&lv0+n>=GLMAX)break;const u=unit(n);if(mx&&c+u>S.t){if(!n)c=u;break}c+=u;n++}
+  while(n<lim){if(lv0+n>=lvMax(i))break;const u=unit(n);if(mx&&c+u>S.t){if(!n)c=u;break}c+=u;n++}
   return [n,c]}
-function shopBuy(i){if(i<0&&(S.cl|0)>=GLMAX)return;const [n,c]=shopN(i);if(!n||S.t<c)return;S.t-=c;if(i<0)S.cl=(S.cl|0)+n;else S.g[i]=(S.g[i]|0)+n;window._gk=null;save();render()}
+function shopBuy(i){if(lvOf(i)>=lvMax(i))return;const [n,c]=shopN(i);if(!n||S.t<c)return;S.t-=c;lvSet(i,lvOf(i)+n);save();render()}
 function shopWire(){const sh=$("shop");if(!sh)return;
   if(!$("shopQ")){const q=document.createElement("div");q.id="shopQ";q.innerHTML='<small>Comprar:</small>'+["1","10","50","max"].map(v=>'<button type="button" data-shq="'+v+'">'+(v==="max"?"Máx":"×"+v)+'</button>').join("");sh.before(q);
     q.addEventListener("click",e=>{const b=e.target.closest("[data-shq]");if(!b)return;SHQ=b.dataset.shq;try{localStorage.setItem("pg_shq",SHQ)}catch(x){}snd("ui");updShop()})}
@@ -15634,6 +15639,10 @@ function gmSparks(host,x,y,n,big){if(hubCalm())return;const cols=["#fff","#fff59
 // ---------- edificios del pueblo en pixel art ----------
 const GBN=["Entrenadores","Granja de Miltank","Centro Pokémon","Guardería","Liga Pokémon","Estadio Pokémon","Laboratorio del Profesor"];
 const gbTier=n=>n<=0?0:n<10?1:n<25?2:n<50?3:n<100?4:5;
+// hitos: desde el nivel 25 cada edificio produce ×2, desde el 50 ×4 y desde el 100 ×8 (igual que en _server/economia.js)
+const gMul=n=>n>=100?8:n>=50?4:n>=25?2:1,gNext=n=>n<25?25:n<50?50:n<100?100:0;
+// Centro de Investigación (mejora -2): +10 % a toda la producción por nivel, hasta el 30 (precio ×3 por nivel)
+const RSMAX=30,rsM=()=>1+.1*Math.min(RSMAX,Math.max(0,S.rs|0)),rsc=l=>Math.round(5e6*Math.pow(3,l));
 function gbDk(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);const c=v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,"0");return"#"+c(r)+c(g)+c(b)}
 function gbCanvas(k,t){
   const ink="#2b2440",dk=gbDk,LIT=[],meta={};if(!t)t=1;let W=[0,48,54,60,66,74][t],H=Math.round(W*.86);
@@ -16011,9 +16020,9 @@ function gmTown(t){if(document.getElementById("gLoad"))return;const dt=Math.min(
   GM.tw.forEach(o=>{if(calm){o.e.style.transform="translate("+o.x.toFixed(0)+"px,"+(-o.y).toFixed(0)+"px)";return}
     if(o.wait>0){o.wait-=dt;o.e.classList.remove("go")}else{o.x+=o.v*dt/1000;o.e.classList.add("go");if(o.x<0||o.x>tw-50){o.v=-o.v;o.x=Math.max(0,Math.min(tw-50,o.x))}if(Math.random()<dt/5000){o.wait=800+Math.random()*2500;if(Math.random()<.4)o.v=-o.v}}
     o.e.style.transform="translate("+o.x.toFixed(1)+"px,"+(-o.y).toFixed(0)+"px)";o.e.firstChild.style.transform=o.v>0?"scaleX(-1)":"";o.e.style.zIndex=String(20-Math.round(o.y))});
-  if(t-GM.pop>1400&&!calm){GM.pop=t;let tot=0;const ws=G.map((g,i)=>{const p=g[2]*(S.g[i]||0);tot+=p;return p});if(tot<=0)return;
+  if(t-GM.pop>1400&&!calm){GM.pop=t;let tot=0;const ws=G.map((g,i)=>{const n=S.g[i]||0,p=g[2]*n*gMul(n);tot+=p;return p});if(tot<=0)return;
     let r=Math.random()*tot,i=0;while(i<ws.length-1&&r>ws[i]){r-=ws[i];i++}
-    const b3=document.querySelector('body.land3 .gb3[data-gb="'+i+'"]'),b=b3||document.querySelector('.gbld[data-gb="'+i+'"]');if(!b)return;const amt=ws[i]*PMUL()*1.4,s=document.createElement("span");s.className="gpop";s.innerHTML="+"+gmK(amt)+" "+gI("ticket",16);
+    const b3=document.querySelector('body.land3 .gb3[data-gb="'+i+'"]'),b=b3||document.querySelector('.gbld[data-gb="'+i+'"]');if(!b)return;const amt=ws[i]*PMUL()*rsM()*1.4,s=document.createElement("span");s.className="gpop";s.innerHTML="+"+gmK(amt)+" "+gI("ticket",16);
     s.style.left=(b.offsetLeft+b.offsetWidth/2)+"px";s.style.top=(b.offsetTop+(b3?0:8))+"px";(b3?b.parentNode:$("gBs")).appendChild(s);setTimeout(()=>s.remove(),1500)}}
 // arranca cuando la partida está cargada
 {const iv=setInterval(()=>{try{if(!GM.init&&$("auth")&&$("auth").hidden&&$("hubM")&&typeof S!=="undefined"&&S&&S.owned&&$("farm")){clearInterval(iv);gmInit()}}catch(e){}},50)}
@@ -20667,24 +20676,25 @@ function town3Frame(L3){const L=town3Layer();if(!L)return;const ck=(L3.pan||0).t
   if(L3.panT>m)L3.panT=m;if(L3.panT<-m)L3.panT=-m}
 // ---------- ventana «Mejoras» ----------
 function upgOpen(focus){let M=document.getElementById("upgM");if(M)M.remove();M=document.createElement("div");M.id="upgM";M.className="gmo";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
-  M.innerHTML='<div class="upgw"><div class="upgh"><span class="upgi">'+gI("build",30)+'</span><div class="upgt"><b>Mejoras</b><small>Edificios que producen tickets solos y guantes para tus toques</small></div><button class="upgx" aria-label="Cerrar">✕</button></div>'+
+  M.innerHTML='<div class="upgw"><div class="upgh"><span class="upgi">'+gI("build",30)+'</span><div class="upgt"><b>Mejoras</b><small>Edificios que producen tickets solos, investigación y guantes para tus toques</small></div><button class="upgx" aria-label="Cerrar">✕</button></div>'+
     '<div class="upgq"><small>Comprar:</small>'+["1","10","50","max"].map(v=>'<button type="button" data-uq="'+v+'">'+(v==="max"?"Máx":"×"+v)+'</button>').join("")+'<span class="upgtot"></span></div><div class="upgl"></div></div>';
   document.body.appendChild(M);snd("ui");
   const close=()=>{clearInterval(M._iv);M.remove();document.removeEventListener("keydown",esc2,true)},esc2=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};document.addEventListener("keydown",esc2,true);
   M.addEventListener("click",e=>{if(e.target===M||e.target.closest(".upgx")){close();return}
     const q=e.target.closest("[data-uq]");if(q){SHQ=q.dataset.uq;try{localStorage.setItem("pg_shq",SHQ)}catch(x){}snd("ui");upgDraw();return}
-    const b=e.target.closest("[data-ub]");if(b&&!b.disabled){const i=+b.dataset.ub,before=i<0?(S.cl|0):(S.g[i]|0);shopBuy(i);const after=i<0?(S.cl|0):(S.g[i]|0);if(after>before){snd("capok");const c=b.closest(".upgc");c.classList.remove("upgok");void c.offsetWidth;c.classList.add("upgok")}else snd("miss");upgDraw();try{updShop()}catch(x){}}});
+    const b=e.target.closest("[data-ub]");if(b&&!b.disabled){const i=+b.dataset.ub,before=lvOf(i);shopBuy(i);const after=lvOf(i);if(after>before){snd("capok");const c=b.closest(".upgc");c.classList.remove("upgok");void c.offsetWidth;c.classList.add("upgok")}else snd("miss");upgDraw();try{updShop()}catch(x){}}});
   upgDraw();M._iv=setInterval(()=>{if(!M.isConnected){clearInterval(M._iv);return}upgDraw()},500);
   M.querySelector(".upgw").animate([{transform:"scale(.9)",opacity:0},{transform:"none",opacity:1}],{duration:220,easing:"cubic-bezier(.2,.9,.3,1.2)"});
   if(focus!=null)setTimeout(()=>{const c=M.querySelector('[data-uc="'+focus+'"]');if(c){c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("upgf")}},60)}
 function upgDraw(){const M=document.getElementById("upgM");if(!M)return;const box=M.querySelector(".upgl");
   M.querySelectorAll("[data-uq]").forEach(b=>b.classList.toggle("on",b.dataset.uq===SHQ));
-  let tot=0;G.forEach((g,i)=>{tot+=g[2]*(S.g[i]||0)});M.querySelector(".upgtot").innerHTML="Producción: <b>"+gmK(tot*PMUL())+"</b> "+gI("ticket",16)+"/s";
+  M.querySelector(".upgtot").innerHTML="Producción: <b>"+gmK(tps())+"</b> "+gI("ticket",16)+"/s";
   const card=(i,ic,name,desc,lv,stars,prod,full)=>{const[n,c]=shopN(i),can=!full&&n>0&&S.t>=c;
     return '<div class="upgc'+(lv?'':' lock')+'" data-uc="'+i+'"><span class="upgic">'+ic+'</span><div class="upgm"><b>'+esc(name)+'</b><small>'+desc+'</small><span class="upgs">'+(stars?'<i>'+"★".repeat(stars)+'</i>':'')+'Nv <b>'+fmt(lv)+'</b>'+(prod?' · '+prod:'')+'</span></div>'+
       '<button type="button" class="upgb" data-ub="'+i+'"'+(can?'':' disabled')+'>'+(full?'Nivel máximo':'<span>Mejorar'+(n>1?' ×'+fmt(n):'')+'</span><small>'+gI("ticket",14)+' '+gmK(c)+'</small>')+'</button></div>'};
-  const gl=S.cl|0;let h=card(-1,"🥊","Guantes de entrenador","Cada nivel duplica los tickets por toque",gl,0,"",gl>=GLMAX);
-  G.forEach((g,i)=>{const n=S.g[i]||0,t=gbTier(n);h+=card(i,GI[i]||"🏠",GBS[i]||g[0],"+"+gmK(g[2]*PMUL())+" 🎟️/s por nivel",n,t,n?"+"+gmK(g[2]*n*PMUL())+" 🎟️/s":"")});
+  const gl=S.cl|0,rl=Math.min(RSMAX,S.rs|0),PM2=PMUL()*rsM();let h=card(-1,"🥊","Guantes de entrenador","Cada nivel duplica los tickets por toque",gl,0,"",gl>=GLMAX);
+  h+=card(-2,"🧪","Centro de Investigación","+10 % a la producción de <b>todos</b> los edificios por nivel",rl,0,rl?'<b class="upgmx">+'+rl*10+" %</b>":"",rl>=RSMAX);
+  G.forEach((g,i)=>{const n=S.g[i]||0,t=gbTier(n);const mu=gMul(n),nx=gNext(n);h+=card(i,GI[i]||"🏠",GBS[i]||g[0],"+"+gmK(g[2]*mu*PM2)+" 🎟️/s por nivel"+(mu>1?' <b class="upgmx">×'+mu+'</b>':"")+(nx?' · <span class="upgnx">Nv '+nx+" → ×"+gMul(nx)+"</span>":""),n,t,n?"+"+gmK(g[2]*n*mu*PM2)+" 🎟️/s":"")});
   // solo se rehace si algo cambia (así no parpadea ni pierde el foco)
   if(box._h!==h){const y=box.scrollTop;box.innerHTML=h;box._h=h;box.scrollTop=y}}
 
@@ -21425,19 +21435,19 @@ function srvPullApply(t,n,sup){
 // Van de una en una: cada compra se calcula cuando le toca, con los tickets y niveles ya actualizados. Si tocas varias
 // veces seguidas el mismo edificio mientras otra compra está en camino, se juntan en una sola petición.
 // srvShopN: cuántos niveles (como mucho lim) se pueden pagar ahora y cuánto cuestan (como shopN)
-function srvShopN(i,lim){const lv0=i<0?(S.cl|0):(S.g[i]|0),unit=k=>i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k));
-  let n=0,c=0;while(n<lim){if(i<0&&lv0+n>=GLMAX)break;const u=unit(n);if(c+u>S.t)break;c+=u;n++}return [n,c]}
+function srvShopN(i,lim){const lv0=lvOf(i),unit=k=>i===-2?rsc(lv0+k):i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k));
+  let n=0,c=0;while(n<lim){if(lv0+n>=lvMax(i))break;const u=unit(n);if(c+u>S.t)break;c+=u;n++}return [n,c]}
 const SRVSH={},SHJOBS=new Set();let SHDEF=0;
 // (fluidez) la mejora se ve al instante: se aplica ya en la partida y, cuando contesta el servidor, se ajusta a lo que él
 // diga (o se deshace si la rechaza). Mientras haya alguna sin confirmar, la partida que se envía al servidor es la que él
 // conoce (sin esas mejoras) y el guardado automático espera, para que no la rechace por «mejora hecha fuera del servidor».
-const shLv=(i,d)=>{if(i<0){S.cl=(S.cl|0)+d;window._fk=null}else{S.g[i]=(S.g[i]|0)+d}window._gk=null};
+const shLv=(i,d)=>lvSet(i,lvOf(i)+d);
 const shRm=j=>{if(!j.on&&!j.oc)return;S.t=(S.t||0)+j.oc;shLv(j.i,-j.on)},shAp=j=>{if(!j.on&&!j.oc)return;S.t=(S.t||0)-j.oc;shLv(j.i,j.on)};
 function shGuard(){const cs=window.cloudSave;if(typeof cs!=="function"||cs._sh)return;const w=function(){if(SHJOBS.size){SHDEF=1;return}return cs.apply(this,arguments)};w._sh=1;window.cloudSave=w}
 function shDone(){if(!SHJOBS.size&&SHDEF){SHDEF=0;try{save()}catch(e){}}}
 {const _sb=shopBuy;shopBuy=function(i){
   if(!srvOn())return _sb.apply(this,arguments);
-  if(i<0&&(S.cl|0)>=GLMAX)return;const [n0,c0]=shopN(i);if(!n0||S.t<c0)return;
+  if(lvOf(i)>=lvMax(i))return;const [n0,c0]=shopN(i);if(!n0||S.t<c0)return;
   shGuard();const mx=SHQ==="max",k=String(i),q=SRVSH[k];
   // ya hay una compra de este edificio esperando su turno: se suma a esa (y también se ve al instante)
   if(q&&!q.go){if(mx)q.mx=1;q.u+=n0;q.on+=n0;q.oc+=c0;S.t-=c0;shLv(i,n0);try{render()}catch(e){}return}
@@ -21448,7 +21458,7 @@ function shDone(){if(!SHJOBS.size&&SHDEF){SHDEF=0;try{save()}catch(e){}}}
       try{const [n]=job.mx?shopN(i):srvShopN(i,job.u);if(n){ac.n=n;out=srvJ()}}finally{L.forEach(shAp)}
       if(out==null)undo();return out},
       r=>{const m=r.mejora;if(!m)return;shRm(job);SHJOBS.delete(job);S.t-=m.coste;
-        if(m.n!=null)shLv(i,m.n);else{const other=[...SHJOBS].filter(x=>x.i===i).reduce((a,x)=>a+x.on,0);if(i<0)S.cl=m.nivel+other;else S.g[i]=m.nivel+other}
+        if(m.n!=null)shLv(i,m.n);else{const other=[...SHJOBS].filter(x=>x.i===i).reduce((a,x)=>a+x.on,0);lvSet(i,m.nivel+other)}
         window._fk=null;window._gk=null;save();render();shDone()})
     .then(r=>{if(SRVSH[k]===job)delete SRVSH[k];if(!r||!r.ok||!r.mejora){undo();const m=r&&r.ok?"El servidor se está actualizando: espera un momento y vuelve a intentarlo.":srvErr(r);if(m)toast("⚠️ "+m)}})
     .catch(()=>{if(SRVSH[k]===job)delete SRVSH[k];undo();toast("⚠️ "+SRV_RED)})}}
@@ -26131,7 +26141,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.6.5";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.7";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

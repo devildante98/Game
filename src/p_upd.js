@@ -5,7 +5,7 @@
 // ---------- dos mejoras nuevas en la tienda ----------
 G.push(["Estadio Pokémon",400000,500],["Laboratorio del Profesor",6000000,2500]);GI.push("🏟️","🔬");
 // las dos últimas mejoras suben de precio más rápido (×1,18 y ×1,25)
-const GGR=[1.15,1.15,1.15,1.15,1.15,1.18,1.25];
+const GGR=[1.15,1.15,1.15,1.15,1.15,1.16,1.2];
 gc=i=>Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,S.g[i]||0));
 function gPad(){S.g=S.g||[];while(S.g.length<G.length)S.g.push(0)}
 gPad();
@@ -516,11 +516,14 @@ function megaDup(n){if(!isMegaF(n))return null;S.owned[n]=Math.max(1,(S.owned[n]
 const GLMAX=30;
 if((S.cl|0)>GLMAX){S.cl=GLMAX;save()}
 let SHQ=(()=>{try{return localStorage.getItem("pg_shq")||"1"}catch(e){return "1"}})();
-function shopN(i){const lv0=i<0?(S.cl|0):(S.g[i]|0),unit=k=>i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k));
+// nivel de cada mejora: -1 guantes, -2 Centro de Investigación, 0.. edificios
+const lvOf=i=>i===-2?(S.rs|0):i<0?(S.cl|0):(S.g[i]|0),lvMax=i=>i===-2?RSMAX:i<0?GLMAX:1e9;
+function lvSet(i,v){if(i===-2)S.rs=v;else if(i<0){S.cl=v;window._fk=null}else S.g[i]=v;window._gk=null}
+function shopN(i){const lv0=lvOf(i),unit=k=>i===-2?rsc(lv0+k):i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k));
   const mx=SHQ==="max",lim=mx?100000:+SHQ;let n=0,c=0;
-  while(n<lim){if(i<0&&lv0+n>=GLMAX)break;const u=unit(n);if(mx&&c+u>S.t){if(!n)c=u;break}c+=u;n++}
+  while(n<lim){if(lv0+n>=lvMax(i))break;const u=unit(n);if(mx&&c+u>S.t){if(!n)c=u;break}c+=u;n++}
   return [n,c]}
-function shopBuy(i){if(i<0&&(S.cl|0)>=GLMAX)return;const [n,c]=shopN(i);if(!n||S.t<c)return;S.t-=c;if(i<0)S.cl=(S.cl|0)+n;else S.g[i]=(S.g[i]|0)+n;window._gk=null;save();render()}
+function shopBuy(i){if(lvOf(i)>=lvMax(i))return;const [n,c]=shopN(i);if(!n||S.t<c)return;S.t-=c;lvSet(i,lvOf(i)+n);save();render()}
 function shopWire(){const sh=$("shop");if(!sh)return;
   if(!$("shopQ")){const q=document.createElement("div");q.id="shopQ";q.innerHTML='<small>Comprar:</small>'+["1","10","50","max"].map(v=>'<button type="button" data-shq="'+v+'">'+(v==="max"?"Máx":"×"+v)+'</button>').join("");sh.before(q);
     q.addEventListener("click",e=>{const b=e.target.closest("[data-shq]");if(!b)return;SHQ=b.dataset.shq;try{localStorage.setItem("pg_shq",SHQ)}catch(x){}snd("ui");updShop()})}

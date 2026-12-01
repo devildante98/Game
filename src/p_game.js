@@ -49,6 +49,10 @@ function gmSparks(host,x,y,n,big){if(hubCalm())return;const cols=["#fff","#fff59
 // ---------- edificios del pueblo en pixel art ----------
 const GBN=["Entrenadores","Granja de Miltank","Centro Pokémon","Guardería","Liga Pokémon","Estadio Pokémon","Laboratorio del Profesor"];
 const gbTier=n=>n<=0?0:n<10?1:n<25?2:n<50?3:n<100?4:5;
+// hitos: desde el nivel 25 cada edificio produce ×2, desde el 50 ×4 y desde el 100 ×8 (igual que en _server/economia.js)
+const gMul=n=>n>=100?8:n>=50?4:n>=25?2:1,gNext=n=>n<25?25:n<50?50:n<100?100:0;
+// Centro de Investigación (mejora -2): +10 % a toda la producción por nivel, hasta el 30 (precio ×3 por nivel)
+const RSMAX=30,rsM=()=>1+.1*Math.min(RSMAX,Math.max(0,S.rs|0)),rsc=l=>Math.round(5e6*Math.pow(3,l));
 function gbDk(h,f){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(r*f);g=Math.round(g*f);b=Math.round(b*f);const c=v=>Math.max(0,Math.min(255,v)).toString(16).padStart(2,"0");return"#"+c(r)+c(g)+c(b)}
 function gbCanvas(k,t){
   const ink="#2b2440",dk=gbDk,LIT=[],meta={};if(!t)t=1;let W=[0,48,54,60,66,74][t],H=Math.round(W*.86);
@@ -426,9 +430,9 @@ function gmTown(t){if(document.getElementById("gLoad"))return;const dt=Math.min(
   GM.tw.forEach(o=>{if(calm){o.e.style.transform="translate("+o.x.toFixed(0)+"px,"+(-o.y).toFixed(0)+"px)";return}
     if(o.wait>0){o.wait-=dt;o.e.classList.remove("go")}else{o.x+=o.v*dt/1000;o.e.classList.add("go");if(o.x<0||o.x>tw-50){o.v=-o.v;o.x=Math.max(0,Math.min(tw-50,o.x))}if(Math.random()<dt/5000){o.wait=800+Math.random()*2500;if(Math.random()<.4)o.v=-o.v}}
     o.e.style.transform="translate("+o.x.toFixed(1)+"px,"+(-o.y).toFixed(0)+"px)";o.e.firstChild.style.transform=o.v>0?"scaleX(-1)":"";o.e.style.zIndex=String(20-Math.round(o.y))});
-  if(t-GM.pop>1400&&!calm){GM.pop=t;let tot=0;const ws=G.map((g,i)=>{const p=g[2]*(S.g[i]||0);tot+=p;return p});if(tot<=0)return;
+  if(t-GM.pop>1400&&!calm){GM.pop=t;let tot=0;const ws=G.map((g,i)=>{const n=S.g[i]||0,p=g[2]*n*gMul(n);tot+=p;return p});if(tot<=0)return;
     let r=Math.random()*tot,i=0;while(i<ws.length-1&&r>ws[i]){r-=ws[i];i++}
-    const b3=document.querySelector('body.land3 .gb3[data-gb="'+i+'"]'),b=b3||document.querySelector('.gbld[data-gb="'+i+'"]');if(!b)return;const amt=ws[i]*PMUL()*1.4,s=document.createElement("span");s.className="gpop";s.innerHTML="+"+gmK(amt)+" "+gI("ticket",16);
+    const b3=document.querySelector('body.land3 .gb3[data-gb="'+i+'"]'),b=b3||document.querySelector('.gbld[data-gb="'+i+'"]');if(!b)return;const amt=ws[i]*PMUL()*rsM()*1.4,s=document.createElement("span");s.className="gpop";s.innerHTML="+"+gmK(amt)+" "+gI("ticket",16);
     s.style.left=(b.offsetLeft+b.offsetWidth/2)+"px";s.style.top=(b.offsetTop+(b3?0:8))+"px";(b3?b.parentNode:$("gBs")).appendChild(s);setTimeout(()=>s.remove(),1500)}}
 // arranca cuando la partida está cargada
 {const iv=setInterval(()=>{try{if(!GM.init&&$("auth")&&$("auth").hidden&&$("hubM")&&typeof S!=="undefined"&&S&&S.owned&&$("farm")){clearInterval(iv);gmInit()}}catch(e){}},50)}

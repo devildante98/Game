@@ -63,7 +63,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
   const H=(x,z)=>{const h=H0(x,z);if(z>70||z<0||x<-60||x>60)return h;const[w,y]=padW(x,z),rd=roadD(x,z),hr=rd<2.4?(1-rd/2.4)*.25:0;return h+(y-h)*w-hr};
   const EYE=[0,15,-28];
   // entorno (p_weather.js): SNW = suelo nevado, XMAS = adornos de Navidad; XM = bombillas de los árboles
-  let SNW=0,XMAS=0,SEA="";const XM=[],XTREE=[-16.8,36];/* el árbol de Navidad: detrás de la calle, entre la Liga y el Estadio (no tapa ningún edificio ni cartel) */
+  let SNW=0,XMAS=0,SEA="";const XM=[],XTREE=[37,47];/* el árbol de Navidad (9.8.6): al fondo, entre Entrenadores y la Granja Miltank, por encima de los tejados; antes estaba entre la Liga y el Estadio, justo donde se pone el Pokémon compañero, que lo tapaba */
   // ---------- paletas de la hora del día ----------
   const PAL={day:{top:"#3f86dc",hor:"#cfe6fb",low:"#f2f6ee",sun:[1,.97,.86],sunCol:"#fff6d8",amb:[.55,.6,.7],gnd:[.42,.4,.32],lit:[.62,.6,.52],sunDir:[-.35,.62,.7],water:"#3a7fbf",waterHi:"#a9d4f2",fog:[120,520],star:0,mtTint:[1,1,1]},
     dawn:{top:"#4d6fb8",hor:"#ffc8a0",low:"#ffe6cc",sun:[1,.8,.6],sunCol:"#ffd9a8",amb:[.5,.48,.58],gnd:[.42,.34,.32],lit:[.78,.58,.44],sunDir:[.75,.18,.62],water:"#5a6fa8",waterHi:"#ffc8a6",fog:[100,460],star:.15,mtTint:[1,.9,.9]},

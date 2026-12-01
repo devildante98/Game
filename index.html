@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.8.5"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.8.6"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796132836">
+<meta name="game-build" content="1796156995">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3797,7 +3797,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.8.5</small>
+    <small class="pcver">Versión 9.8.6</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8564,8 +8564,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.8.5";
+const GAME_VER="9.8.6";
 const NEWS=[
+{v:"2026-12-01-9.8.6",ver:"9.8.6",at:"2026-12-01T21:29",t:"🔧 Arreglos/Mejoras",tt:"Árbol de Navidad a la vista",l:["🎄 El árbol de Navidad del pueblo se ha mudado: ahora está al fondo, entre Entrenadores y la Granja Miltank, por encima de los tejados. Antes estaba justo detrás de tu Pokémon compañero, que lo tapaba.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.8.5",ver:"9.8.5",at:"2026-12-01T14:47",t:"🔧 Arreglos/Mejoras",tt:"Cada personaje con el sprite de su género",l:["🧑‍🤝‍🧑 Revisados los 228 personajes del modo Exploración: el sprite del mapa, su aspecto y su imagen de combate coinciden ahora con su género (Dani, la Profesora Vega, Lía, las científicas, exploradoras, entrenadoras, bomberas, jardineras…).","🎭 Los personajes que salen en varios sitios (Dani, Lía, la Profesora Vega…) se ven siempre igual en todos los mapas.","✖️ La «✕» de cerrar de las ventanas de Mejoras y Especialización ya sale centrada.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.8.4",ver:"9.8.4",at:"2026-12-01T10:42",t:"🔧 Arreglos/Mejoras",tt:"Pueblo más fluido",l:["🐦 El pueblo vuelve a moverse a 60 imágenes por segundo en más equipos: con la nieve y el árbol de Navidad, muchos se quedaban justo por encima del límite y bajaban a 30 (los pájaros iban a saltos). Si un equipo de verdad no llega, el juego lo sigue detectando y lo baja solo.","❄️ Además, la nieve prepara el terreno por adelantado, así que tampoco va cargada nada más entrar."]},
 {v:"2026-12-01-9.8.3",ver:"9.8.3",at:"2026-12-01T10:36",t:"🔧 Arreglos/Mejoras",tt:"Pueblo más fluido con nieve",l:["❄️ La nieve del pueblo cuesta ahora unas 9 veces menos de dibujar: con la nevada de diciembre la pantalla principal vuelve a ir fluida (antes el juego bajaba la calidad de la animación para compensar).","🙏 Gracias por avisar."]},
@@ -9066,7 +9067,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796132836";
+const GAME_B="1796156995";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -20223,7 +20224,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
   const H=(x,z)=>{const h=H0(x,z);if(z>70||z<0||x<-60||x>60)return h;const[w,y]=padW(x,z),rd=roadD(x,z),hr=rd<2.4?(1-rd/2.4)*.25:0;return h+(y-h)*w-hr};
   const EYE=[0,15,-28];
   // entorno (p_weather.js): SNW = suelo nevado, XMAS = adornos de Navidad; XM = bombillas de los árboles
-  let SNW=0,XMAS=0,SEA="";const XM=[],XTREE=[-16.8,36];/* el árbol de Navidad: detrás de la calle, entre la Liga y el Estadio (no tapa ningún edificio ni cartel) */
+  let SNW=0,XMAS=0,SEA="";const XM=[],XTREE=[37,47];/* el árbol de Navidad (9.8.6): al fondo, entre Entrenadores y la Granja Miltank, por encima de los tejados; antes estaba entre la Liga y el Estadio, justo donde se pone el Pokémon compañero, que lo tapaba */
   // ---------- paletas de la hora del día ----------
   const PAL={day:{top:"#3f86dc",hor:"#cfe6fb",low:"#f2f6ee",sun:[1,.97,.86],sunCol:"#fff6d8",amb:[.55,.6,.7],gnd:[.42,.4,.32],lit:[.62,.6,.52],sunDir:[-.35,.62,.7],water:"#3a7fbf",waterHi:"#a9d4f2",fog:[120,520],star:0,mtTint:[1,1,1]},
     dawn:{top:"#4d6fb8",hor:"#ffc8a0",low:"#ffe6cc",sun:[1,.8,.6],sunCol:"#ffd9a8",amb:[.5,.48,.58],gnd:[.42,.34,.32],lit:[.78,.58,.44],sunDir:[.75,.18,.62],water:"#5a6fa8",waterHi:"#ffc8a6",fog:[100,460],star:.15,mtTint:[1,.9,.9]},
@@ -26415,7 +26416,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.8.5";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.8.6";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

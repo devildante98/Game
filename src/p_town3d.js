@@ -45,10 +45,10 @@ function upgDraw(){const M=document.getElementById("upgM");if(!M)return;const bo
   M.querySelectorAll("[data-uq]").forEach(b=>b.classList.toggle("on",b.dataset.uq===SHQ));
   M.querySelector(".upgtot").innerHTML="Producción: <b>"+gmK(tps())+"</b> "+gI("ticket",16)+"/s";
   const card=(i,ic,name,desc,lv,stars,prod,full)=>{const[n,c]=shopN(i),can=!full&&n>0&&S.t>=c;
-    return '<div class="upgc'+(lv?'':' lock')+'" data-uc="'+i+'"><span class="upgic">'+ic+'</span><div class="upgm"><b>'+esc(name)+'</b><small>'+desc+'</small><span class="upgs">'+(stars?'<i>'+"★".repeat(stars)+'</i>':'')+'Nv <b>'+fmt(lv)+'</b>'+(prod?' · '+prod:'')+'</span></div>'+
+    return '<div class="upgc'+(lv?'':' lock')+'" data-uc="'+i+'"><span class="upgic">'+ic+'</span><div class="upgm"><b>'+esc(name)+'</b><small>'+desc+'</small><span class="upgs">'+(stars?'<i>'+"★".repeat(stars)+'</i>':'')+'Nv <b>'+fmt(lv)+'</b>'+(prod?' · '+prod:'')+'</span>'+(window.UTX?UTX.btn(i):"")+'</div>'+
       '<button type="button" class="upgb" data-ub="'+i+'"'+(can?'':' disabled')+'>'+(full?'Nivel máximo':'<span>Mejorar'+(n>1?' ×'+fmt(n):'')+'</span><small>'+gI("ticket",14)+' '+gmK(c)+'</small>')+'</button></div>'};
-  const gl=S.cl|0,rl=Math.min(RSMAX,S.rs|0),PM2=PMUL()*rsM();let h=card(-1,"🥊","Guantes de entrenador","Cada nivel duplica los tickets por toque",gl,0,"",gl>=GLMAX);
+  const gl=S.cl|0,rl=Math.min(RSMAX,S.rs|0),PM2=PMUL()*rsM()*(window.UTX?UTX.boost():1),upm=i=>window.UTX?UTX.pm(i):1;let h=card(-1,"🥊","Guantes de entrenador","Cada nivel duplica los tickets por toque",gl,0,"",gl>=GLMAX);
   h+=card(-2,"🧪","Centro de Investigación","+10 % a la producción de <b>todos</b> los edificios por nivel",rl,0,rl?'<b class="upgmx">+'+rl*10+" %</b>":"",rl>=RSMAX);
-  G.forEach((g,i)=>{const n=S.g[i]||0,t=gbTier(n);const mu=gMul(n),nx=gNext(n);h+=card(i,GI[i]||"🏠",GBS[i]||g[0],"+"+gmK(g[2]*mu*PM2)+" 🎟️/s por nivel"+(mu>1?' <b class="upgmx">×'+mu+'</b>':"")+(nx?' · <span class="upgnx">Nv '+nx+" → ×"+gMul(nx)+"</span>":""),n,t,n?"+"+gmK(g[2]*n*mu*PM2)+" 🎟️/s":"")});
+  G.forEach((g,i)=>{const n=S.g[i]||0,t=gbTier(n);const mu=gMul(n),nx=gNext(n),um=upm(i);h+=card(i,GI[i]||"🏠",GBS[i]||g[0],"+"+gmK(g[2]*mu*um*PM2)+" 🎟️/s por nivel"+(mu>1?' <b class="upgmx">×'+mu+'</b>':"")+(um>1?' <b class="upgmx">+'+Math.round((um-1)*100)+' %</b>':"")+(nx?' · <span class="upgnx">Nv '+nx+" → ×"+gMul(nx)+"</span>":""),n,t,n?"+"+gmK(g[2]*n*mu*um*PM2)+" 🎟️/s":"")});
   // solo se rehace si algo cambia (así no parpadea ni pierde el foco)
   if(box._h!==h){const y=box.scrollTop;box.innerHTML=h;box._h=h;box.scrollTop=y}}

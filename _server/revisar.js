@@ -137,7 +137,7 @@ function revisar(prevIn, next, dtSeg, extra, op) {
   // ---- 2. tickets: lo que tienes + lo que has gastado frente a lo que tenías + lo ganado jugando ----
   let gasto = 0, prodGanado = 0, usado = 0, base = 0;
   if (mismoPrs) {
-    for (let i = 0; i < E.G.length; i++) { const a = n(g0[i]), b = n(g[i]); if (b > a) gasto += E.costeEdificio(i, a, b); }
+    for (let i = 0; i < E.G.length; i++) { const a = n(g0[i]), b = n(g[i]); if (b > a) gasto += E.costeEdificio(i, a, b, next); }
     if (n(next.cl) > n(prev.cl)) gasto += E.costeGuantes(n(prev.cl), n(next.cl));
     if (n(next.rs) > n(prev.rs)) gasto += E.costeInvest(n(prev.rs), n(next.rs));
     if (n(next.np) > n(prev.np)) gasto += E.costeTiradas(n(prev.np), n(next.np), false, prev);

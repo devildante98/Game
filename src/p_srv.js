@@ -50,7 +50,7 @@ function srvPullApply(t,n,sup){
 // Van de una en una: cada compra se calcula cuando le toca, con los tickets y niveles ya actualizados. Si tocas varias
 // veces seguidas el mismo edificio mientras otra compra está en camino, se juntan en una sola petición.
 // srvShopN: cuántos niveles (como mucho lim) se pueden pagar ahora y cuánto cuestan (como shopN)
-function srvShopN(i,lim){const lv0=lvOf(i),unit=k=>i===-2?rsc(lv0+k):i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k));
+function srvShopN(i,lim){const lv0=lvOf(i),unit=k=>i===-2?rsc(lv0+k):i<0?glc(lv0+k):Math.ceil(G[i][1]*Math.pow(GGR[i]||1.15,lv0+k)*(window.UTX?UTX.cm(i):1));
   let n=0,c=0;while(n<lim){if(lv0+n>=lvMax(i))break;const u=unit(n);if(c+u>S.t)break;c+=u;n++}return [n,c]}
 const SRVSH={},SHJOBS=new Set();let SHDEF=0;
 // (fluidez) la mejora se ve al instante: se aplica ya en la partida y, cuando contesta el servidor, se ajusta a lo que él

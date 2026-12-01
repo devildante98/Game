@@ -17,7 +17,7 @@ function mejorar(S, i, n) {
   const max = i === -2 ? E.RSMAX : i < 0 ? GLMAX : Infinity;
   if (a + n > max) n = max - a;
   if (n <= 0) return {error: "maximo"};
-  const c = i === -2 ? E.costeInvest(a, a + n) : i < 0 ? E.costeGuantes(a, a + n) : E.costeEdificio(i, a, a + n);
+  const c = i === -2 ? E.costeInvest(a, a + n) : i < 0 ? E.costeGuantes(a, a + n) : E.costeEdificio(i, a, a + n, S);
   if (!(E.num(S.t) + 1e-6 >= c)) return {error: "saldo", coste: c};
   S.t = E.num(S.t) - c;
   if (i === -2) S.rs = a + n; else if (i < 0) S.cl = a + n; else S.g[i] = a + n;

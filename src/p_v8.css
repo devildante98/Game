@@ -432,3 +432,5 @@ body.gm #hubM{padding-bottom:34px}
 body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px rgba(255,210,63,.8)}
 #utM .utn[disabled]{color:#fff;opacity:1}#utM .utn.lk[disabled]{opacity:.5}#utM .utn.nx[disabled]{opacity:.8}
 #utM .utn.own b{color:#fff}#utM .utn.own small{color:#e8ecff}
+/* (9.8.1) ventana del regalo del Calendario de Adviento: los copos nunca tapan el botón */
+#nxM.advm .advsnow{pointer-events:none!important}#nxM.advm .nxmw{position:relative;z-index:2}

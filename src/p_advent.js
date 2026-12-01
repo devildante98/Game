@@ -60,9 +60,16 @@ async function advOpen(d){
   snd(d===24?"lvl":"pop");advUI(true);
   const mons=[r.mon,r.mon2].filter(m=>m&&PM[m[0]]);
   nxModal('<div class="advgot'+(d===24?' big':'')+'"><div class="advgn">'+(d===24?'🎄':'🎁')+' Día '+d+'</div>'+(mons.length?'<div class="advgm">'+mons.map(m=>ico(PM[m[0]],96,false,!!m[1])).join("")+'</div>':'')+
-    '<h3>'+(d===24?'¡Feliz Nochebuena!':'¡Regalo del día '+d+'!')+'</h3><p>'+esc([got.join(" + "),rwTxt(rw)].filter(Boolean).join(" + "))+'</p><button class="red" onclick="nxModalClose()">¡Genial!</button></div>');
+    '<h3>'+(d===24?'¡Feliz Nochebuena!':'¡Regalo del día '+d+'!')+'</h3><p>'+esc([got.join(" + "),rwTxt(rw)].filter(Boolean).join(" + "))+'</p><button type="button" class="red" id="advOk">¡Genial!</button></div>');
+  advModalWire();
   try{if(!hubCalm()){const m=$("nxM");for(let i=0;i<30;i++){const s=document.createElement("i");s.className="advsnow";s.style.left=Math.random()*100+"%";s.style.animationDelay=(Math.random()*1.2)+"s";s.textContent=["❄","✦","❅"][i%3];m.appendChild(s);setTimeout(()=>s.remove(),3200)}}}catch(e){}
 }
+// (9.8.1) la ventana del regalo se cierra siempre: con «¡Genial!», tocando fuera o con Escape, y va por encima de todo
+function advModalWire(){const m=$("nxM");if(!m)return;m.style.zIndex="9600";m.classList.add("advm");
+  const close=()=>{document.removeEventListener("keydown",key,true);m.removeEventListener("click",out);m.querySelectorAll(".advsnow").forEach(s=>s.remove());m.classList.remove("advm");m.style.zIndex="";nxModalClose();try{advUI(true)}catch(e){}},
+    key=e=>{if(e.key==="Escape"||e.key==="Enter"){e.preventDefault();e.stopPropagation();close()}},
+    out=e=>{if(e.target===m||e.target.closest("#advOk"))close()};
+  m.addEventListener("click",out);document.addEventListener("keydown",key,true);const b=$("advOk");if(b){b.onclick=close;try{b.focus({preventScroll:true})}catch(e){}}}
 function advUI(force){
   const box=$("advPB");if(!box)return;const ph=advPhase(),t=advMadrid(),A=advData();
   let h='';

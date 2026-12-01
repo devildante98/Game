@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.8"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.8.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796116526">
+<meta name="game-build" content="1796116922">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3728,6 +3728,8 @@ body.gm #hubM{padding-bottom:34px}
 body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px rgba(255,210,63,.8)}
 #utM .utn[disabled]{color:#fff;opacity:1}#utM .utn.lk[disabled]{opacity:.5}#utM .utn.nx[disabled]{opacity:.8}
 #utM .utn.own b{color:#fff}#utM .utn.own small{color:#e8ecff}
+/* (9.8.1) ventana del regalo del Calendario de Adviento: los copos nunca tapan el botón */
+#nxM.advm .advsnow{pointer-events:none!important}#nxM.advm .nxmw{position:relative;z-index:2}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3793,7 +3795,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.8</small>
+    <small class="pcver">Versión 9.8.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8560,8 +8562,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.8";
+const GAME_VER="9.8.1";
 const NEWS=[
+{v:"2026-12-01-9.8.1",ver:"9.8.1",at:"2026-12-01T10:22",t:"🔧 Arreglos/Mejoras",tt:"Calendario de Adviento",l:["🎄 La ventana del regalo del Calendario de Adviento ya se cierra siempre: con «¡Genial!», tocando fuera de la ventana o con Escape/Intro. Ya no hace falta recargar la página.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.8",ver:"9.8",at:"2026-12-01T10:15",t:"🌳 Árboles de especialización",tt:"Cada edificio y los guantes tienen ahora su propio árbol de mejoras",l:["🌳 Nuevo en «Mejoras»: botón «Especialización» en cada edificio y en los guantes. Cada estrella del edificio te da 1 punto (los guantes, en los niveles 1, 5, 10, 20 y 30).","🧩 Cada árbol tiene 3 ramas de 3 mejoras, pero solo hay 5 puntos: ¡elige tu estilo! Puedes reiniciar cada árbol una vez al día.","🏭 Producción: hasta +50 % para ese edificio · 💸 Ahorro: hasta −12 % en el precio de sus mejoras.","🎁 Premios propios: tickets (Granja Miltank y Liga), objetos (Entrenadores, Centro Pokémon y Laboratorio), huevos con Pokémon (Guardería) y ×2 a toda la producción durante unos minutos (Estadio).","🥊 Guantes: toques críticos (×3), combo al tocar seguido y toques dobles.","⚖️ Pensado para no romper el gacha: nada de multiplicadores globales nuevos; el Centro de Investigación sigue siendo el único.","🙏 ¡Gracias por la propuesta del árbol de mejoras!"]},
 {v:"2026-12-01-9.7.3",ver:"9.7.3",at:"2026-12-01T09:55",t:"🔧 Arreglos/Mejoras",tt:"Clasificaciones más claras",l:["🏆 En las clasificaciones (minijuegos y Torneo semanal), el podio del Torneo de la semana pasada se ve ahora como una insignia «🏆1º / 2º / 3º» junto al nombre, para no confundirlo con la medalla de tu puesto en la clasificación.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.7.2",ver:"9.7.2",at:"2026-12-01T09:51",t:"🔧 Arreglos/Mejoras",tt:"Formas especiales en la Pokédex y formas supremas en el Taller",l:["📚 Al filtrar la Pokédex por generación ya salen también sus formas especiales (Megas, Gigamax, formas regionales y supremas como Necrozma Melena Crepuscular, Alas del Alba o Ultra-Necrozma) junto a su Pokémon.","💠 Las formas supremas explican cómo se consiguen: no salen en el gacha; se desbloquean transformando a su forma base en combate con un Cristal Supremo.","🔨 Nuevo en el Taller de repetidos: ya se pueden fabricar las formas supremas (5.000 ✨) si tienes su forma base. Comparten el límite de una mega por semana.","🙏 Gracias por avisar."]},
@@ -9057,7 +9060,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796116526";
+const GAME_B="1796116922";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -21824,9 +21827,16 @@ async function advOpen(d){
   snd(d===24?"lvl":"pop");advUI(true);
   const mons=[r.mon,r.mon2].filter(m=>m&&PM[m[0]]);
   nxModal('<div class="advgot'+(d===24?' big':'')+'"><div class="advgn">'+(d===24?'🎄':'🎁')+' Día '+d+'</div>'+(mons.length?'<div class="advgm">'+mons.map(m=>ico(PM[m[0]],96,false,!!m[1])).join("")+'</div>':'')+
-    '<h3>'+(d===24?'¡Feliz Nochebuena!':'¡Regalo del día '+d+'!')+'</h3><p>'+esc([got.join(" + "),rwTxt(rw)].filter(Boolean).join(" + "))+'</p><button class="red" onclick="nxModalClose()">¡Genial!</button></div>');
+    '<h3>'+(d===24?'¡Feliz Nochebuena!':'¡Regalo del día '+d+'!')+'</h3><p>'+esc([got.join(" + "),rwTxt(rw)].filter(Boolean).join(" + "))+'</p><button type="button" class="red" id="advOk">¡Genial!</button></div>');
+  advModalWire();
   try{if(!hubCalm()){const m=$("nxM");for(let i=0;i<30;i++){const s=document.createElement("i");s.className="advsnow";s.style.left=Math.random()*100+"%";s.style.animationDelay=(Math.random()*1.2)+"s";s.textContent=["❄","✦","❅"][i%3];m.appendChild(s);setTimeout(()=>s.remove(),3200)}}}catch(e){}
 }
+// (9.8.1) la ventana del regalo se cierra siempre: con «¡Genial!», tocando fuera o con Escape, y va por encima de todo
+function advModalWire(){const m=$("nxM");if(!m)return;m.style.zIndex="9600";m.classList.add("advm");
+  const close=()=>{document.removeEventListener("keydown",key,true);m.removeEventListener("click",out);m.querySelectorAll(".advsnow").forEach(s=>s.remove());m.classList.remove("advm");m.style.zIndex="";nxModalClose();try{advUI(true)}catch(e){}},
+    key=e=>{if(e.key==="Escape"||e.key==="Enter"){e.preventDefault();e.stopPropagation();close()}},
+    out=e=>{if(e.target===m||e.target.closest("#advOk"))close()};
+  m.addEventListener("click",out);document.addEventListener("keydown",key,true);const b=$("advOk");if(b){b.onclick=close;try{b.focus({preventScroll:true})}catch(e){}}}
 function advUI(force){
   const box=$("advPB");if(!box)return;const ph=advPhase(),t=advMadrid(),A=advData();
   let h='';
@@ -26315,7 +26325,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.8";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.8.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

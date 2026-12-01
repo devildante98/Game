@@ -434,3 +434,5 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #utM .utn.own b{color:#fff}#utM .utn.own small{color:#e8ecff}
 /* (9.8.1) ventana del regalo del Calendario de Adviento: los copos nunca tapan el botón */
 #nxM.advm .advsnow{pointer-events:none!important}#nxM.advm .nxmw{position:relative;z-index:2}
+/* (9.8.5) la ✕ de cerrar, centrada en su círculo */
+#utM .utx,#upgM .upgx{display:grid;place-items:center;padding:0;line-height:1;font-size:17px;font-family:system-ui,sans-serif;text-align:center}

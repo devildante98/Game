@@ -407,29 +407,34 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
   const WB={a:new Float32Array(70000*7),n:0,vbo:gl.createBuffer()};
   const FWC=[[1,.3,.35],[1,.8,.3],[.4,.75,1],[.5,1,.55],[.9,.45,1],[1,1,1],[1,.55,.2]];
   const SPH=[];for(let i=0;i<64;i++){const y=1-(i+.5)/64*2,r=Math.sqrt(1-y*y),a=i*2.39996;SPH.push([Math.cos(a)*r,y,Math.sin(a)*r])}
+  // (9.8.3) altura del suelo para la lluvia, la nieve y los pétalos: tabla en caché (1 casilla por unidad, se rellena al vuelo).
+  // Antes se calculaba H() para cada copo en cada imagen (recorre caminos y edificios) y con la nieve de diciembre iba muy cargado.
+  const HG={x0:-220,z0:-20,w:440,h:150,a:null};
+  const Hc=(x,z)=>{const ix=Math.round(x)-HG.x0,iz=Math.round(z)-HG.z0;if(ix<0||iz<0||ix>=HG.w||iz>=HG.h)return H(x,z);if(!HG.a)HG.a=new Float32Array(HG.w*HG.h).fill(NaN);
+    const k=iz*HG.w+ix;let v=HG.a[k];if(v!==v)v=HG.a[k]=H(ix+HG.x0,iz+HG.z0);return v};
   const wxPass=(t,P,VP,eye,W)=>{if(!prC)return;WB.n=0;const A=WB.a,V4=(x,y,z,c,a)=>{if(WB.n>=70000)return;const i=WB.n*7;A[i]=x;A[i+1]=y;A[i+2]=z;A[i+3]=c[0];A[i+4]=c[1];A[i+5]=c[2];A[i+6]=a;WB.n++};
     const quad=(x,y,z,hw,hh,c,a)=>{V4(x-hw,y,z,c,a);V4(x,y+hh,z,c,a);V4(x+hw,y,z,c,a);V4(x-hw,y,z,c,a);V4(x+hw,y,z,c,a);V4(x,y-hh,z,c,a)};
     const night=P.star>.5,lite=R.lite?.45:1,cx=eye[0];
     // nieve: copos que caen meciéndose (más grandes y lentos cerca de la cámara)
     if(W.snow>.02){const n=Math.round(1700*W.snow*lite),c=night?[.82,.86,1]:[1,1,1];for(let i=0;i<n;i++){const h1=hsh(i,1),h2=hsh(i,2),h3=hsh(i,3),z=-14+h3*h3*125,v=.9+h1*1.1,Hh=26+z*.32,
-        y=Hh-((t*v+h2*Hh)%Hh),x=cx+((h1*190+Math.sin(t*.7+i)*1.4+t*W.wind*.6)%190)-95,r=.07+h2*.08+z*.0016;if(y<H(x,z)-.2)continue;quad(x,y,z,r,r,c,(night?.75:.9)*(1-z/150))}}
+        y=Hh-((t*v+h2*Hh)%Hh),x=cx+((h1*190+Math.sin(t*.7+i)*1.4+t*W.wind*.6)%190)-95,r=.07+h2*.08+z*.0016;if(y<Hc(x,z)-.2)continue;quad(x,y,z,r,r,c,(night?.75:.9)*(1-z/150))}}
     // lluvia: rayas finas inclinadas por el viento
     if(W.rain>.02){const n=Math.round(1500*W.rain*lite),c=night?[.55,.62,.8]:[.78,.82,.9],tilt=.18+W.wind*.06;for(let i=0;i<n;i++){const h1=hsh(i,4),h2=hsh(i,5),h3=hsh(i,6),z=-12+h3*h3*110,Hh=24+z*.3,v=26+h1*10,
-        y=Hh-((t*v+h2*Hh)%Hh),x=cx+((h1*170+t*W.wind*3)%170)-85,L=1.3+z*.012,w=.022+z*.0009,a=(night?.28:.38)*(1-z/130);if(y<H(x,z)-.3)continue;
+        y=Hh-((t*v+h2*Hh)%Hh),x=cx+((h1*170+t*W.wind*3)%170)-85,L=1.3+z*.012,w=.022+z*.0009,a=(night?.28:.38)*(1-z/130);if(y<Hc(x,z)-.3)continue;
         V4(x-w,y,z,c,0);V4(x+w,y,z,c,0);V4(x+w+tilt*L,y-L,z,c,a);V4(x-w,y,z,c,0);V4(x+w+tilt*L,y-L,z,c,a);V4(x-w+tilt*L,y-L,z,c,a)}}
     // (8.3) estación: pétalos de cerezo en primavera y hojas secas en otoño, que caen dando vueltas (no con lluvia fuerte ni nevando)
     const SE=(R.env&&R.env.sea)||"";
     if((SE==="pri"||SE==="oto")&&W.rain<.3&&W.snow<.05){const n=Math.round((SE==="pri"?260:200)*lite),PC=SE==="pri"?[[1,.74,.86],[1,.84,.92],[.98,.66,.8]]:[[.9,.46,.12],[.8,.26,.1],[.95,.72,.22]];
       for(let i=0;i<n;i++){const h1=hsh(i,51),h2=hsh(i,52),h3=hsh(i,53),z=-10+h3*h3*95,v=.7+h1*.9,Hh=22+z*.28,y=Hh-((t*v+h2*Hh)%Hh),
-        x=cx+((h1*170+Math.sin(t*.9+i)*2.4+t*(1.2+W.wind))%170)-85,sp=t*(2+h2*3)+i,r=(.09+h2*.07+z*.0014)*(SE==="oto"?1.3:1);if(y<H(x,z)-.1)continue;
+        x=cx+((h1*170+Math.sin(t*.9+i)*2.4+t*(1.2+W.wind))%170)-85,sp=t*(2+h2*3)+i,r=(.09+h2*.07+z*.0014)*(SE==="oto"?1.3:1);if(y<Hc(x,z)-.1)continue;
         const c=PC[i%3],cw=Math.abs(Math.cos(sp)),a=(night?.55:.92)*(1-z/120);
         V4(x-r*cw,y,z,c,a);V4(x,y+r*.8,z,c,a);V4(x+r*cw,y,z,c,a);V4(x-r*cw,y,z,c,a);V4(x+r*cw,y,z,c,a);V4(x,y-r*.8,z,c,a)}}
     const nN=WB.n;
     // destellos del sol en el agua (verano, de día)
-    if(SE==="ver"&&!night&&W.cloud<.6&&W.rain<.1){for(let i=0;i<Math.round(160*lite);i++){const h1=hsh(i,71),h2=hsh(i,72),z=40+h2*80,x=Math.max(-74,Math.min(74,cx+(h1*150-75)));if(H(x,z)>-.3)continue;const b=Math.pow(Math.max(0,Math.sin(t*(2+h1*3)+i*1.3)),6);if(b<.05)continue;
+    if(SE==="ver"&&!night&&W.cloud<.6&&W.rain<.1){for(let i=0;i<Math.round(160*lite);i++){const h1=hsh(i,71),h2=hsh(i,72),z=40+h2*80,x=Math.max(-74,Math.min(74,cx+(h1*150-75)));if(Hc(x,z)>-.3)continue;const b=Math.pow(Math.max(0,Math.sin(t*(2+h1*3)+i*1.3)),6);if(b<.05)continue;
         quad(x,.22,z,1+h2*.9,.22,[1,.97,.82],.95*b*(1-(z-40)/120))}}
     // luciérnagas en las noches de verano (con brillo, por eso van después de nN)
-    if(SE==="ver"&&night&&W.rain<.2){const n=Math.round(150*lite);for(let i=0;i<n;i++){const h1=hsh(i,61),h2=hsh(i,62),h3=hsh(i,63),z=4+h3*70,x=cx+(h1*150-75)+Math.sin(t*.4+i)*2.5,gy=H(x,z),
+    if(SE==="ver"&&night&&W.rain<.2){const n=Math.round(150*lite);for(let i=0;i<n;i++){const h1=hsh(i,61),h2=hsh(i,62),h3=hsh(i,63),z=4+h3*70,x=cx+(h1*150-75)+Math.sin(t*.4+i)*2.5,gy=Hc(x,z),
         y=gy+.6+h2*3.5+Math.sin(t*.7+i*1.7)*.6,b=Math.max(0,Math.sin(t*(1.5+h1*2)+i*2.1));if(b<.05)continue;quad(x,y,z,.22,.22,[.75,1,.35],.85*b*(1-z/90));quad(x,y,z,.6,.6,[.6,.9,.2],.22*b*(1-z/90))}}
     // rayo (tormenta): una línea quebrada en el cielo, lejos
     if(R.bolt&&t-R.bolt.t0<.35){const b=R.bolt,a=Math.max(0,1-(t-b.t0)/.35)*(Math.sin((t-b.t0)*90)>-.2?1:.3),c=[.85,.9,1];let px=b.x,py=180;for(let k=0;k<9;k++){const nx=px+(hsh(b.s,k)-.5)*26,ny=py-17;const w=1.6;V4(px-w,py,b.z,c,a);V4(px+w,py,b.z,c,a);V4(nx+w,ny,b.z,c,a);V4(px-w,py,b.z,c,a);V4(nx+w,ny,b.z,c,a);V4(nx-w,ny,b.z,c,a);px=nx;py=ny}}

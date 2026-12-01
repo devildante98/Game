@@ -172,7 +172,7 @@ const G_BAY={id:"bay",n:"Lluvia de bayas",ic:"🍓",c:"#e8457a",d:"¡Llueven bay
 // ================= VUELO DE PIDGEOT (3D) =================
 const PDG_T=90;
 const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pidgeot entre las montañas: atraviesa los aros y esquiva las columnas de roca.",
-  dl:"Vuela con Pidgeot entre las montañas. Pulsa (o toca) para batir las alas y subir; si no, va bajando. Atraviesa los aros: cada uno vale 10 puntos (+5 si pasas por el centro) y los dorados 30. Encadena aros para multiplicar los puntos (hasta ×3). Las columnas de roca y el suelo te quitan una vida (tienes 3). Dura 90 segundos y cada vez vas más rápido; al final, cada vida que te quede suma 50 puntos.",
+  dl:"Vuela con Pidgeot entre las montañas. Pulsa (o toca) para batir las alas y subir; si no, va bajando. Atraviesa los aros: cada uno vale 10 puntos (+5 si pasas por el centro) y los dorados 30. Encadena aros para multiplicar los puntos (hasta ×3). El punto de mira marca el centro de Pidgeot y la guía te lleva al siguiente aro: en verde vas perfecto, en amarillo entras. Las columnas de roca y el suelo te quitan una vida (tienes 3). Dura 90 segundos y cada vez vas más rápido; al final, cada vida que te quede suma 50 puntos.",
   rw:s=>s*450,
   start(B,end){
     B.innerHTML='<div class="whohd"><span id="pgH">'+m4Hearts(3,3)+'</span><span>⏱️ <b id="pgT">'+PDG_T+'</b> s</span><span id="pgC" class="m4combo"></span></div>'+
@@ -194,7 +194,7 @@ const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pi
         feather:E.mesh(B3.box(.08,.25,.02,"#c98a3a")),bird:E.mesh(B3.merge([[B3.sphere(.45,10,"#b07a3a"),null],[B3.box(1.4,.08,.4,"#c99a5a"),T([0,.1,0])],[B3.cyl(0,.12,.3,6,"#f0c040"),T([.5,0,0],[0,0,-1.57])]]))}}
     const unfit=m4Fit(c2,(w,h,d)=>{W=w;H=h;dpr=d;c2.width=Math.round(W*dpr);c2.height=Math.round(H*dpr);if(E)E.resize(W,H,dpr)},E?1.5:2);
     // el mundo avanza hacia la izquierda; Pidgeot está en x = 0
-    let y=4.5,vy=0,lives=3,started=false,over=false,t0=0,last=0,dist=0,nextX=10,obs=[],rings=[],parts=[],combo=0,inv=0,flapT=0,el=0,shake=0,pass=0,nRing=0;
+    let y=4.5,vy=0,lives=3,started=false,over=false,t0=0,last=0,dist=0,nextX=10,obs=[],rings=[],parts=[],combo=0,inv=0,flapT=0,el=0,shake=0,pass=0,nRing=0,lastCy=4.6,lastX=null,miss=0,hits=0;
     const comboM=()=>Math.min(3,1+Math.floor(combo/3));
     const flap=()=>{if(over)return;if(!started){started=true;msg.textContent="";t0=performance.now();last=t0;MG.raf=requestAnimationFrame(loop)}vy=6.4;flapT=.18;snd("pop")};
     const unkey=m4Keys(e=>{if(["Space","KeyW","ArrowUp"].includes(e.code)){if(!e.repeat)flap();return true}});
@@ -202,10 +202,14 @@ const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pi
     const cleanup=()=>{unkey();unfit();if(E)E.free()};MG.onClose=cleanup;
     const finish=()=>{if(over===2)return;over=2;cleanup();MG.onClose=null;end(MG.score)};
     // obstáculos: pareja de columnas con un hueco; dentro del hueco, un aro (a veces dorado)
-    const addSet=x=>{const gap=Math.max(2.5,3.6-el*.012),cy=1.9+gap/2+mgR()*(8.4-gap-1.9),gold=mgR()<.14;obs.push({x,top:cy+gap/2,bot:cy-gap/2});rings.push({x,y:cy,gold});nRing++;
-      if(mgR()<.5){const ry=1.8+mgR()*6.2;rings.push({x:x+(2.6+mgR()),y:ry,gold:false,free:1});nRing++}};
+    // (9.8.7) recorrido suave: cada hueco está a una altura alcanzable desde el anterior (como mucho ±2,2) y los aros sueltos
+    // van en el camino entre dos huecos (antes salían a cualquier altura justo detrás de una columna y algunos eran imposibles)
+    const addSet=x=>{const gap=Math.max(2.6,3.6-el*.012),lo=1.9+gap/2,hi=8.4-gap/2,dv=Math.min(2.2,1.6+el*.012),cy=Math.max(lo,Math.min(hi,lastCy+(mgR()*2-1)*dv)),gold=mgR()<.14;
+      obs.push({x,top:cy+gap/2,bot:cy-gap/2});rings.push({x,y:cy,gold});nRing++;
+      if(lastX!=null&&Math.abs(cy-lastCy)<1.6&&mgR()<.55){const ry=Math.max(1.6,Math.min(8.6,(lastCy+cy)/2+(mgR()-.5)*.5));rings.push({x:(lastX+x)/2,y:ry,gold:false,free:1});nRing++}
+      lastCy=cy;lastX=x};
     const speed=()=>4.6+el*.045;
-    const hurt=why=>{if(inv>0)return;lives--;inv=1.5;combo=0;shake=.4;snd("miss");const s=scr(0,y);m4Pop(c2,s[0],s[1]-20,why,"#ff6b6b");$("pgH").textContent=m4Hearts(Math.max(0,lives),3);for(let i=0;i<10;i++)parts.push({x:0,y,vx:(Math.random()-.5)*5,vy:Math.random()*4,l:.8})};
+    const hurt=why=>{if(inv>0)return;hits++;lives--;inv=1.5;combo=0;shake=.4;snd("miss");const s=scr(0,y);m4Pop(c2,s[0],s[1]-20,why,"#ff6b6b");$("pgH").textContent=m4Hearts(Math.max(0,lives),3);for(let i=0;i<10;i++)parts.push({x:0,y,vx:(Math.random()-.5)*5,vy:Math.random()*4,l:.8})};
     const scr=(x,yy)=>E?(E.toScreen([x,yy,0])||[W/3,H/2]):[W*.3+x*(W/14),H-20-yy*(H-30)/10];
     const loop=ts=>{if(over===2)return;const dt=Math.min(.05,(ts-last)/1000);last=ts;el=(ts-t0)/1000;const left=Math.max(0,PDG_T-el);m4Txt("pgT",String(Math.ceil(left)));
       if(!over){if(left<=0||lives<=0){over=true;if(lives>0){const b=lives*50;mgSet(MG.score+b);msg.textContent="⏱️ ¡Tiempo! +"+b+" por las vidas";snd("win")}else{msg.textContent="¡Sin vidas!";snd("miss")}mgT(finish,1300)}
@@ -215,7 +219,7 @@ const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pi
         for(const o of obs){const ox=o.x-dist;if(Math.abs(ox)<.75&&(y>o.top-.25||y<o.bot+.25))hurt("¡Contra la roca!")}
         for(const r of rings){const rx=r.x-dist;if(!r.done&&rx<0){r.done=1;const dy=Math.abs(y-r.y);
           if(dy<.85){combo++;const perf=dy<.32,pts=((r.gold?30:10)+(perf?5:0))*comboM();mgSet(MG.score+pts);pass++;snd(r.gold?"lvl":"pop");const s=scr(0,y);m4Pop(c2,s[0]+20,s[1]-20,(perf?"¡Perfecto! ":"")+"+"+pts,r.gold?"#ffd35c":"#fff")}
-          else if(combo){combo=0}}}
+          else{miss++;if(combo)combo=0}}}
         obs=obs.filter(o=>o.x-dist>-12);rings=rings.filter(r=>r.x-dist>-12);
         m4Txt("pgC",comboM()>1?"🔥 ×"+comboM():combo?"Aros "+combo:"")}
       parts.forEach(p=>{p.x+=p.vx*dt-speed()*dt;p.y+=p.vy*dt;p.vy-=8*dt;p.l-=dt});parts=parts.filter(p=>p.l>0);shake=Math.max(0,shake-dt);
@@ -227,17 +231,25 @@ const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pi
         E.draw(M.ground,G3M.trs([go,-.5,-5]));
         for(let i=0;i<5;i++){const x=((i*11-dist*.35)%50+50)%50-18;E.draw(M.cloud,G3M.trs([x,8.4+(i%2)*1.2,-10-i]),null,.3)}
         obs.forEach(o=>{const x=o.x-dist,hb=o.bot,ht=12-o.top;E.draw(M.col,G3M.trs([x,hb/2,0],[0,0,0],[1,hb,1]));E.draw(M.cap,G3M.trs([x,hb,0]));E.draw(M.col,G3M.trs([x,o.top+ht/2,0],[0,0,0],[1,ht,1]));E.draw(M.cap,G3M.trs([x,o.top,0]))});
-        rings.forEach(r=>{if(r.done)return;const x=r.x-dist;E.draw(r.gold?M.gring:M.ring,G3M.trs([x,r.y,0],[0,1.1,0]),null,r.gold?.5:.25)});
+        rings.forEach(r=>{if(r.done)return;const x=r.x-dist;E.draw(r.gold?M.gring:M.ring,G3M.trs([x,r.y,0],[0,.42,0]),null,r.gold?.5:.25)});
         const blink=inv>0&&Math.floor(ts/90)%2,h=2.1*(flapT>0?.9:1);
-        if(!blink&&!E.sprite(tx,[0,y-h*.45,0],h,null,true))E.draw(M.bird,G3M.trs([0,y,0],[0,0,Math.max(-.5,Math.min(.5,vy*.06))]));
+        if(!blink&&!E.sprite(tx,[0,y,0],h,null,true))E.draw(M.bird,G3M.trs([0,y,0],[0,0,Math.max(-.5,Math.min(.5,vy*.06))]));
         parts.forEach(p=>E.draw(M.feather,G3M.trs([p.x,p.y,.2],[p.l*5,0,p.l*7]),null,.2));
-        g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H)}
+        g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H);guides(g2)}
       else{const g=g2;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#9fd2ff");gr.addColorStop(1,"#e8f6ff");g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle="#79c45a";g.fillRect(0,H-20,W,20);
         obs.forEach(o=>{const[x]=scr(o.x-dist,0),yt=scr(0,o.top)[1],yb=scr(0,o.bot)[1];g.fillStyle="#9a7b5c";g.fillRect(x-14,0,28,yt);g.fillRect(x-14,yb,28,H-yb)});
         rings.forEach(r=>{if(r.done)return;const[x,yy]=scr(r.x-dist,r.y);g.strokeStyle=r.gold?"#ffcf2a":"#4fb4ff";g.lineWidth=4;g.beginPath();g.ellipse(x,yy,6,18,0,0,7);g.stroke()});
-        const[bx,by]=scr(0,y);if(m4Ok(im)){g.save();g.translate(bx,by);g.scale(-1,1);g.drawImage(im,-32,-32,64,64);g.restore()}else{g.fillStyle="#b07a3a";g.beginPath();g.arc(bx,by,14,0,7);g.fill()}}}
+        const[bx,by]=scr(0,y);if(m4Ok(im)){g.save();g.translate(bx,by);g.scale(-1,1);g.drawImage(im,-32,-32,64,64);g.restore()}else{g.fillStyle="#b07a3a";g.beginPath();g.arc(bx,by,14,0,7);g.fill()}guides(g)}}
+    // (9.8.7) punto de mira en el centro de Pidgeot, centro de los aros y guía hasta el siguiente: verde = perfecto, amarillo = entras
+    function guides(g){if(over===2)return;const nx=rings.filter(r=>!r.done&&r.x-dist>-.2).sort((a,b)=>a.x-b.x)[0],b=scr(0,y);if(!b)return;
+      let col="rgba(255,255,255,.95)";
+      if(nx){const rx=nx.x-dist,dy=Math.abs(y-nx.y),c=scr(rx,nx.y);col=dy<.32?"#4ade80":dy<.85?"#ffd23f":"rgba(255,255,255,.95)";
+        if(c&&rx<9){g.save();g.globalAlpha=Math.max(.25,1-rx/9);g.setLineDash([6,6]);g.lineWidth=2.5;g.strokeStyle=col;g.beginPath();g.moveTo(b[0]+14,b[1]);g.lineTo(c[0],c[1]);g.stroke();g.setLineDash([]);g.restore()}
+        rings.forEach(r=>{if(r.done)return;const p=scr(r.x-dist,r.y);if(!p||p[0]<-20||p[0]>W+20)return;const on=r===nx;g.save();g.lineWidth=on?3:2;g.strokeStyle="rgba(0,0,0,.55)";g.beginPath();g.arc(p[0],p[1],on?6:4,0,7);g.stroke();g.fillStyle=on?col:"rgba(255,255,255,.8)";g.beginPath();g.arc(p[0],p[1],on?5:3,0,7);g.fill();g.restore()})}
+      g.save();g.lineWidth=4;g.strokeStyle="rgba(0,0,0,.5)";g.beginPath();g.arc(b[0],b[1],9,0,7);g.moveTo(b[0]-15,b[1]);g.lineTo(b[0]-5,b[1]);g.moveTo(b[0]+5,b[1]);g.lineTo(b[0]+15,b[1]);g.stroke();
+      g.lineWidth=2;g.strokeStyle=col;g.beginPath();g.arc(b[0],b[1],9,0,7);g.moveTo(b[0]-15,b[1]);g.lineTo(b[0]-5,b[1]);g.moveTo(b[0]+5,b[1]);g.lineTo(b[0]+15,b[1]);g.stroke();g.fillStyle=col;g.beginPath();g.arc(b[0],b[1],2.2,0,7);g.fill();g.restore()}
     mgSet(0);render(0);
-    MG.pgDbg={get:()=>({y,vy,lives,dist,obs:obs.length,rings:rings.length,pass,over,e3:!!E,el}),flap,setY:v=>{y=v;vy=0}}
+    MG.pgDbg={get:()=>({y,vy,lives,dist,obs:obs.length,rings:rings.length,pass,over,e3:!!E,el,R:rings.filter(r=>!r.done).sort((a,b)=>a.x-b.x).slice(0,3).map(r=>[r.x-dist,r.y]),seen:rings.filter(r=>r.done).length,miss,hits}),flap,setY:v=>{y=v;vy=0}}
   }};
 
 // ================= CUEVA OSCURA =================

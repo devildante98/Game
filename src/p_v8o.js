@@ -34,7 +34,7 @@ function utLv(k){k=utKey(k);const u=S.ut&&typeof S.ut==="object"&&!Array.isArray
 const utUsed=k=>{const u=utLv(k);return u[0]+u[1]+u[2]},utFree=k=>Math.max(0,utPts(k)-utUsed(k));
 const utPm=i=>1+UT_P[utLv(i)[0]],utCm=i=>1-UT_C[utLv(i)[1]];
 // ×2 temporal del Estadio (solo en el juego; el servidor deja margen para eventos)
-const utBoost=()=>S.utb&&Date.now()<S.utb?2:1;
+const utBoost=()=>S.utb&&Date.now()<S.utb&&utLv("5")[2]>0?2:1;
 // si bajan los puntos (p. ej. tras una corrección de un administrador), se quitan nodos empezando por la última rama
 function utFix(){if(!S.ut||typeof S.ut!=="object"||Array.isArray(S.ut)){if(S.ut!=null)S.ut={};return}let ch=false;
   for(const k in S.ut){let u=S.ut[k];if(!UTD[k]||!Array.isArray(u)||u.length!==3){delete S.ut[k];ch=true;continue}

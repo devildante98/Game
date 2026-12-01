@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.7"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.7.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796114334">
+<meta name="game-build" content="1796114884">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3686,6 +3686,9 @@ details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14
 .cmurk{flex:none;width:2.4em;font-style:normal;font-weight:800;text-align:center;color:var(--mute,#8a8aa0)}.cmutop li.me .cmurk{color:#13a37f}
 .cmutop li.cmusep{justify-content:center;border-bottom:0;color:var(--mute,#8a8aa0);padding:0}.cmutop li.cmunone{font-size:.8rem;padding:6px 0}
 #upgM .upgmx{color:#ffd23f;font-weight:800}#upgM .upgm small .upgnx{color:#8fe3a8}
+/* (9.7.1) la Poké Ball central de la barra sobresale por arriba: los paneles terminan justo encima para que no tape su borde ni su contenido */
+body.gm #hubM{padding-bottom:34px}
+@media (max-width:700px){body.gm #hubM{padding-bottom:26px}}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3751,7 +3754,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.7</small>
+    <small class="pcver">Versión 9.7.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8517,8 +8520,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.7";
+const GAME_VER="9.7.1";
 const NEWS=[
+{v:"2026-12-01-9.7.1",ver:"9.7.1",at:"2026-12-01T09:48",t:"🔧 Arreglos/Mejoras",tt:"La Poké Ball de la barra ya no tapa los paneles",l:["🎯 Los paneles (Pokédex, Social, Combate…) terminan justo encima de la Poké Ball central de la barra, así ya no tapa su borde ni su contenido.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.7",ver:"9.7",at:"2026-12-01T09:36",t:"🧪 Centro de Investigación e hitos",tt:"Más ingresos pasivos: investigación, hitos de nivel y mejoras más baratas",l:["🧪 Nueva mejora: Centro de Investigación. Cada nivel suma +10 % a la producción de TODOS los edificios (hasta +300 % en el nivel 30). Está en «Mejoras», debajo de los guantes.","⭐ Nuevos hitos en todas las mejoras: desde el nivel 25 cada edificio produce el doble, desde el 50 ×4 y desde el 100 ×8.","💡 Subir edificios baratos hasta el siguiente hito vuelve a merecer la pena; en «Mejoras» verás el multiplicador actual y el próximo hito.","🔬 El Laboratorio del Profesor sube de precio más despacio (×1,20 por nivel en vez de ×1,25) y el Estadio también (×1,16 en vez de ×1,18).","🙏 Gracias por la sugerencia sobre los ingresos pasivos."]},
 {v:"2026-12-01-9.6.5",ver:"9.6.5",at:"2026-12-01T09:27",t:"🔧 Arreglos/Mejoras",tt:"Misiones en el minimapa",l:["Exploración: el minimapa (pequeño y ampliado) muestra los personajes con misión: ❗ si tienen una para ti y ❓ si ahí avanza o se entrega una, y una ★ donde hay que buscar algo."]},
 {v:"2026-11-29-9.6.4",ver:"9.6.4",at:"2026-11-29T12:40",t:"🔧 Arreglos/Mejoras",tt:"Accesorios en el modelo 3D",l:["Tu entrenador: la vista 3D del editor se actualiza siempre al cambiar de prenda (en modo ligero se quedaba con la imagen anterior y no se veían, por ejemplo, las gafas).","Modelo 3D: nuevos pendientes (aros, bolitas, estrellas, perlas y un solo aro); el estampado también se ve con chaqueta abierta; las gafas de media montura, de pasta y de estrella tienen ahora su propia forma; el reloj asoma bajo las mangas largas."]},
@@ -9010,7 +9014,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796114334";
+const GAME_B="1796114884";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -26141,7 +26145,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.7";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.7.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

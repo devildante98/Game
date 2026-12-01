@@ -390,3 +390,6 @@ details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14
 .cmurk{flex:none;width:2.4em;font-style:normal;font-weight:800;text-align:center;color:var(--mute,#8a8aa0)}.cmutop li.me .cmurk{color:#13a37f}
 .cmutop li.cmusep{justify-content:center;border-bottom:0;color:var(--mute,#8a8aa0);padding:0}.cmutop li.cmunone{font-size:.8rem;padding:6px 0}
 #upgM .upgmx{color:#ffd23f;font-weight:800}#upgM .upgm small .upgnx{color:#8fe3a8}
+/* (9.7.1) la Poké Ball central de la barra sobresale por arriba: los paneles terminan justo encima para que no tape su borde ni su contenido */
+body.gm #hubM{padding-bottom:34px}
+@media (max-width:700px){body.gm #hubM{padding-bottom:26px}}

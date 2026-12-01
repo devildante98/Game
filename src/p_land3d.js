@@ -412,6 +412,11 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
   const HG={x0:-220,z0:-20,w:440,h:150,a:null};
   const Hc=(x,z)=>{const ix=Math.round(x)-HG.x0,iz=Math.round(z)-HG.z0;if(ix<0||iz<0||ix>=HG.w||iz>=HG.h)return H(x,z);if(!HG.a)HG.a=new Float32Array(HG.w*HG.h).fill(NaN);
     const k=iz*HG.w+ix;let v=HG.a[k];if(v!==v)v=HG.a[k]=H(ix+HG.x0,iz+HG.z0);return v};
+  // se rellena por adelantado a ratos (≤4 ms cada vez, en los huecos libres), así la nieve no va cargada al principio
+  {const fill=dl=>{if(!HG.a)HG.a=new Float32Array(HG.w*HG.h).fill(NaN);const A=HG.a,t0=performance.now();let k=HG.k|0;
+      while(k<A.length&&(dl&&dl.timeRemaining?dl.timeRemaining()>1:performance.now()-t0<4)){if(A[k]!==A[k]){const ix=k%HG.w;A[k]=H(ix+HG.x0,(k-ix)/HG.w+HG.z0)}k++}
+      HG.k=k;if(k<A.length)nxt()},
+    nxt=()=>{if(window.requestIdleCallback)requestIdleCallback(fill,{timeout:300});else setTimeout(fill,50)};setTimeout(nxt,1200)}
   const wxPass=(t,P,VP,eye,W)=>{if(!prC)return;WB.n=0;const A=WB.a,V4=(x,y,z,c,a)=>{if(WB.n>=70000)return;const i=WB.n*7;A[i]=x;A[i+1]=y;A[i+2]=z;A[i+3]=c[0];A[i+4]=c[1];A[i+5]=c[2];A[i+6]=a;WB.n++};
     const quad=(x,y,z,hw,hh,c,a)=>{V4(x-hw,y,z,c,a);V4(x,y+hh,z,c,a);V4(x+hw,y,z,c,a);V4(x-hw,y,z,c,a);V4(x+hw,y,z,c,a);V4(x,y-hh,z,c,a)};
     const night=P.star>.5,lite=R.lite?.45:1,cx=eye[0];
@@ -538,8 +543,10 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
       // el cambio de calidad (que cambia el tamaño del lienzo) se hace solo con el pueblo a la vista, y se dibuja enseguida:
       // cambiarlo con una ventana encima dejaba el fondo a medio pintar en algunos equipos
       if(lite!==L._fl&&!cover){fit();last=0}if(L._force){L._force=0;last=0}// fluidez: si dibujar el paisaje cuesta poco, va a ~60 imágenes por segundo (nunca más, aunque la pantalla sea de 144 Hz);
-      // si cuesta más, a ~30 o ~15. En modo ligero sigue a 8.
-      const dc=L._dc||5,lv=Math.max(L._lv||0,dc<3?0:dc<7?1:2),fast=[12,28,66][lv],gap=Math.abs(L.panT-L.pan)>.05?12:lite?125:L._coarse?Math.max(28,fast):fast;if(ts-last<gap)return;last=ts;const t1=performance.now();
+      // si cuesta más, a ~30 o ~15. En modo ligero sigue a 8. (9.8.4: umbrales 5/10 ms en vez de 3/7: la nieve y el árbol de
+      // Navidad dejaban a muchos equipos justo por encima de 3 ms y a 30 imágenes; si de verdad no llega, lo detecta _ri, que
+      // mide los saltos entre imágenes, y lo baja igual)
+      const dc=L._dc||5,lv=Math.max(L._lv||0,dc<5?0:dc<10?1:2),fast=[12,28,66][lv],gap=Math.abs(L.panT-L.pan)>.05?12:lite?125:L._coarse?Math.max(28,fast):fast;if(ts-last<gap)return;last=ts;const t1=performance.now();
       try{if(!L._bt||ts-L._bt>1000){L._bt=ts;const pd=document.getElementById("gPed"),nv=document.getElementById("gNav");if(pd&&nv&&pd.offsetParent){const a=pd.getBoundingClientRect(),gb=nv.querySelector(".gbig .gni")||nv.querySelector(".gbig"),b=nv.getBoundingClientRect(),bt=Math.min(b.top,gb?gb.getBoundingClientRect().top+2:b.top),lh=innerWidth<700?36:44;if(bt>a.bottom+40){const nb=[Math.round(bt-lh-4),Math.round(a.bottom+5)];/* el botón del Gacha late: se ignoran cambios pequeños para que el pueblo no se mueva */if(!L.band||Math.abs(nb[0]-L.band[0])>8||Math.abs(nb[1]-L.band[1])>8||L._bw!==innerWidth+'x'+innerHeight){L.band=nb;L._bw=innerWidth+'x'+innerHeight}}}}
         L.env=window.WXENV||null;L.lite=!!lite;
         L.tiers=((typeof S!=="undefined"&&S&&S.g)||[]).map(n=>typeof gbTier==="function"?gbTier(n):0);L.draw((ts-t0)/1000,document.body.dataset.tod||"day");if(typeof town3Frame==="function")town3Frame(L);const d2=performance.now()-t1;if(performance.now()>(window._uiBusy||0))L._dc=L._dc?L._dc*.9+Math.min(d2,40)*.1:d2}catch(e){console.error(e)}};

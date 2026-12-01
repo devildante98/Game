@@ -74,7 +74,7 @@ function G3D(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alpha:
     tex(url){const t={ok:false,g:gl.createTexture(),w:1,h:1};texs.push(t.g);const im=new Image();im.crossOrigin="anonymous";im.decoding="async";
       im.onload=()=>{try{gl.bindTexture(gl.TEXTURE_2D,t.g);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
         gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-        t.w=im.naturalWidth;t.h=im.naturalHeight;t.ok=true}catch(e){t.ok=false}};im.onerror=()=>{t.bad=true};im.src=url;return t},
+        t.w=im.naturalWidth;t.h=im.naturalHeight;t.im=im;t.ok=true}catch(e){t.ok=false}};im.onerror=()=>{t.bad=true};im.src=url;return t},
     // cámara: ojo, punto al que mira, campo de visión
     camera(eye,at,fov,up){const asp=E.W/Math.max(1,E.H),P=G3M.persp(fov||1,asp,.1,400),Vw=G3M.look(eye,at,up||[0,1,0]);E.V=G3M.mul(P,Vw);E.cam=eye.slice();E.R=[Vw[0],Vw[4],Vw[8]];E.U=[Vw[1],Vw[5],Vw[9]]},
     begin(){gl.clearColor(E.sky[0],E.sky[1],E.sky[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.disable(gl.BLEND);

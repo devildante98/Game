@@ -170,15 +170,21 @@ const G_BAY={id:"bay",n:"Lluvia de bayas",ic:"🍓",c:"#e8457a",d:"¡Llueven bay
   }};
 
 // ================= VUELO DE PIDGEOT (3D) =================
+// (9.8.8) dónde está de verdad el cuerpo del Pokémon dentro de su imagen (píxeles no transparentes): centro y alto, de 0 a 1.
+// Las imágenes tienen márgenes y el cuerpo no suele estar en el centro del recuadro; así se dibuja justo sobre el punto de mira.
+function m4BB(im){if(!im)return null;if(im._bb!==undefined)return im._bb;im._bb=null;try{const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)return null;
+  const k=Math.min(1,128/Math.max(w,h)),cw=Math.max(1,Math.round(w*k)),ch=Math.max(1,Math.round(h*k)),c=document.createElement("canvas");c.width=cw;c.height=ch;const g=c.getContext("2d");g.drawImage(im,0,0,cw,ch);
+  const d=g.getImageData(0,0,cw,ch).data;let x0=cw,y0=ch,x1=-1,y1=-1;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(d[(y*cw+x)*4+3]>60){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return null;im._bb={cx:(x0+x1+1)/2/cw-.5,cy:(y0+y1+1)/2/ch-.5,hh:(y1-y0+1)/ch,ww:(x1-x0+1)/cw}}catch(e){im._bb=null}return im._bb}
 const PDG_T=90;
 const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pidgeot entre las montañas: atraviesa los aros y esquiva las columnas de roca.",
-  dl:"Vuela con Pidgeot entre las montañas. Pulsa (o toca) para batir las alas y subir; si no, va bajando. Atraviesa los aros: cada uno vale 10 puntos (+5 si pasas por el centro) y los dorados 30. Encadena aros para multiplicar los puntos (hasta ×3). El punto de mira marca el centro de Pidgeot y la guía te lleva al siguiente aro: en verde vas perfecto, en amarillo entras. Las columnas de roca y el suelo te quitan una vida (tienes 3). Dura 90 segundos y cada vez vas más rápido; al final, cada vida que te quede suma 50 puntos.",
+  dl:"Vuela con Pidgeot entre las montañas: sube y baja para esquivar las columnas de roca y atravesar los aros. Con el ratón o el dedo, Pidgeot sigue la altura del puntero; con el teclado, mantén ↑/↓ (o W/S); en el móvil también tienes los botones Subir y Bajar. Cada aro vale 10 puntos (+5 si pasas por el centro) y los dorados 30; encadénalos para multiplicar los puntos (hasta ×3). El punto de mira marca el centro de Pidgeot y la guía te lleva al siguiente aro: en verde vas perfecto, en amarillo entras. Las columnas te quitan una vida (tienes 3). Dura 90 segundos y cada vez vas más rápido; al final, cada vida que te quede suma 50 puntos.",
   rw:s=>s*450,
   start(B,end){
     B.innerHTML='<div class="whohd"><span id="pgH">'+m4Hearts(3,3)+'</span><span>⏱️ <b id="pgT">'+PDG_T+'</b> s</span><span id="pgC" class="m4combo"></span></div>'+
-      '<div class="m4w m4w3"><canvas id="pgC3"></canvas><canvas id="pgC2"></canvas><div class="rumsg" id="pgM">Toca o pulsa espacio para despegar</div></div>'+
-      '<div class="m4pad m4pad2"><button type="button" class="red" id="pgF">🪽 Aletear</button></div>'+
-      '<small class="mut m4keys">Espacio, W, ↑, clic o toque: batir las alas</small>';
+      '<div class="m4w m4w3"><canvas id="pgC3"></canvas><canvas id="pgC2"></canvas><div class="rumsg" id="pgM">Toca el juego o pulsa ↑/↓ para despegar</div></div>'+
+      '<div class="m4pad m4pad2"><button type="button" class="red" id="pgU">▲ Subir</button><button type="button" class="red" id="pgD">▼ Bajar</button></div>'+
+      '<small class="mut m4keys">Mueve el ratón o el dedo sobre el juego · ↑/↓ o W/S · botones Subir y Bajar</small>';
     const c3=$("pgC3"),c2=$("pgC2"),msg=$("pgM");let E=null;try{E=G3D(c3)}catch(e){E=null}
     if(E)c2.classList.add("m4ovl");else c3.remove();
     const g2=c2.getContext("2d");let W=300,H=300,dpr=1;
@@ -196,25 +202,35 @@ const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pi
     // el mundo avanza hacia la izquierda; Pidgeot está en x = 0
     let y=4.5,vy=0,lives=3,started=false,over=false,t0=0,last=0,dist=0,nextX=10,obs=[],rings=[],parts=[],combo=0,inv=0,flapT=0,el=0,shake=0,pass=0,nRing=0,lastCy=4.6,lastX=null,miss=0,hits=0;
     const comboM=()=>Math.min(3,1+Math.floor(combo/3));
-    const flap=()=>{if(over)return;if(!started){started=true;msg.textContent="";t0=performance.now();last=t0;MG.raf=requestAnimationFrame(loop)}vy=6.4;flapT=.18;snd("pop")};
-    const unkey=m4Keys(e=>{if(["Space","KeyW","ArrowUp"].includes(e.code)){if(!e.repeat)flap();return true}});
-    c2.addEventListener("pointerdown",e=>{e.preventDefault();flap()});const fb=$("pgF");if(fb)fb.addEventListener("pointerdown",e=>{e.preventDefault();flap()});
+    // (9.8.8) control directo, sin gravedad: Pidgeot sigue la altura del puntero, o sube/baja mientras mantienes ↑/↓ o los botones
+    const VMAX=7.5,ctl={u:0,d:0,ty:null};
+    const go=()=>{if(over||started)return;started=true;msg.textContent="";t0=performance.now();last=t0;snd("pop");MG.raf=requestAnimationFrame(loop)};
+    const flap=go;// (compatibilidad con las pruebas)
+    const yAt=sy=>{const a=scr(0,0),b=scr(0,10);if(!a||!b||a[1]===b[1])return null;return Math.max(.7,Math.min(9.3,(sy-a[1])/(b[1]-a[1])*10))};
+    const ptr=e=>{const r=c2.getBoundingClientRect(),v=yAt(e.clientY-r.top);if(v!=null)ctl.ty=v};
+    const unkey=m4Keys(e=>{const k=e.code;if(["ArrowUp","KeyW"].includes(k)){ctl.u=1;ctl.ty=null;go();return true}if(["ArrowDown","KeyS"].includes(k)){ctl.d=1;ctl.ty=null;go();return true}if(k==="Space"){go();return true}},
+      e=>{const k=e.code;if(["ArrowUp","KeyW"].includes(k)){ctl.u=0;return true}if(["ArrowDown","KeyS"].includes(k)){ctl.d=0;return true}});
+    const pw=c2.parentElement||c2;pw.style.touchAction="none";pw.addEventListener("pointerdown",e=>{e.preventDefault();ptr(e);go()});pw.addEventListener("pointermove",e=>{if(started)ptr(e)});
+    [["pgU","u"],["pgD","d"]].forEach(([id,k])=>{const b=$(id);if(!b)return;const on=e=>{e.preventDefault();ctl[k]=1;ctl.ty=null;go()},off=()=>{ctl[k]=0};
+      b.addEventListener("pointerdown",on);["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,off))});
     const cleanup=()=>{unkey();unfit();if(E)E.free()};MG.onClose=cleanup;
     const finish=()=>{if(over===2)return;over=2;cleanup();MG.onClose=null;end(MG.score)};
     // obstáculos: pareja de columnas con un hueco; dentro del hueco, un aro (a veces dorado)
-    // (9.8.7) recorrido suave: cada hueco está a una altura alcanzable desde el anterior (como mucho ±2,2) y los aros sueltos
+    // (9.8.7) recorrido suave: cada hueco está a una altura alcanzable desde el anterior (como mucho ±3; con el control directo siempre se llega) y los aros sueltos
     // van en el camino entre dos huecos (antes salían a cualquier altura justo detrás de una columna y algunos eran imposibles)
-    const addSet=x=>{const gap=Math.max(2.6,3.6-el*.012),lo=1.9+gap/2,hi=8.4-gap/2,dv=Math.min(2.2,1.6+el*.012),cy=Math.max(lo,Math.min(hi,lastCy+(mgR()*2-1)*dv)),gold=mgR()<.14;
+    const addSet=x=>{const gap=Math.max(2.6,3.6-el*.012),lo=1.9+gap/2,hi=8.4-gap/2,dv=Math.min(3,1.8+el*.015),cy=Math.max(lo,Math.min(hi,lastCy+(mgR()*2-1)*dv)),gold=mgR()<.14;
       obs.push({x,top:cy+gap/2,bot:cy-gap/2});rings.push({x,y:cy,gold});nRing++;
-      if(lastX!=null&&Math.abs(cy-lastCy)<1.6&&mgR()<.55){const ry=Math.max(1.6,Math.min(8.6,(lastCy+cy)/2+(mgR()-.5)*.5));rings.push({x:(lastX+x)/2,y:ry,gold:false,free:1});nRing++}
+      if(lastX!=null&&Math.abs(cy-lastCy)<2.4&&mgR()<.55){const ry=Math.max(1.6,Math.min(8.6,(lastCy+cy)/2+(mgR()-.5)*.6));rings.push({x:(lastX+x)/2,y:ry,gold:false,free:1});nRing++}
       lastCy=cy;lastX=x};
     const speed=()=>4.6+el*.045;
     const hurt=why=>{if(inv>0)return;hits++;lives--;inv=1.5;combo=0;shake=.4;snd("miss");const s=scr(0,y);m4Pop(c2,s[0],s[1]-20,why,"#ff6b6b");$("pgH").textContent=m4Hearts(Math.max(0,lives),3);for(let i=0;i<10;i++)parts.push({x:0,y,vx:(Math.random()-.5)*5,vy:Math.random()*4,l:.8})};
     const scr=(x,yy)=>E?(E.toScreen([x,yy,0])||[W/3,H/2]):[W*.3+x*(W/14),H-20-yy*(H-30)/10];
     const loop=ts=>{if(over===2)return;const dt=Math.min(.05,(ts-last)/1000);last=ts;el=(ts-t0)/1000;const left=Math.max(0,PDG_T-el);m4Txt("pgT",String(Math.ceil(left)));
       if(!over){if(left<=0||lives<=0){over=true;if(lives>0){const b=lives*50;mgSet(MG.score+b);msg.textContent="⏱️ ¡Tiempo! +"+b+" por las vidas";snd("win")}else{msg.textContent="¡Sin vidas!";snd("miss")}mgT(finish,1300)}
-        const v=speed();dist+=v*dt;vy-=15.5*dt;y+=vy*dt;flapT=Math.max(0,flapT-dt);inv=Math.max(0,inv-dt);
-        if(y>9.6){y=9.6;vy=Math.min(0,vy)}if(y<.45){y=.45;vy=6;hurt("¡Al suelo!")}
+        const v=speed();dist+=v*dt;inv=Math.max(0,inv-dt);
+        const want=ctl.u&&!ctl.d?VMAX:ctl.d&&!ctl.u?-VMAX:ctl.ty!=null?Math.max(-VMAX,Math.min(VMAX,(ctl.ty-y)*9)):0;
+        vy+=(want-vy)*Math.min(1,dt*(ctl.ty!=null&&!ctl.u&&!ctl.d?14:10));y+=vy*dt;
+        if(y>9.3){y=9.3;vy=Math.min(0,vy)}if(y<.7){y=.7;vy=Math.max(0,vy)}
         while(nextX<dist+26){addSet(nextX);nextX+=Math.max(6.2,8.4-el*.03)}
         for(const o of obs){const ox=o.x-dist;if(Math.abs(ox)<.75&&(y>o.top-.25||y<o.bot+.25))hurt("¡Contra la roca!")}
         for(const r of rings){const rx=r.x-dist;if(!r.done&&rx<0){r.done=1;const dy=Math.abs(y-r.y);
@@ -232,16 +248,19 @@ const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pi
         for(let i=0;i<5;i++){const x=((i*11-dist*.35)%50+50)%50-18;E.draw(M.cloud,G3M.trs([x,8.4+(i%2)*1.2,-10-i]),null,.3)}
         obs.forEach(o=>{const x=o.x-dist,hb=o.bot,ht=12-o.top;E.draw(M.col,G3M.trs([x,hb/2,0],[0,0,0],[1,hb,1]));E.draw(M.cap,G3M.trs([x,hb,0]));E.draw(M.col,G3M.trs([x,o.top+ht/2,0],[0,0,0],[1,ht,1]));E.draw(M.cap,G3M.trs([x,o.top,0]))});
         rings.forEach(r=>{if(r.done)return;const x=r.x-dist;E.draw(r.gold?M.gring:M.ring,G3M.trs([x,r.y,0],[0,.42,0]),null,r.gold?.5:.25)});
-        const blink=inv>0&&Math.floor(ts/90)%2,h=2.1*(flapT>0?.9:1);
-        if(!blink&&!E.sprite(tx,[0,y,0],h,null,true))E.draw(M.bird,G3M.trs([0,y,0],[0,0,Math.max(-.5,Math.min(.5,vy*.06))]));
+        const blink=inv>0&&Math.floor(ts/90)%2,bb=(tx&&tx.ok&&m4BB(tx.im))||{cx:0,cy:0,hh:.8},h=Math.min(3.4,1.65/Math.max(.3,bb.hh)),sw=tx&&tx.ok?h*tx.w/tx.h:0;
+        // la imagen se coloca por su borde de abajo (C) y va volteada: se calcula C para que el centro del cuerpo quede en (0, y)
+        const a=Math.max(-.28,Math.min(.28,vy*.035)),Rv=[Math.cos(a),Math.sin(a),0],Uv=[-Math.sin(a),Math.cos(a),0],ox=-bb.cx*sw,oy=(.5-bb.cy)*h;
+        const C0=[-(Rv[0]*ox+Uv[0]*oy),y-(Rv[1]*ox+Uv[1]*oy),0];
+        if(!blink&&!E.sprite(tx,C0,h,null,true,Rv,Uv))E.draw(M.bird,G3M.trs([0,y,0],[0,0,Math.max(-.5,Math.min(.5,vy*.06))]));
         parts.forEach(p=>E.draw(M.feather,G3M.trs([p.x,p.y,.2],[p.l*5,0,p.l*7]),null,.2));
         g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H);guides(g2)}
       else{const g=g2;g.setTransform(dpr,0,0,dpr,0,0);const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"#9fd2ff");gr.addColorStop(1,"#e8f6ff");g.fillStyle=gr;g.fillRect(0,0,W,H);g.fillStyle="#79c45a";g.fillRect(0,H-20,W,20);
         obs.forEach(o=>{const[x]=scr(o.x-dist,0),yt=scr(0,o.top)[1],yb=scr(0,o.bot)[1];g.fillStyle="#9a7b5c";g.fillRect(x-14,0,28,yt);g.fillRect(x-14,yb,28,H-yb)});
         rings.forEach(r=>{if(r.done)return;const[x,yy]=scr(r.x-dist,r.y);g.strokeStyle=r.gold?"#ffcf2a":"#4fb4ff";g.lineWidth=4;g.beginPath();g.ellipse(x,yy,6,18,0,0,7);g.stroke()});
-        const[bx,by]=scr(0,y);if(m4Ok(im)){g.save();g.translate(bx,by);g.scale(-1,1);g.drawImage(im,-32,-32,64,64);g.restore()}else{g.fillStyle="#b07a3a";g.beginPath();g.arc(bx,by,14,0,7);g.fill()}guides(g)}}
+        const[bx,by]=scr(0,y);if(m4Ok(im)){const bb=m4BB(im),s=bb?Math.min(110,46/Math.max(.3,bb.hh)):64;g.save();g.translate(bx,by);g.scale(-1,1);g.drawImage(im,-s/2-(bb?bb.cx*s:0),-s/2-(bb?bb.cy*s:0),s,s);g.restore()}else{g.fillStyle="#b07a3a";g.beginPath();g.arc(bx,by,14,0,7);g.fill()}guides(g)}}
     // (9.8.7) punto de mira en el centro de Pidgeot, centro de los aros y guía hasta el siguiente: verde = perfecto, amarillo = entras
-    function guides(g){if(over===2)return;const nx=rings.filter(r=>!r.done&&r.x-dist>-.2).sort((a,b)=>a.x-b.x)[0],b=scr(0,y);if(!b)return;
+    function guides(g){if(over===2)return;if(!started&&!rings.length)return;const nx=rings.filter(r=>!r.done&&r.x-dist>-.2).sort((a,b)=>a.x-b.x)[0],b=scr(0,y);if(!b)return;
       let col="rgba(255,255,255,.95)";
       if(nx){const rx=nx.x-dist,dy=Math.abs(y-nx.y),c=scr(rx,nx.y);col=dy<.32?"#4ade80":dy<.85?"#ffd23f":"rgba(255,255,255,.95)";
         if(c&&rx<9){g.save();g.globalAlpha=Math.max(.25,1-rx/9);g.setLineDash([6,6]);g.lineWidth=2.5;g.strokeStyle=col;g.beginPath();g.moveTo(b[0]+14,b[1]);g.lineTo(c[0],c[1]);g.stroke();g.setLineDash([]);g.restore()}
@@ -249,7 +268,7 @@ const G_PDG={id:"pdg",n:"Vuelo de Pidgeot",ic:"🦅",c:"#d9932a",d:"Vuela con Pi
       g.save();g.lineWidth=4;g.strokeStyle="rgba(0,0,0,.5)";g.beginPath();g.arc(b[0],b[1],9,0,7);g.moveTo(b[0]-15,b[1]);g.lineTo(b[0]-5,b[1]);g.moveTo(b[0]+5,b[1]);g.lineTo(b[0]+15,b[1]);g.stroke();
       g.lineWidth=2;g.strokeStyle=col;g.beginPath();g.arc(b[0],b[1],9,0,7);g.moveTo(b[0]-15,b[1]);g.lineTo(b[0]-5,b[1]);g.moveTo(b[0]+5,b[1]);g.lineTo(b[0]+15,b[1]);g.stroke();g.fillStyle=col;g.beginPath();g.arc(b[0],b[1],2.2,0,7);g.fill();g.restore()}
     mgSet(0);render(0);
-    MG.pgDbg={get:()=>({y,vy,lives,dist,obs:obs.length,rings:rings.length,pass,over,e3:!!E,el,R:rings.filter(r=>!r.done).sort((a,b)=>a.x-b.x).slice(0,3).map(r=>[r.x-dist,r.y]),seen:rings.filter(r=>r.done).length,miss,hits}),flap,setY:v=>{y=v;vy=0}}
+    MG.pgDbg={get:()=>({y,vy,lives,dist,obs:obs.length,rings:rings.length,pass,over,e3:!!E,el,R:rings.filter(r=>!r.done).sort((a,b)=>a.x-b.x).slice(0,3).map(r=>[r.x-dist,r.y]),seen:rings.filter(r=>r.done).length,miss,hits,tok:!!(tx&&tx.ok)}),flap,setY:v=>{y=v;vy=0}}
   }};
 
 // ================= CUEVA OSCURA =================

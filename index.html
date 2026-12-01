@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.7.2"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.7.3"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796115073">
+<meta name="game-build" content="1796115337">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3689,6 +3689,9 @@ details.cmqrw{background:var(--bg);border:1px solid var(--line);border-radius:14
 /* (9.7.1) la Poké Ball central de la barra sobresale por arriba: los paneles terminan justo encima para que no tape su borde ni su contenido */
 body.gm #hubM{padding-bottom:34px}
 @media (max-width:700px){body.gm #hubM{padding-bottom:26px}}
+/* (9.7.3) insignia del podio del Torneo semanal (junto al nombre en las clasificaciones) */
+.crb{display:inline-flex;align-items:center;gap:1px;padding:0 5px;border-radius:8px;font-size:.72em;font-weight:800;line-height:1.5;vertical-align:1px;color:#3a2a00;background:linear-gradient(#ffe680,#ffc21a);box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
+.crb2{color:#2a3040;background:linear-gradient(#f2f5fa,#b9c3d3)}.crb3{color:#3a1d08;background:linear-gradient(#f3c49a,#cd7f45)}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3754,7 +3757,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.7.2</small>
+    <small class="pcver">Versión 9.7.3</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8521,8 +8524,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.7.2";
+const GAME_VER="9.7.3";
 const NEWS=[
+{v:"2026-12-01-9.7.3",ver:"9.7.3",at:"2026-12-01T09:55",t:"🔧 Arreglos/Mejoras",tt:"Clasificaciones más claras",l:["🏆 En las clasificaciones (minijuegos y Torneo semanal), el podio del Torneo de la semana pasada se ve ahora como una insignia «🏆1º / 2º / 3º» junto al nombre, para no confundirlo con la medalla de tu puesto en la clasificación.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.7.2",ver:"9.7.2",at:"2026-12-01T09:51",t:"🔧 Arreglos/Mejoras",tt:"Formas especiales en la Pokédex y formas supremas en el Taller",l:["📚 Al filtrar la Pokédex por generación ya salen también sus formas especiales (Megas, Gigamax, formas regionales y supremas como Necrozma Melena Crepuscular, Alas del Alba o Ultra-Necrozma) junto a su Pokémon.","💠 Las formas supremas explican cómo se consiguen: no salen en el gacha; se desbloquean transformando a su forma base en combate con un Cristal Supremo.","🔨 Nuevo en el Taller de repetidos: ya se pueden fabricar las formas supremas (5.000 ✨) si tienes su forma base. Comparten el límite de una mega por semana.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.7.1",ver:"9.7.1",at:"2026-12-01T09:48",t:"🔧 Arreglos/Mejoras",tt:"La Poké Ball de la barra ya no tapa los paneles",l:["🎯 Los paneles (Pokédex, Social, Combate…) terminan justo encima de la Poké Ball central de la barra, así ya no tapa su borde ni su contenido.","🙏 Gracias por avisar."]},
 {v:"2026-12-01-9.7",ver:"9.7",at:"2026-12-01T09:36",t:"🧪 Centro de Investigación e hitos",tt:"Más ingresos pasivos: investigación, hitos de nivel y mejoras más baratas",l:["🧪 Nueva mejora: Centro de Investigación. Cada nivel suma +10 % a la producción de TODOS los edificios (hasta +300 % en el nivel 30). Está en «Mejoras», debajo de los guantes.","⭐ Nuevos hitos en todas las mejoras: desde el nivel 25 cada edificio produce el doble, desde el 50 ×4 y desde el 100 ×8.","💡 Subir edificios baratos hasta el siguiente hito vuelve a merecer la pena; en «Mejoras» verás el multiplicador actual y el próximo hito.","🔬 El Laboratorio del Profesor sube de precio más despacio (×1,20 por nivel en vez de ×1,25) y el Estadio también (×1,16 en vez de ×1,18).","🙏 Gracias por la sugerencia sobre los ingresos pasivos."]},
@@ -9016,7 +9020,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796115073";
+const GAME_B="1796115337";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -11088,6 +11092,8 @@ function tourGiveShow(i,pw,rr){
   if(big&&!hubCalm()){const w=m.querySelector(".nxmw");for(let k=0;k<50;k++){const s=document.createElement("span");s.className="mgconf";s.textContent=["🎉","✨","⭐","🏆","🎊"][k%5];s.style.left=Math.random()*100+"%";w.appendChild(s);s.animate([{transform:"translateY(-20px)",opacity:1},{transform:"translateY("+(300+Math.random()*200)+"px) rotate("+(Math.random()*720-360)+"deg)",opacity:0}],{duration:1600+Math.random()*1000,delay:Math.random()*500,easing:"ease-in"}).onfinish=()=>s.remove()}}
   $("tourOk").onclick=nxModalClose;return r;
 }
+// (9.7.3) insignia del podio del Torneo semanal anterior junto al nombre: distinta de las medallas de puesto de las clasificaciones
+function crBadge(c){c=c|0;if(c<1||c>3)return "";return '<span class="crb crb'+c+'" title="'+["Campeón","Subcampeón","Tercero"][c-1]+' del Torneo semanal">🏆'+c+'º</span> '}
 function myCrown(){try{return S.crown&&S.crown.w===tourWeek()?S.crown.p:0}catch(e){return 0}}
 setTimeout(()=>{try{tourClaim()}catch(e){}},6000);
 function tourHTML(){
@@ -11098,7 +11104,7 @@ function tourHTML(){
   return '<div class="tourb" style="--mc:'+g.c+'"><div class="tourh"><span class="tourc">🏆</span><div><small>TORNEO SEMANAL · termina en '+(d?d+" d ":"")+h+' h</small><b>'+g.ic+' '+g.n+'</b><small>¡Consigue la mejor puntuación de la semana y gana Pokémon exclusivos!</small></div><button class="tourgo" data-mgo="'+g.id+'">▶ Jugar</button></div>'+
     '<div class="tpods">'+pod(TOUR_TIERS[1],M.mega,"p2")+pod(TOUR_TIERS[0],M.leg,"p1")+pod(TOUR_TIERS[2],M.shy,"p3")+'</div>'+
     '<div class="tourx">'+[3,4,5].map(i=>{const T=TOUR_TIERS[i];return '<span>'+T.ic+' <b>'+(i===5?'Por participar':T.n)+':</b> '+fmt(Math.round(tkOf(T)*RMUL()))+' 🎟️ + '+tierItTxt(T)+(T.mon?' + un Pokémon épico ('+esc(M[T.mon][0])+')':'')+'</span>'}).join("")+'<span>📈 Los tickets crecen con tu pueblo: el 1º gana <b>'+hTxt(TOUR_TIERS[0].h)+'</b> de tu producción (mínimo '+fmt(TOUR_TIERS[0].t)+' 🎟️), el 2º '+hTxt(TOUR_TIERS[1].h)+', el 3º '+hTxt(TOUR_TIERS[2].h)+', el top 10 '+hTxt(TOUR_TIERS[3].h)+'…</span><span>👑 Los 3 primeros lucen un <b>título</b> en el chat y en su perfil toda la semana siguiente</span></div>'+
-    '<div class="tourl">'+(!window.FB?'<small>Inicia sesión para competir en la clasificación.</small>':!L?'<small>Cargando clasificación…</small>':L.length?L.slice(0,10).map((x,i)=>'<div class="tourr'+(x.id===me?' me':'')+(i<3?' top':'')+'"><span class="tourp">'+(["🥇","🥈","🥉"][i]||(i+1)+"º")+'</span><span class="chav">'+chAv(x.tr)+'</span><b class="plink" data-prof="'+esc(x.id)+'">'+(x.cr?["👑","🥈","🥉"][x.cr-1]+" ":"")+esc(pvClean(x.n||"Entrenador"))+'</b>'+(x.g?' <span class="gtag">'+esc(String(x.g).slice(0,4))+'</span>':'')+'<span class="tours">'+fmt(x.sc|0)+'</span></div>').join(""):'<small>Nadie ha jugado todavía esta semana. ¡Sé el primero y llévate el legendario!</small>')+
+    '<div class="tourl">'+(!window.FB?'<small>Inicia sesión para competir en la clasificación.</small>':!L?'<small>Cargando clasificación…</small>':L.length?L.slice(0,10).map((x,i)=>'<div class="tourr'+(x.id===me?' me':'')+(i<3?' top':'')+'"><span class="tourp">'+(["🥇","🥈","🥉"][i]||(i+1)+"º")+'</span><span class="chav">'+chAv(x.tr)+'</span><b class="plink" data-prof="'+esc(x.id)+'">'+crBadge(x.cr)+esc(pvClean(x.n||"Entrenador"))+'</b>'+(x.g?' <span class="gtag">'+esc(String(x.g).slice(0,4))+'</span>':'')+'<span class="tours">'+fmt(x.sc|0)+'</span></div>').join(""):'<small>Nadie ha jugado todavía esta semana. ¡Sé el primero y llévate el legendario!</small>')+
     '<div class="tourmy">Tu mejor marca esta semana: <b>'+fmt(my)+'</b>'+(myPos>=0?' · vas <b>'+(myPos+1)+'º</b>'+(myPos<3?' 🔥':myPos>=10?' (Top 25)':''):my?' · fuera del top 25, ¡sigue intentándolo!':'')+(tro.length?'<span class="tourvit">Tu vitrina: 🥇×'+cnt(1)+' 🥈×'+cnt(2)+' 🥉×'+cnt(3)+' 🎖️×'+cnt(4)+'</span>':'')+'</div></div></div>';
 }
 // ================= DUELO DE SILUETAS EN DIRECTO =================
@@ -14822,7 +14828,7 @@ async function mgrUI(force){
     box.innerHTML='<div class="mgrtabs">'+MGS.map(x=>'<button class="'+(x.id===g.id?'on':'')+'" data-mgr="'+x.id+'" style="--mc:'+x.c+'"><span>'+x.ic+'</span><small>'+x.n+'</small></button>').join("")+'</div>'+
       '<div class="mgrb" style="--mc:'+g.c+'"><div class="mgrh"><span>'+g.ic+'</span><div><b>'+g.n+'</b><small>Termina en '+(d?d+" d ":"")+h+' h · Premio especial: '+(mgrExTxt(g.id)||'—')+'</small></div><button class="tourgo" data-mgo="'+g.id+'">▶ Jugar</button></div>'+
       '<div class="tourx mgrx">'+MGR_TIER.map(T=>{const it=Object.keys(T.it).map(k=>T.it[k]+" "+IN2(k)).concat(T.x&&mgrExTxt(g.id)?[(T.x>1?T.x+"× ":"")+mgrExTxt(g.id)]:[]);return '<span>'+T.ic+' <b>'+(T.p===1?'1º':T.p===2?'2º':T.p===3?'3º':T.p===10?'4º–10º':'11º–25º')+':</b> '+fmt(Math.round(tkOf(T)*RMUL()))+' 🎟️'+(it.length?' + '+it.join(" + "):'')+'</span>'}).join("")+'</div>'+
-      '<div class="tourl">'+(!window.FB?'<small>Inicia sesión para aparecer en la clasificación.</small>':!L?'<small>Cargando clasificación…</small>':L.length?L.slice(0,10).map((x,i)=>'<div class="tourr'+(x.id===me?' me':'')+(i<3?' top':'')+'"><span class="tourp">'+(["🥇","🥈","🥉"][i]||(i+1)+"º")+'</span><span class="chav">'+chAv(x.tr)+'</span><b class="plink" data-prof="'+esc(x.id)+'">'+(x.cr?["👑","🥈","🥉"][x.cr-1]+" ":"")+esc(pvClean(x.n||"Entrenador"))+'</b>'+(x.g?' <span class="gtag">'+esc(String(x.g).slice(0,4))+'</span>':'')+'<span class="tours">'+fmt(x.sc|0)+'</span></div>').join(""):'<small>Nadie ha jugado todavía esta semana. ¡Sé el primero!</small>')+
+      '<div class="tourl">'+(!window.FB?'<small>Inicia sesión para aparecer en la clasificación.</small>':!L?'<small>Cargando clasificación…</small>':L.length?L.slice(0,10).map((x,i)=>'<div class="tourr'+(x.id===me?' me':'')+(i<3?' top':'')+'"><span class="tourp">'+(["🥇","🥈","🥉"][i]||(i+1)+"º")+'</span><span class="chav">'+chAv(x.tr)+'</span><b class="plink" data-prof="'+esc(x.id)+'">'+crBadge(x.cr)+esc(pvClean(x.n||"Entrenador"))+'</b>'+(x.g?' <span class="gtag">'+esc(String(x.g).slice(0,4))+'</span>':'')+'<span class="tours">'+fmt(x.sc|0)+'</span></div>').join(""):'<small>Nadie ha jugado todavía esta semana. ¡Sé el primero!</small>')+
       '<div class="tourmy">Tu mejor marca esta semana: <b>'+fmt(my)+'</b>'+(pos>=0?' · vas <b>'+(pos+1)+'º</b>'+(pos<3?' 🔥':pos>=10?' (Top 25)':''):my?' · fuera del top 25':'')+'</div></div></div>'};
   draw();if(window.FB){await mgrLoad(g.id,force);if(nxOpen("mgrP")&&MGR.g===g.id)draw()}
 }
@@ -26151,7 +26157,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.7.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.7.3";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

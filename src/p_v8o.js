@@ -65,13 +65,24 @@ const utAlert=()=>{try{return utAnyReady()||Object.keys(UTD).some(k=>utFree(k)>0
 const utTime=ms=>{const m=Math.ceil(ms/6e4);return m>=60?Math.floor(m/60)+" h "+(m%60?m%60+" min":""):m+" min"};
 function utEgg(w){const rs=Object.keys(w),tot=rs.reduce((a,r)=>a+w[r],0);let x=Math.random()*tot,r=rs[0];for(const q of rs){x-=w[q];if(x<=0){r=q;break}}
   let p=null;for(let i=0;i<40;i++){const c=pickR(r);if(c&&(typeof v8Base!=="function"||v8Base(c))&&!(typeof isSup==="function"&&isSup(c[0]))){p=c;break}}return p}
-function utClaim(k){if(!utReady(k))return;const br=UTD[k].b[2],l=utLv(k)[2],v=br.v[l-1];S.utc=S.utc&&typeof S.utc==="object"?S.utc:{};S.utc[k]=Date.now();let msg="";
+function utClaim(k,quiet){if(!utReady(k))return "";const br=UTD[k].b[2],l=utLv(k)[2],v=br.v[l-1];S.utc=S.utc&&typeof S.utc==="object"?S.utc:{};S.utc[k]=Date.now();let msg="";
   if(br.k==="tk"){const t=Math.round(tps()/utBoost()*60*v[1]);S.t+=t;msg="💰 "+br.n+": +"+fmt(t)+" 🎟️"}
   else if(br.k==="it"){S.bag=S.bag||{};for(const i in v[1])S.bag[i]=(S.bag[i]|0)+v[1][i];msg=br.ic+" "+br.n+": "+utIt(v[1])}
-  else if(br.k==="egg"){const p=utEgg(v[1]);if(!p){delete S.utc[k];return}const sh=Math.random()<.01,lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;
+  else if(br.k==="egg"){const p=utEgg(v[1]);if(!p){delete S.utc[k];return ""}const sh=Math.random()<.01,lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;
     const nw=giveMon(p[0],lv,sh);msg="🥚 ¡Ha eclosionado un huevo de la Guardería: "+(sh?"✨ ":"")+p[0]+"!"+(nw?" ¡Nuevo en tu Pokédex!":"");if(nw||sh||p[2]==="E")try{diaryAdd("🥚","Huevo de la Guardería: "+(sh?"✨ ":"")+p[0],p[0],sh?1:0,"pk")}catch(e){}}
   else if(br.k==="boost"){S.utb=Date.now()+v[1]*6e4;msg="🎆 ¡"+br.n+"! Toda tu producción va ×2 durante "+v[1]+" min"}
-  window._gk=null;save();try{snd("lvl")}catch(e){}toast(msg);try{render()}catch(e){}utDraw()}
+  window._gk=null;if(quiet)return msg;save();try{snd("lvl")}catch(e){}toast(msg);try{render()}catch(e){}utDraw();return msg}
+// (9.11.1) recoger de una vez todos los premios de especialización que estén listos
+const utReadyKeys=()=>Object.keys(UTD).filter(k=>k!=="cl"&&utReady(k));
+function utClaimAll(){const K=utReadyKeys();if(!K.length){toast("No hay premios de especialización listos.");return}
+  const L=K.map(k=>utClaim(k,true)).filter(Boolean);if(!L.length)return;save();try{snd("lvl")}catch(e){}try{render()}catch(e){}try{utDraw()}catch(e){}try{upgDraw()}catch(e){}
+  if(typeof nxModal==="function"){nxModal('<div class="hofb">🎁</div><h3>¡Premios recogidos!</h3><ul class="utall">'+L.map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><button type="button" id="utAllOk">¡Genial!</button>');const m=$("nxM");if(m)m.style.zIndex="9700";const b=$("utAllOk");if(b){b.onclick=()=>{if(m)m.style.zIndex="";nxModalClose()};try{b.focus()}catch(e){}}}
+  else toast(L.join(" · "))}
+// botón «Recoger todo» en la ventana de Mejoras (solo si hay algún premio listo)
+{const _d=upgDraw;upgDraw=function(){const r=_d.apply(this,arguments);try{const M=document.getElementById("upgM");if(!M)return r;const q=M.querySelector(".upgq");if(!q)return r;
+  let b=q.querySelector(".utall-b");if(!b){b=document.createElement("button");b.type="button";b.className="utall-b";b.dataset.utall="1";const t=q.querySelector(".upgtot");q.insertBefore(b,t||null)}
+  const n=utReadyKeys().length,h=n?"🎁 Recoger todo <b>"+n+"</b>":"";if(b._h!==h){b._h=h;b.innerHTML=h}b.hidden=!n}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll()},true);
 
 // ---------- toques: crítico, combo y doble ----------
 const UTC={n:0,last:0};

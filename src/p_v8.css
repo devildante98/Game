@@ -436,3 +436,7 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #nxM.advm .advsnow{pointer-events:none!important}#nxM.advm .nxmw{position:relative;z-index:2}
 /* (9.8.5) la ✕ de cerrar, centrada en su círculo */
 #utM .utx,#upgM .upgx{display:grid;place-items:center;padding:0;line-height:1;font-size:17px;font-family:system-ui,sans-serif;text-align:center}
+/* (9.11.1) recoger todos los premios de especialización */
+#upgM .utall-b{padding:5px 12px;border-radius:10px;border:2px solid #0d5a2a;background:linear-gradient(#3fd06a,#22a34a);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #0d5a2a;animation:utHot 1.6s ease-in-out infinite}
+#upgM .utall-b[hidden]{display:none}#upgM .utall-b b{color:#ffe680}
+#nxM .utall{text-align:left;margin:8px auto 14px;padding-left:20px;max-width:420px;line-height:1.6}

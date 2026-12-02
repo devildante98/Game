@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.11"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.11.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796215981">
+<meta name="game-build" content="1796248150">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3732,6 +3732,10 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #nxM.advm .advsnow{pointer-events:none!important}#nxM.advm .nxmw{position:relative;z-index:2}
 /* (9.8.5) la ✕ de cerrar, centrada en su círculo */
 #utM .utx,#upgM .upgx{display:grid;place-items:center;padding:0;line-height:1;font-size:17px;font-family:system-ui,sans-serif;text-align:center}
+/* (9.11.1) recoger todos los premios de especialización */
+#upgM .utall-b{padding:5px 12px;border-radius:10px;border:2px solid #0d5a2a;background:linear-gradient(#3fd06a,#22a34a);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #0d5a2a;animation:utHot 1.6s ease-in-out infinite}
+#upgM .utall-b[hidden]{display:none}#upgM .utall-b b{color:#ffe680}
+#nxM .utall{text-align:left;margin:8px auto 14px;padding-left:20px;max-width:420px;line-height:1.6}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3797,7 +3801,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.11</small>
+    <small class="pcver">Versión 9.11.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8564,8 +8568,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.11";
+const GAME_VER="9.11.1";
 const NEWS=[
+{v:"2026-12-02-9.11.1",ver:"9.11.1",at:"2026-12-02T22:49",t:"🔧 Arreglos/Mejoras",tt:"Recoger todos los premios de especialización",l:["🎁 Nuevo botón «Recoger todo» en la ventana de Mejoras: recoge de una vez los premios de especialización de todos los edificios que estén listos (tickets, objetos, huevos y el ×2 del Estadio) y te muestra un resumen.","El botón solo aparece cuando hay algún premio listo e indica cuántos son.","🙏 Gracias por la sugerencia."]},
 {v:"2026-12-02-9.11",ver:"9.11",at:"2026-12-02T13:53",t:"🌅 Acto VIII: La batalla por la luz",tt:"El gran final de la saga del Eclipse",l:["🌑 Necrozma se ha posado sobre la Piedra Aurora y Alba se ha quedado a oscuras: vuelve en barco desde la Isla Eclipse y reúnete con todos en el laboratorio.","🤝 Sube a la Cima Aurora y ayuda a Dani, Noctis y Bruma (o Penumbra, según tus decisiones) contra los Pokémon atrapados en las sombras. ¡Puedes liberarlos y quedártelos!","💎 Combate final contra Necrozma junto a la Piedra Aurora… y la luz vuelve a Alba y a la Isla Eclipse.","🎁 Recompensas: Necrozma, Ultranecrostal Z, Master Ball, Cristales Supremos y millones de tickets.","🔀 Lía y la Profesora Vega se reconcilian de forma distinta según lo que elegiste en el Acto VI."]},
 {v:"2026-12-02-9.10",ver:"9.10",at:"2026-12-02T10:59",t:"🌒 Acto VII: La Isla Eclipse",tt:"Nueva isla, nueva aventura",l:["⛵ Al terminar el Acto VI, la Profesora Vega tendrá listo el barco: el marinero te llevará a la Isla Eclipse, la sexta región del mapa.","🏘️ Nuevos mapas: Puerto Umbrío (con Centro Pokémon y Tienda), el Sendero Umbrío y el Templo del Eclipse, bajo un crepúsculo eterno. En la isla salen Pokémon de tipo Fantasma, Psíquico y Siniestro.","🌙 Enciende las tres Piedras Lunares para abrir el templo, vuelve a enfrentarte a la Comandante Penumbra y a la Gran Maestra Eris… y descubre qué despierta en el santuario.","🔀 Lía actúa según lo que decidiste en el altar del Acto VI.","✨ Continuará en el Acto VIII: la batalla por la luz.","🎁 Además, los personajes que reparten regalos ya no se colocan pegados a los de la historia."]},
 {v:"2026-12-02-9.9",ver:"9.9",at:"2026-12-02T10:00",t:"🌑 Acto VI: La Orden del Eclipse",tt:"La historia de Exploración continúa después de la Liga",l:["📞 Si ya eres Campeón de la Liga, la Profesora Vega te llamará: el sol se ha apagado a mediodía sobre la Cima Aurora… y Lía ha desaparecido.","🏛️ Nuevo mapa: las Ruinas del Eclipse, bajo la Cueva Roca, con nuevos rivales de la Orden del Eclipse, inscripciones antiguas y la Comandante Penumbra.","🔀 Tus decisiones cuentan: elige si Bruma te acompaña y qué hacer con Lía en el altar. Algunas escenas cambian (y tendrán consecuencias en los próximos actos).","🎁 Recompensas: millones de tickets, Master Ball, Caramelos Raros, Cristales Supremos… y un Pokémon que siente los desastres.","✨ Continuará en el Acto VII: la Isla Eclipse."]},
@@ -9072,7 +9077,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796215981";
+const GAME_B="1796248150";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25990,13 +25995,24 @@ const utAlert=()=>{try{return utAnyReady()||Object.keys(UTD).some(k=>utFree(k)>0
 const utTime=ms=>{const m=Math.ceil(ms/6e4);return m>=60?Math.floor(m/60)+" h "+(m%60?m%60+" min":""):m+" min"};
 function utEgg(w){const rs=Object.keys(w),tot=rs.reduce((a,r)=>a+w[r],0);let x=Math.random()*tot,r=rs[0];for(const q of rs){x-=w[q];if(x<=0){r=q;break}}
   let p=null;for(let i=0;i<40;i++){const c=pickR(r);if(c&&(typeof v8Base!=="function"||v8Base(c))&&!(typeof isSup==="function"&&isSup(c[0]))){p=c;break}}return p}
-function utClaim(k){if(!utReady(k))return;const br=UTD[k].b[2],l=utLv(k)[2],v=br.v[l-1];S.utc=S.utc&&typeof S.utc==="object"?S.utc:{};S.utc[k]=Date.now();let msg="";
+function utClaim(k,quiet){if(!utReady(k))return "";const br=UTD[k].b[2],l=utLv(k)[2],v=br.v[l-1];S.utc=S.utc&&typeof S.utc==="object"?S.utc:{};S.utc[k]=Date.now();let msg="";
   if(br.k==="tk"){const t=Math.round(tps()/utBoost()*60*v[1]);S.t+=t;msg="💰 "+br.n+": +"+fmt(t)+" 🎟️"}
   else if(br.k==="it"){S.bag=S.bag||{};for(const i in v[1])S.bag[i]=(S.bag[i]|0)+v[1][i];msg=br.ic+" "+br.n+": "+utIt(v[1])}
-  else if(br.k==="egg"){const p=utEgg(v[1]);if(!p){delete S.utc[k];return}const sh=Math.random()<.01,lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;
+  else if(br.k==="egg"){const p=utEgg(v[1]);if(!p){delete S.utc[k];return ""}const sh=Math.random()<.01,lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;
     const nw=giveMon(p[0],lv,sh);msg="🥚 ¡Ha eclosionado un huevo de la Guardería: "+(sh?"✨ ":"")+p[0]+"!"+(nw?" ¡Nuevo en tu Pokédex!":"");if(nw||sh||p[2]==="E")try{diaryAdd("🥚","Huevo de la Guardería: "+(sh?"✨ ":"")+p[0],p[0],sh?1:0,"pk")}catch(e){}}
   else if(br.k==="boost"){S.utb=Date.now()+v[1]*6e4;msg="🎆 ¡"+br.n+"! Toda tu producción va ×2 durante "+v[1]+" min"}
-  window._gk=null;save();try{snd("lvl")}catch(e){}toast(msg);try{render()}catch(e){}utDraw()}
+  window._gk=null;if(quiet)return msg;save();try{snd("lvl")}catch(e){}toast(msg);try{render()}catch(e){}utDraw();return msg}
+// (9.11.1) recoger de una vez todos los premios de especialización que estén listos
+const utReadyKeys=()=>Object.keys(UTD).filter(k=>k!=="cl"&&utReady(k));
+function utClaimAll(){const K=utReadyKeys();if(!K.length){toast("No hay premios de especialización listos.");return}
+  const L=K.map(k=>utClaim(k,true)).filter(Boolean);if(!L.length)return;save();try{snd("lvl")}catch(e){}try{render()}catch(e){}try{utDraw()}catch(e){}try{upgDraw()}catch(e){}
+  if(typeof nxModal==="function"){nxModal('<div class="hofb">🎁</div><h3>¡Premios recogidos!</h3><ul class="utall">'+L.map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><button type="button" id="utAllOk">¡Genial!</button>');const m=$("nxM");if(m)m.style.zIndex="9700";const b=$("utAllOk");if(b){b.onclick=()=>{if(m)m.style.zIndex="";nxModalClose()};try{b.focus()}catch(e){}}}
+  else toast(L.join(" · "))}
+// botón «Recoger todo» en la ventana de Mejoras (solo si hay algún premio listo)
+{const _d=upgDraw;upgDraw=function(){const r=_d.apply(this,arguments);try{const M=document.getElementById("upgM");if(!M)return r;const q=M.querySelector(".upgq");if(!q)return r;
+  let b=q.querySelector(".utall-b");if(!b){b=document.createElement("button");b.type="button";b.className="utall-b";b.dataset.utall="1";const t=q.querySelector(".upgtot");q.insertBefore(b,t||null)}
+  const n=utReadyKeys().length,h=n?"🎁 Recoger todo <b>"+n+"</b>":"";if(b._h!==h){b._h=h;b.innerHTML=h}b.hidden=!n}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll()},true);
 
 // ---------- toques: crítico, combo y doble ----------
 const UTC={n:0,last:0};
@@ -26931,7 +26947,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.11";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.11.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

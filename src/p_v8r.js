@@ -176,7 +176,7 @@ STX.a7eris=()=>stRun(async()=>{if(stSt().s!==39)return;const a=a7F(),E=stN("a7er
       const i=A7ST.findIndex(p=>p[0]===x&&p[1]===y);if(i>=0)return a7Stone(i)}}}catch(e){}
   return _i.apply(this,arguments)}}
 // el crepúsculo eterno de la Isla Eclipse: un velo morado y un sol tapado en el cielo (también con los gráficos de Tuxemon)
-{const ECL={pu:1,ruta6:1};const _l=xLight;xLight=function(g,W,H,cx,cy){const r=_l.apply(this,arguments);try{if(ECL[EX.map]&&stSt().s<41){
+{const ECL={pu:1,ruta6:1};const _l=xLight;xLight=function(g,W,H,cx,cy){const r=_l.apply(this,arguments);try{if(ECL[EX.map]&&stSt().s<43){
   const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,"rgba(46,18,92,.42)");gr.addColorStop(1,"rgba(70,30,110,.26)");g.fillStyle=gr;g.fillRect(0,0,W,H)}}catch(e){}return r}}
 // los NPC de regalos se colocan antes que los personajes de los actos nuevos: si alguno queda pegado a uno de ellos, se
 // recoloca en otro sitio libre (mismo id, así no cambia si ya diste o recibiste su regalo)

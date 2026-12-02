@@ -574,7 +574,7 @@ body.gm #gBg .pcpar{display:none!important}
 .wmbox{width:min(980px,100%);max-height:100%;overflow:auto;background:#1b2350;border:3px solid #0f173a;border-radius:20px;box-shadow:0 6px 0 #0f173a,inset 0 2px 0 rgba(255,255,255,.18);padding:12px;display:flex;flex-direction:column;gap:10px;color:#fff}
 .wmh{display:flex;align-items:center;gap:10px}.wmh b{font-size:1.15rem;font-weight:900;letter-spacing:.3px}.wmh button{margin-left:auto}
 .wmcv{border-radius:14px;overflow:hidden;border:3px solid #0f173a;line-height:0}
-.wmcv canvas{width:100%;height:auto;aspect-ratio:1000/640;cursor:pointer;display:block}
+.wmcv canvas{width:100%;height:auto;aspect-ratio:1000/720;cursor:pointer;display:block}
 .wminf{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-height:64px}
 .wminf b{font-size:1rem;font-weight:900}.wminf small{color:#ffd96a;font-weight:800;font-size:.75rem}.wminf p{margin:4px 0 0;font-size:.85rem;line-height:1.45;color:#e8ecff}
 .wmhere{font-style:normal;font-size:.75rem;background:#ff5a5a;color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}

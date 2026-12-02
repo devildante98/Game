@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.12"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.12.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796248872">
+<meta name="game-build" content="1796249564">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -2267,7 +2267,7 @@ body.gm #gBg .pcpar{display:none!important}
 .wmbox{width:min(980px,100%);max-height:100%;overflow:auto;background:#1b2350;border:3px solid #0f173a;border-radius:20px;box-shadow:0 6px 0 #0f173a,inset 0 2px 0 rgba(255,255,255,.18);padding:12px;display:flex;flex-direction:column;gap:10px;color:#fff}
 .wmh{display:flex;align-items:center;gap:10px}.wmh b{font-size:1.15rem;font-weight:900;letter-spacing:.3px}.wmh button{margin-left:auto}
 .wmcv{border-radius:14px;overflow:hidden;border:3px solid #0f173a;line-height:0}
-.wmcv canvas{width:100%;height:auto;aspect-ratio:1000/640;cursor:pointer;display:block}
+.wmcv canvas{width:100%;height:auto;aspect-ratio:1000/720;cursor:pointer;display:block}
 .wminf{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-height:64px}
 .wminf b{font-size:1rem;font-weight:900}.wminf small{color:#ffd96a;font-weight:800;font-size:.75rem}.wminf p{margin:4px 0 0;font-size:.85rem;line-height:1.45;color:#e8ecff}
 .wmhere{font-style:normal;font-size:.75rem;background:#ff5a5a;color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
@@ -3736,6 +3736,21 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #upgM .utall-b{padding:5px 12px;border-radius:10px;border:2px solid #0d5a2a;background:linear-gradient(#3fd06a,#22a34a);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #0d5a2a;animation:utHot 1.6s ease-in-out infinite}
 #upgM .utall-b[hidden]{display:none}#upgM .utall-b b{color:#ffe680}
 #nxM .utall{text-align:left;margin:8px auto 14px;padding-left:20px;max-width:420px;line-height:1.6}
+/* ===== (9.12.1) mapa de la región más grande ===== */
+.wmbox{width:auto;max-width:100%}
+.wmcv{width:min(980px,calc(100vw - 40px))}
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  .wmbox{display:grid;grid-template-columns:auto 300px;grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:10px;align-items:start}
+  .wmh{grid-column:1/-1}
+  .wmcv{grid-column:1;grid-row:2/4;width:min(calc(100vw - 380px),calc((100vh - 100px)*1000/720))}
+  .wminf{grid-column:2;grid-row:2}
+  .wmobj{grid-column:2;grid-row:3}
+}
+@media (max-width:700px){
+  .wmcv{width:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;max-height:62vh}
+  .wmcv canvas{width:900px;max-width:none}
+  .wmcv::after{content:"↔ Desliza para ver todo el mapa";display:block;line-height:1.4;font-size:.72rem;color:#c9d2ff;text-align:center;padding:4px 0}
+}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3801,7 +3816,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.12</small>
+    <small class="pcver">Versión 9.12.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8568,8 +8583,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.12";
+const GAME_VER="9.12.1";
 const NEWS=[
+{v:"2026-12-02-9.12.1",ver:"9.12.1",at:"2026-12-02T23:12",t:"🔧 Arreglos/Mejoras",tt:"Mapa de la región más grande",l:["🗺️ El mapa de la región ya no se corta por abajo: se ven enteras Playa Coral, la Isla Eclipse y la región de Tormenta.","🖥️ En pantallas grandes el mapa ocupa casi todo el alto y la ficha del lugar pasa a la derecha; además se ve más nítido.","📱 En el móvil el mapa se ve más grande, se desliza con el dedo y se centra solo en el lugar donde estás.","🙏 Gracias por avisar."]},
 {v:"2026-12-02-9.12",ver:"9.12",at:"2026-12-02T23:01",t:"🌀 Acto IX: Los Ultraumbrales",tt:"Empieza una nueva saga en la Exploración",l:["🌀 Tras derrotar a Necrozma, se han abierto grietas entre dimensiones: Lía te espera en el laboratorio con un invento para cerrarlas.","❄️🔥⚡ Viaja a la Ruta 2 Helada, la Ruta 3 Ceniza y la Ruta 4 Tempestad, vence a los Cazaumbrales y calma a los Ultraentes que salen de cada grieta: Kartana, Blacephalon y Xurkitree (¡se quedan contigo!).","⚓ Enfréntate al Capitán Sable en el muelle de Puerto Umbrío… y a lo que guarda en su jaula: Guzzlord.","✨ Continuará en el Acto X: el Ultraespacio."]},
 {v:"2026-12-02-9.11.1",ver:"9.11.1",at:"2026-12-02T22:49",t:"🔧 Arreglos/Mejoras",tt:"Recoger todos los premios de especialización",l:["🎁 Nuevo botón «Recoger todo» en la ventana de Mejoras: recoge de una vez los premios de especialización de todos los edificios que estén listos (tickets, objetos, huevos y el ×2 del Estadio) y te muestra un resumen.","El botón solo aparece cuando hay algún premio listo e indica cuántos son.","🙏 Gracias por la sugerencia."]},
 {v:"2026-12-02-9.11",ver:"9.11",at:"2026-12-02T13:53",t:"🌅 Acto VIII: La batalla por la luz",tt:"El gran final de la saga del Eclipse",l:["🌑 Necrozma se ha posado sobre la Piedra Aurora y Alba se ha quedado a oscuras: vuelve en barco desde la Isla Eclipse y reúnete con todos en el laboratorio.","🤝 Sube a la Cima Aurora y ayuda a Dani, Noctis y Bruma (o Penumbra, según tus decisiones) contra los Pokémon atrapados en las sombras. ¡Puedes liberarlos y quedártelos!","💎 Combate final contra Necrozma junto a la Piedra Aurora… y la luz vuelve a Alba y a la Isla Eclipse.","🎁 Recompensas: Necrozma, Ultranecrostal Z, Master Ball, Cristales Supremos y millones de tickets.","🔀 Lía y la Profesora Vega se reconcilian de forma distinta según lo que elegiste en el Acto VI."]},
@@ -9078,7 +9094,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796248872";
+const GAME_B="1796249564";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -14486,7 +14502,7 @@ function wmInfo(k){const n=wmNode(k);if(!n)return"";const M=EXM[k]||{},open=wmOp
   const cen=Object.values(M.w||{}).some(w=>/^centro/.test(w.to)),mart=Object.values(M.w||{}).some(w=>/^tienda/.test(w.to));
   return '<b>'+esc(M.n||k)+(here?' <i class="wmhere">📍 Estás aquí</i>':'')+'</b><small>'+esc(reg)+' · '+WM_T[n.t]+(vis?' · ✓ Visitado':'')+'</small>'+
     '<p>'+(z?'🌿 Pokémon salvajes: Nv '+z[0]+'–'+z[1]+'<br>':'')+(tr?'🧢 Entrenadores vencidos hoy: '+beat+'/'+tr+'<br>':'')+(cen?'🏥 Centro Pokémon: cura gratis<br>':'')+(mart?'🛒 Tienda Pokémon: compra y vende objetos<br>':'')+(n.t==="beach"?'⛵ Muelle: barco a las demás regiones<br>':'')+(!z&&!tr&&!cen?'Un lugar tranquilo.':'')+'</p>'}
-function wmDraw(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=640;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+function wmDraw(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=720;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   // mar
   const sea=g.createLinearGradient(0,0,0,H);sea.addColorStop(0,"#3b78c9");sea.addColorStop(1,"#2a5aa8");g.fillStyle=sea;g.fillRect(0,0,W,H);
   g.strokeStyle="rgba(255,255,255,.16)";g.lineWidth=2;for(let y=20;y<H;y+=34)for(let x=((y/34)%2)*40+((ts/90)%80);x<W+80;x+=80){g.beginPath();g.moveTo(x-80,y);g.quadraticCurveTo(x-70,y-5,x-60,y);g.stroke()}
@@ -14530,13 +14546,13 @@ function wmDraw(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d")
   const H0=wmNode(here);if(H0){const b=Math.abs(Math.sin(ts/260))*8;g.font="34px serif";g.textAlign="center";g.fillText("📍",H0.x,H0.y-24-b)}}
 function wmLoop(ts){if(!WM.open){WM.raf=0;return}wmDraw(ts);WM.raf=requestAnimationFrame(wmLoop)}
 function wmShow(){let o=$("wmO");const host=document.fullscreenElement&&document.fullscreenElement!==document.documentElement?document.fullscreenElement:document.body;
-  if(!o){o=document.createElement("div");o.id="wmO";o.className="wmo";o.innerHTML='<div class="wmbox" role="dialog" aria-label="Mapa de la región"><div class="wmh"><b>🗺️ Mapa de la región</b><button type="button" class="alt" id="wmX">Cerrar</button></div><div class="wmcv"><canvas id="wmCv" width="1000" height="640"></canvas></div><div class="wminf" id="wmInf"></div><small class="wmobj" id="wmObj"></small></div>';
+  if(!o){o=document.createElement("div");o.id="wmO";o.className="wmo";o.innerHTML='<div class="wmbox" role="dialog" aria-label="Mapa de la región"><div class="wmh"><b>🗺️ Mapa de la región</b><button type="button" class="alt" id="wmX">Cerrar</button></div><div class="wmcv"><canvas id="wmCv" width="1000" height="720"></canvas></div><div class="wminf" id="wmInf"></div><small class="wmobj" id="wmObj"></small></div>';
     o.addEventListener("click",e=>{if(e.target===o)wmHide()});
     o.querySelector("#wmX").onclick=()=>wmHide();
-    o.querySelector("#wmCv").addEventListener("click",e=>{const c=e.currentTarget,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,y=(e.clientY-r.top)/r.height*640;
+    o.querySelector("#wmCv").addEventListener("click",e=>{const c=e.currentTarget,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,y=(e.clientY-r.top)/r.height*720;
       let best=null,bd=46;WM_N.forEach(n=>{const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;best=n}});if(best){WM.sel=best.k;snd("ui");$("wmInf").innerHTML=wmInfo(best.k)}})}
   if(o.parentElement!==host)host.appendChild(o);
-  const dpr=Math.min(2,window.devicePixelRatio||1),cv=$("wmCv");cv.width=1000*dpr;cv.height=640*dpr;
+  const dpr=Math.min(2,window.devicePixelRatio||1),cv=$("wmCv");cv.width=1000*dpr;cv.height=720*dpr;
   WM.sel=wmHere();$("wmInf").innerHTML=wmInfo(WM.sel);
   const ob=document.querySelector(".exobj b"),os=document.querySelector(".exobj small");$("wmObj").textContent=ob&&ob.textContent?"🎯 "+(os?os.textContent+": ":"")+ob.textContent:"";
   o.hidden=false;WM.open=true;EX.keys={};EX.kst=[];if(!WM.raf)WM.raf=requestAnimationFrame(wmLoop);snd("ui")}
@@ -17176,7 +17192,7 @@ function xStairs(up){const k="ST"+(up?1:0);if(XG[k])return XG[k];const c=xc(32,3
  const LB={alba:[250,380],esc:[215,278],bra:[760,278],tor:[750,600],cel:[500,404]};for(const r in LB)if(WM_R[r]){WM_R[r].tx=LB[r][0];WM_R[r].ty=LB[r][1]}}
 const WM_DECO={alba:[[70,470,"🌳"],[420,470,"🌲"],[330,575,"🌴"],[190,470,"🌳"],[70,560,"🌳"]],esc:[[60,150,"❄️"],[260,130,"❄️"],[380,90,"❄️"],[160,235,"⛄"]],
   bra:[[630,150,"🔥"],[945,240,"🌋"],[740,235,"🔥"],[840,90,"🔥"]],tor:[[640,470,"⚡"],[870,560,"🌩️"],[740,565,"⚡"]],cel:[[555,100,"✨"],[445,240,"✨"],[555,310,"🌙"]]};
-wmDraw=function(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=640;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+wmDraw=function(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=720;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   const sea=g.createLinearGradient(0,0,0,H);sea.addColorStop(0,"#3e7fd0");sea.addColorStop(1,"#2a5aa8");g.fillStyle=sea;g.fillRect(0,0,W,H);
   g.strokeStyle="rgba(255,255,255,.14)";g.lineWidth=2;for(let y=20;y<H;y+=34)for(let x=((y/34)%2)*40+((ts/90)%80);x<W+80;x+=80){g.beginPath();g.moveTo(x-80,y);g.quadraticCurveTo(x-70,y-5,x-60,y);g.stroke()}
   const P=k=>wmNode(k);
@@ -26729,6 +26745,11 @@ STX.a9epi=()=>stRun(async()=>{if(stSt().s!==47)return;await sCard(A9C+3);const l
     for(let i=0;i<5;i++){const a=ts/700+i*1.26,rr=22-i*3.6;g.strokeStyle=["#ff6ad5","#c774e8","#8795e8","#94d0ff","#ffffff"][i];g.lineWidth=3;g.globalAlpha=.85-i*.08;
       g.beginPath();g.ellipse(X,Y,rr,rr*.62,a,0.2,Math.PI*1.7);g.stroke()}
     g.globalAlpha=.9;const gr=g.createRadialGradient(X,Y,0,X,Y,10);gr.addColorStop(0,"#ffffff");gr.addColorStop(1,"rgba(255,106,213,0)");g.fillStyle=gr;g.beginPath();g.arc(X,Y,10,0,7);g.fill();g.restore()}})}catch(e){}return r}}
+// (9.12.1) el mapa de la región se dibuja con la resolución del tamaño al que se ve (más nítido en pantallas grandes)
+{const _w=wmShow;wmShow=function(){const r=_w.apply(this,arguments);try{const cv=$("wmCv");if(cv){const fit=()=>{const w=cv.getBoundingClientRect().width||1000,k=Math.min(3,Math.max(1,w/1000)*Math.min(2,window.devicePixelRatio||1));
+  if(Math.abs(cv.width-1000*k)>2){cv.width=Math.round(1000*k);cv.height=Math.round(720*k)}
+  // en el móvil (el mapa se desliza) se centra en el lugar donde estás
+  const box=cv.parentElement,n=typeof wmNode==="function"&&wmNode(wmHere());if(box&&n&&box.scrollWidth>box.clientWidth+4){const sc=cv.getBoundingClientRect().width/1000;box.scrollLeft=Math.max(0,n.x*sc-box.clientWidth/2);box.scrollTop=Math.max(0,n.y*sc-box.clientHeight/2)}};requestAnimationFrame(fit)}}catch(e){}return r}}
 
 </script>
 <script>
@@ -27066,7 +27087,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.12";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.12.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

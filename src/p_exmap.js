@@ -64,7 +64,7 @@ function wmInfo(k){const n=wmNode(k);if(!n)return"";const M=EXM[k]||{},open=wmOp
   const cen=Object.values(M.w||{}).some(w=>/^centro/.test(w.to)),mart=Object.values(M.w||{}).some(w=>/^tienda/.test(w.to));
   return '<b>'+esc(M.n||k)+(here?' <i class="wmhere">📍 Estás aquí</i>':'')+'</b><small>'+esc(reg)+' · '+WM_T[n.t]+(vis?' · ✓ Visitado':'')+'</small>'+
     '<p>'+(z?'🌿 Pokémon salvajes: Nv '+z[0]+'–'+z[1]+'<br>':'')+(tr?'🧢 Entrenadores vencidos hoy: '+beat+'/'+tr+'<br>':'')+(cen?'🏥 Centro Pokémon: cura gratis<br>':'')+(mart?'🛒 Tienda Pokémon: compra y vende objetos<br>':'')+(n.t==="beach"?'⛵ Muelle: barco a las demás regiones<br>':'')+(!z&&!tr&&!cen?'Un lugar tranquilo.':'')+'</p>'}
-function wmDraw(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=640;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+function wmDraw(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=720;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   // mar
   const sea=g.createLinearGradient(0,0,0,H);sea.addColorStop(0,"#3b78c9");sea.addColorStop(1,"#2a5aa8");g.fillStyle=sea;g.fillRect(0,0,W,H);
   g.strokeStyle="rgba(255,255,255,.16)";g.lineWidth=2;for(let y=20;y<H;y+=34)for(let x=((y/34)%2)*40+((ts/90)%80);x<W+80;x+=80){g.beginPath();g.moveTo(x-80,y);g.quadraticCurveTo(x-70,y-5,x-60,y);g.stroke()}
@@ -108,13 +108,13 @@ function wmDraw(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d")
   const H0=wmNode(here);if(H0){const b=Math.abs(Math.sin(ts/260))*8;g.font="34px serif";g.textAlign="center";g.fillText("📍",H0.x,H0.y-24-b)}}
 function wmLoop(ts){if(!WM.open){WM.raf=0;return}wmDraw(ts);WM.raf=requestAnimationFrame(wmLoop)}
 function wmShow(){let o=$("wmO");const host=document.fullscreenElement&&document.fullscreenElement!==document.documentElement?document.fullscreenElement:document.body;
-  if(!o){o=document.createElement("div");o.id="wmO";o.className="wmo";o.innerHTML='<div class="wmbox" role="dialog" aria-label="Mapa de la región"><div class="wmh"><b>🗺️ Mapa de la región</b><button type="button" class="alt" id="wmX">Cerrar</button></div><div class="wmcv"><canvas id="wmCv" width="1000" height="640"></canvas></div><div class="wminf" id="wmInf"></div><small class="wmobj" id="wmObj"></small></div>';
+  if(!o){o=document.createElement("div");o.id="wmO";o.className="wmo";o.innerHTML='<div class="wmbox" role="dialog" aria-label="Mapa de la región"><div class="wmh"><b>🗺️ Mapa de la región</b><button type="button" class="alt" id="wmX">Cerrar</button></div><div class="wmcv"><canvas id="wmCv" width="1000" height="720"></canvas></div><div class="wminf" id="wmInf"></div><small class="wmobj" id="wmObj"></small></div>';
     o.addEventListener("click",e=>{if(e.target===o)wmHide()});
     o.querySelector("#wmX").onclick=()=>wmHide();
-    o.querySelector("#wmCv").addEventListener("click",e=>{const c=e.currentTarget,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,y=(e.clientY-r.top)/r.height*640;
+    o.querySelector("#wmCv").addEventListener("click",e=>{const c=e.currentTarget,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,y=(e.clientY-r.top)/r.height*720;
       let best=null,bd=46;WM_N.forEach(n=>{const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;best=n}});if(best){WM.sel=best.k;snd("ui");$("wmInf").innerHTML=wmInfo(best.k)}})}
   if(o.parentElement!==host)host.appendChild(o);
-  const dpr=Math.min(2,window.devicePixelRatio||1),cv=$("wmCv");cv.width=1000*dpr;cv.height=640*dpr;
+  const dpr=Math.min(2,window.devicePixelRatio||1),cv=$("wmCv");cv.width=1000*dpr;cv.height=720*dpr;
   WM.sel=wmHere();$("wmInf").innerHTML=wmInfo(WM.sel);
   const ob=document.querySelector(".exobj b"),os=document.querySelector(".exobj small");$("wmObj").textContent=ob&&ob.textContent?"🎯 "+(os?os.textContent+": ":"")+ob.textContent:"";
   o.hidden=false;WM.open=true;EX.keys={};EX.kst=[];if(!WM.raf)WM.raf=requestAnimationFrame(wmLoop);snd("ui")}

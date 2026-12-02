@@ -440,3 +440,18 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #upgM .utall-b{padding:5px 12px;border-radius:10px;border:2px solid #0d5a2a;background:linear-gradient(#3fd06a,#22a34a);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #0d5a2a;animation:utHot 1.6s ease-in-out infinite}
 #upgM .utall-b[hidden]{display:none}#upgM .utall-b b{color:#ffe680}
 #nxM .utall{text-align:left;margin:8px auto 14px;padding-left:20px;max-width:420px;line-height:1.6}
+/* ===== (9.12.1) mapa de la región más grande ===== */
+.wmbox{width:auto;max-width:100%}
+.wmcv{width:min(980px,calc(100vw - 40px))}
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  .wmbox{display:grid;grid-template-columns:auto 300px;grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:10px;align-items:start}
+  .wmh{grid-column:1/-1}
+  .wmcv{grid-column:1;grid-row:2/4;width:min(calc(100vw - 380px),calc((100vh - 100px)*1000/720))}
+  .wminf{grid-column:2;grid-row:2}
+  .wmobj{grid-column:2;grid-row:3}
+}
+@media (max-width:700px){
+  .wmcv{width:100%;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;max-height:62vh}
+  .wmcv canvas{width:900px;max-width:none}
+  .wmcv::after{content:"↔ Desliza para ver todo el mapa";display:block;line-height:1.4;font-size:.72rem;color:#c9d2ff;text-align:center;padding:4px 0}
+}

@@ -115,3 +115,8 @@ STX.a9epi=()=>stRun(async()=>{if(stSt().s!==47)return;await sCard(A9C+3);const l
     for(let i=0;i<5;i++){const a=ts/700+i*1.26,rr=22-i*3.6;g.strokeStyle=["#ff6ad5","#c774e8","#8795e8","#94d0ff","#ffffff"][i];g.lineWidth=3;g.globalAlpha=.85-i*.08;
       g.beginPath();g.ellipse(X,Y,rr,rr*.62,a,0.2,Math.PI*1.7);g.stroke()}
     g.globalAlpha=.9;const gr=g.createRadialGradient(X,Y,0,X,Y,10);gr.addColorStop(0,"#ffffff");gr.addColorStop(1,"rgba(255,106,213,0)");g.fillStyle=gr;g.beginPath();g.arc(X,Y,10,0,7);g.fill();g.restore()}})}catch(e){}return r}}
+// (9.12.1) el mapa de la región se dibuja con la resolución del tamaño al que se ve (más nítido en pantallas grandes)
+{const _w=wmShow;wmShow=function(){const r=_w.apply(this,arguments);try{const cv=$("wmCv");if(cv){const fit=()=>{const w=cv.getBoundingClientRect().width||1000,k=Math.min(3,Math.max(1,w/1000)*Math.min(2,window.devicePixelRatio||1));
+  if(Math.abs(cv.width-1000*k)>2){cv.width=Math.round(1000*k);cv.height=Math.round(720*k)}
+  // en el móvil (el mapa se desliza) se centra en el lugar donde estás
+  const box=cv.parentElement,n=typeof wmNode==="function"&&wmNode(wmHere());if(box&&n&&box.scrollWidth>box.clientWidth+4){const sc=cv.getBoundingClientRect().width/1000;box.scrollLeft=Math.max(0,n.x*sc-box.clientWidth/2);box.scrollTop=Math.max(0,n.y*sc-box.clientHeight/2)}};requestAnimationFrame(fit)}}catch(e){}return r}}

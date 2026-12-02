@@ -164,7 +164,7 @@ function xStairs(up){const k="ST"+(up?1:0);if(XG[k])return XG[k];const c=xc(32,3
  const LB={alba:[250,380],esc:[215,278],bra:[760,278],tor:[750,600],cel:[500,404]};for(const r in LB)if(WM_R[r]){WM_R[r].tx=LB[r][0];WM_R[r].ty=LB[r][1]}}
 const WM_DECO={alba:[[70,470,"🌳"],[420,470,"🌲"],[330,575,"🌴"],[190,470,"🌳"],[70,560,"🌳"]],esc:[[60,150,"❄️"],[260,130,"❄️"],[380,90,"❄️"],[160,235,"⛄"]],
   bra:[[630,150,"🔥"],[945,240,"🌋"],[740,235,"🔥"],[840,90,"🔥"]],tor:[[640,470,"⚡"],[870,560,"🌩️"],[740,565,"⚡"]],cel:[[555,100,"✨"],[445,240,"✨"],[555,310,"🌙"]]};
-wmDraw=function(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=640;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
+wmDraw=function(ts){const cv=$("wmCv");if(!cv)return;const g=cv.getContext("2d"),W=1000,H=720;g.setTransform(cv.width/W,0,0,cv.height/H,0,0);
   const sea=g.createLinearGradient(0,0,0,H);sea.addColorStop(0,"#3e7fd0");sea.addColorStop(1,"#2a5aa8");g.fillStyle=sea;g.fillRect(0,0,W,H);
   g.strokeStyle="rgba(255,255,255,.14)";g.lineWidth=2;for(let y=20;y<H;y+=34)for(let x=((y/34)%2)*40+((ts/90)%80);x<W+80;x+=80){g.beginPath();g.moveTo(x-80,y);g.quadraticCurveTo(x-70,y-5,x-60,y);g.stroke()}
   const P=k=>wmNode(k);

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.13"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.14"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796290551">
+<meta name="game-build" content="1796310275">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3753,6 +3753,14 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 }
 /* (9.12.2) «Activar todo» (×2 del Estadio): morado, para distinguirlo de «Recoger todo» */
 #upgM .upgq .utall-a{border-color:#3b1d77;background:linear-gradient(#a066ff,#6c3bd6);box-shadow:0 2px 0 #3b1d77}
+/* (9.14) tiempo por turno en los duelos PVP */
+.pvtmr{position:relative;margin:6px 0 2px;padding:6px 12px;border-radius:10px;background:#1d2547;color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:.9em;overflow:hidden;font-variant-numeric:tabular-nums}
+.pvtmr span{position:relative;z-index:1}
+.pvtmr i{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,1)*100%);background:#3fd18a;transition:width .4s linear}
+.pvtmr.op i{background:#7aa7ff}
+.pvtmr.low{border-color:#ff5d5d;color:#ffd6d6;animation:pvtmrP 1s ease-in-out infinite}
+.pvtmr.low i{background:#ff5d5d}
+@keyframes pvtmrP{50%{background:#5a1f2c}}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3818,7 +3826,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.13</small>
+    <small class="pcver">Versión 9.14</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -7459,6 +7467,16 @@ function pvBegin(){
   (async()=>{try{await introFlash();playerIn();await trainerEnter("i");snd("wild");await say("¡"+D.oppNick+" te desafía!");await trainerSendOut(true,"osp","oi",beAct(d.E.sd[op]).p[0]);await playerThrow(beAct(d.E.sd[me]),"msp","mi")}catch(e){}
     if(D!==d||d.over)return;d.playing=false;d.ready=true;pvMenu();pvTick()})();
 }
+// (9.14) tiempo por turno: si no eliges a tiempo, el duelo es para el rival
+const PV_TA=45000,PV_TS=30000,PV_TG=10000;
+function pvTmr(ms,lim,mine,lbl){
+  let t=$("pvTmr");const m=$("menu");
+  if(ms==null){if(t)t.remove();return}
+  if(!t){t=document.createElement("div");t.id="pvTmr";t.className="pvtmr";t.innerHTML='<span></span><i></i>';const fb=$("fmsg");fb.parentNode.insertBefore(t,fb.nextSibling)}
+  const sec=Math.max(0,Math.ceil(ms/1000)),h=(lbl||(mine?"⏱️ Tu tiempo: ":"⏱️ Tiempo del rival: "))+sec+" s";
+  if(t.dataset.h!==h){t.dataset.h=h;t.firstChild.textContent=h;t.classList.toggle("low",!!mine&&sec<=10);t.classList.toggle("op",!mine)}
+  t.style.setProperty("--p",Math.max(0,Math.min(1,ms/lim)).toFixed(3));
+}
 const pvKey=()=>D.E.turn+":"+(D.E.sd.some(s=>s.need)?"swap":"act");
 function pvTick(){
   if(!D||D.over)return;
@@ -7480,6 +7498,12 @@ function pvTick(){
   const key=pvKey(),E=D.E,swap=E.sd.some(s=>s.need);
   const mineReq=swap?E.sd[me].need:true,theirReq=swap?E.sd[other].need:true;
   const mine=mineReq?D.hist[key]:"-",theirs=theirReq?(op&&op.h&&op.h[key]):"-";
+  if(D.tKey!==key){D.tKey=key;D.tAt=Date.now()}
+  const lim=swap?PV_TS:PV_TA,el=Date.now()-D.tAt;
+  if(op&&op.to){pvEnd("otout");return}
+  if(D.ready&&mine==null&&el>lim){D.base.to=1;pvDPub();pvEnd("tout");return}
+  if(D.ready&&op&&theirs==null&&mine!=null&&el>lim+PV_TG){pvEnd("otout");return}
+  if(D.ready)pvTmr(lim-el,lim,mine==null);
   if(mine==null||theirs==null||!op){pvMenu();return}
   const acts=[];acts[me]=mine;acts[other]=theirs;
   pvPlayTurn(acts);
@@ -7519,7 +7543,7 @@ function pvMenu(){
   if(D.playing){m.innerHTML="";return}
   const E=D.E,me=pvMy(),key=pvKey(),mine=D.hist[key],swap=E.sd.some(s=>s.need),side=E.sd[me],box=$("fmsg");
   const alive=side.t.map((t,i)=>({t:t,i:i})).filter(x=>x.t.mh>0&&x.i!==side.ai);
-  const claim=D.waitSince&&Date.now()-D.waitSince>90000?'<button data-pv="claim">Reclamar victoria (rival inactivo)</button>':"";
+  const claim="";
   if(swap){
     if(side.need&&mine==null){box.textContent="Elige tu siguiente Pokémon:";m.innerHTML=swGrid(side.t.map((t,i)=>t.mh>0&&!(i===side.ai&&beAct(side).mh>0)?swCard(t,'data-pv="s'+i+'"',false,""):"").join(""));return}
     box.textContent="Esperando a que "+D.oppNick+" elija su siguiente Pokémon…";m.innerHTML=claim;return;
@@ -7532,28 +7556,28 @@ function pvMenu(){
 }
 function pvEnd(r){
   if(!D||D.over)return;
-  D.over=true;clearInterval(D.iv);try{D.unsub&&D.unsub()}catch(e){}
+  D.over=true;clearInterval(D.iv);try{D.unsub&&D.unsub()}catch(e){}pvTmr(null);
   let win=null;
-  if(r==="done")win=D.E.over===pvMy();else if(r==="ff"||r==="left")win=true;else if(r==="self")win=false;
+  if(r==="done")win=D.E.over===pvMy();else if(r==="ff"||r==="left"||r==="otout")win=true;else if(r==="self"||r==="tout")win=false;
   S.pvp=S.pvp||{w:0,l:0};
   let txt;
   if(win===true){
     const rw0=200000+Math.floor(Math.random()*300001),pd=pvDay(),rw=Math.min(rw0,Math.max(0,PVP_CAP-pd.t));
     S.t+=rw;pd.t+=rw;S.pvp.w++;snd("win");seasonRes(true);
-    txt=(r==="done"?"¡Victoria!":(r==="ff"?"El rival ha abandonado. ¡Victoria!":"El rival se ha desconectado. ¡Victoria!"))+(rw?" +"+fmt(rw)+" 🎟️":"")+(rw<rw0?(rw?" (has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP)":" Ya has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ ganados en PVP: hoy no recibes más tickets por duelos."):"");
+    txt=(r==="done"?"¡Victoria!":(r==="ff"?"El rival ha abandonado. ¡Victoria!":r==="otout"?"⏱️ A "+(D.oppNick||"tu rival")+" se le ha acabado el tiempo. ¡Victoria!":"El rival se ha desconectado. ¡Victoria!"))+(rw?" +"+fmt(rw)+" 🎟️":"")+(rw<rw0?(rw?" (has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP)":" Ya has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ ganados en PVP: hoy no recibes más tickets por duelos."):"");
   }
-  else if(win===false){S.pvp.l++;seasonRes(false);snd("lose");txt=r==="self"?"Has abandonado el duelo.":"Derrota. ¡Suerte en la próxima!"}
+  else if(win===false){S.pvp.l++;seasonRes(false);snd("lose");txt=r==="self"?"Has abandonado el duelo.":r==="tout"?"⏱️ Se te ha acabado el tiempo para elegir: la victoria es para "+(D.oppNick||"tu rival")+".":"Derrota. ¡Suerte en la próxima!"}
   else txt="El rival no ha llegado a conectarse al duelo.";
   if(win!==null){qEv("pvp");if(win)qEv("pvpwin")}
   save();
   $("fmsg").textContent=txt;
   $("menu").innerHTML='<button data-pv="exit">Volver al lobby</button>';
-  try{D.DR.leave()}catch(e){}
+  {const dr=D.DR;if(r==="tout")setTimeout(()=>{try{dr.leave()}catch(e){}},2500);else try{dr.leave()}catch(e){}}
   PV.st="idle";PV.ch=null;PV.ok=null;pvPub();
 }
 function pvExit(){
   if(bigMode)bigSet("");
-  arenaReset();const a=$("arena");a.hidden=true;$("batP").appendChild(a);
+  pvTmr(null);arenaReset();const a=$("arena");a.hidden=true;$("batP").appendChild(a);
   D=null;B=null;fcd=false;
   $("pvDuel").hidden=true;$("pvLobby").hidden=false;$("fsel").hidden=false;
   updTeam();render();pvRender();
@@ -7769,7 +7793,12 @@ function dvTick(){
   if(!R2||R2.ph!=="battle"||R2.playing||!R2.ready||R2.E.over!=null)return;
   const key=dvKey(),req=dvReq(),ps=R2.room.peers(),acts=[null,null,null,null];
   req.forEach(i=>{if(i===R2.me)acts[i]=R2.hist[key];else{const p=ps.find(x=>x.peer===R2.seats[i].u),v=p&&p.presence&&p.presence.r2;acts[i]=v&&v.h?v.h[key]:null}});
-  if(req.every(i=>acts[i]!=null))dvPlayTurn(acts);else dvMenu(req,acts);
+  if(req.every(i=>acts[i]!=null)){pvTmr(null);dvPlayTurn(acts);return}
+  if(R2.tKey!==key){R2.tKey=key;R2.tAt=Date.now()}
+  const lim=R2.E.sd.some(s=>s.need)?PV_TS:PV_TA,el=Date.now()-R2.tAt,myTurn=req.includes(R2.me)&&R2.hist[key]==null;
+  if(myTurn&&el>lim){R2.sub="";R2._m="";dvAct("ff");try{popToast("⏱️ Se te ha acabado el tiempo: tus Pokémon se retiran del combate.")}catch(e){}return}
+  pvTmr(lim-el,lim,myTurn,myTurn?null:"⏱️ Tiempo para elegir: ");
+  dvMenu(req,acts);
 }
 async function dvPlayTurn(acts){
   const r=R2;r.playing=true;$("menu").innerHTML="";r._m="";
@@ -7784,7 +7813,7 @@ function dvMenu(req,acts){
   const r=R2,E=r.E,me=r.me,side=E.sd[me],key=dvKey(),box=$("fmsg"),m=$("menu");
   let h="",t="";
   const waitN=req.filter(i=>acts[i]==null&&i!==me).map(i=>r.seats[i].n);
-  const claimable=waitN.length&&Date.now()-r.lastAct>120000&&req.filter(i=>acts[i]==null).every(i=>dvFoes(me).includes(i));
+  const claimable=waitN.length&&Date.now()-(r.tAt||r.lastAct)>(E.sd.some(s=>s.need)?PV_TS:PV_TA)+PV_TG&&req.filter(i=>acts[i]==null).every(i=>dvFoes(me).includes(i));
   const foesAlive=dvFoes(me).filter(i=>!E.sd[i].out&&beAct(E.sd[i]).mh>0);
   if(!req.includes(me)){t=side.out?"Ya no te quedan Pokémon. Esperando a que termine el combate… ("+waitN.join(", ")+")":"Esperando a: "+waitN.join(", ")+"…";h=claimable?'<button data-dv="claim">Reclamar victoria (rivales inactivos)</button>':""}
   else if(r.hist[key]!=null){t="Esperando a: "+waitN.join(", ")+"…";h=claimable?'<button data-dv="claim">Reclamar victoria (rivales inactivos)</button>':""}
@@ -7811,12 +7840,12 @@ function dvEnd(w){
     S.t+=rw;pd.t+=rw;S.pvp.w++;seasonRes(true);snd("win");qEv("pvp");qEv("pvpwin");
     txt="¡Vuestro equipo ha ganado el combate 2 vs 2!"+(rw?" +"+fmt(rw)+" 🎟️":"")+(rw<rw0?(rw?" (has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP)":" Ya has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP."):"");
   }else{S.pvp.l++;seasonRes(false);snd("lose");qEv("pvp");txt="Vuestro equipo ha perdido el combate 2 vs 2. ¡Suerte en la próxima!"}
-  save();
+  save();pvTmr(null);
   $("fmsg").textContent=txt;r._m="";$("menu").innerHTML='<button data-dv="exit">Volver al lobby</button>';
   clearInterval(r.iv);
 }
 function dvExit(){
-  if(bigMode)bigSet("");
+  if(bigMode)bigSet("");pvTmr(null);
   arenaReset();
   const a=$("arena");a.hidden=true;$("batP").appendChild(a);
   B=null;fcd=false;$("pvDuel").hidden=true;
@@ -8585,8 +8614,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.13";
+const GAME_VER="9.14";
 const NEWS=[
+{v:"2026-12-03-9.14",ver:"9.14",at:"2026-12-03T11:20",t:"⏱️ Tiempo por turno en PVP",tt:"Se acabó esperar al rival",l:["⏱️ En los duelos PVP 1 vs 1 cada jugador tiene 45 s para elegir su acción y 30 s para sacar su siguiente Pokémon. Verás una cuenta atrás debajo del texto del combate.","🔴 En los últimos 10 s el contador se pone en rojo para avisarte.","🏆 Si se te acaba el tiempo sin hacer nada, el duelo es para el rival (y si se le acaba a él, ¡la victoria es tuya, con su premio!).","👥 En el 2 vs 2, si a alguien se le acaba el tiempo, sus Pokémon se retiran del combate y su compañero sigue luchando."]},
 {v:"2026-12-03-9.13",ver:"9.13",at:"2026-12-03T10:35",t:"🌌 Acto X: El Ultraespacio",tt:"La historia continúa más allá del Ultraumbral",l:["🌀 En la Cima Aurora se ha abierto un portal estable: cruzadlo para llegar al Ultraespacio, una nueva zona (Nv 86–90).","👾 En la hierba del Ultraespacio solo aparecen Ultraentes… ¡y con suerte, algún Poipole!","🧑‍🔬 Conoce a Kael, un viajero de la lejana Ciudad Prisma, que pondrá a prueba a tu equipo.","🐉 Sube a la Torre Prisma y enfréntate a Naganadel para devolver la luz a su ciudad.","⚖️ Al final tendrás que decidir: ¿la luz de Necrozma o el Estabilizador de Lía? Cada camino tiene su propio final.","🎁 Recompensas: Tickets, Ultra Balls, Revivires máximos, Caramelos raros, una Master Ball, cristales y un Poipole de regalo.","🗺️ El Ultraespacio ya aparece en el mapa de la región."]},
 {v:"2026-12-03-9.12.2",ver:"9.12.2",at:"2026-12-03T10:11",t:"🔧 Arreglos/Mejoras",tt:"Recoger y activar por separado",l:["🎁 «Recoger todo» ya no activa el ×2 del Estadio: solo recoge tickets, objetos y huevos.","🎆 Nuevo botón morado «Activar todo» para activar las mejoras temporales (como el ×2) cuando tú quieras. Cada botón solo aparece si hay algo listo.","🙏 Gracias por la sugerencia."]},
 {v:"2026-12-02-9.12.1",ver:"9.12.1",at:"2026-12-02T23:12",t:"🔧 Arreglos/Mejoras",tt:"Mapa de la región más grande",l:["🗺️ El mapa de la región ya no se corta por abajo: se ven enteras Playa Coral, la Isla Eclipse y la región de Tormenta.","🖥️ En pantallas grandes el mapa ocupa casi todo el alto y la ficha del lugar pasa a la derecha; además se ve más nítido.","📱 En el móvil el mapa se ve más grande, se desliza con el dedo y se centra solo en el lugar donde estás.","🙏 Gracias por avisar."]},
@@ -9098,7 +9128,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796290551";
+const GAME_B="1796310275";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -27228,7 +27258,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.13";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.14";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

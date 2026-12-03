@@ -95,6 +95,16 @@ function pvBegin(){
   (async()=>{try{await introFlash();playerIn();await trainerEnter("i");snd("wild");await say("¡"+D.oppNick+" te desafía!");await trainerSendOut(true,"osp","oi",beAct(d.E.sd[op]).p[0]);await playerThrow(beAct(d.E.sd[me]),"msp","mi")}catch(e){}
     if(D!==d||d.over)return;d.playing=false;d.ready=true;pvMenu();pvTick()})();
 }
+// (9.14) tiempo por turno: si no eliges a tiempo, el duelo es para el rival
+const PV_TA=45000,PV_TS=30000,PV_TG=10000;
+function pvTmr(ms,lim,mine,lbl){
+  let t=$("pvTmr");const m=$("menu");
+  if(ms==null){if(t)t.remove();return}
+  if(!t){t=document.createElement("div");t.id="pvTmr";t.className="pvtmr";t.innerHTML='<span></span><i></i>';const fb=$("fmsg");fb.parentNode.insertBefore(t,fb.nextSibling)}
+  const sec=Math.max(0,Math.ceil(ms/1000)),h=(lbl||(mine?"⏱️ Tu tiempo: ":"⏱️ Tiempo del rival: "))+sec+" s";
+  if(t.dataset.h!==h){t.dataset.h=h;t.firstChild.textContent=h;t.classList.toggle("low",!!mine&&sec<=10);t.classList.toggle("op",!mine)}
+  t.style.setProperty("--p",Math.max(0,Math.min(1,ms/lim)).toFixed(3));
+}
 const pvKey=()=>D.E.turn+":"+(D.E.sd.some(s=>s.need)?"swap":"act");
 function pvTick(){
   if(!D||D.over)return;
@@ -116,6 +126,12 @@ function pvTick(){
   const key=pvKey(),E=D.E,swap=E.sd.some(s=>s.need);
   const mineReq=swap?E.sd[me].need:true,theirReq=swap?E.sd[other].need:true;
   const mine=mineReq?D.hist[key]:"-",theirs=theirReq?(op&&op.h&&op.h[key]):"-";
+  if(D.tKey!==key){D.tKey=key;D.tAt=Date.now()}
+  const lim=swap?PV_TS:PV_TA,el=Date.now()-D.tAt;
+  if(op&&op.to){pvEnd("otout");return}
+  if(D.ready&&mine==null&&el>lim){D.base.to=1;pvDPub();pvEnd("tout");return}
+  if(D.ready&&op&&theirs==null&&mine!=null&&el>lim+PV_TG){pvEnd("otout");return}
+  if(D.ready)pvTmr(lim-el,lim,mine==null);
   if(mine==null||theirs==null||!op){pvMenu();return}
   const acts=[];acts[me]=mine;acts[other]=theirs;
   pvPlayTurn(acts);
@@ -155,7 +171,7 @@ function pvMenu(){
   if(D.playing){m.innerHTML="";return}
   const E=D.E,me=pvMy(),key=pvKey(),mine=D.hist[key],swap=E.sd.some(s=>s.need),side=E.sd[me],box=$("fmsg");
   const alive=side.t.map((t,i)=>({t:t,i:i})).filter(x=>x.t.mh>0&&x.i!==side.ai);
-  const claim=D.waitSince&&Date.now()-D.waitSince>90000?'<button data-pv="claim">Reclamar victoria (rival inactivo)</button>':"";
+  const claim="";
   if(swap){
     if(side.need&&mine==null){box.textContent="Elige tu siguiente Pokémon:";m.innerHTML=swGrid(side.t.map((t,i)=>t.mh>0&&!(i===side.ai&&beAct(side).mh>0)?swCard(t,'data-pv="s'+i+'"',false,""):"").join(""));return}
     box.textContent="Esperando a que "+D.oppNick+" elija su siguiente Pokémon…";m.innerHTML=claim;return;
@@ -168,28 +184,28 @@ function pvMenu(){
 }
 function pvEnd(r){
   if(!D||D.over)return;
-  D.over=true;clearInterval(D.iv);try{D.unsub&&D.unsub()}catch(e){}
+  D.over=true;clearInterval(D.iv);try{D.unsub&&D.unsub()}catch(e){}pvTmr(null);
   let win=null;
-  if(r==="done")win=D.E.over===pvMy();else if(r==="ff"||r==="left")win=true;else if(r==="self")win=false;
+  if(r==="done")win=D.E.over===pvMy();else if(r==="ff"||r==="left"||r==="otout")win=true;else if(r==="self"||r==="tout")win=false;
   S.pvp=S.pvp||{w:0,l:0};
   let txt;
   if(win===true){
     const rw0=200000+Math.floor(Math.random()*300001),pd=pvDay(),rw=Math.min(rw0,Math.max(0,PVP_CAP-pd.t));
     S.t+=rw;pd.t+=rw;S.pvp.w++;snd("win");seasonRes(true);
-    txt=(r==="done"?"¡Victoria!":(r==="ff"?"El rival ha abandonado. ¡Victoria!":"El rival se ha desconectado. ¡Victoria!"))+(rw?" +"+fmt(rw)+" 🎟️":"")+(rw<rw0?(rw?" (has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP)":" Ya has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ ganados en PVP: hoy no recibes más tickets por duelos."):"");
+    txt=(r==="done"?"¡Victoria!":(r==="ff"?"El rival ha abandonado. ¡Victoria!":r==="otout"?"⏱️ A "+(D.oppNick||"tu rival")+" se le ha acabado el tiempo. ¡Victoria!":"El rival se ha desconectado. ¡Victoria!"))+(rw?" +"+fmt(rw)+" 🎟️":"")+(rw<rw0?(rw?" (has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP)":" Ya has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ ganados en PVP: hoy no recibes más tickets por duelos."):"");
   }
-  else if(win===false){S.pvp.l++;seasonRes(false);snd("lose");txt=r==="self"?"Has abandonado el duelo.":"Derrota. ¡Suerte en la próxima!"}
+  else if(win===false){S.pvp.l++;seasonRes(false);snd("lose");txt=r==="self"?"Has abandonado el duelo.":r==="tout"?"⏱️ Se te ha acabado el tiempo para elegir: la victoria es para "+(D.oppNick||"tu rival")+".":"Derrota. ¡Suerte en la próxima!"}
   else txt="El rival no ha llegado a conectarse al duelo.";
   if(win!==null){qEv("pvp");if(win)qEv("pvpwin")}
   save();
   $("fmsg").textContent=txt;
   $("menu").innerHTML='<button data-pv="exit">Volver al lobby</button>';
-  try{D.DR.leave()}catch(e){}
+  {const dr=D.DR;if(r==="tout")setTimeout(()=>{try{dr.leave()}catch(e){}},2500);else try{dr.leave()}catch(e){}}
   PV.st="idle";PV.ch=null;PV.ok=null;pvPub();
 }
 function pvExit(){
   if(bigMode)bigSet("");
-  arenaReset();const a=$("arena");a.hidden=true;$("batP").appendChild(a);
+  pvTmr(null);arenaReset();const a=$("arena");a.hidden=true;$("batP").appendChild(a);
   D=null;B=null;fcd=false;
   $("pvDuel").hidden=true;$("pvLobby").hidden=false;$("fsel").hidden=false;
   updTeam();render();pvRender();
@@ -405,7 +421,12 @@ function dvTick(){
   if(!R2||R2.ph!=="battle"||R2.playing||!R2.ready||R2.E.over!=null)return;
   const key=dvKey(),req=dvReq(),ps=R2.room.peers(),acts=[null,null,null,null];
   req.forEach(i=>{if(i===R2.me)acts[i]=R2.hist[key];else{const p=ps.find(x=>x.peer===R2.seats[i].u),v=p&&p.presence&&p.presence.r2;acts[i]=v&&v.h?v.h[key]:null}});
-  if(req.every(i=>acts[i]!=null))dvPlayTurn(acts);else dvMenu(req,acts);
+  if(req.every(i=>acts[i]!=null)){pvTmr(null);dvPlayTurn(acts);return}
+  if(R2.tKey!==key){R2.tKey=key;R2.tAt=Date.now()}
+  const lim=R2.E.sd.some(s=>s.need)?PV_TS:PV_TA,el=Date.now()-R2.tAt,myTurn=req.includes(R2.me)&&R2.hist[key]==null;
+  if(myTurn&&el>lim){R2.sub="";R2._m="";dvAct("ff");try{popToast("⏱️ Se te ha acabado el tiempo: tus Pokémon se retiran del combate.")}catch(e){}return}
+  pvTmr(lim-el,lim,myTurn,myTurn?null:"⏱️ Tiempo para elegir: ");
+  dvMenu(req,acts);
 }
 async function dvPlayTurn(acts){
   const r=R2;r.playing=true;$("menu").innerHTML="";r._m="";
@@ -420,7 +441,7 @@ function dvMenu(req,acts){
   const r=R2,E=r.E,me=r.me,side=E.sd[me],key=dvKey(),box=$("fmsg"),m=$("menu");
   let h="",t="";
   const waitN=req.filter(i=>acts[i]==null&&i!==me).map(i=>r.seats[i].n);
-  const claimable=waitN.length&&Date.now()-r.lastAct>120000&&req.filter(i=>acts[i]==null).every(i=>dvFoes(me).includes(i));
+  const claimable=waitN.length&&Date.now()-(r.tAt||r.lastAct)>(E.sd.some(s=>s.need)?PV_TS:PV_TA)+PV_TG&&req.filter(i=>acts[i]==null).every(i=>dvFoes(me).includes(i));
   const foesAlive=dvFoes(me).filter(i=>!E.sd[i].out&&beAct(E.sd[i]).mh>0);
   if(!req.includes(me)){t=side.out?"Ya no te quedan Pokémon. Esperando a que termine el combate… ("+waitN.join(", ")+")":"Esperando a: "+waitN.join(", ")+"…";h=claimable?'<button data-dv="claim">Reclamar victoria (rivales inactivos)</button>':""}
   else if(r.hist[key]!=null){t="Esperando a: "+waitN.join(", ")+"…";h=claimable?'<button data-dv="claim">Reclamar victoria (rivales inactivos)</button>':""}
@@ -447,12 +468,12 @@ function dvEnd(w){
     S.t+=rw;pd.t+=rw;S.pvp.w++;seasonRes(true);snd("win");qEv("pvp");qEv("pvpwin");
     txt="¡Vuestro equipo ha ganado el combate 2 vs 2!"+(rw?" +"+fmt(rw)+" 🎟️":"")+(rw<rw0?(rw?" (has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP)":" Ya has llegado al límite diario de "+fmt(PVP_CAP)+" 🎟️ en PVP."):"");
   }else{S.pvp.l++;seasonRes(false);snd("lose");qEv("pvp");txt="Vuestro equipo ha perdido el combate 2 vs 2. ¡Suerte en la próxima!"}
-  save();
+  save();pvTmr(null);
   $("fmsg").textContent=txt;r._m="";$("menu").innerHTML='<button data-dv="exit">Volver al lobby</button>';
   clearInterval(r.iv);
 }
 function dvExit(){
-  if(bigMode)bigSet("");
+  if(bigMode)bigSet("");pvTmr(null);
   arenaReset();
   const a=$("arena");a.hidden=true;$("batP").appendChild(a);
   B=null;fcd=false;$("pvDuel").hidden=true;

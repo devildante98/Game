@@ -457,3 +457,11 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 }
 /* (9.12.2) «Activar todo» (×2 del Estadio): morado, para distinguirlo de «Recoger todo» */
 #upgM .upgq .utall-a{border-color:#3b1d77;background:linear-gradient(#a066ff,#6c3bd6);box-shadow:0 2px 0 #3b1d77}
+/* (9.14) tiempo por turno en los duelos PVP */
+.pvtmr{position:relative;margin:6px 0 2px;padding:6px 12px;border-radius:10px;background:#1d2547;color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:.9em;overflow:hidden;font-variant-numeric:tabular-nums}
+.pvtmr span{position:relative;z-index:1}
+.pvtmr i{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p,1)*100%);background:#3fd18a;transition:width .4s linear}
+.pvtmr.op i{background:#7aa7ff}
+.pvtmr.low{border-color:#ff5d5d;color:#ffd6d6;animation:pvtmrP 1s ease-in-out infinite}
+.pvtmr.low i{background:#ff5d5d}
+@keyframes pvtmrP{50%{background:#5a1f2c}}

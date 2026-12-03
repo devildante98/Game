@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.12.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.12.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796249564">
+<meta name="game-build" content="1796289060">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3733,8 +3733,8 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 /* (9.8.5) la ✕ de cerrar, centrada en su círculo */
 #utM .utx,#upgM .upgx{display:grid;place-items:center;padding:0;line-height:1;font-size:17px;font-family:system-ui,sans-serif;text-align:center}
 /* (9.11.1) recoger todos los premios de especialización */
-#upgM .utall-b{padding:5px 12px;border-radius:10px;border:2px solid #0d5a2a;background:linear-gradient(#3fd06a,#22a34a);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #0d5a2a;animation:utHot 1.6s ease-in-out infinite}
-#upgM .utall-b[hidden]{display:none}#upgM .utall-b b{color:#ffe680}
+#upgM .upgq .utall-b{padding:5px 12px;border-radius:10px;border:2px solid #0d5a2a;background:linear-gradient(#3fd06a,#22a34a);color:#fff;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 #0d5a2a;animation:utHot 1.6s ease-in-out infinite}
+#upgM .upgq .utall-b[hidden]{display:none}#upgM .upgq .utall-b b{color:#ffe680}
 #nxM .utall{text-align:left;margin:8px auto 14px;padding-left:20px;max-width:420px;line-height:1.6}
 /* ===== (9.12.1) mapa de la región más grande ===== */
 .wmbox{width:auto;max-width:100%}
@@ -3751,6 +3751,8 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
   .wmcv canvas{width:900px;max-width:none}
   .wmcv::after{content:"↔ Desliza para ver todo el mapa";display:block;line-height:1.4;font-size:.72rem;color:#c9d2ff;text-align:center;padding:4px 0}
 }
+/* (9.12.2) «Activar todo» (×2 del Estadio): morado, para distinguirlo de «Recoger todo» */
+#upgM .upgq .utall-a{border-color:#3b1d77;background:linear-gradient(#a066ff,#6c3bd6);box-shadow:0 2px 0 #3b1d77}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3816,7 +3818,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.12.1</small>
+    <small class="pcver">Versión 9.12.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8583,8 +8585,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.12.1";
+const GAME_VER="9.12.2";
 const NEWS=[
+{v:"2026-12-03-9.12.2",ver:"9.12.2",at:"2026-12-03T10:11",t:"🔧 Arreglos/Mejoras",tt:"Recoger y activar por separado",l:["🎁 «Recoger todo» ya no activa el ×2 del Estadio: solo recoge tickets, objetos y huevos.","🎆 Nuevo botón morado «Activar todo» para activar las mejoras temporales (como el ×2) cuando tú quieras. Cada botón solo aparece si hay algo listo.","🙏 Gracias por la sugerencia."]},
 {v:"2026-12-02-9.12.1",ver:"9.12.1",at:"2026-12-02T23:12",t:"🔧 Arreglos/Mejoras",tt:"Mapa de la región más grande",l:["🗺️ El mapa de la región ya no se corta por abajo: se ven enteras Playa Coral, la Isla Eclipse y la región de Tormenta.","🖥️ En pantallas grandes el mapa ocupa casi todo el alto y la ficha del lugar pasa a la derecha; además se ve más nítido.","📱 En el móvil el mapa se ve más grande, se desliza con el dedo y se centra solo en el lugar donde estás.","🙏 Gracias por avisar."]},
 {v:"2026-12-02-9.12",ver:"9.12",at:"2026-12-02T23:01",t:"🌀 Acto IX: Los Ultraumbrales",tt:"Empieza una nueva saga en la Exploración",l:["🌀 Tras derrotar a Necrozma, se han abierto grietas entre dimensiones: Lía te espera en el laboratorio con un invento para cerrarlas.","❄️🔥⚡ Viaja a la Ruta 2 Helada, la Ruta 3 Ceniza y la Ruta 4 Tempestad, vence a los Cazaumbrales y calma a los Ultraentes que salen de cada grieta: Kartana, Blacephalon y Xurkitree (¡se quedan contigo!).","⚓ Enfréntate al Capitán Sable en el muelle de Puerto Umbrío… y a lo que guarda en su jaula: Guzzlord.","✨ Continuará en el Acto X: el Ultraespacio."]},
 {v:"2026-12-02-9.11.1",ver:"9.11.1",at:"2026-12-02T22:49",t:"🔧 Arreglos/Mejoras",tt:"Recoger todos los premios de especialización",l:["🎁 Nuevo botón «Recoger todo» en la ventana de Mejoras: recoge de una vez los premios de especialización de todos los edificios que estén listos (tickets, objetos, huevos y el ×2 del Estadio) y te muestra un resumen.","El botón solo aparece cuando hay algún premio listo e indica cuántos son.","🙏 Gracias por la sugerencia."]},
@@ -9094,7 +9097,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796249564";
+const GAME_B="1796289060";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -26020,16 +26023,21 @@ function utClaim(k,quiet){if(!utReady(k))return "";const br=UTD[k].b[2],l=utLv(k
   else if(br.k==="boost"){S.utb=Date.now()+v[1]*6e4;msg="🎆 ¡"+br.n+"! Toda tu producción va ×2 durante "+v[1]+" min"}
   window._gk=null;if(quiet)return msg;save();try{snd("lvl")}catch(e){}toast(msg);try{render()}catch(e){}utDraw();return msg}
 // (9.11.1) recoger de una vez todos los premios de especialización que estén listos
-const utReadyKeys=()=>Object.keys(UTD).filter(k=>k!=="cl"&&utReady(k));
-function utClaimAll(){const K=utReadyKeys();if(!K.length){toast("No hay premios de especialización listos.");return}
+// (9.12.2) premios (tickets, objetos, huevos) y activaciones (el ×2 del Estadio) van por separado:
+// «Recoger todo» nunca activa un ×2; para eso está «Activar todo»
+const utIsAct=k=>!!(UTD[k]&&UTD[k].b[2]&&UTD[k].b[2].k==="boost");
+const utReadyKeys=act=>Object.keys(UTD).filter(k=>k!=="cl"&&utReady(k)&&(act==null||utIsAct(k)===!!act));
+function utClaimAll(act){const K=utReadyKeys(!!act);if(!K.length){toast(act?"No hay nada para activar.":"No hay premios de especialización listos.");return}
   const L=K.map(k=>utClaim(k,true)).filter(Boolean);if(!L.length)return;save();try{snd("lvl")}catch(e){}try{render()}catch(e){}try{utDraw()}catch(e){}try{upgDraw()}catch(e){}
-  if(typeof nxModal==="function"){nxModal('<div class="hofb">🎁</div><h3>¡Premios recogidos!</h3><ul class="utall">'+L.map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><button type="button" id="utAllOk">¡Genial!</button>');const m=$("nxM");if(m)m.style.zIndex="9700";const b=$("utAllOk");if(b){b.onclick=()=>{if(m)m.style.zIndex="";nxModalClose()};try{b.focus()}catch(e){}}}
+  if(typeof nxModal==="function"){nxModal('<div class="hofb">'+(act?'🎆':'🎁')+'</div><h3>'+(act?'¡Activado!':'¡Premios recogidos!')+'</h3><ul class="utall">'+L.map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><button type="button" id="utAllOk">¡Genial!</button>');const m=$("nxM");if(m)m.style.zIndex="9700";const b=$("utAllOk");if(b){b.onclick=()=>{if(m)m.style.zIndex="";nxModalClose()};try{b.focus()}catch(e){}}}
   else toast(L.join(" · "))}
-// botón «Recoger todo» en la ventana de Mejoras (solo si hay algún premio listo)
+// botones «Recoger todo» y «Activar todo» en la ventana de Mejoras (cada uno solo si hay algo listo)
 {const _d=upgDraw;upgDraw=function(){const r=_d.apply(this,arguments);try{const M=document.getElementById("upgM");if(!M)return r;const q=M.querySelector(".upgq");if(!q)return r;
-  let b=q.querySelector(".utall-b");if(!b){b=document.createElement("button");b.type="button";b.className="utall-b";b.dataset.utall="1";const t=q.querySelector(".upgtot");q.insertBefore(b,t||null)}
-  const n=utReadyKeys().length,h=n?"🎁 Recoger todo <b>"+n+"</b>":"";if(b._h!==h){b._h=h;b.innerHTML=h}b.hidden=!n}catch(e){}return r}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll()},true);
+  const mk=(cls,act)=>{let b=q.querySelector("."+cls);if(!b){b=document.createElement("button");b.type="button";b.className="utall-b "+cls;b.dataset.utall=act?"act":"1";const t=q.querySelector(".upgtot");q.insertBefore(b,t||null)}return b};
+  const b1=mk("utall-r",0),b2=mk("utall-a",1),n1=utReadyKeys(false).length,n2=utReadyKeys(true).length;
+  const h1=n1?"🎁 Recoger todo <b>"+n1+"</b>":"",h2=n2?"🎆 Activar todo <b>"+n2+"</b>":"";
+  if(b1._h!==h1){b1._h=h1;b1.innerHTML=h1}b1.hidden=!n1;if(b2._h!==h2){b2._h=h2;b2.innerHTML=h2}b2.hidden=!n2}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll(b.dataset.utall==="act")},true);
 
 // ---------- toques: crítico, combo y doble ----------
 const UTC={n:0,last:0};
@@ -27087,7 +27095,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.12.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.12.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

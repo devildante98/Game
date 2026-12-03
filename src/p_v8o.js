@@ -73,16 +73,21 @@ function utClaim(k,quiet){if(!utReady(k))return "";const br=UTD[k].b[2],l=utLv(k
   else if(br.k==="boost"){S.utb=Date.now()+v[1]*6e4;msg="🎆 ¡"+br.n+"! Toda tu producción va ×2 durante "+v[1]+" min"}
   window._gk=null;if(quiet)return msg;save();try{snd("lvl")}catch(e){}toast(msg);try{render()}catch(e){}utDraw();return msg}
 // (9.11.1) recoger de una vez todos los premios de especialización que estén listos
-const utReadyKeys=()=>Object.keys(UTD).filter(k=>k!=="cl"&&utReady(k));
-function utClaimAll(){const K=utReadyKeys();if(!K.length){toast("No hay premios de especialización listos.");return}
+// (9.12.2) premios (tickets, objetos, huevos) y activaciones (el ×2 del Estadio) van por separado:
+// «Recoger todo» nunca activa un ×2; para eso está «Activar todo»
+const utIsAct=k=>!!(UTD[k]&&UTD[k].b[2]&&UTD[k].b[2].k==="boost");
+const utReadyKeys=act=>Object.keys(UTD).filter(k=>k!=="cl"&&utReady(k)&&(act==null||utIsAct(k)===!!act));
+function utClaimAll(act){const K=utReadyKeys(!!act);if(!K.length){toast(act?"No hay nada para activar.":"No hay premios de especialización listos.");return}
   const L=K.map(k=>utClaim(k,true)).filter(Boolean);if(!L.length)return;save();try{snd("lvl")}catch(e){}try{render()}catch(e){}try{utDraw()}catch(e){}try{upgDraw()}catch(e){}
-  if(typeof nxModal==="function"){nxModal('<div class="hofb">🎁</div><h3>¡Premios recogidos!</h3><ul class="utall">'+L.map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><button type="button" id="utAllOk">¡Genial!</button>');const m=$("nxM");if(m)m.style.zIndex="9700";const b=$("utAllOk");if(b){b.onclick=()=>{if(m)m.style.zIndex="";nxModalClose()};try{b.focus()}catch(e){}}}
+  if(typeof nxModal==="function"){nxModal('<div class="hofb">'+(act?'🎆':'🎁')+'</div><h3>'+(act?'¡Activado!':'¡Premios recogidos!')+'</h3><ul class="utall">'+L.map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><button type="button" id="utAllOk">¡Genial!</button>');const m=$("nxM");if(m)m.style.zIndex="9700";const b=$("utAllOk");if(b){b.onclick=()=>{if(m)m.style.zIndex="";nxModalClose()};try{b.focus()}catch(e){}}}
   else toast(L.join(" · "))}
-// botón «Recoger todo» en la ventana de Mejoras (solo si hay algún premio listo)
+// botones «Recoger todo» y «Activar todo» en la ventana de Mejoras (cada uno solo si hay algo listo)
 {const _d=upgDraw;upgDraw=function(){const r=_d.apply(this,arguments);try{const M=document.getElementById("upgM");if(!M)return r;const q=M.querySelector(".upgq");if(!q)return r;
-  let b=q.querySelector(".utall-b");if(!b){b=document.createElement("button");b.type="button";b.className="utall-b";b.dataset.utall="1";const t=q.querySelector(".upgtot");q.insertBefore(b,t||null)}
-  const n=utReadyKeys().length,h=n?"🎁 Recoger todo <b>"+n+"</b>":"";if(b._h!==h){b._h=h;b.innerHTML=h}b.hidden=!n}catch(e){}return r}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll()},true);
+  const mk=(cls,act)=>{let b=q.querySelector("."+cls);if(!b){b=document.createElement("button");b.type="button";b.className="utall-b "+cls;b.dataset.utall=act?"act":"1";const t=q.querySelector(".upgtot");q.insertBefore(b,t||null)}return b};
+  const b1=mk("utall-r",0),b2=mk("utall-a",1),n1=utReadyKeys(false).length,n2=utReadyKeys(true).length;
+  const h1=n1?"🎁 Recoger todo <b>"+n1+"</b>":"",h2=n2?"🎆 Activar todo <b>"+n2+"</b>":"";
+  if(b1._h!==h1){b1._h=h1;b1.innerHTML=h1}b1.hidden=!n1;if(b2._h!==h2){b2._h=h2;b2.innerHTML=h2}b2.hidden=!n2}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll(b.dataset.utall==="act")},true);
 
 // ---------- toques: crítico, combo y doble ----------
 const UTC={n:0,last:0};

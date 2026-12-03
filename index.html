@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796310275">
+<meta name="game-build" content="1796310292">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -8616,7 +8616,7 @@ $("prsGo").onclick=()=>$("reset").click();
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
 const GAME_VER="9.14";
 const NEWS=[
-{v:"2026-12-03-9.14",ver:"9.14",at:"2026-12-03T11:20",t:"⏱️ Tiempo por turno en PVP",tt:"Se acabó esperar al rival",l:["⏱️ En los duelos PVP 1 vs 1 cada jugador tiene 45 s para elegir su acción y 30 s para sacar su siguiente Pokémon. Verás una cuenta atrás debajo del texto del combate.","🔴 En los últimos 10 s el contador se pone en rojo para avisarte.","🏆 Si se te acaba el tiempo sin hacer nada, el duelo es para el rival (y si se le acaba a él, ¡la victoria es tuya, con su premio!).","👥 En el 2 vs 2, si a alguien se le acaba el tiempo, sus Pokémon se retiran del combate y su compañero sigue luchando."]},
+{v:"2026-12-03-9.14",ver:"9.14",at:"2026-12-03T11:20",t:"⏱️ Tiempo por turno en PVP",tt:"Se acabó esperar al rival",l:["⏱️ En los duelos PVP 1 vs 1 cada jugador tiene 45 s para elegir su acción y 30 s para sacar su siguiente Pokémon. Verás una cuenta atrás debajo del texto del combate.","🔴 En los últimos 10 s el contador se pone en rojo para avisarte.","🏆 Si se te acaba el tiempo sin hacer nada, el duelo es para el rival (y si es tu rival quien se queda sin tiempo, ¡la victoria y el premio son tuyos!).","👥 En el 2 vs 2, si a alguien se le acaba el tiempo, sus Pokémon se retiran del combate y su compañero sigue luchando."]},
 {v:"2026-12-03-9.13",ver:"9.13",at:"2026-12-03T10:35",t:"🌌 Acto X: El Ultraespacio",tt:"La historia continúa más allá del Ultraumbral",l:["🌀 En la Cima Aurora se ha abierto un portal estable: cruzadlo para llegar al Ultraespacio, una nueva zona (Nv 86–90).","👾 En la hierba del Ultraespacio solo aparecen Ultraentes… ¡y con suerte, algún Poipole!","🧑‍🔬 Conoce a Kael, un viajero de la lejana Ciudad Prisma, que pondrá a prueba a tu equipo.","🐉 Sube a la Torre Prisma y enfréntate a Naganadel para devolver la luz a su ciudad.","⚖️ Al final tendrás que decidir: ¿la luz de Necrozma o el Estabilizador de Lía? Cada camino tiene su propio final.","🎁 Recompensas: Tickets, Ultra Balls, Revivires máximos, Caramelos raros, una Master Ball, cristales y un Poipole de regalo.","🗺️ El Ultraespacio ya aparece en el mapa de la región."]},
 {v:"2026-12-03-9.12.2",ver:"9.12.2",at:"2026-12-03T10:11",t:"🔧 Arreglos/Mejoras",tt:"Recoger y activar por separado",l:["🎁 «Recoger todo» ya no activa el ×2 del Estadio: solo recoge tickets, objetos y huevos.","🎆 Nuevo botón morado «Activar todo» para activar las mejoras temporales (como el ×2) cuando tú quieras. Cada botón solo aparece si hay algo listo.","🙏 Gracias por la sugerencia."]},
 {v:"2026-12-02-9.12.1",ver:"9.12.1",at:"2026-12-02T23:12",t:"🔧 Arreglos/Mejoras",tt:"Mapa de la región más grande",l:["🗺️ El mapa de la región ya no se corta por abajo: se ven enteras Playa Coral, la Isla Eclipse y la región de Tormenta.","🖥️ En pantallas grandes el mapa ocupa casi todo el alto y la ficha del lugar pasa a la derecha; además se ve más nítido.","📱 En el móvil el mapa se ve más grande, se desliza con el dedo y se centra solo en el lugar donde estás.","🙏 Gracias por avisar."]},
@@ -9128,7 +9128,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796310275";
+const GAME_B="1796310292";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;

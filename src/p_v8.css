@@ -495,3 +495,24 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #pkv .pknc small{opacity:.7}
 @media (max-width:700px){#pkv .pknb{width:38px;height:52px;font-size:1.8rem}#pkv .pknc small{display:none}}
 .medal .medem{font-style:normal;line-height:1}
+/* (9.18) Bingo: sala más grande, casillas y bolas legibles, ventana de ganadores */
+body.gm #hubM:has(#bngP:not([hidden])) .hubw{width:min(1560px,100%)}
+#bngP .bngcards{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+#bngP .bngcl{border-radius:12px}
+#bngP .bngcl img{position:relative;z-index:1;width:80%!important;height:auto!important;max-width:none;margin-top:14%}
+#bngP .bngcl i{z-index:3;top:3px;left:3px;opacity:1;font-size:.72rem;line-height:1.3;padding:0 5px;border-radius:7px;background:rgba(255,255,255,.95);color:#4a3210;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+#bngP .bngcl em{z-index:2}
+#bngP .bngball{width:150px;height:150px}
+#bngP .bngball img{width:112px!important;height:auto!important;margin-top:-14px}
+#bngP .bngball i{z-index:3;bottom:10px;font-size:1.15rem;padding:2px 12px;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+#bngP .bngprev span{width:56px;height:56px}
+#bngP .bngprev img{position:relative;z-index:1;width:42px!important;height:auto!important;margin-top:-8px}
+#bngP .bngprev i{z-index:2;bottom:2px;font-size:.68rem;background:rgba(255,255,255,.95);border-radius:6px;padding:0 4px}
+@media (max-width:700px){#bngP .bngcards{grid-template-columns:1fr}#bngP .bngball{width:120px;height:120px}#bngP .bngball img{width:88px!important}}
+.bngwinw{max-width:420px!important;border:4px solid #f4b73a}
+.bngwinw.me{border-color:#2fae5a;box-shadow:0 0 0 4px rgba(47,174,90,.3),0 0 40px rgba(255,214,90,.6)}
+.bngwinw h3{margin:2px 0;font-size:2rem;color:#e2573b;letter-spacing:.5px}
+.bngwinw p{margin:4px 0;font-weight:800}
+.bngwn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
+.bngwn span{padding:4px 10px;border-radius:999px;background:#fff1c9;border:2px solid #f4b73a;font-weight:800;font-size:.9rem}
+.bngme{color:#1d8a45}

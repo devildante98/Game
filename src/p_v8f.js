@@ -170,7 +170,8 @@ function bngAddMy(s,r){const o=bngSt(),id=bngId(s,r);if(!o.my.some(x=>x.id===id)
   Object.keys(o.paid).forEach(k=>{if(!o.my.some(x=>x.id===k))delete o.paid[k]})}
 // fase de una partida: venta, juego (con la bola actual) o terminada
 function bngPhase(s,r,now){const t=now-r*BNG.PER,d=BG.d[bngId(s,r)]||null;if(t<0)return{k:"pre",d};if(t<BNG.LOB)return{k:"lob",d,left:BNG.LOB-t};
-  const cur=bngCant(r,now),bt=bngBT(r,now),closed=x=>x&&(bt>x.c+BNG.GR||now>=(r+1)*BNG.PER);
+  // (9.18) en cuanto alguien canta bingo, el bombo se para en esa bola (los demás aún pueden cantar si lo tenían con la misma)
+  const cur0=bngCant(r,now),cur=d&&d.bn&&d.bn.c>0?Math.min(cur0,d.bn.c):cur0,bt=bngBT(r,now),closed=x=>x&&(bt>x.c+BNG.GR||now>=(r+1)*BNG.PER);
   if(!d||!(d.n>0))return{k:"vacia",d,cur};const over=closed(d.bn)||now>=(r+1)*BNG.PER;return{k:over?"fin":"juego",d,cur,bt,lnC:closed(d.ln),bnC:closed(d.bn)}}
 // escuchar en directo las partidas que hacen falta (la de la sala que miras, la siguiente y las tuyas en juego)
 function bngWatch(){const F=window.FB;if(!F||!F.bingoWatch||!v8Uid())return;const now=bngNow(),R=Math.floor(now/BNG.PER),o=bngSt(),need=new Set();
@@ -221,11 +222,24 @@ function bngTick(force){if(typeof S==="undefined"||!S)return;const now=bngNow(),
   const op=nxOpen("bngP");if(op){const R=Math.floor(now/BNG.PER),ph=bngPhase(o.s,R,now),id=bngId(o.s,R);
     if(ph.k==="juego"&&ph.cur){const k=id+"|"+ph.cur;if(BG.last!==k){const first=!BG.last||!BG.last.startsWith(id+"|");BG.last=k;if(!first)bngAnnounce(o.s,R,ph)}}
     if(ph.d&&ph.d.ln&&ph.lnC&&!BG.ann[id+"l"]){BG.ann[id+"l"]=1;bngSay("¡Tenemos LÍNEA! ¡Enhorabuena, "+(ph.d.ln.wn||[]).slice(0,3).join(", ")+"!")}
-    if(ph.d&&ph.d.bn&&ph.bnC&&!BG.ann[id+"b"]){BG.ann[id+"b"]=1;bngSay("¡¡BINGO!! ¡"+(ph.d.bn.wn||[]).slice(0,3).join(", ")+" se lleva el gran premio!");snd("win")}}
+    if(ph.d&&ph.d.bn&&ph.bnC&&!BG.ann[id+"b"]){BG.ann[id+"b"]=1;bngSay("¡¡BINGO!! ¡"+(ph.d.bn.wn||[]).slice(0,3).join(", ")+" se lleva el gran premio!");snd("win")}
+    if(ph.d&&ph.d.bn&&ph.bnC)bngWinPop(o.s,R,ph.d,now)}
+  // ventana de ganadores también para quien tiene cartones en la partida aunque no esté mirando la sala
+  o.my.forEach(x=>{const ph=bngPhase(x.s,x.r,now);if(ph.d&&ph.d.bn&&ph.bnC&&(BG.mine[x.id]||[]).length)bngWinPop(x.s,x.r,ph.d,now)});
   if(op)bngUI(force)}
 function bngSay(t){const o=bngSt();BG.say=t;if(!o.voz||document.hidden||!O.sfx||!O.svol)return;try{const sy=window.speechSynthesis;if(!sy)return;sy.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[¡!¿?…]/g," "));u.lang="es-ES";u.rate=1.05;u.volume=Math.min(1,O.svol*1.5);sy.speak(u)}catch(e){}}
 function bngAnnounce(s,r,ph){const ord=bngBolas(s,r,ph.d.x),v=ord[ph.cur-1],pool=bngPool(s,r),n=pool[v]||"?",f=BNG_PH[Math.floor(v8Rng("bph|"+s+r+"|"+ph.cur)()*BNG_PH.length)];
   snd("pop");bngSay(f.replace("{n}",n).replace("{k}",v+1));BG.pop=Date.now()}
+// (9.18) ventana para todos los que están en la partida: quién ha ganado el bingo (y se acaba la partida)
+function bngWinPop(s,r,d,now){const id=bngId(s,r);BG.wp=BG.wp||{};if(BG.wp[id])return;BG.wp[id]=1;
+  const b=d.bn,closeT=r*BNG.PER+BNG.LOB+(b.c+BNG.GR)*BNG.CALL;if(now-closeT>90000)return;
+  const uid=v8Uid(),me=(b.w||[]).includes(uid),wn=(b.wn||[]).map(n=>String(n)),N=Math.max(wn.length,(b.w||[]).length),sh=wn.slice(0,12),pool=bngPool(s,r),ord=bngBolas(s,r,d.x),v=ord[b.c-1],p=PM[pool[v]];
+  const who=me?(N<=1?"¡Has cantado BINGO y ganas la partida!":"¡Tú y "+(N-1)+" entrenador"+(N>2?"es":"")+" más habéis cantado BINGO con la misma bola y os repartís el premio!"):N<=1?"¡"+esc(sh[0]||"Alguien")+" ha cantado BINGO y gana la partida!":"¡"+N+" entrenadores han cantado BINGO con la misma bola y se reparten el premio!";
+  const old=$("bngWinM");if(old)old.remove();const m=document.createElement("div");m.id="bngWinM";m.className="bngmon";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+  m.innerHTML='<div class="bngmonw bngwinw'+(me?' me':'')+'"><small>🎱 '+esc(BNG_S[s].n)+' · Bola '+b.c+(p?' · '+esc(p[0]):'')+'</small><h3>🎉 ¡BINGO!</h3>'+(p?'<div class="bngmonp">'+ico(p,84)+'</div>':'')+
+    '<p>'+who+'</p><div class="bngwn">'+sh.map(n=>'<span>'+esc(n)+'</span>').join("")+(N>sh.length?'<span>y '+(N-sh.length)+' más</span>':'')+'</div>'+
+    (me?'<b class="bngme">🏆 ¡Has ganado! Tu premio se cobra solo en unos segundos.</b>':'<small>🏁 La partida ha terminado. ¡Suerte en la próxima!</small>')+'<button class="red">¡Genial!</button></div>';
+  document.body.appendChild(m);m.querySelector("button").onclick=()=>{m.remove();snd("ui")};m.onclick=e=>{if(e.target===m)m.remove()};snd(me?"win":"pop");if(me)try{burst("🎉",{x:innerWidth/2,y:innerHeight/2},18,160,26)}catch(e){}}
 // ventana con el Pokémon sorpresa que te ha tocado
 function bngMonShow(n,sh){const p=PM[n];if(!p)return;const old=$("bngMonM");if(old)old.remove();const m=document.createElement("div");m.id="bngMonM";m.className="bngmon";m.setAttribute("role","dialog");
   m.innerHTML='<div class="bngmonw'+(sh?' sh':'')+'"><small>🎱 Pokémon sorpresa del Bingo</small><div class="bngmonp">'+ico(p,110,false,sh)+'</div><b>'+(sh?'✨ ':'')+esc(n)+'</b><small>'+STAR[p[2]]+(sh?' · ¡VARIOCOLOR!':'')+'</small><button class="red">¡Genial!</button></div>';
@@ -246,7 +260,7 @@ function bngCards(id,s,r,ph){const L=BG.mine[id]||[];if(!L.length)return "";cons
   let anyL=false,anyB=false;
   const html=L.map((c,ci)=>{const mk=bngMarks(id,ci,called),st=bngCardState(c,new Set([...mk].filter(x=>called.has(x))));if(st.line)anyL=true;if(st.full)anyB=true;
     return '<div class="bngcard'+(st.full?' full':'')+'"><small>Cartón '+(ci+1)+'</small><div class="bngcg">'+st.v.map((v,i)=>{const on=mk.has(v)&&called.has(v),hint=!on&&called.has(v),row=st.rows[Math.floor(i/5)];const p=PM[pool[v]];
-      return '<button class="bngcl'+(on?' on':'')+(hint?' hint':'')+(row?' row':'')+(v===last&&bngOnce("l|"+id+"|"+ci+"|"+v)?' last':'')+'" data-bngm="'+id+'|'+ci+'|'+v+'" title="'+esc(pool[v]||"")+'">'+(p?ico(p,30):'')+'<i>'+(v+1)+'</i>'+(on?'<em'+(bngOnce("s|"+id+"|"+ci+"|"+v)?' class="nw"':'')+'></em>':'')+'</button>'}).join("")+'</div></div>'}).join("");
+      return '<button class="bngcl'+(on?' on':'')+(hint?' hint':'')+(row?' row':'')+(v===last&&bngOnce("l|"+id+"|"+ci+"|"+v)?' last':'')+'" data-bngm="'+id+'|'+ci+'|'+v+'" title="'+esc(pool[v]||"")+'">'+(p?ico(p,56):'')+'<i>'+(v+1)+'</i>'+(on?'<em'+(bngOnce("s|"+id+"|"+ci+"|"+v)?' class="nw"':'')+'></em>':'')+'</button>'}).join("")+'</div></div>'}).join("");
   const o=bngSt(),lnW=d.ln&&(d.ln.w||[]).includes(uid),bnW=d.bn&&(d.bn.w||[]).includes(uid);
   const sing=ph.k==="juego"?'<div class="bngsing"><button class="'+(anyL&&!ph.lnC&&!lnW?'red pulse':'alt')+'" data-bngs="'+id+'|l"'+(anyL&&!ph.lnC&&!lnW&&!BG.sang[id+"l"]?'':' disabled')+'>🙋 ¡LÍNEA!</button><button class="'+(anyB&&!ph.bnC&&!bnW?'red pulse':'alt')+'" data-bngs="'+id+'|b"'+(anyB&&!ph.bnC&&!bnW&&!BG.sang[id+"b"]?'':' disabled')+'>🎉 ¡BINGO!</button>'+(o.auto?'<small class="mut">🤖 Marcas y cantas solo</small>':'<small class="mut">Toca los Pokémon que salgan y canta en cuanto completes (¡tienes '+BNG.GR+' bolas de margen!)</small>')+'</div>':'';
   return '<h3>🎫 Tus cartones</h3>'+sing+'<div class="bngcards">'+html+'</div>'}
@@ -264,8 +278,8 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
   let stage,say;
   if(ph.k==="lob"){say="¡Bienvenidos a la "+S2.n+"! Comprad vuestros cartones: la partida empieza enseguida.";stage='<div class="bngball wait">🎱</div><div class="bngst"><b>La partida empieza en <span class="bngcd" data-cd="'+(R*BNG.PER+BNG.LOB)+'">'+bngMS(ph.left)+'</span></b><small>'+((d.np|0)?(d.np+' jugador'+(d.np===1?'':'es')+' en la sala'):'Aún no ha entrado nadie. ¡Sé el primero!')+'</small></div>'}
   else if(ph.k==="vacia"){say="Esta partida no tiene jugadores… ¡Comprad cartones para la siguiente!";stage='<div class="bngball wait">💤</div><div class="bngst"><b>Partida sin jugadores</b><small>La siguiente empieza en <span class="bngcd" data-cd="'+((R+1)*BNG.PER+BNG.LOB)+'">'+bngMS((R+1)*BNG.PER+BNG.LOB-now)+'</span></small></div>'}
-  else{const p=PM[lastN];say=ph.k==="fin"?(d.bn?"¡Se acabó! El bingo ha sido para "+(d.bn.wn||[]).slice(0,3).join(", ")+". ¡Hasta la próxima!":"¡Se acabó la partida!"):(BG.say||"¡Vamos allá!");
-    stage='<div class="bngball'+(Date.now()-(BG.pop||0)<900?' bnew':'')+'">'+(p?ico(p,72):'🎱')+'<i>'+(lastV+1)+'</i></div><div class="bngst"><b>'+(ph.k==="fin"?'🏁 Partida terminada':esc(lastN))+'</b><small>Bola '+cur+' de '+BNG.POOL+'</small><div class="bngprev">'+prevL.map(v=>{const q=PM[pool[v]];return '<span title="'+esc(pool[v])+'">'+(q?ico(q,24):'')+'<i>'+(v+1)+'</i></span>'}).join("")+'</div></div>'}
+  else{const p=PM[lastN];const pend=ph.k==="juego"&&d.bn&&!ph.bnC;say=pend?"¡¡Han cantado BINGO!! Un momento, que compruebo si alguien más lo tiene con la misma bola…":ph.k==="fin"?(d.bn?"¡Se acabó! El bingo ha sido para "+(d.bn.wn||[]).slice(0,3).join(", ")+". ¡Hasta la próxima!":"¡Se acabó la partida!"):(BG.say||"¡Vamos allá!");
+    stage='<div class="bngball'+(Date.now()-(BG.pop||0)<900?' bnew':'')+'">'+(p?ico(p,96):'🎱')+'<i>'+(lastV+1)+'</i></div><div class="bngst"><b>'+(ph.k==="fin"?'🏁 Partida terminada':pend?'🎉 ¡BINGO cantado!':esc(lastN))+'</b><small>Bola '+cur+' de '+BNG.POOL+'</small><div class="bngprev">'+prevL.map(v=>{const q=PM[pool[v]];return '<span title="'+esc(pool[v])+'">'+(q?ico(q,36):'')+'<i>'+(v+1)+'</i></span>'}).join("")+'</div></div>'}
   const host='<div class="bnghost"><div class="bngav">👩‍🎤</div><div class="bngsay"><b>'+BNG_HOST+', la presentadora</b><p>'+esc(say)+'</p></div></div>';
   const res=(x,lab)=>x?'<div class="bngwin"><b>'+lab+'</b> '+(x.wn||[]).slice(0,6).map(n=>esc(n)).join(", ")+((x.w||[]).length>6?' y '+((x.w||[]).length-6)+' más':'')+' <small class="mut">(bola '+x.c+')</small>'+((x.w||[]).includes(v8Uid())?' <b class="me">¡Eres tú!</b>':'')+'</div>':'';
   const results=(ph.k==="juego"||ph.k==="fin")?res(d.ln,ph.lnC?"🙋 Línea:":"🙋 Cantan línea:")+res(d.bn,ph.bnC?"🎉 Bingo:":"🎉 Cantan bingo:"):"";

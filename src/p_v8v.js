@@ -90,7 +90,7 @@ const casBtnPlay=(id,txt,dis)=>'<button type="button" class="casgo" id="'+id+'"'
 const CAS_H=()=>innerWidth<560?64:92;
 function casSlUI(){const b=$("casSlPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}if(CAS.sl.spin&&b.querySelector(".casslot"))return;
   const last=CAS.sl.last||[1,5,3];
-  b.innerHTML=casHead()+'<div class="casslot"><div class="caslights"></div><div class="casreels">'+[0,1,2].map(i=>'<div class="casreel" id="casR'+i+'"><div class="casstrip">'+casStrip([last[i]],0)+'</div></div>').join("")+'</div><div class="casline"></div></div>'+
+  b.innerHTML=casHead()+'<div class="casslot"><div class="caslights"></div><div class="casreels">'+[0,1,2].map(i=>'<div class="casreel'+((CAS.sl.win||[])[i]?' win':'')+'" id="casR'+i+'"><div class="casstrip" style="transform:'+casY(3)+'">'+casStrip([last[i]],0)+'</div></div>').join("")+'</div><div class="casline"></div></div>'+
     '<div class="casrow">'+casBtnPlay("casSlGo","🎰 ¡Tirar de la palanca!",casF()<1)+'</div><div class="casres" id="casSlRes">'+(CAS.res.sl||'<span class="mut">Consigue tres iguales para el gran premio… ¡tres Master Ball es el bote!</span>')+'</div>'+
     '<div class="castab"><b>🏆 Tabla de premios</b>'+[5,4,3,2,1,0].map(i=>'<div class="castr"><span>'+casSym(i,30)+casSym(i,30)+casSym(i,30)+'</span><small>'+casPrEst(CAS_SL3[i])+'</small></div>').join("")+
     '<div class="castr"><span class="castx">Dos iguales</span><small>'+casPrEst(CAS_SL2)+'</small></div><div class="castr"><span class="castx">Cualquier otra</span><small>'+casPrEst(CAS_SL0)+' (¡siempre hay premio!)</small></div></div>';
@@ -98,25 +98,27 @@ function casSlUI(){const b=$("casSlPB");if(!b)return;if(!casOn()){b.innerHTML=ca
 // tira de símbolos de un rodillo: «pre» símbolos al azar y luego los de L (el último, el que se queda en la línea)
 function casStrip(L,pre){const a=[];for(let i=0;i<pre;i++)a.push(Math.floor(Math.random()*6));const all=[Math.floor(Math.random()*6)].concat(a,L,[Math.floor(Math.random()*6)]);
   return all.map(v=>'<div class="cascell">'+casSym(v,Math.round(CAS_H()*.72))+'</div>').join("")}
-function casSlPos(){[0,1,2].forEach(i=>{const r=$("casR"+i);if(!r)return;const st=r.querySelector(".casstrip"),n=st.children.length,H=CAS_H();st.style.transition="none";st.style.transform="translateY("+(-(n-2)*H+(r.clientHeight-H)/2)+"px)"})}
+// posición de la tira para que la casilla n-2 quede en la línea (la ventana mide 1,55 casillas): solo CSS, sin medir
+const casY=n=>"translateY(calc(var(--h) * "+(-(n-2)+.275).toFixed(3)+"))";
+function casSlPos(){[0,1,2].forEach(i=>{const r=$("casR"+i);if(!r)return;const st=r.querySelector(".casstrip");st.style.transition="none";st.style.transform=casY(st.children.length)})}
 async function casSlPlay(){if(CAS.busy||CAS.sl.spin)return;if(casF()<1){toast(CAS_TXT["casino-fichas"]);return}
-  CAS.busy=1;CAS.sl.spin=1;snd("click");const go=$("casSlGo");if(go)go.disabled=true;
+  CAS.busy=1;CAS.sl.win=[];casSlUI();CAS.sl.spin=1;snd("click");const go=$("casSlGo");if(go)go.disabled=true;
   [0,1,2].forEach(i=>{const r=$("casR"+i);if(!r)return;const st=r.querySelector(".casstrip");st.style.transition="none";st.style.transform="";st.innerHTML=[0,1,2,3,4,5,0,1,2,3,4,5].map(v=>'<div class="cascell">'+casSym(v,Math.round(CAS_H()*.72))+'</div>').join("");r.classList.add("spin");r.classList.remove("win")});
   const t0=performance.now(),x=await casAct({op:"slots"});
   if(!x){[0,1,2].forEach(i=>{const r=$("casR"+i);if(r)r.classList.remove("spin")});CAS.sl.spin=0;CAS.busy=0;casSlUI();return}
   await new Promise(r=>setTimeout(r,Math.max(0,700-(performance.now()-t0))));
-  for(let i=0;i<3;i++){const r=$("casR"+i);if(!r)continue;const st=r.querySelector(".casstrip"),H=CAS_H();r.classList.remove("spin");st.style.transition="none";st.innerHTML=casStrip([x.r[i]],10+i*5);
-    const n=st.children.length;st.style.transform="translateY("+((r.clientHeight-H)/2)+"px)";void st.offsetWidth;
-    st.style.transition="transform "+(0.9+i*0.35)+"s cubic-bezier(.12,.8,.25,1.06)";st.style.transform="translateY("+(-(n-2)*H+(r.clientHeight-H)/2)+"px)";
+  for(let i=0;i<3;i++){const r=$("casR"+i);if(!r)continue;const st=r.querySelector(".casstrip");r.classList.remove("spin");st.style.transition="none";st.innerHTML=casStrip([x.r[i]],10+i*5);
+    const n=st.children.length;st.style.transform=casY(2);void st.offsetWidth;
+    st.style.transition="transform "+(0.9+i*0.35)+"s cubic-bezier(.12,.8,.25,1.06)";st.style.transform=casY(n);
     setTimeout(()=>snd("click"),(900+i*350)*0.92)}
   await new Promise(r=>setTimeout(r,1750));
-  CAS.sl.last=x.r;const k=x.k,big=k==="3",jack=big&&x.r[0]===5;
-  if(big)[0,1,2].forEach(i=>{const r=$("casR"+i);if(r)r.classList.add("win")});else if(k==="2"){const L=x.r;[0,1,2].forEach(i=>{if(L.filter(v=>v===L[i]).length>1){const r=$("casR"+i);if(r)r.classList.add("win")}})}
+  CAS.sl.last=x.r;const k=x.k,big=k==="3",jack=big&&x.r[0]===5,L=x.r;
+  CAS.sl.win=[0,1,2].map(i=>big||(k==="2"&&L.filter(v=>v===L[i]).length>1));
   const msg=jack?"💜 ¡¡BOTE!! ¡Tres Master Ball!":big?"🎉 ¡Tres "+CAS_SYM[x.r[0]].n+"!":k==="2"?"✨ ¡Dos iguales!":"🍀 Premio de consolación";
-  CAS.res.sl='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span>';casResult("casSlRes",CAS.res.sl,big?"big":k==="2"?"mid":"");
+  CAS.res.sl='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span>';CAS.sl.spin=0;CAS.busy=0;casSlUI();casResult("casSlRes",CAS.res.sl,big?"rbig":k==="2"?"rmid":"");
   snd(big?"win":k==="2"?"lvl":"pop");if(big)try{burst(jack?"💜":"🎉",{x:innerWidth/2,y:innerHeight/2},jack?30:18,160,26)}catch(e){}
-  const sl=document.querySelector(".casslot");if(sl&&big){sl.classList.remove("flash");void sl.offsetWidth;sl.classList.add("flash")}
-  CAS.sl.spin=0;CAS.busy=0;const g2=$("casSlGo");if(g2)g2.disabled=casF()<1}
+  const sl=document.querySelector(".casslot");if(sl&&big){sl.classList.remove("casflash");void sl.offsetWidth;sl.classList.add("casflash")}
+}
 
 // =================== RULETA DE TIPOS ===================
 function casWheelSVG(){const N=19,a=360/N,R=150,c=160;let h='<svg viewBox="0 0 320 320" class="caswheel" aria-hidden="true"><circle cx="160" cy="160" r="158" fill="#2a1d4a"/>';
@@ -147,7 +149,7 @@ async function casRuPlay(){const t=CAS.ru.t;if(CAS.busy||CAS.ru.spin||t==null)re
   await new Promise(r=>setTimeout(r,4500));clearInterval(ti);
   const nm=x.w===18?"la Poké Ball":(EM[CAS_T[x.w]]||"")+" "+CAS_TN[x.w];
   const msg=x.k==="ex"?"🎯 ¡Ha salido "+nm+", tu tipo!":x.k==="tr"?"🤝 Ha salido "+nm+": ¡es de tu trío!":x.k==="pb"?"⚪ ¡Ha salido la Poké Ball! Premio comodín":"🍀 Ha salido "+nm+". Premio de consolación";
-  CAS.res.ru='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span>';CAS.ru.spin=0;CAS.busy=0;casRuUI();casResult("casRuRes",CAS.res.ru,x.k==="ex"?"big":x.k==="no"?"":"mid");
+  CAS.res.ru='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span>';CAS.ru.spin=0;CAS.busy=0;casRuUI();casResult("casRuRes",CAS.res.ru,x.k==="ex"?"rbig":x.k==="no"?"":"rmid");
   snd(x.k==="ex"?"win":x.k==="no"?"pop":"lvl");if(x.k==="ex")try{burst(EM[CAS_T[x.w]]||"🎉",{x:innerWidth/2,y:innerHeight/2},20,160,26)}catch(e){}}
 
 // =================== CARRERA POKÉMON ===================
@@ -176,7 +178,7 @@ async function casCrPlay(){const sel=CAS.cr.sel;if(CAS.busy||CAS.cr.run||sel==nu
   const msg=pos===0?"🥇 ¡"+n+" ha ganado la carrera!":pos===1?"🥈 ¡"+n+" ha quedado 2.º!":"🏃 "+n+" ha llegado "+(pos+1)+".º. ¡Ha ganado "+esc(M[x.o[0]])+"!";
   CAS.res.cr='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span><small class="mut">Llegada: '+x.o.map((i,k)=>(k+1)+".º "+esc(M[i])).join(" · ")+'</small>';
   snd(pos===0?"win":pos===1?"lvl":"pop");if(pos===0)try{burst("🏆",{x:innerWidth/2,y:innerHeight/2},18,160,26)}catch(e){}
-  await new Promise(r=>setTimeout(r,900));CAS.cr.run=0;CAS.busy=0;CAS.cr.mons=null;casCrUI();casResult("casCrRes",CAS.res.cr,pos===0?"big":pos===1?"mid":"")}
+  await new Promise(r=>setTimeout(r,900));CAS.cr.run=0;CAS.busy=0;CAS.cr.mons=null;casCrUI();casResult("casCrRes",CAS.res.cr,pos===0?"rbig":pos===1?"rmid":"")}
 
 // =================== VEINTIUNO ===================
 const CAS_SUIT=[{t:"fire",n:"Fuego",L:["Charmander","Vulpix","Growlithe","Ponyta","Cyndaquil","Torchic","Chimchar","Tepig","Fennekin","Litten"]},

@@ -550,9 +550,9 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .casres{min-height:54px;margin:6px auto 12px;max-width:640px;padding:10px 14px;border-radius:14px;background:var(--panel,#fff);border:2px dashed var(--line,#ddd);text-align:center;display:flex;flex-direction:column;gap:3px;justify-content:center}
 .casres b{font-size:1.1rem}.casres span{font-weight:700;color:#0e7f63}
 .casres.in{animation:casIn .45s cubic-bezier(.2,1.5,.4,1)}
-.casres.mid{border:2px solid #f0b400;background:#fff9e3;color:#3a2a00}
-.casres.big{border:3px solid #f39c12;background:linear-gradient(135deg,#fff4c9,#ffe08a);color:#3a2200;box-shadow:0 0 0 4px rgba(243,156,18,.18)}
-.casres.big b{font-size:1.3rem}
+.casres.rmid{border:2px solid #f0b400;background:#fff9e3;color:#3a2a00}
+.casres.rbig{border:3px solid #f39c12;background:linear-gradient(135deg,#fff4c9,#ffe08a);color:#3a2200;box-shadow:0 0 0 4px rgba(243,156,18,.18)}
+.casres.rbig b{font-size:1.3rem}
 @keyframes casIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 .castab{max-width:640px;margin:8px auto 4px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--panel,#fff) 90%,#f39c12);display:flex;flex-direction:column;gap:5px}
 .castr{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line,#eee);padding-top:5px}
@@ -561,19 +561,19 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 /* tragaperras */
 .casslot{position:relative;max-width:520px;margin:6px auto 0;padding:20px 18px 18px;border-radius:26px;background:linear-gradient(180deg,#d6262b,#8e1218);border:5px solid #ffcf3a;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.3)}
 .casslot::before{content:"POKÉ SLOTS";position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:3px 18px;border-radius:12px;background:#ffcf3a;color:#8e1218;font-weight:900;letter-spacing:2px;font-size:.9rem;border:3px solid #8e1218;white-space:nowrap}
-.caslights{position:absolute;inset:6px;border-radius:20px;pointer-events:none;background:radial-gradient(circle,#fff6b0 0 3px,transparent 4px) 0 0/22px 22px;opacity:.55;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:5px;animation:casLights 1.2s steps(2) infinite}
-@keyframes casLights{50%{background-position:11px 0}}
+.caslights{position:absolute;inset:5px;border-radius:21px;pointer-events:none;border:4px dotted #fff3a8;opacity:.75;animation:casLights 1.2s steps(2) infinite}
+@keyframes casLights{50%{opacity:.35}}
 .casreels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .casreel{--h:92px;position:relative;height:calc(var(--h) * 1.55);overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#cfcfd8,#fff 22%,#fff 78%,#cfcfd8);border:3px solid #3a0a0d;box-shadow:inset 0 6px 10px rgba(0,0,0,.25),inset 0 -6px 10px rgba(0,0,0,.25)}
-.casstrip{will-change:transform}
+.casstrip{transform:translateY(0)}
 .cascell{height:var(--h);display:grid;place-items:center}
-.casreel.spin .casstrip{animation:casSpin .32s linear infinite;filter:blur(1.5px)}
+.casreel.spin .casstrip{animation:casSpin .32s linear infinite;opacity:.85}
 @keyframes casSpin{from{transform:translateY(0)}to{transform:translateY(calc(var(--h) * -6))}}
 .casreel.win{border-color:#ffcf3a;box-shadow:0 0 0 3px #fff3b0,0 0 18px #ffcf3a,inset 0 6px 10px rgba(0,0,0,.15);animation:casWin .5s ease-in-out 3}
 @keyframes casWin{50%{transform:scale(1.05)}}
 .casline{position:absolute;left:12px;right:12px;top:50%;height:3px;margin-top:3px;background:rgba(255,207,58,.85);box-shadow:0 0 8px #ffcf3a;pointer-events:none;border-radius:3px}
-.casslot.flash{animation:casFlash .25s linear 6}
-@keyframes casFlash{50%{filter:brightness(1.35) saturate(1.3)}}
+.casslot.casflash{animation:casFlash .25s linear 6}
+@keyframes casFlash{50%{box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),0 0 0 6px #fff3a8,0 0 34px 10px #ffcf3a}}
 @media (max-width:559px){.casreel{--h:64px}.casslot{padding:18px 10px 12px}}
 /* ruleta */
 .casrul{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:18px;align-items:start}
@@ -625,4 +625,4 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .casiic{height:52px;display:grid;place-items:center}.casemo{font-size:2.4rem}
 .casbar{width:100%;height:6px;border-radius:6px;background:var(--line,#eee);overflow:hidden}.casbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf3a,#f39c12)}
 .casitem .casgo{padding:6px 16px!important;font-size:.95rem!important}
-@media (prefers-reduced-motion:reduce){.caslights,.casreel.win,.casslot.flash,.castrack.go .casrun{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.caslights,.casreel.win,.casslot.casflash,.castrack.go .casrun{animation:none!important}}

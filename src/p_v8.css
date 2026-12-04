@@ -465,3 +465,9 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 .pvtmr.low{border-color:#ff5d5d;color:#ffd6d6;animation:pvtmrP 1s ease-in-out infinite}
 .pvtmr.low i{background:#ff5d5d}
 @keyframes pvtmrP{50%{background:#5a1f2c}}
+/* (9.14.1) tiradas: el botón «Saltar animación» se queda fijo abajo */
+#gacM .gacbox .jrow{position:sticky;bottom:-18px;z-index:5;margin:10px -16px -18px;padding:10px 16px 14px;background:var(--panel);box-shadow:0 -8px 14px -8px rgba(0,0,0,.35)}
+#gacM .gacbox.gx100{height:calc(100vh - 32px);height:calc(100dvh - 32px);display:flex;flex-direction:column}
+#gacM .gacbox.gx100>*{flex-shrink:0}
+#gacM .gacbox.gx100 .results{flex-grow:1;align-content:start}
+#gacM .gacbox.gx100 .jrow{margin-top:auto}

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.14"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.14.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796310292">
+<meta name="game-build" content="1796367286">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3761,6 +3761,12 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 .pvtmr.low{border-color:#ff5d5d;color:#ffd6d6;animation:pvtmrP 1s ease-in-out infinite}
 .pvtmr.low i{background:#ff5d5d}
 @keyframes pvtmrP{50%{background:#5a1f2c}}
+/* (9.14.1) tiradas: el botón «Saltar animación» se queda fijo abajo */
+#gacM .gacbox .jrow{position:sticky;bottom:-18px;z-index:5;margin:10px -16px -18px;padding:10px 16px 14px;background:var(--panel);box-shadow:0 -8px 14px -8px rgba(0,0,0,.35)}
+#gacM .gacbox.gx100{height:calc(100vh - 32px);height:calc(100dvh - 32px);display:flex;flex-direction:column}
+#gacM .gacbox.gx100>*{flex-shrink:0}
+#gacM .gacbox.gx100 .results{flex-grow:1;align-content:start}
+#gacM .gacbox.gx100 .jrow{margin-top:auto}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3826,7 +3832,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.14</small>
+    <small class="pcver">Versión 9.14.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8614,8 +8620,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.14";
+const GAME_VER="9.14.1";
 const NEWS=[
+{v:"2026-12-04-9.14.1",ver:"9.14.1",at:"2026-12-04T07:54",t:"🔧 Arreglos/Mejoras",tt:"Saltar animación en las tiradas ×100",l:["⏭️ En las tiradas ×100 el botón «Saltar animación» ya no se va moviendo hacia abajo: se queda fijo desde el principio y puedes pulsarlo en cuanto quieras.","🎉 Al terminar, el botón «¡Genial!» también queda siempre visible abajo, aunque tengas que bajar para ver todos los Pokémon."]},
 {v:"2026-12-03-9.14",ver:"9.14",at:"2026-12-03T11:20",t:"⏱️ Tiempo por turno en PVP",tt:"Se acabó esperar al rival",l:["⏱️ En los duelos PVP 1 vs 1 cada jugador tiene 45 s para elegir su acción y 30 s para sacar su siguiente Pokémon. Verás una cuenta atrás debajo del texto del combate.","🔴 En los últimos 10 s el contador se pone en rojo para avisarte.","🏆 Si se te acaba el tiempo sin hacer nada, el duelo es para el rival (y si es tu rival quien se queda sin tiempo, ¡la victoria y el premio son tuyos!).","👥 En el 2 vs 2, si a alguien se le acaba el tiempo, sus Pokémon se retiran del combate y su compañero sigue luchando."]},
 {v:"2026-12-03-9.13",ver:"9.13",at:"2026-12-03T10:35",t:"🌌 Acto X: El Ultraespacio",tt:"La historia continúa más allá del Ultraumbral",l:["🌀 En la Cima Aurora se ha abierto un portal estable: cruzadlo para llegar al Ultraespacio, una nueva zona (Nv 86–90).","👾 En la hierba del Ultraespacio solo aparecen Ultraentes… ¡y con suerte, algún Poipole!","🧑‍🔬 Conoce a Kael, un viajero de la lejana Ciudad Prisma, que pondrá a prueba a tu equipo.","🐉 Sube a la Torre Prisma y enfréntate a Naganadel para devolver la luz a su ciudad.","⚖️ Al final tendrás que decidir: ¿la luz de Necrozma o el Estabilizador de Lía? Cada camino tiene su propio final.","🎁 Recompensas: Tickets, Ultra Balls, Revivires máximos, Caramelos raros, una Master Ball, cristales y un Poipole de regalo.","🗺️ El Ultraespacio ya aparece en el mapa de la región."]},
 {v:"2026-12-03-9.12.2",ver:"9.12.2",at:"2026-12-03T10:11",t:"🔧 Arreglos/Mejoras",tt:"Recoger y activar por separado",l:["🎁 «Recoger todo» ya no activa el ×2 del Estadio: solo recoge tickets, objetos y huevos.","🎆 Nuevo botón morado «Activar todo» para activar las mejoras temporales (como el ×2) cuando tú quieras. Cada botón solo aparece si hay algo listo.","🙏 Gracias por la sugerencia."]},
@@ -9128,7 +9135,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796310292";
+const GAME_B="1796367286";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -27258,7 +27265,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.14";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.14.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

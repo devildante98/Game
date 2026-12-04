@@ -1242,3 +1242,7 @@ document.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRi
   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
   if(typeof uiDlgOpen==="function"&&uiDlgOpen())return;
   if(pknGo(e.key==="ArrowLeft"?-1:1)){e.preventDefault();e.stopPropagation()}});
+// (9.16.1) peso del Pokémon en la ficha
+{const _pv=pkView;pkView=function(n,sh){const r=_pv.apply(this,arguments);try{const p=PM[n],i=document.querySelector("#pkv .pkvinfo");const w=p&&typeof pkW==="function"?pkW(p):0;
+  const unk=/Gigamax|Dinamax/.test(n);// en los juegos el peso de las formas Gigamax / Dinamax es «????»
+  if(i&&(w>0||unk)&&!i.querySelector(".pkvwt")){const s=document.createElement("span");s.className="pkvwt";s.title="Peso";s.innerHTML="⚖️ <b>"+(unk?"???? kg":(w/10).toLocaleString("es",{maximumFractionDigits:1})+" kg")+"</b>";i.appendChild(s)}}catch(e){}return r}}

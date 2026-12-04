@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.16";
+const GAME_VER="9.16.1";
 const NEWS=[
+{v:"2026-12-04-9.16.1",ver:"9.16.1",at:"2026-12-04T09:35",t:"🔧 Arreglos/Mejoras",tt:"Peso en la ficha",l:["⚖️ La ficha de cada Pokémon muestra ahora su peso, junto a cuántos tienes y su nivel.","❓ Como en los juegos, las formas Gigamax y Dinamax aparecen con «????» porque su peso es desconocido."]},
 {v:"2026-12-04-9.16",ver:"9.16",at:"2026-12-04T09:33",t:"⬅️➡️ Fichas más rápidas",tt:"Pasa de un Pokémon a otro sin cerrar la ficha",l:["⌨️ Con una ficha abierta, usa las flechas ← y → del teclado para ir al Pokémon anterior o siguiente de la lista.","🔎 Respeta los filtros y el orden que tengas puestos en la Pokédex. También funciona con los resultados de las tiradas.","🖱️ En el móvil o con el ratón tienes los botones ‹ › a los lados, y abajo ves en qué posición vas (por ejemplo, 12 / 80).","🔧 Pulsar Esc en una ficha ya solo cierra la ficha, no la Pokédex entera."]},
 {v:"2026-12-04-9.15.2",ver:"9.15.2",at:"2026-12-04T09:16",t:"🔧 Arreglos/Mejoras",tt:"Misiones de «enséñame un Pokémon»",l:["🐛 Las misiones secundarias de Exploración que piden enseñar un Pokémon (de tipo Bicho, Hielo, Agua, Eléctrico o un Clefairy) ya reconocen tu equipo de Exploración. Antes miraban por error el equipo de tu partida normal.","🧿 El objeto que reduce los encuentros salvajes ahora funciona si lo lleva el primer Pokémon de tu equipo de Exploración.","🙏 ¡Gracias por avisar!"]},
 {v:"2026-12-04-9.15.1",ver:"9.15.1",at:"2026-12-04T08:50",t:"🔧 Arreglos/Mejoras",tt:"Avisos sin tapar las tiradas",l:["🔕 Mientras está abierta la ventana de una tirada, los avisos (logros, pase de temporada, clima…) esperan y salen uno tras otro al cerrarla, sin tapar los botones."]},

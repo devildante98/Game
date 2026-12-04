@@ -35,7 +35,7 @@ function srvPullApply(t,n,sup){
   const RC={C:"#fff",R:"#7fb6ff",E:"#d3a2ff",M:"#ff9ad8",L:"#ffd15c"};
   const best=res.reduce((a,x)=>"CREML".indexOf(x[0][2])>"CREML".indexOf(a)?x[0][2]:a,"C");
   gachaShow(res,n,best,back,sup,RC);
-  if(MDUP.c||MDUP.t){const c=MDUP.c,tk=MDUP.t;setTimeout(()=>toast("🔑 Megas/Gigamax repetidas convertidas en: "+[c?c+" Caramelo"+(c>1?"s":"")+" Raro"+(c>1?"s":""):"",tk?fmt(tk)+" 🎟️":""].filter(Boolean).join(" y ")+"."),1800)}
+  if(MDUP.c||MDUP.t){const c=MDUP.c,tk=MDUP.t;gacNote("🔑 Megas/Gigamax repetidas convertidas en: "+[c?c+" Caramelo"+(c>1?"s":"")+" Raro"+(c>1?"s":""):"",tk?fmt(tk)+" 🎟️":""].filter(Boolean).join(" y ")+".")}
 }
 {const _pl=pull;pull=function(n,sup){
   if(!srvOn())return _pl.apply(this,arguments);

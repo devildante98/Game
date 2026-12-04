@@ -13,13 +13,17 @@ const CAS_TN=["Normal","Fuego","Agua","Planta","Eléctrico","Hielo","Lucha","Ven
 const CAS_TRIO=[[3,1,2,"🌱 Iniciales"],[9,4,5,"☁️ Cielo"],[8,12,16,"⛰️ Montaña"],[11,7,0,"🌳 Bosque"],[10,13,15,"🌙 Misterio"],[14,17,6,"🐉 Leyenda"]];
 // orden de las casillas en la rueda (18 = Poké Ball)
 const CAS_WHEEL=[18,1,9,8,11,10,14,2,4,12,7,13,17,3,5,16,0,15,6];
-const CAS_TXT={"casino-fichas":"Ya has usado todas tus fichas de hoy. ¡Mañana tendrás "+CAS_FMAX+" nuevas!","casino-rapido":"¡Un segundito! Espera a que termine la jugada.",
+const CAS_TXT={"casino-fichas":"Te has quedado sin fichas: mañana tendrás "+CAS_FMAX+" gratis, o compra más con tickets.",saldo:"No tienes tickets suficientes para esas fichas.","casino-rapido":"¡Un segundito! Espera a que termine la jugada.",
   "casino-puntos":"Aún no tienes Puntos del Casino suficientes.","casino-sin-mano":"No hay ninguna mano en juego.","casino-doblar":"Solo puedes doblar con tus dos primeras cartas.",
   "casino-premio":"Ese premio no existe.","casino-op":"Jugada no válida.",accion:"El Casino está abriendo sus puertas: inténtalo dentro de unos minutos (o recarga la página)."};
 // premio de una jugada: minutos de producción de tu pueblo (como mínimo 3.000 🎟️ por minuto), como en el servidor
 const casMin=()=>Math.round(Math.max(3000,prodH(1/60))*RMUL());
 const casTk=m=>fmt(Math.round(casMin()*m));
-function casSt(){const d=v8Day();let o=S.casM&&typeof S.casM==="object"?S.casM:null;if(!o){o=S.casM={d,f:CAS_FMAX,p:0,n:0}}if(o.d!==d){o.d=d;o.f=CAS_FMAX}return o}
+// (9.21) x: fichas compradas sin usar (no caducan) · pr: precio de una ficha que dijo el servidor
+function casSt(){const d=v8Day();let o=S.casM&&typeof S.casM==="object"?S.casM:null;if(!o){o=S.casM={d,f:CAS_FMAX,x:0,p:0,n:0}}if(o.d!==d){o.d=d;o.f=CAS_FMAX+(o.x|0)}return o}
+// fichas compradas: 2 minutos de producción cada una (como el servidor), sin límite
+const CAS_BUY=[1,5,10,25,50];
+const casPrice=()=>{const o=casSt();return o.pr>0?o.pr:Math.round(casMin()*2)};
 const casF=()=>casSt().f|0;
 const casOn=()=>!!(v8Uid()&&typeof window.srvAccion==="function");
 
@@ -62,11 +66,12 @@ async function casAct(ac){
   let out=null;
   try{const r=await window.srvAccion(Object.assign({k:"casino"},ac),srvJ,x=>{if(x&&x.casino){out=x.casino;casApply(out)}});
     if(!r||!r.ok){const m=(r&&CAS_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m)toast("⚠️ "+m);
-      if(r&&r.why==="casino-fichas"){const o=casSt();o.f=0;save();casHeadAll()}return null}}
+      if(r&&r.why==="casino-fichas"){const o=casSt();o.f=0;o.x=0;save();casHeadAll();casBuyShow()}return null}}
   catch(e){toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}
   return out}
 function casApply(x){const o=casSt();
-  if(typeof x.f==="number"){o.f=x.f;o.d=x.d||v8Day()}if(typeof x.p==="number")o.p=x.p;if(typeof x.n==="number")o.n=x.n;CAS.st=x;CAS.ok=1;
+  if(typeof x.f==="number"){o.f=x.f;o.d=x.d||v8Day()}if(typeof x.fx==="number")o.x=x.fx;if(x.precio>0)o.pr=x.precio;if(typeof x.p==="number")o.p=x.p;
+  if(x.op==="comprar")S.t=Math.max(0,(S.t||0)-(x.coste||0));if(typeof x.n==="number")o.n=x.n;CAS.st=x;CAS.ok=1;
   const pr=x.premio;if(pr){S.t=(S.t||0)+(pr.t||0);S.bag=S.bag||{};Object.keys(pr.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+pr.it[k]})}
   if(x.op==="canjear"){S.bag=S.bag||{};Object.keys(x.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+x.it[k]});
     if(x.mon&&PM[x.mon]){const lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;giveMon(x.mon,lv,!!x.sh);
@@ -77,10 +82,11 @@ async function casLoad(){if(CAS.ok||!casOn()||CAS.loading)return;CAS.loading=1;a
   if(CAS.st&&CAS.st.bj&&!CAS.bj.h){CAS.bj.h=CAS.st.bj;CAS.bj.shown=0}casUIAll()}
 
 // ---- cabecera común: fichas de hoy y puntos ----
-function casHead(){const o=casSt(),f=o.f|0;
-  return '<div class="cashead"><div class="caschips" title="Fichas de hoy">'+Array.from({length:CAS_FMAX},(_,i)=>'<i class="'+(i<f?'on':'')+'"></i>').join("")+'</div>'+
-    '<div class="casstat"><b>🪙 '+f+'/'+CAS_FMAX+'</b><small>fichas de hoy</small></div><div class="casstat"><b>⭐ '+fmt(o.p|0)+'</b><small>Puntos del Casino</small></div>'+
-    '<small class="casfree">🎁 Fichas gratis cada día · aquí no se apuesta nada: ¡cada jugada tiene premio!</small></div>'}
+function casHead(){const o=casSt(),f=o.f|0,x=Math.min(f,o.x|0),fr=f-x;
+  return '<div class="cashead"><div class="caschips" title="Fichas gratis de hoy">'+Array.from({length:CAS_FMAX},(_,i)=>'<i class="'+(i<fr?'on':'')+'"></i>').join("")+'</div>'+
+    '<div class="casstat"><b>🪙 '+fmt(f)+'</b><small>'+(x?fr+' gratis + '+fmt(x)+' compradas':'fichas de hoy')+'</small></div><div class="casstat"><b>⭐ '+fmt(o.p|0)+'</b><small>Puntos del Casino</small></div>'+
+    '<button type="button" class="casbuyb" data-casbuy="1">➕ Comprar fichas</button>'+
+    '<small class="casfree">🎁 '+CAS_FMAX+' fichas gratis cada día · aquí no se apuesta nada: ¡cada jugada tiene premio!</small></div>'}
 function casHeadAll(){document.querySelectorAll(".cashead").forEach(h=>{const t=document.createElement("div");t.innerHTML=casHead();h.replaceWith(t.firstChild)})}
 function casResult(id,html,cls){const e=$(id);if(!e)return;e.className="casres "+(cls||"");e.innerHTML=html;e.classList.remove("in");void e.offsetWidth;e.classList.add("in")}
 const casNoAcc='<p class="mut casnoacc">🔒 Inicia sesión con tu cuenta para jugar en el Casino: las fichas y los premios los guarda el servidor.</p>';
@@ -91,7 +97,7 @@ const CAS_H=()=>innerWidth<560?64:92;
 function casSlUI(){const b=$("casSlPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}if(CAS.sl.spin&&b.querySelector(".casslot"))return;
   const last=CAS.sl.last||[1,5,3];
   b.innerHTML=casHead()+'<div class="casslot"><div class="caslights"></div><div class="casreels">'+[0,1,2].map(i=>'<div class="casreel'+((CAS.sl.win||[])[i]?' win':'')+'" id="casR'+i+'"><div class="casstrip" style="transform:'+casY(3)+'">'+casStrip([last[i]],0)+'</div></div>').join("")+'</div><div class="casline"></div></div>'+
-    '<div class="casrow">'+casBtnPlay("casSlGo","🎰 ¡Tirar de la palanca!",casF()<1)+'</div><div class="casres" id="casSlRes">'+(CAS.res.sl||'<span class="mut">Consigue tres iguales para el gran premio… ¡tres Master Ball es el bote!</span>')+'</div>'+
+    '<div class="casrow">'+casBtnPlay("casSlGo","🎰 ¡Tirar de la palanca!",false)+'</div><div class="casres" id="casSlRes">'+(CAS.res.sl||'<span class="mut">Consigue tres iguales para el gran premio… ¡tres Master Ball es el bote!</span>')+'</div>'+
     '<div class="castab"><b>🏆 Tabla de premios</b>'+[5,4,3,2,1,0].map(i=>'<div class="castr"><span>'+casSym(i,30)+casSym(i,30)+casSym(i,30)+'</span><small>'+casPrEst(CAS_SL3[i])+'</small></div>').join("")+
     '<div class="castr"><span class="castx">Dos iguales</span><small>'+casPrEst(CAS_SL2)+'</small></div><div class="castr"><span class="castx">Cualquier otra</span><small>'+casPrEst(CAS_SL0)+' (¡siempre hay premio!)</small></div></div>';
   casSlPos()}
@@ -101,7 +107,7 @@ function casStrip(L,pre){const a=[];for(let i=0;i<pre;i++)a.push(Math.floor(Math
 // posición de la tira para que la casilla n-2 quede en la línea (la ventana mide 1,55 casillas): solo CSS, sin medir
 const casY=n=>"translateY(calc(var(--h) * "+(-(n-2)+.275).toFixed(3)+"))";
 function casSlPos(){[0,1,2].forEach(i=>{const r=$("casR"+i);if(!r)return;const st=r.querySelector(".casstrip");st.style.transition="none";st.style.transform=casY(st.children.length)})}
-async function casSlPlay(){if(CAS.busy||CAS.sl.spin)return;if(casF()<1){toast(CAS_TXT["casino-fichas"]);return}
+async function casSlPlay(){if(CAS.busy||CAS.sl.spin)return;if(casF()<1){casBuyShow();return}
   CAS.busy=1;CAS.sl.win=[];casSlUI();CAS.sl.spin=1;snd("click");const go=$("casSlGo");if(go)go.disabled=true;
   [0,1,2].forEach(i=>{const r=$("casR"+i);if(!r)return;const st=r.querySelector(".casstrip");st.style.transition="none";st.style.transform="";st.innerHTML=[0,1,2,3,4,5,0,1,2,3,4,5].map(v=>'<div class="cascell">'+casSym(v,Math.round(CAS_H()*.72))+'</div>').join("");r.classList.add("spin");r.classList.remove("win")});
   const t0=performance.now(),x=await casAct({op:"slots"});
@@ -132,11 +138,11 @@ function casRuUI(){const b=$("casRuPB");if(!b)return;if(!casOn()){b.innerHTML=ca
   b.innerHTML=casHead()+'<div class="casrul"><div class="caswheelw"><div class="caspin"></div><div class="caswrot" id="casWrot" style="transform:rotate('+CAS.ru.rot+'deg)">'+casWheelSVG()+'</div></div>'+
     '<div class="castypes"><b>1️⃣ Elige tu tipo</b><small class="mut">Si sale tu tipo, ¡gran premio! Si sale otro de su trío, también ganas. La casilla Poké Ball es un comodín para todos.</small>'+
     CAS_TRIO.map(tr=>'<div class="castrio"><small>'+tr[3]+'</small><div>'+tr.slice(0,3).map(i=>'<button type="button" class="castype'+(t===i?' on':'')+'" data-casty="'+i+'" style="--tc:'+(TC[CAS_T[i]]||"#888")+'">'+(EM[CAS_T[i]]||"")+' '+CAS_TN[i]+'</button>').join("")+'</div></div>').join("")+
-    '</div></div><div class="casrow">'+casBtnPlay("casRuGo",t==null?"🎡 Elige un tipo primero":"🎡 ¡Girar la ruleta! ("+(EM[CAS_T[t]]||"")+" "+CAS_TN[t]+")",casF()<1||t==null)+'</div>'+
+    '</div></div><div class="casrow">'+casBtnPlay("casRuGo",t==null?"🎡 Elige un tipo primero":"🎡 ¡Girar la ruleta! ("+(EM[CAS_T[t]]||"")+" "+CAS_TN[t]+")",t==null)+'</div>'+
     '<div class="casres" id="casRuRes">'+(CAS.res.ru||'<span class="mut">19 casillas: los 18 tipos y la Poké Ball.</span>')+'</div>'+
     '<div class="castab"><b>🏆 Premios</b><div class="castr"><span class="castx">🎯 Sale tu tipo</span><small>'+casPrEst(CAS_RU.ex)+'</small></div><div class="castr"><span class="castx">🤝 Sale otro de tu trío</span><small>'+casPrEst(CAS_RU.tr)+'</small></div>'+
     '<div class="castr"><span class="castx">'+casSym(1,22)+' Sale la Poké Ball</span><small>'+casPrEst(CAS_RU.pb)+'</small></div><div class="castr"><span class="castx">🍀 Cualquier otro</span><small>'+casPrEst(CAS_RU.no)+'</small></div></div>'}
-async function casRuPlay(){const t=CAS.ru.t;if(CAS.busy||CAS.ru.spin||t==null)return;if(casF()<1){toast(CAS_TXT["casino-fichas"]);return}
+async function casRuPlay(){const t=CAS.ru.t;if(CAS.busy||CAS.ru.spin||t==null)return;if(casF()<1){casBuyShow();return}
   CAS.busy=1;CAS.ru.spin=1;snd("click");const go=$("casRuGo");if(go)go.disabled=true;document.querySelectorAll(".castype").forEach(x=>x.disabled=true);
   const W=$("casWrot");if(W){W.style.transition="transform 1.2s cubic-bezier(.5,0,1,.6)";W.style.transform="rotate("+(CAS.ru.rot+200)+"deg)"}
   const x=await casAct({op:"ruleta",t});
@@ -159,9 +165,9 @@ function casCrMons(){if(CAS.cr.mons)return CAS.cr.mons;const L=CAS_RUN.filter(n=
 function casCrUI(){const b=$("casCrPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}if(CAS.cr.run&&b.querySelector(".castrack"))return;const M=casCrMons(),sel=CAS.cr.sel;
   b.innerHTML=casHead()+'<div class="castrack" id="casTrack">'+M.map((n,i)=>{const p=PM[n];return '<button type="button" class="caslane'+(sel===i?' on':'')+'" data-caslane="'+i+'"><span class="caslno">'+(i+1)+'</span><span class="caslt"><span class="casrun" id="casRun'+i+'">'+(p?ico(p,52):"🏃")+'</span></span>'+
     '<span class="caslinfo"><b>'+esc(n)+'</b><small>'+CAS_CRN[i]+' · gana el '+Math.round(CAS_CRP[i]*100)+' %</small><small class="casodd">Si gana: '+casPrEst(Object.assign({it:{}},CAS_CRW[i]))+'</small></span></button>'}).join("")+'</div>'+
-    '<div class="casrow">'+casBtnPlay("casCrGo",sel==null?"🏁 Elige tu Pokémon favorito":"🏁 ¡Que empiece la carrera! (animas a "+esc(M[sel])+")",casF()<1||sel==null)+(sel==null?'':'<button type="button" class="alt mini" id="casCrNew">🔀 Otros corredores</button>')+'</div>'+
+    '<div class="casrow">'+casBtnPlay("casCrGo",sel==null?"🏁 Elige tu Pokémon favorito":"🏁 ¡Que empiece la carrera! (animas a "+esc(M[sel])+")",sel==null)+(sel==null?'':'<button type="button" class="alt mini" id="casCrNew">🔀 Otros corredores</button>')+'</div>'+
     '<div class="casres" id="casCrRes">'+(CAS.res.cr||'<span class="mut">Elige a quién animar: cuanto menos favorito, mejor premio si gana. Si queda 2.º también hay premio, y si no, ¡premio de consolación!</span>')+'</div>'}
-async function casCrPlay(){const sel=CAS.cr.sel;if(CAS.busy||CAS.cr.run||sel==null)return;if(casF()<1){toast(CAS_TXT["casino-fichas"]);return}
+async function casCrPlay(){const sel=CAS.cr.sel;if(CAS.busy||CAS.cr.run||sel==null)return;if(casF()<1){casBuyShow();return}
   CAS.busy=1;CAS.cr.run=1;const go=$("casCrGo");if(go)go.disabled=true;document.querySelectorAll(".caslane").forEach(x=>x.disabled=true);
   const x=await casAct({op:"carrera",i:sel});
   if(!x){CAS.cr.run=0;CAS.busy=0;casCrUI();return}
@@ -196,14 +202,14 @@ function casBjUI(){const b=$("casBjPB");if(!b)return;if(!casOn()){b.innerHTML=ca
   b.innerHTML=casHead()+'<div class="casfelt"><div class="casside"><b>🎩 Crupier Lis'+(h?' <i class="casval">'+vd+(fin?'':'+?')+'</i>':'')+'</b><div class="cashand">'+(h?dc.map((c,i)=>casCard(c,i,i>=(CAS.bj.dshown|0))).join(""):'<span class="mut">Lis espera a que repartas…</span>')+'</div></div>'+
     '<div class="casmid">'+(h&&fin?'<b class="casbjr">'+CAS.bj.msg+'</b>':'<small>La crupier pide carta hasta llegar a 17 · Veintiuno de mano (As + 10) es el mejor premio</small>')+'</div>'+
     '<div class="casside"><b>🧑 Tú'+(h?' <i class="casval'+(vp>21?' bust':vp===21?' v21':'')+'">'+vp+'</i>':'')+(h&&h.x?' <i class="casdbl">×2</i>':'')+'</b><div class="cashand">'+(h?pc.map((c,i)=>casCard(c,i,i>=sh)).join(""):'<span class="mut">¡Pulsa «Repartir» para empezar!</span>')+'</div></div></div>'+
-    '<div class="casrow">'+(h&&!fin?'<button type="button" class="casgo" id="casBjHit">🃏 Pedir carta</button><button type="button" class="casgo alt2" id="casBjStand">✋ Plantarse</button>'+(pc.length===2&&!h.x?'<button type="button" class="casgo alt3" id="casBjDbl"'+(casF()<1?' disabled':'')+'>⏫ Doblar <small>+🪙 1 ficha · una carta más y premio ×2 si ganas</small></button>':'')
-      :casBtnPlay("casBjDeal","🃏 Repartir",casF()<1))+'</div>'+
+    '<div class="casrow">'+(h&&!fin?'<button type="button" class="casgo" id="casBjHit">🃏 Pedir carta</button><button type="button" class="casgo alt2" id="casBjStand">✋ Plantarse</button>'+(pc.length===2&&!h.x?'<button type="button" class="casgo alt3" id="casBjDbl">⏫ Doblar <small>+🪙 1 ficha · una carta más y premio ×2 si ganas</small></button>':'')
+      :casBtnPlay("casBjDeal","🃏 Repartir",false))+'</div>'+
     '<div class="castab"><b>🏆 Premios</b><div class="castr"><span class="castx">🌟 Veintiuno de mano</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.bj))+'</small></div><div class="castr"><span class="castx">🥇 Ganas a Lis</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.gana))+' (doblando, el doble)</small></div>'+
     '<div class="castr"><span class="castx">🤝 Empate</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.empate))+'</small></div><div class="castr"><span class="castx">🍀 Gana Lis</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.pierde))+'</small></div>'+
     '<small class="mut">Cartas: del 2 al 10 valen su número · E (Entrenador), L (Líder) y C (Campeón) valen 10 · el As ⭐ vale 1 u 11. Cada palo es un tipo: 🔥 💧 🍃 ⚡</small></div>';
   CAS.bj.shown=pc.length;CAS.bj.dshown=dc.length}
 const casBjMsg={bj:"🌟 ¡Veintiuno de mano!",gana:"🥇 ¡Has ganado a Lis!",empate:"🤝 Empate",pierde:"🍀 Gana Lis… ¡premio de consolación!"};
-async function casBjAct(m){if(CAS.busy)return;if(m==="dar"&&casF()<1){toast(CAS_TXT["casino-fichas"]);return}CAS.busy=1;document.querySelectorAll("#casBjPB .casgo").forEach(x=>x.disabled=true);snd(m==="plantarse"?"click":"throw");
+async function casBjAct(m){if(CAS.busy)return;if((m==="dar"||m==="doblar")&&casF()<1){casBuyShow();return}CAS.busy=1;document.querySelectorAll("#casBjPB .casgo").forEach(x=>x.disabled=true);snd(m==="plantarse"?"click":"throw");
   const x=await casAct({op:"bj",m});CAS.busy=0;if(!x){if(m!=="dar"){CAS.ok=0;CAS.bj.h=null;await casLoad()}casBjUI();return}
   if(m==="dar"){CAS.bj.shown=0;CAS.bj.dshown=0}
   if(x.ya&&x.bj){CAS.bj.h=x.bj;CAS.bj.shown=0;casBjUI();toast("🃏 Tienes una mano a medias: ¡termínala!");return}
@@ -228,6 +234,18 @@ function casMonShow(n,sh,rar){const p=PM[n];if(!p)return;const old=$("bngMonM");
   m.innerHTML='<div class="bngmonw'+(sh?' sh':'')+'"><small>🎰 Premio del Casino</small><div class="bngmonp">'+ico(p,110,false,sh)+'</div><b>'+(sh?'✨ ':'')+esc(n)+'</b><small>'+(STAR[p[2]]||"")+(rar==="L"?' · ¡LEGENDARIO!':'')+(sh?' · ¡VARIOCOLOR!':'')+'</small><button class="red">¡Genial!</button></div>';
   document.body.appendChild(m);m.querySelector("button").onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};snd(sh||rar==="L"?"capok":"win");if(rar==="L"||sh)try{burst(sh?"✨":"🌟",{x:innerWidth/2,y:innerHeight/2},24,160,26)}catch(e){}}
 
+// =================== COMPRAR FICHAS ===================
+function casBuyShow(){if(!casOn()){toast("Inicia sesión con tu cuenta para jugar en el Casino.");return}const old=$("casBuyM");if(old)old.remove();
+  const pr=casPrice(),m=document.createElement("div");m.id="casBuyM";m.className="bngmon";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+  m.innerHTML='<div class="bngmonw casbuyw"><small>🎲 Casino Pokémon</small><h3>🪙 Comprar fichas</h3>'+
+    '<p>Cada ficha cuesta <b>'+fmt(pr)+' 🎟️</b> (2 minutos de la producción de tu pueblo). Las fichas compradas no caducan y se gastan después de las gratis.</p>'+
+    '<div class="casbuyg">'+CAS_BUY.map(n=>{const c=pr*n,ok=(S.t||0)>=c;return '<button type="button" class="casgo" data-casbn="'+n+'"'+(ok?'':' disabled')+'>🪙 ×'+n+'<small>'+fmt(c)+' 🎟️</small></button>'}).join("")+'</div>'+
+    '<small class="mut">Tienes '+fmt(Math.floor(S.t||0))+' 🎟️ · ¡cada jugada sigue teniendo premio!</small><button type="button" class="alt" data-casbx="1">Cerrar</button></div>';
+  document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.remove()};snd("ui")}
+async function casBuy(n){if(CAS.busy)return;const pr=casPrice();if((S.t||0)<pr*n){toast("⚠️ "+CAS_TXT.saldo);return}
+  CAS.busy=1;document.querySelectorAll("#casBuyM .casgo").forEach(b=>b.disabled=true);const x=await casAct({op:"comprar",n});CAS.busy=0;
+  const m=$("casBuyM");if(m)m.remove();if(!x)return;snd("lvl");toast("🪙 ¡+"+n+" ficha"+(n>1?"s":"")+" para el Casino! (−"+fmt(x.coste||0)+" 🎟️)");casUIAll()}
+
 // =================== pestañas, clics y refrescos ===================
 function casUIAll(){casSlUI();casRuUI();casCrUI();casBjUI();casPzUI()}
 const casTab=(id,lab,tit,intro,fn)=>{v8Tab("cas",id,lab,tit,intro,()=>{fn();casLoad()});const p=$(id);if(p)p.classList.add("casp")};
@@ -241,9 +259,11 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   else if(t.id==="casBjDeal")casBjAct("dar");else if(t.id==="casBjHit")casBjAct("pedir");else if(t.id==="casBjStand")casBjAct("plantarse");else if(t.id==="casBjDbl")casBjAct("doblar");
   else if(t.dataset.casty!=null&&!CAS.ru.spin){CAS.ru.t=+t.dataset.casty;snd("ui");casRuUI()}
   else if(t.dataset.caslane!=null&&!CAS.cr.run){CAS.cr.sel=+t.dataset.caslane;snd("ui");casCrUI()}
-  else if(t.dataset.caspz)casPzBuy(t.dataset.caspz)});
+  else if(t.dataset.caspz)casPzBuy(t.dataset.caspz)
+  else if(t.dataset.casbuy)casBuyShow();else if(t.dataset.casbn)casBuy(+t.dataset.casbn);else if(t.dataset.casbx){const m=$("casBuyM");if(m)m.remove()}});
 // las fichas se renuevan a medianoche (hora de Madrid) aunque tengas el Casino abierto
 setInterval(()=>{try{const o=S.casM;if(o&&o.d!==v8Day()){casSt();save();casHeadAll();CAS.ok=0}}catch(e){}},30000);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("casBuyM");if(m){m.remove();e.stopImmediatePropagation()}}},true);
 addEventListener("resize",()=>{if(!CAS.sl.spin)casSlPos()});
 // aviso en el menú: fichas que te quedan hoy
 {const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{if(casOn()&&casF()>0)o.cas=casF()}catch(e){}return o}}

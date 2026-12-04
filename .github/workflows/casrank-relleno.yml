@@ -1,0 +1,25 @@
+# Una sola vez: rellena la clasificación semanal del Casino con los puntos ya ganados (ver .github/scripts/casrank_relleno.js).
+name: Rellenar clasificación del Casino
+on:
+  workflow_dispatch:
+jobs:
+  relleno:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --prefix _server --no-audit --no-fund
+      - name: Preparar la clave
+        env:
+          SA: ${{ secrets.FIREBASE_SA }}
+        run: printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+      - name: Rellenar
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
+        run: node .github/scripts/casrank_relleno.js
+      - name: Borrar la clave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"

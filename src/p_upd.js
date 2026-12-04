@@ -397,13 +397,21 @@ function bagFilter(){const g=$("bgrid"),i=$("bagQ");if(!g||!i)return;const q=nrm
 
 // ================= ventanas al entrar: de una en una =================
 // orden para jugadores nuevos: bienvenida → apodo → tutorial → pase diario; los avisos de logros esperan a que no haya ventanas
-function popBusy(){return ["welc","newsM","strkM","privM","lrnM","nkM"].some(id=>{const e=$(id);return e&&!e.hidden})||(typeof TS!=="undefined"&&TS.i>=0)}
+function popBusy(){return ["welc","newsM","strkM","privM","lrnM","nkM","gacM"].some(id=>{const e=$(id);return e&&!e.hidden})||(typeof TS!=="undefined"&&TS.i>=0)}
 const tutPending=()=>typeof TS!=="undefined"&&(TS.i>=0||(!S.tutDone&&!((S.pulls|0)>0)));
 function popFree(){return !popBusy()&&!tutPending()&&!(typeof nkPopNeeded==="function"&&nkPopNeeded())}
 const _popQ=[];let _popT=0;
 function popToast(t){_popQ.push(t);popFlush()}
 function popFlush(){if(!_popQ.length||Date.now()<_popT)return;if(popBusy())return;_popT=Date.now()+4300;toast(_popQ.shift())}
 setInterval(popFlush,1000);
+// (9.15.1) los avisos esperan a que se cierre la ventana de resultados de la tirada
+const gacOpen=()=>{const g=document.getElementById("gacM");return !!(g&&!g.hidden)};
+const _gacTQ=[];let _gacTT=0;
+{const _t=toast;toast=function(t){if(gacOpen()||_gacTQ.length){if(_gacTQ[_gacTQ.length-1]!==t&&_gacTQ.length<12)_gacTQ.push(t);return}return _t.apply(this,arguments)};
+  setInterval(()=>{
+    if(gacOpen()){const e=document.getElementById("toast");if(e&&!e.hidden&&e.textContent){if(!_gacTQ.includes(e.textContent))_gacTQ.unshift(e.textContent);e.hidden=true}return}
+    if(_gacTQ.length&&Date.now()>=_gacTT){_gacTT=Date.now()+4300;_t(_gacTQ.shift())}
+  },300)}
 // ================= textos de introducción largos: solo la primera frase =================
 // el resto se ve en la ventana de ayuda del botón (?) (p_game.js); en el diseño clásico, que no tiene ese botón, se ve entero
 function introCollapse(){let gm=false;try{gm=!!gmOn()}catch(e){}document.querySelectorAll("section.panel .infor").forEach(r=>{if(r.hidden===gm)return;r.hidden=gm});if(!gm)return;

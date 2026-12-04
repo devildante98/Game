@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.15"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.15.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796367824">
+<meta name="game-build" content="1796370616">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3846,7 +3846,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.15</small>
+    <small class="pcver">Versión 9.15.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8634,8 +8634,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.15";
+const GAME_VER="9.15.1";
 const NEWS=[
+{v:"2026-12-04-9.15.1",ver:"9.15.1",at:"2026-12-04T08:50",t:"🔧 Arreglos/Mejoras",tt:"Avisos sin tapar las tiradas",l:["🔕 Mientras está abierta la ventana de una tirada, los avisos (logros, pase de temporada, clima…) esperan y salen uno tras otro al cerrarla, sin tapar los botones."]},
 {v:"2026-12-04-9.15",ver:"9.15",at:"2026-12-04T08:03",t:"🎰 Resumen de tiradas",tt:"Todo el resultado de un vistazo",l:["🎉 En las tiradas ×10 y ×100, cuando se han abierto todas las Pokéballs (o al pulsar «Saltar animación»), aparece una ventana con el resumen: cuántos de cada rareza, Pokémon nuevos, variocolor, legendarios conseguidos y tickets por repetidos.","🔑 Los caramelos o tickets por Megas/Gigamax repetidas también salen en ese resumen, en vez de en un aviso que tapaba los botones.","👀 Pulsa «Ver Pokémon» para revisar las cartas o «¡Genial!» para cerrar directamente."]},
 {v:"2026-12-04-9.14.1",ver:"9.14.1",at:"2026-12-04T07:54",t:"🔧 Arreglos/Mejoras",tt:"Saltar animación en las tiradas ×100",l:["⏭️ En las tiradas ×100 el botón «Saltar animación» ya no se va moviendo hacia abajo: se queda fijo desde el principio y puedes pulsarlo en cuanto quieras.","🎉 Al terminar, el botón «¡Genial!» también queda siempre visible abajo, aunque tengas que bajar para ver todos los Pokémon."]},
 {v:"2026-12-03-9.14",ver:"9.14",at:"2026-12-03T11:20",t:"⏱️ Tiempo por turno en PVP",tt:"Se acabó esperar al rival",l:["⏱️ En los duelos PVP 1 vs 1 cada jugador tiene 45 s para elegir su acción y 30 s para sacar su siguiente Pokémon. Verás una cuenta atrás debajo del texto del combate.","🔴 En los últimos 10 s el contador se pone en rojo para avisarte.","🏆 Si se te acaba el tiempo sin hacer nada, el duelo es para el rival (y si es tu rival quien se queda sin tiempo, ¡la victoria y el premio son tuyos!).","👥 En el 2 vs 2, si a alguien se le acaba el tiempo, sus Pokémon se retiran del combate y su compañero sigue luchando."]},
@@ -9150,7 +9151,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796367824";
+const GAME_B="1796370616";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -12429,13 +12430,21 @@ function bagFilter(){const g=$("bgrid"),i=$("bagQ");if(!g||!i)return;const q=nrm
 
 // ================= ventanas al entrar: de una en una =================
 // orden para jugadores nuevos: bienvenida → apodo → tutorial → pase diario; los avisos de logros esperan a que no haya ventanas
-function popBusy(){return ["welc","newsM","strkM","privM","lrnM","nkM"].some(id=>{const e=$(id);return e&&!e.hidden})||(typeof TS!=="undefined"&&TS.i>=0)}
+function popBusy(){return ["welc","newsM","strkM","privM","lrnM","nkM","gacM"].some(id=>{const e=$(id);return e&&!e.hidden})||(typeof TS!=="undefined"&&TS.i>=0)}
 const tutPending=()=>typeof TS!=="undefined"&&(TS.i>=0||(!S.tutDone&&!((S.pulls|0)>0)));
 function popFree(){return !popBusy()&&!tutPending()&&!(typeof nkPopNeeded==="function"&&nkPopNeeded())}
 const _popQ=[];let _popT=0;
 function popToast(t){_popQ.push(t);popFlush()}
 function popFlush(){if(!_popQ.length||Date.now()<_popT)return;if(popBusy())return;_popT=Date.now()+4300;toast(_popQ.shift())}
 setInterval(popFlush,1000);
+// (9.15.1) los avisos esperan a que se cierre la ventana de resultados de la tirada
+const gacOpen=()=>{const g=document.getElementById("gacM");return !!(g&&!g.hidden)};
+const _gacTQ=[];let _gacTT=0;
+{const _t=toast;toast=function(t){if(gacOpen()||_gacTQ.length){if(_gacTQ[_gacTQ.length-1]!==t&&_gacTQ.length<12)_gacTQ.push(t);return}return _t.apply(this,arguments)};
+  setInterval(()=>{
+    if(gacOpen()){const e=document.getElementById("toast");if(e&&!e.hidden&&e.textContent){if(!_gacTQ.includes(e.textContent))_gacTQ.unshift(e.textContent);e.hidden=true}return}
+    if(_gacTQ.length&&Date.now()>=_gacTT){_gacTT=Date.now()+4300;_t(_gacTQ.shift())}
+  },300)}
 // ================= textos de introducción largos: solo la primera frase =================
 // el resto se ve en la ventana de ayuda del botón (?) (p_game.js); en el diseño clásico, que no tiene ese botón, se ve entero
 function introCollapse(){let gm=false;try{gm=!!gmOn()}catch(e){}document.querySelectorAll("section.panel .infor").forEach(r=>{if(r.hidden===gm)return;r.hidden=gm});if(!gm)return;
@@ -27301,7 +27310,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.15";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.15.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

@@ -96,6 +96,17 @@ async function topTorneo(db, key, n) {
   }
   return L.sort((a, b) => b.sc - a.sc || a.at - b.at || (a.id < b.id ? -1 : 1)).slice(0, n);
 }
+// (9.22) los n primeros de la clasificación semanal del Casino (casrank/{semana}/u), con el mismo desempate
+async function topCasino(db, w, n) {
+  const C = db.collection("casrank").doc(w).collection("u");
+  const mp = (d) => ({id: d.id, sc: E.num(d.get("sc")), at: msAt(d.get("at")), d});
+  let L = (await C.orderBy("sc", "desc").limit(n).get()).docs.map(mp);
+  if (L.length === n) {
+    const v = L[n - 1].sc, T = (await C.where("sc", "==", v).limit(300).get()).docs.map(mp);
+    L = L.filter((x) => x.sc !== v).concat(T);
+  }
+  return L.sort((a, b) => b.sc - a.sc || a.at - b.at || (a.id < b.id ? -1 : 1)).slice(0, n);
+}
 // puesto en una clasificación (como el juego: los 25 primeros; -1 si no está entre ellos)
 async function puesto(db, key, uid) {
   return (await topTorneo(db, key, 25)).findIndex((x) => x.id === uid);
@@ -131,6 +142,14 @@ async function cobrarSemana(db, uid, S, ahora, ya, rnd) {
       const p = premioMgr(g, await puesto(db, k, uid), S, rnd);
       if (p) { aplicar(S, p.rw); out.mgr.push(p); }
     }
+    // clasificación del Casino: mismos premios que la de cada minijuego (los 25 primeros)
+    try {
+      const cd = await db.doc("casrank/" + pw + "/u/" + uid).get();
+      if (cd.exists && E.num(cd.data().sc) > 0) {
+        const p = premioMgr("cas", (await topCasino(db, pw, 25)).findIndex((x) => x.id === uid), S, rnd);
+        if (p) { aplicar(S, p.rw); out.cas = p; }
+      }
+    } catch (e) { /* sin clasificación del Casino, el resto de premios se cobra igual */ }
   }
   S.tourDone = pw;
   S.mgrDone = pw;
@@ -138,4 +157,4 @@ async function cobrarSemana(db, uid, S, ahora, ya, rnd) {
   return out;
 }
 
-module.exports = {topTorneo, cobrarSemana, semanaISO, semanaAnterior, juegoTorneo, claveTorneo, pokemonSemana};
+module.exports = {topTorneo, topCasino, cobrarSemana, semanaISO, semanaAnterior, juegoTorneo, claveTorneo, pokemonSemana};

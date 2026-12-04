@@ -510,6 +510,15 @@ match /bingo/{id} {
     allow list, write: if false;
   }
 }
+// 9.22 · Clasificación semanal del Casino: solo la escribe el servidor (Puntos del Casino ganados en la semana)
+match /casrank/{week} {
+  allow read: if request.auth != null;
+  allow write: if false;
+  match /u/{u} {
+    allow read: if request.auth != null;
+    allow write: if false;
+  }
+}
 // 8.3 · Meta de la comunidad: el servidor suma las tiradas de la semana; todos pueden leer el total y la lista
 match /comunidad/{week} {
   allow read: if request.auth != null;

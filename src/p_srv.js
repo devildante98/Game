@@ -95,6 +95,8 @@ function srvSemApply(s){
         if(t.pos>=0&&t.pos<10){S.trophies=S.trophies||[];S.trophies.push({w:pw,p:t.pos+1,g:t.g});if(t.pos<3)S.crown={w:tourWeek(),p:t.pos+1}}
         tr={rw:t.rw,mon:t.mon&&PM[t.mon]?PM[t.mon]:null,isNew:isNew,T:tierOf(t.pos),sh:!!t.sh,pos:t.pos}}
       won=(s.mgr||[]).map(x=>{grant(x.rw);return {g:MGS.find(g=>g.id===x.gid),i:x.pos,rw:x.rw}});
+      // (9.22) clasificación semanal del Casino
+      if(s.cas&&s.cas.rw){grant(s.cas.rw);won.push({g:{ic:"🎲",n:"Casino"},i:s.cas.pos,rw:s.cas.rw})}
     }
   }finally{if(xg&&typeof xgIn==="function")xgIn()}
   save();render();return {pw:pw,tr:tr,won:won};

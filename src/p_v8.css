@@ -632,3 +632,17 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .casbuyw{max-width:440px!important}.casbuyw p{margin:2px 0;font-size:.92rem}
 .casbuyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;width:100%;margin:6px 0}
 .casbuyg .casgo{padding:8px 10px!important;font-size:1rem!important}
+/* 9.22 · clasificación semanal del casino */
+.casrkme{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 8px}
+.casrkme>div{display:flex;flex-direction:column;align-items:center;padding:10px;border-radius:14px;background:var(--panel,#fff);border:2px solid var(--line,#e4e0f0)}
+.casrkme small{font-size:.75rem;opacity:.75}.casrkme b{font-size:1.3rem}
+.casrkh{margin:4px 0 10px}
+.casrkg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:720px){.casrkg{grid-template-columns:1fr}.casrkme b{font-size:1.05rem}}
+.casrkl{display:flex;flex-direction:column;gap:4px}
+.casrkr{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;background:var(--panel,#fff);border:1px solid var(--line,#eee)}
+.casrkr span{font-weight:900;text-align:center}.casrkr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.casrkr i{font-style:normal;font-weight:800}
+.casrkr.top{background:linear-gradient(90deg,#fff4c9,var(--panel,#fff));border-color:#f0c24a}.casrkr.top span{font-size:1.3rem}
+.casrkr.me{border:2px solid #c2410c;box-shadow:0 0 0 3px rgba(194,65,12,.15)}
+.casrkp{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--panel,#fff) 90%,#f39c12)}
+.casrkp>div{display:flex;flex-direction:column;border-top:1px solid var(--line,#eee);padding-top:5px}.casrkp>div span{font-weight:800}.casrkp>div small{opacity:.85}

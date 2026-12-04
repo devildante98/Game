@@ -246,6 +246,24 @@ async function casBuy(n){if(CAS.busy)return;const pr=casPrice();if((S.t||0)<pr*n
   CAS.busy=1;document.querySelectorAll("#casBuyM .casgo").forEach(b=>b.disabled=true);const x=await casAct({op:"comprar",n});CAS.busy=0;
   const m=$("casBuyM");if(m)m.remove();if(!x)return;snd("lvl");toast("🪙 ¡+"+n+" ficha"+(n>1?"s":"")+" para el Casino! (−"+fmt(x.coste||0)+" 🎟️)");casUIAll()}
 
+// =================== CLASIFICACIÓN SEMANAL (9.22) ===================
+// Puntos del Casino ⭐ ganados en la semana (lo apunta el servidor en casrank/{semana}); canjearlos no quita puntuación.
+// Cada lunes los 25 primeros cobran el mismo premio que en la clasificación de cada minijuego (_server/semana.js).
+const CASRK={w:"",l:null,me:null,pos:0,at:0,busy:0,err:0};
+async function casRkLoad(force){if(!casOn()||!window.FB||typeof window.FB.casTop!=="function"||CASRK.busy)return;const w=cmuWeek();if(!force&&CASRK.w===w&&Date.now()-CASRK.at<30000)return;
+  CASRK.busy=1;try{const[L,me]=await Promise.all([window.FB.casTop(w,25),window.FB.casMe(w)]);L.sort((a,b)=>b.sc-a.sc||a.at-b.at);const i=L.findIndex(x=>x.u===v8Uid());
+    let pos=i>=0?i+1:0;if(!pos&&me&&me.sc>0)try{pos=await window.FB.casPos(w,me.sc)}catch(e){}Object.assign(CASRK,{w,l:L,me,pos,at:Date.now(),err:0})}catch(e){CASRK.err=1}
+  CASRK.busy=0;casRkUI()}
+function casRkUI(){const b=$("casRkPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}
+  const w=cmuWeek(),ok=CASRK.w===w,L=ok?CASRK.l:null,sc=ok&&CASRK.me?CASRK.me.sc|0:0,pos=ok?CASRK.pos:0,u=v8Uid(),ms=tourEndsIn(),d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);
+  const md=i=>i<3?["🥇","🥈","🥉"][i]:(i+1)+"º",lab=T=>T.p===1?"1º":T.p===2?"2º":T.p===3?"3º":T.p===10?"4º–10º":"11º–25º";
+  b.innerHTML=casHead()+'<div class="casrkme"><div><small>Tu puntuación esta semana</small><b>⭐ '+fmt(sc)+'</b></div><div><small>Tu puesto</small><b>'+(sc>0&&pos?(pos<=3?md(pos-1):pos+"º"):"—")+'</b></div><div><small>Termina en</small><b>'+d+' d '+h+' h</b></div></div>'+
+    '<p class="mut casrkh">🏆 Gana Puntos del Casino ⭐ jugando esta semana para subir en la clasificación (canjearlos en el Mostrador no te quita puntuación). Cada lunes, los 25 primeros reciben premio.</p>'+
+    '<div class="casrkg"><div class="casrkl">'+(L==null?'<p class="mut">'+(CASRK.err?'No se ha podido cargar la clasificación. Inténtalo en un momento.':'Cargando la clasificación…')+'</p>':!L.length?'<p class="mut">Aún no ha jugado nadie esta semana. ¡Sé el primero!</p>':
+      L.map((x,i)=>'<div class="casrkr'+(x.u===u?' me':'')+(i<3?' top':'')+'"><span>'+md(i)+'</span><b>'+esc(x.nk)+(x.u===u?' (tú)':'')+'</b><i>⭐ '+fmt(x.sc)+'</i></div>').join("")+
+      (sc>0&&pos>25?'<div class="casrkr me"><span>'+pos+'º</span><b>Tú</b><i>⭐ '+fmt(sc)+'</i></div>':''))+'</div>'+
+    '<div class="casrkp"><b>🎁 Premios del lunes</b>'+MGR_TIER.map(T=>{const rw=mgrRw("cas",T.p-1);return '<div><span>'+T.ic+' '+lab(T)+'</span><small>'+(rw?rwTxt(rw):"")+'</small></div>'}).join("")+'<small class="mut">Los tickets crecen con tu pueblo (hasta 6 horas de tu producción).</small></div></div>'}
+
 // =================== pestañas, clics y refrescos ===================
 function casUIAll(){casSlUI();casRuUI();casCrUI();casBjUI();casPzUI()}
 const casTab=(id,lab,tit,intro,fn)=>{v8Tab("cas",id,lab,tit,intro,()=>{fn();casLoad()});const p=$(id);if(p)p.classList.add("casp")};
@@ -253,6 +271,7 @@ casTab("casSlP","🎰 Tragaperras","🎰 Tragaperras Pokémon","Tira de la palan
 casTab("casRuP","🎡 Ruleta","🎡 Ruleta de tipos","Elige un tipo y gira la ruleta: si sale tu tipo, o uno de su trío, ¡te llevas un buen premio!",casRuUI);
 casTab("casCrP","🏁 Carreras","🏁 Carreras Pokémon","Seis Pokémon a toda velocidad: elige a quién animar y mira la carrera.",casCrUI);
 casTab("casBjP","🃏 Veintiuno","🃏 Veintiuno Pokémon","Acércate a 21 sin pasarte y gana a la crupier Lis.",casBjUI);
+casTab("casRkP","🏆 Clasificación","🏆 Clasificación semanal del Casino","Los entrenadores que más Puntos del Casino han ganado esta semana.",()=>{casRkUI();casRkLoad(true)});
 casTab("casPzP","🎁 Premios","🎁 Mostrador de premios","Canjea tus Puntos del Casino por objetos y Pokémon.",casPzUI);
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button");if(!t||t.disabled)return;
   if(t.id==="casSlGo")casSlPlay();else if(t.id==="casRuGo")casRuPlay();else if(t.id==="casCrGo")casCrPlay();else if(t.id==="casCrNew"){CAS.cr.mons=null;CAS.cr.sel=null;CAS.res.cr="";casCrUI();snd("ui")}
@@ -263,6 +282,8 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
   else if(t.dataset.casbuy)casBuyShow();else if(t.dataset.casbn)casBuy(+t.dataset.casbn);else if(t.dataset.casbx){const m=$("casBuyM");if(m)m.remove()}});
 // las fichas se renuevan a medianoche (hora de Madrid) aunque tengas el Casino abierto
 setInterval(()=>{try{const o=S.casM;if(o&&o.d!==v8Day()){casSt();save();casHeadAll();CAS.ok=0}}catch(e){}},30000);
+// la clasificación se refresca sola mientras está abierta
+setInterval(()=>{try{if(nxOpen("casRkP"))casRkLoad()}catch(e){}},30000);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("casBuyM");if(m){m.remove();e.stopImmediatePropagation()}}},true);
 addEventListener("resize",()=>{if(!CAS.sl.spin)casSlPos()});
 // aviso en el menú: fichas que te quedan hoy

@@ -188,6 +188,13 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
       db.doc("comunidad/" + wk + "/u/" + uid).set({n: FieldValue.increment(ac.n), nk: nk || "Entrenador"}, {merge: true}),
     ]).catch(() => {});
   }
+  // (9.22) clasificación semanal del Casino: los Puntos del Casino ganados esta semana (casrank/{semana}/u/{uid});
+  // solo la escribe el servidor y la cuenta va aparte del saldo de puntos (canjearlos no quita puntuación)
+  const pc = out && out.ok && ac && ac.k === "casino" && out.casino && out.casino.premio ? Math.max(0, Math.floor(Number(out.casino.premio.p) || 0)) : 0;
+  if (pc > 0) {
+    const wk = semana.semanaISO(ahora), nk = String((leer(data) || {}).nick || "").replace(/[<>]/g, "").slice(0, 20);
+    await db.doc("casrank/" + wk + "/u/" + uid).set({sc: FieldValue.increment(pc), nk: nk || "Entrenador", at: FieldValue.serverTimestamp()}, {merge: true}).catch(() => {});
+  }
   return out;
 }
 

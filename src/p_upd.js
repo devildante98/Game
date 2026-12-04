@@ -1218,3 +1218,27 @@ function capBlock(){try{const L=(S.team||[]).filter(n=>n&&S.owned[n]&&overCap(n)
   if(document.hidden){wasRun=actx.state==="running";if(wasRun)actx.suspend()}else if(wasRun){actx.resume();wasRun=false}}catch(e){}
   try{document.querySelectorAll("audio,video").forEach(a=>{if(document.hidden&&!a.paused){a._bgp=1;a.pause()}else if(!document.hidden&&a._bgp){a._bgp=0;a.play().catch(()=>{})}})}catch(e){}};
  document.addEventListener("visibilitychange",bgAudio);window.addEventListener("pagehide",()=>{try{if(actx&&actx.state==="running"){wasRun=true;actx.suspend()}}catch(e){}})}
+// (9.16) ficha de Pokémon: ← / → (o los botones ‹ ›) pasan al anterior / siguiente de la lista que tengas abierta, con sus filtros
+const PKN={sel:"",a:"",i:-1,n:"",t:0,nav:0};
+const PKN_SRC=[["#dex .card[data-dn]","dn"],["#gacOut .card[data-pn]","pn"],["#out .card[data-pn]","pn"]];
+const pknList=()=>{if(!PKN.sel)return [];const A=[...document.querySelectorAll(PKN.sel)],V=A.filter(c=>c.getClientRects().length);return V.length?V:A};
+const pknIdx=L=>{if(PKN.i>=0&&L[PKN.i]&&L[PKN.i].dataset[PKN.a]===PKN.n)return PKN.i;return L.findIndex(c=>c.dataset[PKN.a]===PKN.n)};
+document.addEventListener("click",e=>{if(!e.target.closest)return;
+  const b=e.target.closest("#pkv [data-pkn]");if(b){e.stopPropagation();pknGo(+b.dataset.pkn);return}
+  for(const [s,a] of PKN_SRC){const c=e.target.closest(s);if(c){PKN.sel=s;PKN.a=a;PKN.n=c.dataset[a];PKN.i=pknList().indexOf(c);PKN.t=Date.now();return}}},true);
+{const _pv=pkView;pkView=function(n,sh){if(!PKN.nav&&n!==PKN.n&&Date.now()-PKN.t>600)PKN.sel="";PKN.n=n;const r=_pv.apply(this,arguments);try{pknBtns()}catch(e){}return r}}
+function pknBtns(){const m=$("pkv");if(!m)return;m.querySelectorAll(".pknb,.pknc").forEach(x=>x.remove());if(m.hidden||!PKN.sel)return;
+  const L=pknList();if(L.length<2)return;const i=pknIdx(L);if(i<0)return;PKN.i=i;
+  m.insertAdjacentHTML("beforeend",'<button type="button" class="pknb l" data-pkn="-1" aria-label="Pokémon anterior" title="Anterior (←)"'+(i<=0?' disabled':'')+'>‹</button>'+
+    '<button type="button" class="pknb r" data-pkn="1" aria-label="Pokémon siguiente" title="Siguiente (→)"'+(i>=L.length-1?' disabled':'')+'>›</button>'+
+    '<div class="pknc">'+(i+1)+' / '+L.length+'<small> · ← →</small></div>')}
+function pknGo(d){const L=pknList();if(L.length<2)return false;const i=pknIdx(L);if(i<0)return false;const j=i+d;if(j<0||j>=L.length)return false;
+  const c=L[j],n=c.dataset[PKN.a],sh=PKN.a==="dn"?!!(S.shiny&&S.shiny[n]>0):c.dataset.sh==="1";PKN.i=j;
+  PKN.nav=1;try{pkView(n,sh)}finally{PKN.nav=0}PKN.i=j;pknBtns();
+  const m=$("pkv"),w=m&&m.querySelector(".pkvw");
+  if(w){try{w.getAnimations().forEach(a=>a.cancel());m.getAnimations().forEach(a=>a.cancel())}catch(e){}w.animate([{transform:"translateX("+(d*36)+"px)",opacity:.35},{transform:"none",opacity:1}],{duration:200,easing:"ease-out"})}
+  try{c.scrollIntoView({block:"nearest"})}catch(e){}snd("ui");return true}
+document.addEventListener("keydown",e=>{if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;const m=$("pkv");if(!m||m.hidden||!PKN.sel)return;
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;
+  if(typeof uiDlgOpen==="function"&&uiDlgOpen())return;
+  if(pknGo(e.key==="ArrowLeft"?-1:1)){e.preventDefault();e.stopPropagation()}});

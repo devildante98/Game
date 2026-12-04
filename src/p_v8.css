@@ -485,3 +485,12 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #gacM .gsnotes:empty{display:none}
 #gacM .gsbox .jrow{position:static;margin:0;padding:0;background:none;box-shadow:none}
 @keyframes gspop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+/* (9.16) ficha: anterior / siguiente */
+#pkv .pknb{position:fixed;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:64px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(20,24,60,.72);color:#fff;font-size:2.2rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .15s,transform .15s}
+#pkv .pknb.l{left:max(8px,calc(50% - 560px))}
+#pkv .pknb.r{right:max(8px,calc(50% - 560px))}
+#pkv .pknb:hover:not(:disabled){background:rgba(232,58,80,.9);transform:translateY(-50%) scale(1.06)}
+#pkv .pknb:disabled{opacity:.3;cursor:default}
+#pkv .pknc{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;background:rgba(20,24,60,.8);color:#fff;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
+#pkv .pknc small{opacity:.7}
+@media (max-width:700px){#pkv .pknb{width:38px;height:52px;font-size:1.8rem}#pkv .pknc small{display:none}}

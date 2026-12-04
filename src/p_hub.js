@@ -150,7 +150,7 @@ document.addEventListener("click",e=>{
   if(t.id==="hubG"||t.id==="hubGl"){hubMenu(false);return}
   if(t.closest("#hudStk")){const b=$("strkB");if(b)b.click()}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("hubG").hidden)hubMenu(false);else if(!$("hubM").hidden&&$("trdM").hidden&&$("prof").hidden&&$("evo").hidden)hubClose()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("hubG").hidden)hubMenu(false);else if(!$("hubM").hidden&&$("trdM").hidden&&$("prof").hidden&&$("evo").hidden&&(!$("pkv")||$("pkv").hidden))hubClose()}});
 hubInit();
 // ================= ajustes en una ventana con secciones (Sonido, Gráficos, Controles, Juego, Accesibilidad, Cuenta, Acerca de) =================
 const SETT=[["snd","🔊 Sonido"],["gfx","🎨 Gráficos"],["ctl","🎮 Controles"],["game","🕹️ Juego"],["acc","♿ Accesibilidad"],["acct","👤 Cuenta"],["about","ℹ️ Acerca de"]];
@@ -243,7 +243,7 @@ function pkView(n,sh){
 }
 function pkClose(){const m=$("pkv");if(m)m.hidden=true}
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#out .card[data-pn],#gacOut .card[data-pn]");if(c){snd("ui");pkView(c.dataset.pn,c.dataset.sh==="1")}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("pkv");if(m&&!m.hidden)pkClose()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const m=$("pkv");if(m&&!m.hidden){pkClose();e.stopImmediatePropagation()}}});
 // ---- con los Ajustes o la ficha de Pokémon abiertos también se pausan las animaciones de detrás ----
 (function(){const ids=["optp","pkv"],upd=()=>document.body.classList.toggle("modalon",ids.some(i=>{const e=$(i);return e&&!e.hidden}));
   const mo=new MutationObserver(upd);const watch=()=>ids.forEach(i=>{const e=$(i);if(e&&!e.dataset.mw){e.dataset.mw=1;mo.observe(e,{attributes:true,attributeFilter:["hidden"]})}});

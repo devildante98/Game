@@ -38,7 +38,7 @@ const overCap=n=>{try{return lvd(n).l>lvCap()}catch(e){return false}};
 const capWhy=()=>{if(typeof XGSW!=="undefined"&&XGSW&&typeof xgCapWhy==="function")return xgCapWhy();const i=gymNext();return i<0?"":"Derrota al Líder "+GYMS[i][4]+" (Gimnasio de "+GYMS[i][3]+") para subir el límite."};
 const medCount=()=>Object.keys(S.med||{}).filter(k=>S.med[k]).length;
 const lgUnlocked=()=>medCount()>=8||Object.keys(S.lgDone||{}).length>0||!!S.lg;
-// ---- Líderes por región: cambian con cada nivel de prestigio (Kanto, Johto, Hoenn, Sinnoh, Teselia, Kalos y vuelta a empezar)
+// ---- Líderes por región: cambian con cada nivel de prestigio (Kanto, Johto, Hoenn, Sinnoh, Teselia, Kalos, Galar, Paldea y vuelta a empezar)
 // [medalla, tipo, ciudad, líder, sprite]
 const GYM_REG=[
  ["Kanto",[["Roca","rock","Ciudad Plateada","Brock","brock"],["Cascada","water","Ciudad Celeste","Misty","misty"],["Trueno","electric","Ciudad Carmín","Teniente Surge","ltsurge"],["Arcoíris","grass","Ciudad Azulona","Erika","erika"],["Alma","poison","Ciudad Fucsia","Koga","koga"],["Pantano","psychic","Ciudad Azafrán","Sabrina","sabrina"],["Volcán","fire","Isla Canela","Blaine","blaine"],["Tierra","ground","Ciudad Verde","Giovanni","giovanni"]]],
@@ -46,9 +46,12 @@ const GYM_REG=[
  ["Hoenn",[["Piedra","rock","Ciudad Férrica","Petra","roxanne"],["Puño","fighting","Pueblo Azuliza","Marcial","brawly"],["Dinamo","electric","Ciudad Malvalona","Erico","wattson"],["Calor","fire","Pueblo Lavacalda","Candela","flannery"],["Equilibrio","normal","Ciudad Petalia","Norman","norman"],["Pluma","flying","Ciudad Arborada","Alana","winona"],["Mente","psychic","Ciudad Algaria","Vito y Leti","tateandliza"],["Lluvia","water","Ciudad Arrecípolis","Galano","juan"]]],
  ["Sinnoh",[["Lignito","rock","Ciudad Pirita","Roco","roark"],["Bosque","grass","Ciudad Vetusta","Gardenia","gardenia"],["Adoquín","fighting","Pueblo Rocavelo","Brega","maylene"],["Ciénaga","water","Ciudad Pradera","Mananti","crasherwake"],["Reliquia","ghost","Ciudad Corazón","Fantina","fantina"],["Mina","steel","Ciudad Canal","Acero","byron"],["Carámbano","ice","Ciudad Puntaneva","Inverna","candice"],["Faro","electric","Ciudad Marina","Lectro","volkner"]]],
  ["Teselia",[["Trío","grass","Ciudad Gres","Millo","cilan"],["Base","normal","Ciudad Esmalte","Aloe","lenora"],["Insecto","bug","Ciudad Porcelana","Camus","burgh"],["Voltio","electric","Ciudad Mayólica","Camila","elesa"],["Temblor","ground","Ciudad Fayenza","Yakón","clay"],["Jet","flying","Ciudad Loza","Gerania","skyla"],["Iceberg","ice","Ciudad Teja","Junco","brycen"],["Leyenda","dragon","Ciudad Caolín","Lirio","drayden"]]],
- ["Kalos",[["Insecto","bug","Ciudad Novarte","Violeta","viola"],["Muro","rock","Ciudad Relieve","Lino","grant"],["Lucha","fighting","Ciudad Yantra","Corelia","korrina"],["Planta","grass","Ciudad Romantis","Amaro","ramos"],["Voltio","electric","Ciudad Luminalia","Lem","clemont"],["Hada","fairy","Ciudad Fluxus","Valeria","valerie"],["Psique","psychic","Ciudad Témpera","Ástrid","olympia"],["Iceberg","ice","Ciudad Fractal","Édel","wulfric"]]]];
+ ["Kalos",[["Insecto","bug","Ciudad Novarte","Violeta","viola"],["Muro","rock","Ciudad Relieve","Lino","grant"],["Lucha","fighting","Ciudad Yantra","Corelia","korrina"],["Planta","grass","Ciudad Romantis","Amaro","ramos"],["Voltio","electric","Ciudad Luminalia","Lem","clemont"],["Hada","fairy","Ciudad Fluxus","Valeria","valerie"],["Psique","psychic","Ciudad Témpera","Ástrid","olympia"],["Iceberg","ice","Ciudad Fractal","Édel","wulfric"]]],
+ ["Galar",[["Planta","grass","Pueblo Hoyuelo","Percy","milo"],["Agua","water","Pueblo Amura","Cathy","nessa"],["Fuego","fire","Ciudad Pistón","Naboru","kabu"],["Lucha","fighting","Pueblo Ladera","Judith","bea"],["Hada","fairy","Pueblo Plié","Sally","opal"],["Roca","rock","Pueblo Auriga","Morris","gordie"],["Siniestro","dark","Pueblo Crampón","Nerio","piers"],["Dragón","dragon","Ciudad Artejo","Roy","raihan"]]],
+ ["Paldea",[["Bicho","bug","Pueblo Pirotín","Araceli","katy"],["Planta","grass","Pueblo Altamía","Brais","brassius"],["Eléctrica","electric","Ciudad Leudal","e-Nigma","iono"],["Agua","water","Ciudad Cántara","Fuco","kofu"],["Normal","normal","Pueblo Mestura","Laureano","larry"],["Fantasma","ghost","Pueblo Hozkailu","Lima","ryme"],["Psíquica","psychic","Pueblo Alforno","Tuli","tulip"],["Hielo","ice","Sierra Napada","Grusha","grusha"]]]];
 const GYM_LV=[12,18,24,30,36,42,48,54];let _gymReg=-1;
-const gymRegI=()=>(S.prs|0)%GYM_REG.length;
+// (9.17) con Galar y Paldea hay 8 regiones; quien ya tiene medallas en su prestigio actual sigue en la región de antes (había 6)
+const gymRegI=()=>{const p=S.prs|0,g=S.gymRg;if(g&&g.p===p&&g.r>=0&&g.r<GYM_REG.length)return g.r;const r=medCount()>0?p%6:p%GYM_REG.length;S.gymRg={p:p,r:r};return r};
 function gymRegion(){const r=gymRegI();if(r===_gymReg)return;_gymReg=r;GYM_REG[r][1].forEach((g,i)=>{GYMS[i]=[g[0],g[1],GYM_LV[i],g[2],g[3],g[4]]});try{_gyk=""}catch(e){}}
 gymRegion();setInterval(gymRegion,3000);
 // ---- etapa evolutiva acorde al nivel (como en los juegos: nada de prevoluciones a nivel 40)
@@ -68,7 +71,7 @@ function gymTeam(i){
 // medallas originales de los juegos (PokeAPI): Roca, Cascada, Trueno, Arcoíris, Alma, Pantano, Volcán y Tierra
 const BADGE="https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/badges/";
 function badgeErr(el){if(!el.dataset.r){el.dataset.r=1;el.src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/badges/"+el.dataset.b+".png";return}const g=GYMS[+el.dataset.g];el.replaceWith(document.createTextNode(EM[g[1]]))}
-function gymMedal(i,on,s){const g=GYMS[i];return '<span class="medal'+(on?' on':'')+'" title="Medalla '+g[0]+(on?'':' (sin conseguir)')+'" style="--mc:'+TC[g[1]]+(s?';--ms:'+s+'px':'')+'"><img src="'+BADGE+(gymRegI()*8+i+1)+'.png" alt="" loading="lazy" data-b="'+(gymRegI()*8+i+1)+'" data-g="'+i+'" onerror="badgeErr(this)"></span>'}
+function gymMedal(i,on,s){const g=GYMS[i];return '<span class="medal'+(on?' on':'')+'" title="Medalla '+g[0]+(on?'':' (sin conseguir)')+'" style="--mc:'+TC[g[1]]+(s?';--ms:'+s+'px':'')+'">'+(gymRegI()>=6?'<i class="medem">'+EM[g[1]]+'</i>':'<img src="'+BADGE+(gymRegI()*8+i+1)+'.png" alt="" loading="lazy" data-b="'+(gymRegI()*8+i+1)+'" data-g="'+i+'" onerror="badgeErr(this)">')+'</span>'}
 async function gymWin(i){
   const g=GYMS[i];S.med=S.med||{};
   if(!S.med[i]){

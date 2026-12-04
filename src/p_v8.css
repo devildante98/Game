@@ -494,3 +494,4 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #pkv .pknc{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:3;background:rgba(20,24,60,.8);color:#fff;font-weight:800;font-size:.85rem;padding:4px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
 #pkv .pknc small{opacity:.7}
 @media (max-width:700px){#pkv .pknb{width:38px;height:52px;font-size:1.8rem}#pkv .pknc small{display:none}}
+.medal .medem{font-style:normal;line-height:1}

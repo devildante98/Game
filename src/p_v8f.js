@@ -287,7 +287,8 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
   const nextPz=ph.k==="lob"?bngPrizeBox(s,d,"🏆 Premios de esta partida"):bngPrizeBox(s,BG.d[bngId(s,R+1)],"🏆 Premios de la próxima partida")+(ph.k!=="vacia"?bngPrizeBox(s,d,"🎱 En juego ahora"):"");
   const players=(d.nk||[]).length?'<div class="bngpl"><b>👥 En la sala:</b> '+(d.nk||[]).slice(-30).map(n=>'<span>'+esc(n)+'</span>').join("")+'</div>':'';
   const nextMine=ph.k!=="lob"&&(BG.mine[bngId(s,R+1)]||[]).length?'<small class="mut">✅ Tienes '+BG.mine[bngId(s,R+1)].length+' cartón'+(BG.mine[bngId(s,R+1)].length>1?'es':'')+' para la próxima partida.</small>':'';
-  b.innerHTML=tabs+'<div class="bngstage">'+host+'<div class="bngnow">'+stage+'</div>'+results+'</div>'+
+  const fsb='<div class="bngfsrow"><button type="button" class="alt mini" id="bngFs">'+(document.body.classList.contains("bngfs")?'✕ Salir de pantalla completa':'⛶ Pantalla completa')+'</button></div>';
+  b.innerHTML=fsb+tabs+'<div class="bngstage">'+host+'<div class="bngnow">'+stage+'</div>'+results+'</div>'+
     ((ph.k==="lob"||ph.k==="juego"||ph.k==="fin")?bngCards(id,s,R,ph):'')+
     '<div class="bngside">'+nextPz+nextBox+nextMine+'</div>'+players+((ph.k==="juego"||ph.k==="fin")?bngBoard(s,R,ph):'')+
     '<div class="bngopts"><button class="alt mini" id="bngInv">✉️ Invitar por el chat</button><label><input type="checkbox" id="bngAuto"'+(o.auto?' checked':'')+'> 🤖 Marcar y cantar solo</label><label><input type="checkbox" id="bngVoz"'+(o.voz?' checked':'')+'> 🔊 Voz de la presentadora</label></div>'+
@@ -512,3 +513,13 @@ const MGMAX={
 const mgWinOpen=()=>{const m=document.getElementById("mgM");return !!(m&&!m.hidden)};
 window.addEventListener("click",e=>{if(!mgWinOpen())return;const t=e.target;
   if(t&&t.closest&&t.closest("#train,#bcl,#shop [id^='bg']")){e.preventDefault();e.stopImmediatePropagation()}},true);
+
+// (9.19) Bingo a pantalla completa: la sala ocupa toda la pantalla (y el navegador pasa a pantalla completa si puede)
+function bngFs(on){const B=document.body,was=B.classList.contains("bngfs");if(on==null)on=!was;if(on===was)return;B.classList.toggle("bngfs",on);
+  try{const d=document,el=d.documentElement;if(on){if(!d.fullscreenElement&&!d.webkitFullscreenElement){const r=(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);if(r&&r.catch)r.catch(()=>{})}BG.fsNat=1}
+    else if(BG.fsNat&&(d.fullscreenElement||d.webkitFullscreenElement)){BG.fsNat=0;(d.exitFullscreen||d.webkitExitFullscreen).call(d)}}catch(e){}
+  BG.sig="";try{bngUI(true)}catch(e){}const p=$("bngP");if(p)p.scrollTop=0}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#bngFs");if(!b)return;snd("ui");bngFs()});
+["fullscreenchange","webkitfullscreenchange"].forEach(ev=>document.addEventListener(ev,()=>{if(!document.fullscreenElement&&!document.webkitFullscreenElement&&BG.fsNat){BG.fsNat=0;bngFs(false)}}));
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const pm=document.querySelector("#bngWinM,#bngMonM");if(pm){e.stopImmediatePropagation();e.preventDefault();pm.remove();return}if(document.body.classList.contains("bngfs")){e.stopImmediatePropagation();e.preventDefault();bngFs(false)}},true);
+setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))bngFs(false)},700);

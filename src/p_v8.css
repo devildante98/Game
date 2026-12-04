@@ -516,3 +516,18 @@ body.gm #hubM:has(#bngP:not([hidden])) .hubw{width:min(1560px,100%)}
 .bngwn{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 6px}
 .bngwn span{padding:4px 10px;border-radius:999px;background:#fff1c9;border:2px solid #f4b73a;font-weight:800;font-size:.9rem}
 .bngme{color:#1d8a45}
+/* (9.19) Bingo a pantalla completa */
+.bngfsrow{display:flex;justify-content:flex-end;margin:-4px 0 6px}
+body.bngfs #bngP{position:fixed;inset:0;z-index:2147482000;margin:0;max-width:none;width:auto;border-radius:0;overflow:auto;padding:14px clamp(12px,2vw,32px) 24px;background:var(--panel,#fff);color:var(--ink);box-sizing:border-box}
+body.bngfs #bngP .bngfsrow{position:sticky;top:0;z-index:5;margin:0 0 8px}
+body.bngfs #bngP .bngfsrow button{box-shadow:0 4px 12px rgba(0,0,0,.2);font-size:1rem!important;padding:8px 16px!important}
+.bngfsrow button{font-size:.9rem!important;padding:6px 12px!important}
+body.bngfs #bngP .bngcards{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+body.bngfs #bngP .bngball{width:180px;height:180px}
+body.bngfs #bngP .bngball img{width:136px!important}
+body.bngfs #bngP .bngst>b{font-size:1.6rem}
+body.bngfs #toast{z-index:2147482400}
+body.bngfs .hubw{will-change:auto!important;transform:none!important;animation:none!important}
+body.bngfs #hubM{z-index:2147481900!important}
+body.bngfs #bngP{background:var(--bg,#f3f1fb)!important}
+body.bngfs #bngP .bngfsrow{background:var(--bg,#f3f1fb);padding:4px 0}

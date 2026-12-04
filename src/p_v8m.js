@@ -83,7 +83,8 @@ async function qFinish(id){const q=QD[id],o=qOf(id);if(o.r)return;o.r=1;o.t=Date
 // etapas que se cumplen solas (número de especies o de medallas)
 async function qCheckAuto(id){const st=qStage(id);if(!st)return;if(st.k==="dex"&&qDexN()>=st.n){await qAdvance(id)}else if(st.k==="badge"&&xbCount()>=st.n){await qAdvance(id)}}
 const qDexN=()=>P.filter(p=>hasP(p[0])).length;
-const qHasOk=st=>{const T=(S.team||[]).filter(n=>n&&S.owned[n]&&PM[n]);if(st.sp)return (Array.isArray(st.sp)?st.sp:[st.sp]).some(s=>T.includes(s));if(st.ty)return T.some(n=>tys(PM[n]).includes(st.ty));return false};
+// (9.15.2) se mira el equipo de Exploración, no el de la partida normal
+const qHasOk=st=>{const T=(typeof xgRun==="function"?xgRun:f=>f())(()=>(S.team||[]).filter(n=>n&&S.owned[n]&&PM[n]));if(st.sp)return (Array.isArray(st.sp)?st.sp:[st.sp]).some(s=>T.includes(s));if(st.ty)return T.some(n=>tys(PM[n]).includes(st.ty));return false};
 // ---------- hablar con alguien de una misión ----------
 async function qTalk(n){const me={m:EX.map,n:n.n};
   // 1) etapas activas que se resuelven con esta persona

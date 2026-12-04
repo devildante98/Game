@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.15.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.15.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796370616">
+<meta name="game-build" content="1796372220">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3846,7 +3846,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.15.1</small>
+    <small class="pcver">Versión 9.15.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8634,8 +8634,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.15.1";
+const GAME_VER="9.15.2";
 const NEWS=[
+{v:"2026-12-04-9.15.2",ver:"9.15.2",at:"2026-12-04T09:16",t:"🔧 Arreglos/Mejoras",tt:"Misiones de «enséñame un Pokémon»",l:["🐛 Las misiones secundarias de Exploración que piden enseñar un Pokémon (de tipo Bicho, Hielo, Agua, Eléctrico o un Clefairy) ya reconocen tu equipo de Exploración. Antes miraban por error el equipo de tu partida normal.","🧿 El objeto que reduce los encuentros salvajes ahora funciona si lo lleva el primer Pokémon de tu equipo de Exploración.","🙏 ¡Gracias por avisar!"]},
 {v:"2026-12-04-9.15.1",ver:"9.15.1",at:"2026-12-04T08:50",t:"🔧 Arreglos/Mejoras",tt:"Avisos sin tapar las tiradas",l:["🔕 Mientras está abierta la ventana de una tirada, los avisos (logros, pase de temporada, clima…) esperan y salen uno tras otro al cerrarla, sin tapar los botones."]},
 {v:"2026-12-04-9.15",ver:"9.15",at:"2026-12-04T08:03",t:"🎰 Resumen de tiradas",tt:"Todo el resultado de un vistazo",l:["🎉 En las tiradas ×10 y ×100, cuando se han abierto todas las Pokéballs (o al pulsar «Saltar animación»), aparece una ventana con el resumen: cuántos de cada rareza, Pokémon nuevos, variocolor, legendarios conseguidos y tickets por repetidos.","🔑 Los caramelos o tickets por Megas/Gigamax repetidas también salen en ese resumen, en vez de en un aviso que tapaba los botones.","👀 Pulsa «Ver Pokémon» para revisar las cartas o «¡Genial!» para cerrar directamente."]},
 {v:"2026-12-04-9.14.1",ver:"9.14.1",at:"2026-12-04T07:54",t:"🔧 Arreglos/Mejoras",tt:"Saltar animación en las tiradas ×100",l:["⏭️ En las tiradas ×100 el botón «Saltar animación» ya no se va moviendo hacia abajo: se queda fijo desde el principio y puedes pulsarlo en cuanto quieras.","🎉 Al terminar, el botón «¡Genial!» también queda siempre visible abajo, aunque tengas que bajar para ver todos los Pokémon."]},
@@ -9151,7 +9152,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796370616";
+const GAME_B="1796372220";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -13345,7 +13346,7 @@ function exArrive(){const st=exSt();exStepFx(EX.x,EX.y,EX.f,EX.mvRun);st.x=EX.x;
     snd("ui");EX.trans={t:0,d:500,k:"fade",done:()=>{exLoad(w.to,w.x,w.y,w.f);EX.trans={t:0,d:400,k:"fadein"};exFollowerReset()}};return}
   if(exNpcSight())return;
   // probabilidad por paso: hierba alta 1/12, suelo de cueva 1/32; y tras un encuentro, al menos 6 pasos de calma
-  const enc=c==="T"||c==="d"||c==="g"?1/12:c==="c"?1/32:0;const ld=(S.team||[]).find(n=>n&&S.owned[n]);const encK=ld&&S.held&&S.held[ld]==="cleanse"?1/3:1;
+  const enc=c==="T"||c==="d"||c==="g"?1/12:c==="c"?1/32:0;const encK=(typeof xgRun==="function"?xgRun:f=>f())(()=>{const ld=(S.team||[]).find(n=>n&&S.owned[n]);return ld&&S.held&&S.held[ld]==="cleanse"?1/3:1});
   if(enc&&EX.steps-(EX.encAt||-99)>=6&&Math.random()<enc*encK){EX.encAt=EX.steps;exEncounter()}}
 function exStepBack(){const t=EX.trail[0];if(t){EX.x=t.x;EX.y=t.y;EX.px=t.x;EX.py=t.y}EX.f={u:"d",d:"u",l:"r",r:"l"}[EX.f]}
 // ---------- entrenadores que te ven ----------
@@ -25727,7 +25728,8 @@ async function qFinish(id){const q=QD[id],o=qOf(id);if(o.r)return;o.r=1;o.t=Date
 // etapas que se cumplen solas (número de especies o de medallas)
 async function qCheckAuto(id){const st=qStage(id);if(!st)return;if(st.k==="dex"&&qDexN()>=st.n){await qAdvance(id)}else if(st.k==="badge"&&xbCount()>=st.n){await qAdvance(id)}}
 const qDexN=()=>P.filter(p=>hasP(p[0])).length;
-const qHasOk=st=>{const T=(S.team||[]).filter(n=>n&&S.owned[n]&&PM[n]);if(st.sp)return (Array.isArray(st.sp)?st.sp:[st.sp]).some(s=>T.includes(s));if(st.ty)return T.some(n=>tys(PM[n]).includes(st.ty));return false};
+// (9.15.2) se mira el equipo de Exploración, no el de la partida normal
+const qHasOk=st=>{const T=(typeof xgRun==="function"?xgRun:f=>f())(()=>(S.team||[]).filter(n=>n&&S.owned[n]&&PM[n]));if(st.sp)return (Array.isArray(st.sp)?st.sp:[st.sp]).some(s=>T.includes(s));if(st.ty)return T.some(n=>tys(PM[n]).includes(st.ty));return false};
 // ---------- hablar con alguien de una misión ----------
 async function qTalk(n){const me={m:EX.map,n:n.n};
   // 1) etapas activas que se resuelven con esta persona
@@ -27310,7 +27312,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.15.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.15.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

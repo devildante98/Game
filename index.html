@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.19"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.20"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796377857">
+<meta name="game-build" content="1796379304">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3827,6 +3827,101 @@ body.bngfs .hubw{will-change:auto!important;transform:none!important;animation:n
 body.bngfs #hubM{z-index:2147481900!important}
 body.bngfs #bngP{background:var(--bg,#f3f1fb)!important}
 body.bngfs #bngP .bngfsrow{background:var(--bg,#f3f1fb);padding:4px 0}
+/* ===================== 9.20 · CASINO POKÉMON ===================== */
+body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
+.cashead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 14px;margin:0 0 12px;border-radius:16px;background:linear-gradient(135deg,#3b1d6e,#7a2b6b 55%,#c2410c);color:#fff;box-shadow:0 4px 14px rgba(60,20,90,.25)}
+.caschips{display:flex;flex-wrap:wrap;gap:4px;max-width:300px}
+.caschips i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.28);box-sizing:border-box}
+.caschips i.on{background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc62e 45%,#d68a00);border-color:#fff4c4;box-shadow:0 0 6px rgba(255,210,63,.7)}
+.casstat{display:flex;flex-direction:column;line-height:1.1}.casstat b{font-size:1.15rem}.casstat small{opacity:.8;font-size:.72rem}
+.casfree{flex:1 1 220px;text-align:right;opacity:.9;font-size:.78rem}
+.casnoacc{padding:18px;text-align:center}
+.casrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 8px}
+.casgo{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:10px 22px!important;border-radius:14px!important;font-size:1.05rem!important;font-weight:800;background:linear-gradient(180deg,#ffcf3a,#f39c12)!important;color:#3a2200!important;border:3px solid #a8620a!important;box-shadow:0 4px 0 #a8620a,0 8px 16px rgba(0,0,0,.18);cursor:pointer;transition:transform .1s}
+.casgo small{font-size:.72rem;font-weight:700;opacity:.8}
+.casgo:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}.casgo:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #a8620a}
+.casgo:disabled{filter:grayscale(.7);opacity:.6;cursor:default}
+.casgo.alt2{background:linear-gradient(180deg,#9ad8ff,#3f8ee8)!important;color:#08254a!important;border-color:#1e5aa8!important;box-shadow:0 4px 0 #1e5aa8}
+.casgo.alt3{background:linear-gradient(180deg,#e2b7ff,#9b59d6)!important;color:#2a0b45!important;border-color:#6a2fa0!important;box-shadow:0 4px 0 #6a2fa0}
+.casres{min-height:54px;margin:6px auto 12px;max-width:640px;padding:10px 14px;border-radius:14px;background:var(--panel,#fff);border:2px dashed var(--line,#ddd);text-align:center;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.casres b{font-size:1.1rem}.casres span{font-weight:700;color:#0e7f63}
+.casres.in{animation:casIn .45s cubic-bezier(.2,1.5,.4,1)}
+.casres.mid{border:2px solid #f0b400;background:#fff9e3;color:#3a2a00}
+.casres.big{border:3px solid #f39c12;background:linear-gradient(135deg,#fff4c9,#ffe08a);color:#3a2200;box-shadow:0 0 0 4px rgba(243,156,18,.18)}
+.casres.big b{font-size:1.3rem}
+@keyframes casIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.castab{max-width:640px;margin:8px auto 4px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--panel,#fff) 90%,#f39c12);display:flex;flex-direction:column;gap:5px}
+.castr{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line,#eee);padding-top:5px}
+.castr>span{display:inline-flex;align-items:center;gap:2px;min-width:100px}.castr small{text-align:right}.castx{font-weight:700;font-size:.88rem}
+.cassym{display:block}
+/* tragaperras */
+.casslot{position:relative;max-width:520px;margin:6px auto 0;padding:20px 18px 18px;border-radius:26px;background:linear-gradient(180deg,#d6262b,#8e1218);border:5px solid #ffcf3a;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.3)}
+.casslot::before{content:"POKÉ SLOTS";position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:3px 18px;border-radius:12px;background:#ffcf3a;color:#8e1218;font-weight:900;letter-spacing:2px;font-size:.9rem;border:3px solid #8e1218;white-space:nowrap}
+.caslights{position:absolute;inset:6px;border-radius:20px;pointer-events:none;background:radial-gradient(circle,#fff6b0 0 3px,transparent 4px) 0 0/22px 22px;opacity:.55;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:5px;animation:casLights 1.2s steps(2) infinite}
+@keyframes casLights{50%{background-position:11px 0}}
+.casreels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.casreel{--h:92px;position:relative;height:calc(var(--h) * 1.55);overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#cfcfd8,#fff 22%,#fff 78%,#cfcfd8);border:3px solid #3a0a0d;box-shadow:inset 0 6px 10px rgba(0,0,0,.25),inset 0 -6px 10px rgba(0,0,0,.25)}
+.casstrip{will-change:transform}
+.cascell{height:var(--h);display:grid;place-items:center}
+.casreel.spin .casstrip{animation:casSpin .32s linear infinite;filter:blur(1.5px)}
+@keyframes casSpin{from{transform:translateY(0)}to{transform:translateY(calc(var(--h) * -6))}}
+.casreel.win{border-color:#ffcf3a;box-shadow:0 0 0 3px #fff3b0,0 0 18px #ffcf3a,inset 0 6px 10px rgba(0,0,0,.15);animation:casWin .5s ease-in-out 3}
+@keyframes casWin{50%{transform:scale(1.05)}}
+.casline{position:absolute;left:12px;right:12px;top:50%;height:3px;margin-top:3px;background:rgba(255,207,58,.85);box-shadow:0 0 8px #ffcf3a;pointer-events:none;border-radius:3px}
+.casslot.flash{animation:casFlash .25s linear 6}
+@keyframes casFlash{50%{filter:brightness(1.35) saturate(1.3)}}
+@media (max-width:559px){.casreel{--h:64px}.casslot{padding:18px 10px 12px}}
+/* ruleta */
+.casrul{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.casrul{grid-template-columns:1fr}}
+.caswheelw{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1}
+.caswrot{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #ffcf3a,0 0 0 10px #8e1218,0 12px 26px rgba(0,0,0,.35)}
+.caswheel{width:100%;height:100%;display:block}
+.caspin{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #ffcf3a;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.castypes{display:flex;flex-direction:column;gap:6px}
+.castrio{display:flex;flex-direction:column;gap:3px}.castrio>small{font-weight:800;opacity:.75;font-size:.75rem}
+.castrio>div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.castype{padding:7px 6px!important;border-radius:10px!important;font-weight:800;font-size:.85rem!important;background:color-mix(in srgb,var(--tc) 30%,#fff)!important;color:#1d1830!important;border:2px solid color-mix(in srgb,var(--tc) 75%,#000)!important;cursor:pointer}
+.castype.on{background:var(--tc)!important;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tc);transform:scale(1.04)}
+/* carreras */
+.castrack{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:18px;background:repeating-linear-gradient(90deg,#c98b4f 0 40px,#c4844a 40px 80px);border:4px solid #7b4a1e}
+.caslane{display:grid;grid-template-columns:28px 1fr minmax(150px,250px);align-items:center;gap:8px;padding:4px 8px!important;border-radius:12px!important;background:rgba(255,255,255,.82)!important;color:#2a1a08!important;border:2px solid transparent!important;cursor:pointer;text-align:left}
+.caslane.on{border-color:#f39c12!important;background:#fff6d6!important;box-shadow:0 0 0 3px rgba(243,156,18,.3)}
+.caslno{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#7b4a1e;color:#fff;font-weight:900}
+.caslt{position:relative;height:56px;border-right:6px dashed #222;background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,0))}
+.casrun{--p:0;position:absolute;top:0;left:calc(var(--p) * (100% - 56px));width:56px;height:56px;display:grid;place-items:center;transform:scaleX(-1)}
+.castrack.go .casrun:not(.fin){animation:casHop .28s ease-in-out infinite alternate}
+@keyframes casHop{to{translate:0 -5px}}
+.casrun.fin{filter:drop-shadow(0 0 6px #ffcf3a)}
+.caslinfo{display:flex;flex-direction:column;line-height:1.15}.caslinfo small{font-size:.72rem;opacity:.85}.casodd{color:#0e7f63;font-weight:700}
+.cascount{font-size:2rem!important}
+@media (max-width:640px){.caslane{grid-template-columns:24px 1fr}.caslinfo{grid-column:1/-1}}
+/* veintiuno */
+.casfelt{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:24px;background:radial-gradient(ellipse at center,#1f8a4c,#0f5a30);border:6px solid #6b3f16;color:#fff;box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.casside>b{display:flex;align-items:center;gap:8px;font-size:1rem}
+.casval{font-style:normal;padding:1px 10px;border-radius:10px;background:rgba(0,0,0,.35);font-weight:900}.casval.bust{background:#c0392b}.casval.v21{background:#f39c12;color:#2a1600}
+.casdbl{font-style:normal;padding:1px 8px;border-radius:10px;background:#9b59d6}
+.cashand{display:flex;flex-wrap:wrap;gap:8px;min-height:112px;align-items:center;padding:6px 0}
+.cashand .mut{color:rgba(255,255,255,.75)}
+.casmid{text-align:center;min-height:30px;display:flex;flex-direction:column;align-items:center;justify-content:center}.casmid small{opacity:.85}
+.casbjr{font-size:1.25rem;padding:6px 16px;border-radius:14px;background:rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px}.casbjr span{font-size:.95rem;color:#ffe08a}
+.cascard{position:relative;width:76px;height:106px;border-radius:10px;background:#fffdf6;color:#1d1830;border:3px solid var(--tc,#888);box-shadow:0 4px 10px rgba(0,0,0,.35);display:grid;place-items:center}
+.cascard.deal{animation:casDeal .4s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0) * 0s)}
+@keyframes casDeal{from{transform:translate(40px,-60px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.cascn{position:absolute;top:3px;left:5px;font-weight:900;font-size:1rem;line-height:1;display:flex;flex-direction:column;align-items:center}.cascn i{font-style:normal;font-size:.7rem}
+.cascn.r{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
+.cascc img{width:48px;height:48px;image-rendering:pixelated}.casfig{font-size:2.1rem}
+.cascard.back{background:repeating-linear-gradient(45deg,#c0392b 0 8px,#a93226 8px 16px);border-color:#fff}
+.casbk{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center}
+/* mostrador */
+.casshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.casitem{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;border-radius:16px;background:var(--panel,#fff);border:2px solid var(--line,#e4e0f0);text-align:center}
+.casitem small{opacity:.8;font-size:.75rem;min-height:2.2em}
+.casitem.no{opacity:.85}
+.casiic{height:52px;display:grid;place-items:center}.casemo{font-size:2.4rem}
+.casbar{width:100%;height:6px;border-radius:6px;background:var(--line,#eee);overflow:hidden}.casbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf3a,#f39c12)}
+.casitem .casgo{padding:6px 16px!important;font-size:.95rem!important}
+@media (prefers-reduced-motion:reduce){.caslights,.casreel.win,.casslot.flash,.castrack.go .casrun{animation:none!important}}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -3892,7 +3987,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.19</small>
+    <small class="pcver">Versión 9.20</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8680,8 +8775,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.19";
+const GAME_VER="9.20";
 const NEWS=[
+{v:"2026-12-04-9.20",ver:"9.20",at:"2026-12-04T11:15",t:"🎲 ¡Abre el Casino Pokémon!",tt:"Nuevo menú Casino con el Bingo y cuatro juegos nuevos, sin apuestas",l:["🎲 Nuevo menú «Casino» en el Menú, con el Bingo y cuatro juegos nuevos: 🎰 Tragaperras, 🎡 Ruleta de tipos, 🏁 Carreras Pokémon y 🃏 Veintiuno.","🪙 Aquí no se apuesta nada: cada día tienes 15 fichas gratis y cada jugada gasta una. ¡Todas las jugadas tienen premio! Tickets según tu pueblo, objetos y Puntos del Casino ⭐; cuanto mejor sale, mejor premio.","🎁 Canjea tus Puntos del Casino en el Mostrador de premios: Ultra Balls, Caramelos Raros, Teralitos, Master Ball, Pokémon sorpresa… ¡y hasta un legendario sorpresa!","🎱 Bingo: ya no hay límite de cartones al día (siguen siendo 4 por partida).","🏆 Bingo: el Pokémon sorpresa mejora según la sala. Sala Ciudad: ahora con legendarios (5 %). Sala Liga: legendarios un 30 % de las veces y un 10 % de variocolor. Sala Bosque: más épicos.","🛡️ Las fichas, los resultados y los premios los decide el servidor, como en el Bingo: necesitas jugar con tu cuenta."]},
 {v:"2026-12-04-9.19",ver:"9.19",at:"2026-12-04T10:50",t:"🎱 Bingo a pantalla completa",tt:"Juega al Bingo ocupando toda la pantalla",l:["Nuevo botón «⛶ Pantalla completa» arriba en la sala del Bingo: el panel ocupa toda la pantalla y los cartones, la bola y las casillas se ven más grandes.","Para salir, pulsa «✕ Salir de pantalla completa» o la tecla Esc.","La ventana de «¡BINGO!» sigue apareciendo por encima, y Esc ahora la cierra sin cerrar toda la sala."]},
 {v:"2026-12-04-9.18",ver:"9.18",at:"2026-12-04T10:40",t:"🎱 Bingo mejorado",tt:"Sala más grande y final de partida claro",l:["🖥️ La sala del Bingo es más ancha: los 4 cartones caben en una fila y las casillas son más grandes.","🔢 El número de cada casilla, de la bola que sale y de las anteriores ya no queda tapado por el Pokémon.","🛑 En cuanto alguien canta BINGO, el bombo se para en esa bola. Durante unos segundos se comprueba si alguien más lo tenía con la misma bola, y después la partida termina.","🎉 Al terminar, todos los que están en la partida ven una ventana con quién ha ganado (o quiénes, si se reparten el premio)."]},
 {v:"2026-12-04-9.17",ver:"9.17",at:"2026-12-04T09:45",t:"🏅 Gimnasios de Galar y Paldea",tt:"Dos regiones nuevas de Líderes",l:["🛡️ Galar: Percy (Planta), Cathy (Agua), Naboru (Fuego), Judith (Lucha), Sally (Hada), Morris (Roca), Nerio (Siniestro) y Roy (Dragón).","🌮 Paldea: Araceli (Bicho), Brais (Planta), e-Nigma (Eléctrico), Fuco (Agua), Laureano (Normal), Lima (Fantasma), Tuli (Psíquico) y Grusha (Hielo).","🔁 Los Gimnasios cambian de región con cada prestigio: ahora el ciclo es Kanto, Johto, Hoenn, Sinnoh, Teselia, Kalos, Galar y Paldea.","✅ Si ya tienes medallas en tu prestigio actual, sigues en tu región de siempre: las nuevas te llegarán al subir de prestigio."]},
@@ -9203,7 +9299,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796377857";
+const GAME_B="1796379304";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -9672,6 +9768,7 @@ const HUB=[
   {k:"bag",n:"Mochila",ic:"🎒",c:"#d06a00",d:"Objetos, tienda y Centro Pokémon",tabs:[["bagU","Mochila"],["bagP","Tienda de objetos"],["healP","Centro Pokémon"]]},
   {k:"adv",n:"Aventura",ic:"🗺️",c:"#0e7f63",d:"Gimnasios y Liga Pokémon",tabs:[["gymP","Gimnasios"],["lgP","Liga Pokémon"]]},
   {k:"onl",n:"Online",ic:"🌐",c:"#7a4ae0",d:"PVP, temporada y clasificación",tabs:[["pvpP","PVP"],["rkP","Clasificación"]]},
+  {k:"cas",n:"Casino",ic:"🎲",c:"#c2410c",d:"Bingo y juegos con fichas gratis",tabs:[]},
   {k:"soc",n:"Social",ic:"👥",c:"#c42a5e",d:"Amigos, intercambios y gremio",tabs:[["frP","Amigos"],["gdP","Gremio"]]},
   {k:"prg",n:"Progreso",ic:"🏅",c:"#a87800",d:"Misiones, logros y prestigio",tabs:[["qP","Misiones"],["achP","Logros"],["prsP","Prestigio"]]},
   {k:"trn",n:"Tu entrenador",ic:"🧑",c:"#13a37f",d:"Personalización y logros conseguidos",tabs:[["trP","Tu entrenador"],["trAchP","Logros conseguidos"]]},
@@ -24556,11 +24653,11 @@ setTimeout(()=>{try{cmuLoad(true)}catch(e){}},15000);setInterval(()=>{try{cmuLoa
 // Las mismas cuentas que _server/bingo.js (si se cambia algo aquí, hay que cambiarlo allí también).
 const BNG={PER:360000,LOB:90000,CALL:3500,POOL:60,MAXC:4,DIA:40,GR:3};
 const BNG_S={
-  b:{n:"Sala Bosque",ic:"🌳",p:10000,l:{pb:5},b:{sb:5},b3:{cand:1},pk:{C:.6,R:.35,E:.05},sh:.02},
-  c:{n:"Sala Ciudad",ic:"🏙️",p:1000000,l:{sb:5},b:{ub:5},b3:{cand:3,ppmax:1},pk:{C:.3,R:.5,E:.2},sh:.04},
-  l:{n:"Sala Liga",ic:"🏆",p:100000000,l:{ub:5},b:{cand:3,tshard:2},b3:{mb:1,crys:1},pk:{C:0,R:.4,E:.6},sh:.08}};
+  b:{n:"Sala Bosque",ic:"🌳",p:10000,l:{pb:5},b:{sb:5},b3:{cand:1},pk:{C:.55,R:.35,E:.1},sh:.03},
+  c:{n:"Sala Ciudad",ic:"🏙️",p:1000000,l:{sb:5},b:{ub:5},b3:{cand:3,ppmax:1},pk:{C:.2,R:.45,E:.3,L:.05},sh:.05},
+  l:{n:"Sala Liga",ic:"🏆",p:100000000,l:{ub:5},b:{cand:3,tshard:2},b3:{mb:1,crys:1},pk:{R:.15,E:.55,L:.3},sh:.1}};
 // Pokémon sorpresa del bingo (lo sortea el servidor al cobrar): probabilidades de cada rareza y de variocolor
-const bngPkTxt=s=>{const S2=BNG_S[s];return["C","R","E"].filter(r=>S2.pk[r]).map(r=>STAR[r]+" "+Math.round(S2.pk[r]*100)+" %").join(" · ")+" · ✨ "+Math.round(S2.sh*100)+" %"};
+const bngPkTxt=s=>{const S2=BNG_S[s];return["C","R","E","L"].filter(r=>S2.pk[r]).map(r=>STAR[r]+" "+Math.round(S2.pk[r]*100)+" %").join(" · ")+" · ✨ "+Math.round(S2.sh*100)+" %"};
 const BNG_HOST="Bea";
 const BNG_TXT={"bingo-cerrado":"La venta de cartones de esa partida ya se ha cerrado.","bingo-max":"Como mucho "+BNG.MAXC+" cartones por partida.","bingo-dia":"Ya has comprado "+BNG.DIA+" cartones hoy. ¡Vuelve mañana!",
   "bingo-falso":"Aún no tienes eso completo.","bingo-tarde":"¡Demasiado tarde! Hay que cantar en cuanto se completa.","bingo-ya":"Otro jugador lo completó antes que tú.","bingo-nada":"No hay premio que cobrar.",
@@ -24604,7 +24701,7 @@ async function bngAct(ac,apply){if(typeof window.srvAccion!=="function"||!v8Uid(
   try{const r=await window.srvAccion(Object.assign({k:"bingo"},ac),srvJ,x=>{if(x&&x.bingo)apply(x.bingo)});if(!r||!r.ok){const m=(r&&BNG_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m&&ac.op!=="cobrar")toast("⚠️ "+m)}return r}
   catch(e){toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}}
 async function bngBuy(s,r,n){if(BG.busy)return;const o=bngSt(),S2=BNG_S[s],id=bngId(s,r),ya=(BG.mine[id]||[]).length;
-  if(ya+n>BNG.MAXC){toast(BNG_TXT["bingo-max"]);return}if(o.day.n+n>BNG.DIA){toast(BNG_TXT["bingo-dia"]);return}if((S.t||0)<S2.p*n){toast("No tienes tickets suficientes: cada cartón cuesta "+fmt(S2.p)+" 🎟️.");return}
+  if(ya+n>BNG.MAXC){toast(BNG_TXT["bingo-max"]);return}if((S.t||0)<S2.p*n){toast("No tienes tickets suficientes: cada cartón cuesta "+fmt(S2.p)+" 🎟️.");return}
   BG.busy=true;bngUI(true);
   await bngAct({op:"comprar",s,r,n},x=>{S.t=(S.t||0)-(x.coste||0);bngAddMy(s,r);o.day.n+=n;BG.mine[id]=(BG.mine[id]||[]).concat(x.c||[]);save();render();snd("pop");
     toast("🎱 ¡"+n+" cartón"+(n>1?"es":"")+" para la partida #"+(r%1000)+" de la "+S2.n+"! Suerte.")});
@@ -24667,12 +24764,12 @@ function bngMonShow(n,sh){const p=PM[n];if(!p)return;const old=$("bngMonM");if(o
 const BNG_ANI=new Set();function bngOnce(k){if(BNG_ANI.has(k))return false;BNG_ANI.add(k);if(BNG_ANI.size>3000)BNG_ANI.clear();return true}
 const bngMS=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 function bngPrizeBox(s,d,title){const B=bngBote(s,d),S2=BNG_S[s];
-  return '<div class="bngprize"><b>'+title+'</b><div class="bngpz"><div><span>🙋 Línea</span><b>'+fmt(B.l)+' 🎟️</b><small>+ '+bngItTxt(B.il)+'</small></div><div class="bngbig"><span>🎉 Bingo</span><b>'+fmt(B.b)+' 🎟️</b><small>+ '+bngItTxt(B.ib)+'</small><small class="bngpk">+ 🎁 Pokémon sorpresa (hasta ★★★ Épico, ¡puede ser variocolor!)</small></div></div>'+
+  return '<div class="bngprize"><b>'+title+'</b><div class="bngpz"><div><span>🙋 Línea</span><b>'+fmt(B.l)+' 🎟️</b><small>+ '+bngItTxt(B.il)+'</small></div><div class="bngbig"><span>🎉 Bingo</span><b>'+fmt(B.b)+' 🎟️</b><small>+ '+bngItTxt(B.ib)+'</small><small class="bngpk">+ 🎁 Pokémon sorpresa ('+(S2.pk.L?'¡hasta ★★★★ Legendario'+(S2.pk.L>=.2?' ('+Math.round(S2.pk.L*100)+' %)':'')+'!':'hasta ★★★ Épico')+' ¡Puede ser variocolor!)</small></div></div>'+
     '<small class="bngpkp">🎁 Pokémon sorpresa: '+bngPkTxt(s)+'</small>'+
     '<small class="mut">🎟️ '+B.n+' cartón'+(B.n===1?'':'es')+' vendido'+(B.n===1?'':'s')+' · 👥 '+B.np+' jugador'+(B.np===1?'':'es')+' · El bote es el 90 % de lo vendido'+(B.np>=2?'':' (con 2 jugadores o más, mínimo '+fmt(3*S2.p)+' 🎟️)')+(B.np>=3?' · ¡Premio extra por ser 3 o más!':' · Con 3 jugadores o más: + '+bngItTxt(S2.b3))+'</small></div>'}
-function bngBuyBox(s,r,now,lab){const o=bngSt(),S2=BNG_S[s],id=bngId(s,r),ya=(BG.mine[id]||[]).length,left=r*BNG.PER+BNG.LOB-now,maxN=Math.min(BNG.MAXC-ya,BNG.DIA-o.day.n);
+function bngBuyBox(s,r,now,lab){const o=bngSt(),S2=BNG_S[s],id=bngId(s,r),ya=(BG.mine[id]||[]).length,left=r*BNG.PER+BNG.LOB-now,maxN=BNG.MAXC-ya;
   const btn=n=>{const ok=!BG.busy&&n<=maxN&&(S.t||0)>=S2.p*n;return '<button class="'+(ok?'red':'alt')+'" data-bngb="'+s+'|'+r+'|'+n+'"'+(ok?'':' disabled')+'>'+n+' cartón'+(n>1?'es':'')+'<small>'+fmt(S2.p*n)+' 🎟️</small></button>'};
-  return '<div class="bngbuy"><b>'+lab+'</b><small class="mut">Se cierra la venta en <b class="bngcd" data-cd="'+(r*BNG.PER+BNG.LOB)+'">'+bngMS(left)+'</b> · Tienes '+ya+'/'+BNG.MAXC+' cartones · Hoy: '+o.day.n+'/'+BNG.DIA+'</small>'+
+  return '<div class="bngbuy"><b>'+lab+'</b><small class="mut">Se cierra la venta en <b class="bngcd" data-cd="'+(r*BNG.PER+BNG.LOB)+'">'+bngMS(left)+'</b> · Tienes '+ya+'/'+BNG.MAXC+' cartones · Hoy llevas '+o.day.n+'</small>'+
     (maxN>0?'<div class="bngbtns">'+[1,2,4].filter(n=>n<=BNG.MAXC).map(btn).join("")+'</div>':'<small>'+(ya>=BNG.MAXC?'✅ Ya tienes todos los cartones de esta partida.':'Has llegado al máximo de cartones de hoy.')+'</small>')+'</div>'}
 function bngCards(id,s,r,ph){const L=BG.mine[id]||[];if(!L.length)return "";const pool=bngPool(s,r),d=ph.d||{},uid=v8Uid();
   const ord=d.x!=null&&(ph.k==="juego"||ph.k==="fin")?bngBolas(s,r,d.x):[],called=new Set(ord.slice(0,ph.cur||0)),last=ph.cur?ord[ph.cur-1]:-1;
@@ -24711,7 +24808,7 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
     ((ph.k==="lob"||ph.k==="juego"||ph.k==="fin")?bngCards(id,s,R,ph):'')+
     '<div class="bngside">'+nextPz+nextBox+nextMine+'</div>'+players+((ph.k==="juego"||ph.k==="fin")?bngBoard(s,R,ph):'')+
     '<div class="bngopts"><button class="alt mini" id="bngInv">✉️ Invitar por el chat</button><label><input type="checkbox" id="bngAuto"'+(o.auto?' checked':'')+'> 🤖 Marcar y cantar solo</label><label><input type="checkbox" id="bngVoz"'+(o.voz?' checked':'')+'> 🔊 Voz de la presentadora</label></div>'+
-    '<details class="bnghow"'+(BG.how?' open':'')+'><summary>❓ Cómo se juega</summary><p>Cada 6 minutos empieza una partida en cada sala. Durante el minuto y medio antes de empezar puedes comprar hasta '+BNG.MAXC+' cartones (y hasta '+BNG.DIA+' al día). Después, '+BNG_HOST+' va sacando Pokémon del bombo, uno cada pocos segundos.</p><p>Cada cartón tiene 15 Pokémon en 3 filas. Si completas una fila, canta <b>¡LÍNEA!</b>; si completas el cartón entero, canta <b>¡BINGO!</b>. ¡Hay que cantar a tiempo! Si varios lo completáis con la misma bola, os repartís el premio.</p><p>El bote es el 90 % de lo que se vende: un 30 % para la línea y un 70 % para el bingo, y crece con cada cartón. ¡Además hay objetos de premio, y quien canta bingo se lleva un Pokémon sorpresa al azar (hasta Épico) que puede salir variocolor!</p></details>'}
+    '<details class="bnghow"'+(BG.how?' open':'')+'><summary>❓ Cómo se juega</summary><p>Cada 6 minutos empieza una partida en cada sala. Durante el minuto y medio antes de empezar puedes comprar hasta '+BNG.MAXC+' cartones por partida (sin límite al día). Después, '+BNG_HOST+' va sacando Pokémon del bombo, uno cada pocos segundos.</p><p>Cada cartón tiene 15 Pokémon en 3 filas. Si completas una fila, canta <b>¡LÍNEA!</b>; si completas el cartón entero, canta <b>¡BINGO!</b>. ¡Hay que cantar a tiempo! Si varios lo completáis con la misma bola, os repartís el premio.</p><p>El bote es el 90 % de lo que se vende: un 30 % para la línea y un 70 % para el bingo, y crece con cada cartón. ¡Además hay objetos de premio, y quien canta bingo se lleva un Pokémon sorpresa al azar (hasta Épico) que puede salir variocolor!</p></details>'}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#bngPB button");if(!b||b.disabled)return;const o=bngSt();
   if(b.dataset.bngsala){o.s=b.dataset.bngsala;BG.sig="";BG.say="";save();snd("ui");bngWatch();bngUI(true);return}
   if(b.dataset.bngb){const[s,r,n]=b.dataset.bngb.split("|");bngBuy(s,+r,+n);return}
@@ -24721,7 +24818,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     const m=bngMarks(id,+ci,null);if(m.has(+v))m.delete(+v);else{m.add(+v);snd("click")}bngUI(true)}});
 document.addEventListener("toggle",e=>{const el=e.target;if(!el.classList)return;if(el.classList.contains("bngbd"))BG.bd=el.open;else if(el.classList.contains("bnghow"))BG.how=el.open},true);
 document.addEventListener("change",e=>{const el=e.target;if(el.id!=="bngAuto"&&el.id!=="bngVoz")return;const o=bngSt();if(el.id==="bngAuto")o.auto=el.checked?1:0;else{o.voz=el.checked?1:0;if(!o.voz)try{speechSynthesis.cancel()}catch(x){}}save();bngUI(true)});
-v8Tab("onl","bngP","🎱 Bingo","🎱 Bingo Pokémon online","Compra cartones con tickets y juega con otros entrenadores en directo: la presentadora va sacando Pokémon y tú los marcas. ¡Canta línea o bingo para llevarte el bote!",()=>{BG.sig="";bngWatch();bngUI(true)},0);
+v8Tab("cas","bngP","🎱 Bingo","🎱 Bingo Pokémon online","Compra cartones con tickets y juega con otros entrenadores en directo: la presentadora va sacando Pokémon y tú los marcas. ¡Canta línea o bingo para llevarte el bote!",()=>{BG.sig="";bngWatch();bngUI(true)},0);
 // el reloj del bingo (también con el panel cerrado si tienes cartones en juego)
 setInterval(()=>{try{if(!v8Uid())return;bngWatch();bngTick(false)}catch(e){}},500);
 // al volver a entrar: cobrar premios de partidas que se quedaron a medias
@@ -24788,7 +24885,7 @@ const bngHora=t=>new Date(t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"
   return '<div class="chinv chinv-bingo"><span class="chinvi">🎱</span><div><div>Invitación al <b>Bingo</b> · '+S2.ic+' '+esc(S2.n)+'</div><small>Partida de las '+bngHora(v.exp||0)+' · cartón a '+fmt(S2.p)+' 🎟️</small>'+st+'</div></div>'}}
 {const _a=chInvAccept;chInvAccept=async function(id){const m=chFindMsg(id);if(!m||!m.inv||m.inv.k!=="bingo")return _a.apply(this,arguments);
   const v=m.inv;if((v.exp||0)<bngNow()){toast("Esa partida ya ha empezado. ¡Puedes apuntarte a la siguiente!")}
-  S.invOk=S.invOk||{};S.invOk[id]=1;if(BNG_S[v.s])bngSt().s=v.s;save();chRender(true);try{chToggle(false)}catch(e){}BG.sig="";hubOpen("onl","bngP");snd("ui")}}
+  S.invOk=S.invOk||{};S.invOk[id]=1;if(BNG_S[v.s])bngSt().s=v.s;save();chRender(true);try{chToggle(false)}catch(e){}BG.sig="";hubOpen("cas","bngP");snd("ui")}}
 // botón en el Bingo para abrir las invitaciones del chat
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#bngInv");if(!b)return;try{chToggle(true);CH.inv=true;CH.emo=false;CH.pick=false;chPanels()}catch(x){toast("Abre el chat para invitar a tus amigos.")}});
 
@@ -27083,6 +27180,254 @@ function a10Swirl(g,X,Y,ts,big){const k=big?1.4:1;g.save();for(let i=0;i<5;i++){
     ents.push({y:3.2,d:()=>{g.save();g.globalAlpha=lit?.55+a*.35:.25+a*.15;const gr=g.createRadialGradient(X,Y,0,X,Y,lit?70:40);gr.addColorStop(0,lit?"#fff7c0":"#6a4aa0");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.beginPath();g.arc(X,Y,lit?70:40,0,7);g.fill();g.restore()}});
     if(s===51){const im=stMonImg("Naganadel");if(im.complete&&im.naturalWidth){const Xn=20*32-cx+16,bob=Math.sin(ts/600)*5,Yn=4*32-cy+bob;ents.push({y:4.5,d:()=>g.drawImage(im,Xn-44,Yn-60,88,88)})}}}}catch(e){}return r}}
 
+// =====================================================================================
+// 9.20 · CASINO POKÉMON
+// Sala recreativa SIN APUESTAS: cada día hay fichas gratis (no se compran con nada) y cada partida gasta una. Ninguna
+// jugada quita nada: siempre hay premio (tickets según tu pueblo, objetos y Puntos del Casino ⭐), y cuanto mejor sale,
+// mejor es. Los puntos se canjean en el Mostrador de premios. Todo lo decide el servidor (_server/casino.js): aquí solo
+// se enseña con su animación. Las tablas de premios son las mismas que allí (si se cambian, en los dos sitios).
+// El Bingo (p_v8f.js) también vive en este menú.
+// =====================================================================================
+const CAS_FMAX=15;
+const CAS={st:null,ok:0,busy:0,res:{},sl:{},ru:{t:null,rot:0},cr:{sel:null,mons:null,run:0},bj:{h:null,shown:0}};
+const CAS_T=["normal","fire","water","grass","electric","ice","fighting","poison","ground","flying","psychic","bug","rock","ghost","dragon","dark","steel","fairy"];
+const CAS_TN=["Normal","Fuego","Agua","Planta","Eléctrico","Hielo","Lucha","Veneno","Tierra","Volador","Psíquico","Bicho","Roca","Fantasma","Dragón","Siniestro","Acero","Hada"];
+const CAS_TRIO=[[3,1,2,"🌱 Iniciales"],[9,4,5,"☁️ Cielo"],[8,12,16,"⛰️ Montaña"],[11,7,0,"🌳 Bosque"],[10,13,15,"🌙 Misterio"],[14,17,6,"🐉 Leyenda"]];
+// orden de las casillas en la rueda (18 = Poké Ball)
+const CAS_WHEEL=[18,1,9,8,11,10,14,2,4,12,7,13,17,3,5,16,0,15,6];
+const CAS_TXT={"casino-fichas":"Ya has usado todas tus fichas de hoy. ¡Mañana tendrás "+CAS_FMAX+" nuevas!","casino-rapido":"¡Un segundito! Espera a que termine la jugada.",
+  "casino-puntos":"Aún no tienes Puntos del Casino suficientes.","casino-sin-mano":"No hay ninguna mano en juego.","casino-doblar":"Solo puedes doblar con tus dos primeras cartas.",
+  "casino-premio":"Ese premio no existe.","casino-op":"Jugada no válida.",accion:"El Casino está abriendo sus puertas: inténtalo dentro de unos minutos (o recarga la página)."};
+// premio de una jugada: minutos de producción de tu pueblo (como mínimo 3.000 🎟️ por minuto), como en el servidor
+const casMin=()=>Math.round(Math.max(3000,prodH(1/60))*RMUL());
+const casTk=m=>fmt(Math.round(casMin()*m));
+function casSt(){const d=v8Day();let o=S.casM&&typeof S.casM==="object"?S.casM:null;if(!o){o=S.casM={d,f:CAS_FMAX,p:0,n:0}}if(o.d!==d){o.d=d;o.f=CAS_FMAX}return o}
+const casF=()=>casSt().f|0;
+const casOn=()=>!!(v8Uid()&&typeof window.srvAccion==="function");
+
+// ---- dibujos (SVG propios): baya, Poké Ball, Super Ball, Ultra Ball, Caramelo Raro y Master Ball ----
+const casBall=(top,extra)=>'<circle cx="20" cy="20" r="17.5" fill="#fafafa" stroke="#1d1d28" stroke-width="2"/><path d="M2.5 20a17.5 17.5 0 0 1 35 0z" fill="'+top+'" stroke="#1d1d28" stroke-width="2"/>'+(extra||"")+
+  '<path d="M7 9.5a15 15 0 0 1 9-5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><rect x="2.5" y="18.6" width="35" height="2.8" fill="#1d1d28"/><circle cx="20" cy="20" r="5.6" fill="#fafafa" stroke="#1d1d28" stroke-width="2.6"/><circle cx="20" cy="20" r="2.2" fill="#fff" stroke="#bbb" stroke-width=".8"/>';
+const CAS_SYM=[
+  {n:"Baya",s:'<path d="M20 11c-1.5-5-7.5-6.5-11-4.5 3.5 1 6.5 3 11 4.5z" fill="#46b552" stroke="#1f6e2a" stroke-width="1.3"/><path d="M20 11c1.5-5 7.5-6.5 11-4.5-3.5 1-6.5 3-11 4.5z" fill="#46b552" stroke="#1f6e2a" stroke-width="1.3"/><circle cx="20" cy="23.5" r="13" fill="#3d7be0" stroke="#1d3f86" stroke-width="2"/><circle cx="14.5" cy="18.5" r="3.6" fill="#fff" opacity=".55"/><circle cx="25" cy="29" r="1.6" fill="#1d3f86" opacity=".5"/><circle cx="18" cy="31" r="1.3" fill="#1d3f86" opacity=".5"/>'},
+  {n:"Poké Ball",s:casBall("#e3352b")},
+  {n:"Super Ball",s:casBall("#2f6fd8",'<path d="M6.5 13.5l5.5-7 3.2 2.4-5.2 6.6z" fill="#e3352b"/><path d="M33.5 13.5l-5.5-7-3.2 2.4 5.2 6.6z" fill="#e3352b"/>')},
+  {n:"Ultra Ball",s:casBall("#26262e",'<path d="M8 8.5h5.5v10H8zM26.5 8.5H32v10h-5.5z" fill="#ffcf2e"/>')},
+  {n:"Caramelo Raro",s:'<path d="M3 12.5l8.5 7.5-8.5 7.5z" fill="#a9d6ff" stroke="#2a5ea8" stroke-width="1.6" stroke-linejoin="round"/><path d="M37 12.5l-8.5 7.5 8.5 7.5z" fill="#a9d6ff" stroke="#2a5ea8" stroke-width="1.6" stroke-linejoin="round"/><rect x="9.5" y="10.5" width="21" height="19" rx="9.5" fill="#4d8ff0" stroke="#2a5ea8" stroke-width="2"/><path d="M15.5 15.5l9 9M24.5 15.5l-9 9" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/><path d="M13 14a7 7 0 0 1 5-2.5" stroke="#fff" stroke-width="1.6" fill="none" opacity=".6" stroke-linecap="round"/>'},
+  {n:"Master Ball",s:casBall("#7a3fc4",'<circle cx="10.5" cy="12" r="3.6" fill="#f06ab4"/><circle cx="29.5" cy="12" r="3.6" fill="#f06ab4"/><path d="M14.5 15.5l2.2-7 3.3 4.4 3.3-4.4 2.2 7" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')}];
+const casSym=(i,px)=>'<svg class="cassym" viewBox="0 0 40 40" width="'+(px||64)+'" height="'+(px||64)+'" aria-label="'+CAS_SYM[i].n+'" role="img">'+CAS_SYM[i].s+'</svg>';
+// tragaperras: premios (como el servidor)
+const CAS_SL3=[{m:3,p:8,it:{}},{m:5,p:12,it:{pb:5}},{m:8,p:20,it:{sb:5}},{m:14,p:32,it:{ub:5}},{m:25,p:55,it:{cand:3}},{m:60,p:150,it:{mb:1}}];
+const CAS_SL2={m:1.5,p:5,it:{}},CAS_SL0={m:.7,p:3,it:{}};
+const CAS_RU={ex:{m:10,p:35,it:{}},tr:{m:2.5,p:10,it:{}},pb:{m:4,p:15,it:{sb:3}},no:{m:.6,p:2,it:{}}};
+const CAS_CRP=[.32,.24,.18,.13,.08,.05],CAS_CRW=[{m:2.2,p:6},{m:3,p:8},{m:4,p:11},{m:5.5,p:15},{m:8.5,p:24},{m:13,p:38}],CAS_CR2={m:1.2,p:4},CAS_CR0={m:.6,p:2};
+const CAS_BJ={bj:{m:5,p:18},gana:{m:2.5,p:9},empate:{m:1.2,p:4},pierde:{m:.6,p:2}};
+// Mostrador de premios (precios en ⭐, como el servidor)
+const CAS_MOST=[
+  {id:"ub10",c:40,n:"Ultra Ball ×10",d:"Para capturar en la Exploración",ic:()=>casSym(3,46)},
+  {id:"cand3",c:60,n:"Caramelo Raro ×3",d:"Sube un nivel a un Pokémon",ic:()=>casSym(4,46)},
+  {id:"ppmax",c:70,n:"PP máximos",d:"Más usos para un movimiento",ic:()=>'<span class="casemo">🧪</span>'},
+  {id:"tshard",c:90,n:"Teralito",d:"Para la teracristalización",ic:()=>'<span class="casemo">💎</span>'},
+  {id:"crys",c:250,n:"Cristal Supremo",d:"Despierta las formas supremas",ic:()=>'<span class="casemo">🔷</span>'},
+  {id:"mb",c:400,n:"Master Ball",d:"Captura asegurada",ic:()=>casSym(5,46)},
+  {id:"pk",c:300,n:"Pokémon sorpresa",d:"★ 20 % · ★★ 45 % · ★★★ 30 % · ★★★★ 5 % · ✨ 5 %",ic:()=>'<span class="casemo">🎁</span>'},
+  {id:"pkl",c:1500,n:"Legendario sorpresa",d:"¡Un ★★★★ legendario seguro! · ✨ 10 %",ic:()=>'<span class="casemo">🌟</span>'}];
+
+const casItTxt=it=>Object.keys(it||{}).filter(k=>it[k]).map(k=>it[k]+" "+IN2(k)).join(" + ");
+const casPrTxt=pr=>[pr.t?"+"+fmt(pr.t)+" 🎟️":"",casItTxt(pr.it)?"+"+casItTxt(pr.it):"",pr.p?"+"+pr.p+" ⭐":""].filter(Boolean).join(" · ");
+// lo que da cada resultado (para las tablas): «≈ 12.345 🎟️ + 5 Ultra Ball + 32 ⭐»
+const casPrEst=(pr,mul)=>{mul=mul||1;const it={};Object.keys(pr.it||{}).forEach(k=>{it[k]=pr.it[k]*mul});return "≈ "+casTk(pr.m*mul)+" 🎟️"+(casItTxt(it)?" + "+casItTxt(it):"")+" + "+Math.round(pr.p*mul)+" ⭐"};
+
+// ---- servidor ----
+async function casAct(ac){
+  if(!casOn()){toast("Inicia sesión con tu cuenta para jugar en el Casino.");return null}
+  let out=null;
+  try{const r=await window.srvAccion(Object.assign({k:"casino"},ac),srvJ,x=>{if(x&&x.casino){out=x.casino;casApply(out)}});
+    if(!r||!r.ok){const m=(r&&CAS_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m)toast("⚠️ "+m);
+      if(r&&r.why==="casino-fichas"){const o=casSt();o.f=0;save();casHeadAll()}return null}}
+  catch(e){toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}
+  return out}
+function casApply(x){const o=casSt();
+  if(typeof x.f==="number"){o.f=x.f;o.d=x.d||v8Day()}if(typeof x.p==="number")o.p=x.p;if(typeof x.n==="number")o.n=x.n;CAS.st=x;CAS.ok=1;
+  const pr=x.premio;if(pr){S.t=(S.t||0)+(pr.t||0);S.bag=S.bag||{};Object.keys(pr.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+pr.it[k]})}
+  if(x.op==="canjear"){S.bag=S.bag||{};Object.keys(x.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+x.it[k]});
+    if(x.mon&&PM[x.mon]){const lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;giveMon(x.mon,lv,!!x.sh);
+      try{diaryAdd("🎰","Premio del Casino: "+(x.sh?"✨ ":"")+x.mon,x.mon,x.sh?1:0,"o")}catch(e){}}}
+  try{qEv("casino")}catch(e){}
+  save();render();casHeadAll()}
+async function casLoad(){if(CAS.ok||!casOn()||CAS.loading)return;CAS.loading=1;await casAct({op:"ver"});CAS.loading=0;
+  if(CAS.st&&CAS.st.bj&&!CAS.bj.h){CAS.bj.h=CAS.st.bj;CAS.bj.shown=0}casUIAll()}
+
+// ---- cabecera común: fichas de hoy y puntos ----
+function casHead(){const o=casSt(),f=o.f|0;
+  return '<div class="cashead"><div class="caschips" title="Fichas de hoy">'+Array.from({length:CAS_FMAX},(_,i)=>'<i class="'+(i<f?'on':'')+'"></i>').join("")+'</div>'+
+    '<div class="casstat"><b>🪙 '+f+'/'+CAS_FMAX+'</b><small>fichas de hoy</small></div><div class="casstat"><b>⭐ '+fmt(o.p|0)+'</b><small>Puntos del Casino</small></div>'+
+    '<small class="casfree">🎁 Fichas gratis cada día · aquí no se apuesta nada: ¡cada jugada tiene premio!</small></div>'}
+function casHeadAll(){document.querySelectorAll(".cashead").forEach(h=>{const t=document.createElement("div");t.innerHTML=casHead();h.replaceWith(t.firstChild)})}
+function casResult(id,html,cls){const e=$(id);if(!e)return;e.className="casres "+(cls||"");e.innerHTML=html;e.classList.remove("in");void e.offsetWidth;e.classList.add("in")}
+const casNoAcc='<p class="mut casnoacc">🔒 Inicia sesión con tu cuenta para jugar en el Casino: las fichas y los premios los guarda el servidor.</p>';
+const casBtnPlay=(id,txt,dis)=>'<button type="button" class="casgo" id="'+id+'"'+(dis?' disabled':'')+'>'+txt+' <small>🪙 1 ficha</small></button>';
+
+// =================== TRAGAPERRAS ===================
+const CAS_H=()=>innerWidth<560?64:92;
+function casSlUI(){const b=$("casSlPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}if(CAS.sl.spin&&b.querySelector(".casslot"))return;
+  const last=CAS.sl.last||[1,5,3];
+  b.innerHTML=casHead()+'<div class="casslot"><div class="caslights"></div><div class="casreels">'+[0,1,2].map(i=>'<div class="casreel" id="casR'+i+'"><div class="casstrip">'+casStrip([last[i]],0)+'</div></div>').join("")+'</div><div class="casline"></div></div>'+
+    '<div class="casrow">'+casBtnPlay("casSlGo","🎰 ¡Tirar de la palanca!",casF()<1)+'</div><div class="casres" id="casSlRes">'+(CAS.res.sl||'<span class="mut">Consigue tres iguales para el gran premio… ¡tres Master Ball es el bote!</span>')+'</div>'+
+    '<div class="castab"><b>🏆 Tabla de premios</b>'+[5,4,3,2,1,0].map(i=>'<div class="castr"><span>'+casSym(i,30)+casSym(i,30)+casSym(i,30)+'</span><small>'+casPrEst(CAS_SL3[i])+'</small></div>').join("")+
+    '<div class="castr"><span class="castx">Dos iguales</span><small>'+casPrEst(CAS_SL2)+'</small></div><div class="castr"><span class="castx">Cualquier otra</span><small>'+casPrEst(CAS_SL0)+' (¡siempre hay premio!)</small></div></div>';
+  casSlPos()}
+// tira de símbolos de un rodillo: «pre» símbolos al azar y luego los de L (el último, el que se queda en la línea)
+function casStrip(L,pre){const a=[];for(let i=0;i<pre;i++)a.push(Math.floor(Math.random()*6));const all=[Math.floor(Math.random()*6)].concat(a,L,[Math.floor(Math.random()*6)]);
+  return all.map(v=>'<div class="cascell">'+casSym(v,Math.round(CAS_H()*.72))+'</div>').join("")}
+function casSlPos(){[0,1,2].forEach(i=>{const r=$("casR"+i);if(!r)return;const st=r.querySelector(".casstrip"),n=st.children.length,H=CAS_H();st.style.transition="none";st.style.transform="translateY("+(-(n-2)*H+(r.clientHeight-H)/2)+"px)"})}
+async function casSlPlay(){if(CAS.busy||CAS.sl.spin)return;if(casF()<1){toast(CAS_TXT["casino-fichas"]);return}
+  CAS.busy=1;CAS.sl.spin=1;snd("click");const go=$("casSlGo");if(go)go.disabled=true;
+  [0,1,2].forEach(i=>{const r=$("casR"+i);if(!r)return;const st=r.querySelector(".casstrip");st.style.transition="none";st.style.transform="";st.innerHTML=[0,1,2,3,4,5,0,1,2,3,4,5].map(v=>'<div class="cascell">'+casSym(v,Math.round(CAS_H()*.72))+'</div>').join("");r.classList.add("spin");r.classList.remove("win")});
+  const t0=performance.now(),x=await casAct({op:"slots"});
+  if(!x){[0,1,2].forEach(i=>{const r=$("casR"+i);if(r)r.classList.remove("spin")});CAS.sl.spin=0;CAS.busy=0;casSlUI();return}
+  await new Promise(r=>setTimeout(r,Math.max(0,700-(performance.now()-t0))));
+  for(let i=0;i<3;i++){const r=$("casR"+i);if(!r)continue;const st=r.querySelector(".casstrip"),H=CAS_H();r.classList.remove("spin");st.style.transition="none";st.innerHTML=casStrip([x.r[i]],10+i*5);
+    const n=st.children.length;st.style.transform="translateY("+((r.clientHeight-H)/2)+"px)";void st.offsetWidth;
+    st.style.transition="transform "+(0.9+i*0.35)+"s cubic-bezier(.12,.8,.25,1.06)";st.style.transform="translateY("+(-(n-2)*H+(r.clientHeight-H)/2)+"px)";
+    setTimeout(()=>snd("click"),(900+i*350)*0.92)}
+  await new Promise(r=>setTimeout(r,1750));
+  CAS.sl.last=x.r;const k=x.k,big=k==="3",jack=big&&x.r[0]===5;
+  if(big)[0,1,2].forEach(i=>{const r=$("casR"+i);if(r)r.classList.add("win")});else if(k==="2"){const L=x.r;[0,1,2].forEach(i=>{if(L.filter(v=>v===L[i]).length>1){const r=$("casR"+i);if(r)r.classList.add("win")}})}
+  const msg=jack?"💜 ¡¡BOTE!! ¡Tres Master Ball!":big?"🎉 ¡Tres "+CAS_SYM[x.r[0]].n+"!":k==="2"?"✨ ¡Dos iguales!":"🍀 Premio de consolación";
+  CAS.res.sl='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span>';casResult("casSlRes",CAS.res.sl,big?"big":k==="2"?"mid":"");
+  snd(big?"win":k==="2"?"lvl":"pop");if(big)try{burst(jack?"💜":"🎉",{x:innerWidth/2,y:innerHeight/2},jack?30:18,160,26)}catch(e){}
+  const sl=document.querySelector(".casslot");if(sl&&big){sl.classList.remove("flash");void sl.offsetWidth;sl.classList.add("flash")}
+  CAS.sl.spin=0;CAS.busy=0;const g2=$("casSlGo");if(g2)g2.disabled=casF()<1}
+
+// =================== RULETA DE TIPOS ===================
+function casWheelSVG(){const N=19,a=360/N,R=150,c=160;let h='<svg viewBox="0 0 320 320" class="caswheel" aria-hidden="true"><circle cx="160" cy="160" r="158" fill="#2a1d4a"/>';
+  CAS_WHEEL.forEach((w,k)=>{const a0=(k*a-a/2-90)*Math.PI/180,a1=(k*a+a/2-90)*Math.PI/180,x0=c+R*Math.cos(a0),y0=c+R*Math.sin(a0),x1=c+R*Math.cos(a1),y1=c+R*Math.sin(a1);
+    const col=w===18?"#f4f1ff":(TC[CAS_T[w]]||"#888");h+='<path d="M160 160L'+x0.toFixed(1)+' '+y0.toFixed(1)+'A'+R+' '+R+' 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+'z" fill="'+col+'" stroke="#2a1d4a" stroke-width="2"/>';
+    const am=(k*a-90)*Math.PI/180,tx=c+(R-24)*Math.cos(am),ty=c+(R-24)*Math.sin(am);
+    h+=w===18?'<g transform="translate('+(tx-11).toFixed(1)+' '+(ty-11).toFixed(1)+') rotate('+(k*a).toFixed(1)+' 11 11)"><svg width="22" height="22" viewBox="0 0 40 40">'+CAS_SYM[1].s+'</svg></g>'
+      :'<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" font-size="17" text-anchor="middle" dominant-baseline="central" transform="rotate('+(k*a).toFixed(1)+' '+tx.toFixed(1)+' '+ty.toFixed(1)+')">'+(EM[CAS_T[w]]||"❔")+'</text>'});
+  return h+'<circle cx="160" cy="160" r="44" fill="#2a1d4a" stroke="#ffd23f" stroke-width="4"/><circle cx="160" cy="160" r="30" fill="#ffd23f"/><text x="160" y="161" font-size="22" text-anchor="middle" dominant-baseline="central">🎡</text></svg>'}
+function casRuUI(){const b=$("casRuPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}if(CAS.ru.spin&&b.querySelector(".caswheelw"))return;const t=CAS.ru.t;
+  b.innerHTML=casHead()+'<div class="casrul"><div class="caswheelw"><div class="caspin"></div><div class="caswrot" id="casWrot" style="transform:rotate('+CAS.ru.rot+'deg)">'+casWheelSVG()+'</div></div>'+
+    '<div class="castypes"><b>1️⃣ Elige tu tipo</b><small class="mut">Si sale tu tipo, ¡gran premio! Si sale otro de su trío, también ganas. La casilla Poké Ball es un comodín para todos.</small>'+
+    CAS_TRIO.map(tr=>'<div class="castrio"><small>'+tr[3]+'</small><div>'+tr.slice(0,3).map(i=>'<button type="button" class="castype'+(t===i?' on':'')+'" data-casty="'+i+'" style="--tc:'+(TC[CAS_T[i]]||"#888")+'">'+(EM[CAS_T[i]]||"")+' '+CAS_TN[i]+'</button>').join("")+'</div></div>').join("")+
+    '</div></div><div class="casrow">'+casBtnPlay("casRuGo",t==null?"🎡 Elige un tipo primero":"🎡 ¡Girar la ruleta! ("+(EM[CAS_T[t]]||"")+" "+CAS_TN[t]+")",casF()<1||t==null)+'</div>'+
+    '<div class="casres" id="casRuRes">'+(CAS.res.ru||'<span class="mut">19 casillas: los 18 tipos y la Poké Ball.</span>')+'</div>'+
+    '<div class="castab"><b>🏆 Premios</b><div class="castr"><span class="castx">🎯 Sale tu tipo</span><small>'+casPrEst(CAS_RU.ex)+'</small></div><div class="castr"><span class="castx">🤝 Sale otro de tu trío</span><small>'+casPrEst(CAS_RU.tr)+'</small></div>'+
+    '<div class="castr"><span class="castx">'+casSym(1,22)+' Sale la Poké Ball</span><small>'+casPrEst(CAS_RU.pb)+'</small></div><div class="castr"><span class="castx">🍀 Cualquier otro</span><small>'+casPrEst(CAS_RU.no)+'</small></div></div>'}
+async function casRuPlay(){const t=CAS.ru.t;if(CAS.busy||CAS.ru.spin||t==null)return;if(casF()<1){toast(CAS_TXT["casino-fichas"]);return}
+  CAS.busy=1;CAS.ru.spin=1;snd("click");const go=$("casRuGo");if(go)go.disabled=true;document.querySelectorAll(".castype").forEach(x=>x.disabled=true);
+  const W=$("casWrot");if(W){W.style.transition="transform 1.2s cubic-bezier(.5,0,1,.6)";W.style.transform="rotate("+(CAS.ru.rot+200)+"deg)"}
+  const x=await casAct({op:"ruleta",t});
+  if(!x){CAS.ru.spin=0;CAS.busy=0;casRuUI();return}
+  const a=360/19,k=CAS_WHEEL.indexOf(x.w),jit=(Math.random()-.5)*a*.6,cur=CAS.ru.rot+200,target=-k*a+jit;
+  let rot=cur+360*5+(((target-cur)%360)+360)%360;CAS.ru.rot=rot;
+  const W2=$("casWrot");if(W2){W2.style.transition="transform 4.4s cubic-bezier(.08,.55,.12,1)";W2.style.transform="rotate("+rot+"deg)"}
+  // tic-tic de la ruleta al pasar casillas
+  let tk=0;const ti=setInterval(()=>{tk++;if(tk<26&&tk%Math.ceil(tk/6)===0)snd("click")},160);
+  await new Promise(r=>setTimeout(r,4500));clearInterval(ti);
+  const nm=x.w===18?"la Poké Ball":(EM[CAS_T[x.w]]||"")+" "+CAS_TN[x.w];
+  const msg=x.k==="ex"?"🎯 ¡Ha salido "+nm+", tu tipo!":x.k==="tr"?"🤝 Ha salido "+nm+": ¡es de tu trío!":x.k==="pb"?"⚪ ¡Ha salido la Poké Ball! Premio comodín":"🍀 Ha salido "+nm+". Premio de consolación";
+  CAS.res.ru='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span>';CAS.ru.spin=0;CAS.busy=0;casRuUI();casResult("casRuRes",CAS.res.ru,x.k==="ex"?"big":x.k==="no"?"":"mid");
+  snd(x.k==="ex"?"win":x.k==="no"?"pop":"lvl");if(x.k==="ex")try{burst(EM[CAS_T[x.w]]||"🎉",{x:innerWidth/2,y:innerHeight/2},20,160,26)}catch(e){}}
+
+// =================== CARRERA POKÉMON ===================
+const CAS_RUN=["Rapidash","Arcanine","Dodrio","Ninjask","Jolteon","Electrode","Aerodactyl","Crobat","Dugtrio","Weavile","Sceptile","Greninja","Talonflame","Accelgor","Lopunny","Raichu","Persian","Tauros","Starmie","Scyther","Zebstrika","Liepard","Cinccino","Boltund","Cinderace","Galvantula","Floatzel","Linoone","Swellow","Staraptor","Furret","Ponyta","Mudsdale","Sawsbuck","Manectric","Luxray","Absol","Lycanroc","Rapidash de Galar","Inteleon"];
+const CAS_CRN=["Favorito","Muy rápido","Rápido","Con opciones","Sorpresa","¡Batacazo!"];
+function casCrMons(){if(CAS.cr.mons)return CAS.cr.mons;const L=CAS_RUN.filter(n=>PM[n]),o=[];while(o.length<6&&L.length)o.push(L.splice(Math.floor(Math.random()*L.length),1)[0]);while(o.length<6)o.push(o[0]||"Rapidash");return CAS.cr.mons=o}
+function casCrUI(){const b=$("casCrPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}if(CAS.cr.run&&b.querySelector(".castrack"))return;const M=casCrMons(),sel=CAS.cr.sel;
+  b.innerHTML=casHead()+'<div class="castrack" id="casTrack">'+M.map((n,i)=>{const p=PM[n];return '<button type="button" class="caslane'+(sel===i?' on':'')+'" data-caslane="'+i+'"><span class="caslno">'+(i+1)+'</span><span class="caslt"><span class="casrun" id="casRun'+i+'">'+(p?ico(p,52):"🏃")+'</span></span>'+
+    '<span class="caslinfo"><b>'+esc(n)+'</b><small>'+CAS_CRN[i]+' · gana el '+Math.round(CAS_CRP[i]*100)+' %</small><small class="casodd">Si gana: '+casPrEst(Object.assign({it:{}},CAS_CRW[i]))+'</small></span></button>'}).join("")+'</div>'+
+    '<div class="casrow">'+casBtnPlay("casCrGo",sel==null?"🏁 Elige tu Pokémon favorito":"🏁 ¡Que empiece la carrera! (animas a "+esc(M[sel])+")",casF()<1||sel==null)+(sel==null?'':'<button type="button" class="alt mini" id="casCrNew">🔀 Otros corredores</button>')+'</div>'+
+    '<div class="casres" id="casCrRes">'+(CAS.res.cr||'<span class="mut">Elige a quién animar: cuanto menos favorito, mejor premio si gana. Si queda 2.º también hay premio, y si no, ¡premio de consolación!</span>')+'</div>'}
+async function casCrPlay(){const sel=CAS.cr.sel;if(CAS.busy||CAS.cr.run||sel==null)return;if(casF()<1){toast(CAS_TXT["casino-fichas"]);return}
+  CAS.busy=1;CAS.cr.run=1;const go=$("casCrGo");if(go)go.disabled=true;document.querySelectorAll(".caslane").forEach(x=>x.disabled=true);
+  const x=await casAct({op:"carrera",i:sel});
+  if(!x){CAS.cr.run=0;CAS.busy=0;casCrUI();return}
+  const tr=$("casTrack");if(tr)tr.classList.add("go");
+  for(const n of ["3","2","1"]){casResult("casCrRes",'<b class="cascount">'+n+'</b>');snd("click");await new Promise(r=>setTimeout(r,550))}
+  casResult("casCrRes",'<b class="cascount">¡YA! 🏁</b>');snd("throw");
+  // cada corredor llega a la meta en su tiempo según el puesto que le ha dado el servidor
+  const T=[0,1,2,3,4,5].map(i=>4.6+x.o.indexOf(i)*.32+Math.random()*.12),ph=T.map(()=>Math.random()*6.28),w=T.map(()=>3+Math.random()*3);
+  await new Promise(res=>{const t0=performance.now();const fr=()=>{const t=(performance.now()-t0)/1000;let done=true;
+    for(let i=0;i<6;i++){const e=$("casRun"+i);if(!e)continue;const u=Math.min(1,t/T[i]);let p=u+.05*Math.sin(t*w[i]+ph[i])*u*(1-u)*4;p=u>=1?1:Math.min(.995,Math.max(0,p));
+      e.style.setProperty("--p",p.toFixed(4));e.classList.toggle("fin",u>=1);if(u<1)done=false}
+    if(!done&&$("casTrack"))requestAnimationFrame(fr);else res()};requestAnimationFrame(fr)});
+  const M=casCrMons(),pos=x.pos,n=esc(M[sel]);
+  const msg=pos===0?"🥇 ¡"+n+" ha ganado la carrera!":pos===1?"🥈 ¡"+n+" ha quedado 2.º!":"🏃 "+n+" ha llegado "+(pos+1)+".º. ¡Ha ganado "+esc(M[x.o[0]])+"!";
+  CAS.res.cr='<b>'+msg+'</b><span>'+casPrTxt(x.premio)+'</span><small class="mut">Llegada: '+x.o.map((i,k)=>(k+1)+".º "+esc(M[i])).join(" · ")+'</small>';
+  snd(pos===0?"win":pos===1?"lvl":"pop");if(pos===0)try{burst("🏆",{x:innerWidth/2,y:innerHeight/2},18,160,26)}catch(e){}
+  await new Promise(r=>setTimeout(r,900));CAS.cr.run=0;CAS.busy=0;CAS.cr.mons=null;casCrUI();casResult("casCrRes",CAS.res.cr,pos===0?"big":pos===1?"mid":"")}
+
+// =================== VEINTIUNO ===================
+const CAS_SUIT=[{t:"fire",n:"Fuego",L:["Charmander","Vulpix","Growlithe","Ponyta","Cyndaquil","Torchic","Chimchar","Tepig","Fennekin","Litten"]},
+  {t:"water",n:"Agua",L:["Squirtle","Psyduck","Poliwag","Totodile","Mudkip","Piplup","Oshawott","Froakie","Popplio","Sobble"]},
+  {t:"grass",n:"Planta",L:["Bulbasaur","Oddish","Bellsprout","Chikorita","Treecko","Turtwig","Snivy","Chespin","Rowlet","Grookey"]},
+  {t:"electric",n:"Eléctrico",L:["Pikachu","Voltorb","Magnemite","Mareep","Electrike","Shinx","Pachirisu","Blitzle","Joltik","Yamper"]}];
+const CAS_FIG={1:["A","⭐","As"],11:["E","🧢","Entrenador"],12:["L","🏅","Líder"],13:["C","🏆","Campeón"]};
+function casBjVal(L){let s=0,a=0;L.forEach(c=>{const v=c%13+1;s+=Math.min(10,v);if(v===1)a=1});return a&&s+10<=21?s+10:s}
+function casCard(c,i,anim){if(c==null)return '<div class="cascard back'+(anim?' deal':'')+'" style="--i:'+i+'"><div class="casbk">'+casSym(1,44)+'</div></div>';
+  const v=c%13+1,su=CAS_SUIT[Math.floor(c/13)],f=CAS_FIG[v],lab=f?f[0]:String(v),em=EM[su.t]||"",mon=!f&&PM[su.L[v-1]];
+  return '<div class="cascard'+(anim?' deal':'')+'" style="--i:'+i+';--tc:'+(TC[su.t]||"#888")+'" title="'+(f?f[2]:v)+' de '+su.n+'"><span class="cascn">'+lab+'<i>'+em+'</i></span><div class="cascc">'+(f?'<span class="casfig">'+f[1]+'</span>':mon?ico(mon,48):'<span class="casfig">'+em+'</span>')+'</div><span class="cascn r">'+lab+'<i>'+em+'</i></span></div>'}
+function casBjUI(){const b=$("casBjPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}const h=CAS.bj.h,fin=h&&h.fin,sh=CAS.bj.shown|0;
+  const pc=h?h.p:[],dc=h?(fin?h.d:[h.d[0],null]):[];
+  const vp=h?casBjVal(pc):0,vd=h?(fin?casBjVal(h.d):casBjVal([h.d[0]])):0;
+  b.innerHTML=casHead()+'<div class="casfelt"><div class="casside"><b>🎩 Crupier Lis'+(h?' <i class="casval">'+vd+(fin?'':'+?')+'</i>':'')+'</b><div class="cashand">'+(h?dc.map((c,i)=>casCard(c,i,i>=(CAS.bj.dshown|0))).join(""):'<span class="mut">Lis espera a que repartas…</span>')+'</div></div>'+
+    '<div class="casmid">'+(h&&fin?'<b class="casbjr">'+CAS.bj.msg+'</b>':'<small>La crupier pide carta hasta llegar a 17 · Veintiuno de mano (As + 10) es el mejor premio</small>')+'</div>'+
+    '<div class="casside"><b>🧑 Tú'+(h?' <i class="casval'+(vp>21?' bust':vp===21?' v21':'')+'">'+vp+'</i>':'')+(h&&h.x?' <i class="casdbl">×2</i>':'')+'</b><div class="cashand">'+(h?pc.map((c,i)=>casCard(c,i,i>=sh)).join(""):'<span class="mut">¡Pulsa «Repartir» para empezar!</span>')+'</div></div></div>'+
+    '<div class="casrow">'+(h&&!fin?'<button type="button" class="casgo" id="casBjHit">🃏 Pedir carta</button><button type="button" class="casgo alt2" id="casBjStand">✋ Plantarse</button>'+(pc.length===2&&!h.x?'<button type="button" class="casgo alt3" id="casBjDbl"'+(casF()<1?' disabled':'')+'>⏫ Doblar <small>+🪙 1 ficha · una carta más y premio ×2 si ganas</small></button>':'')
+      :casBtnPlay("casBjDeal","🃏 Repartir",casF()<1))+'</div>'+
+    '<div class="castab"><b>🏆 Premios</b><div class="castr"><span class="castx">🌟 Veintiuno de mano</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.bj))+'</small></div><div class="castr"><span class="castx">🥇 Ganas a Lis</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.gana))+' (doblando, el doble)</small></div>'+
+    '<div class="castr"><span class="castx">🤝 Empate</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.empate))+'</small></div><div class="castr"><span class="castx">🍀 Gana Lis</span><small>'+casPrEst(Object.assign({it:{}},CAS_BJ.pierde))+'</small></div>'+
+    '<small class="mut">Cartas: del 2 al 10 valen su número · E (Entrenador), L (Líder) y C (Campeón) valen 10 · el As ⭐ vale 1 u 11. Cada palo es un tipo: 🔥 💧 🍃 ⚡</small></div>';
+  CAS.bj.shown=pc.length;CAS.bj.dshown=dc.length}
+const casBjMsg={bj:"🌟 ¡Veintiuno de mano!",gana:"🥇 ¡Has ganado a Lis!",empate:"🤝 Empate",pierde:"🍀 Gana Lis… ¡premio de consolación!"};
+async function casBjAct(m){if(CAS.busy)return;if(m==="dar"&&casF()<1){toast(CAS_TXT["casino-fichas"]);return}CAS.busy=1;document.querySelectorAll("#casBjPB .casgo").forEach(x=>x.disabled=true);snd(m==="plantarse"?"click":"throw");
+  const x=await casAct({op:"bj",m});CAS.busy=0;if(!x){if(m!=="dar"){CAS.ok=0;CAS.bj.h=null;await casLoad()}casBjUI();return}
+  if(m==="dar"){CAS.bj.shown=0;CAS.bj.dshown=0}
+  if(x.ya&&x.bj){CAS.bj.h=x.bj;CAS.bj.shown=0;casBjUI();toast("🃏 Tienes una mano a medias: ¡termínala!");return}
+  const mn=x.mano;if(!mn){casBjUI();return}
+  if(!x.k){CAS.bj.h=mn;casBjUI();if(casBjVal(mn.p)===21)toast("¡21! Plántate 😉");return}
+  // fin: primero se ven tus cartas y después la crupier destapa y pide de una en una
+  const full=mn.d.slice();CAS.bj.h=Object.assign({},mn,{fin:false,d:full.slice(0,1)});CAS.busy=1;casBjUI();
+  await new Promise(r=>setTimeout(r,450));
+  for(let n=2;n<=full.length;n++){CAS.bj.h=Object.assign({},mn,{fin:true,d:full.slice(0,n)});CAS.bj.msg="…";casBjUI();snd("click");await new Promise(r=>setTimeout(r,520))}
+  CAS.bj.msg=casBjMsg[x.k]+'<span>'+casPrTxt(x.premio)+'</span>';CAS.bj.h=Object.assign({},mn,{fin:true});CAS.busy=0;casBjUI();
+  snd(x.k==="bj"||x.k==="gana"?"win":x.k==="empate"?"lvl":"pop");if(x.k==="bj")try{burst("🌟",{x:innerWidth/2,y:innerHeight/2},20,160,26)}catch(e){}}
+
+// =================== MOSTRADOR DE PREMIOS ===================
+function casPzUI(){const b=$("casPzPB");if(!b)return;if(!casOn()){b.innerHTML=casNoAcc;return}const p=casSt().p|0;
+  b.innerHTML=casHead()+'<p class="mut">Canjea aquí tus Puntos del Casino ⭐. Los consigues en cada jugada: cuanto mejor sale, más puntos.</p><div class="casshop">'+
+    CAS_MOST.map(m=>{const ok=p>=m.c;return '<div class="casitem'+(ok?'':' no')+'"><div class="casiic">'+m.ic()+'</div><b>'+m.n+'</b><small>'+m.d+'</small><div class="casbar"><i style="width:'+Math.min(100,Math.round(p/m.c*100))+'%"></i></div>'+
+      '<button type="button" class="casgo" data-caspz="'+m.id+'"'+(ok?'':' disabled')+'>⭐ '+fmt(m.c)+'</button></div>'}).join("")+'</div>'}
+async function casPzBuy(id){const m=CAS_MOST.find(x=>x.id===id);if(!m||CAS.busy)return;if((casSt().p|0)<m.c){toast(CAS_TXT["casino-puntos"]);return}
+  if(!await askOk("¿Canjear "+fmt(m.c)+" ⭐ por «"+m.n+"»?"))return;CAS.busy=1;const x=await casAct({op:"canjear",id});CAS.busy=0;casPzUI();if(!x)return;
+  if(x.mon&&PM[x.mon])casMonShow(x.mon,!!x.sh,x.rar);else{snd("lvl");toast("🎁 ¡Canjeado! +"+casItTxt(x.it))}}
+function casMonShow(n,sh,rar){const p=PM[n];if(!p)return;const old=$("bngMonM");if(old)old.remove();const m=document.createElement("div");m.id="bngMonM";m.className="bngmon";m.setAttribute("role","dialog");
+  m.innerHTML='<div class="bngmonw'+(sh?' sh':'')+'"><small>🎰 Premio del Casino</small><div class="bngmonp">'+ico(p,110,false,sh)+'</div><b>'+(sh?'✨ ':'')+esc(n)+'</b><small>'+(STAR[p[2]]||"")+(rar==="L"?' · ¡LEGENDARIO!':'')+(sh?' · ¡VARIOCOLOR!':'')+'</small><button class="red">¡Genial!</button></div>';
+  document.body.appendChild(m);m.querySelector("button").onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};snd(sh||rar==="L"?"capok":"win");if(rar==="L"||sh)try{burst(sh?"✨":"🌟",{x:innerWidth/2,y:innerHeight/2},24,160,26)}catch(e){}}
+
+// =================== pestañas, clics y refrescos ===================
+function casUIAll(){casSlUI();casRuUI();casCrUI();casBjUI();casPzUI()}
+const casTab=(id,lab,tit,intro,fn)=>{v8Tab("cas",id,lab,tit,intro,()=>{fn();casLoad()});const p=$(id);if(p)p.classList.add("casp")};
+casTab("casSlP","🎰 Tragaperras","🎰 Tragaperras Pokémon","Tira de la palanca y consigue tres iguales. Cada tirada gasta 1 ficha y siempre tiene premio.",casSlUI);
+casTab("casRuP","🎡 Ruleta","🎡 Ruleta de tipos","Elige un tipo y gira la ruleta: si sale tu tipo, o uno de su trío, ¡te llevas un buen premio!",casRuUI);
+casTab("casCrP","🏁 Carreras","🏁 Carreras Pokémon","Seis Pokémon a toda velocidad: elige a quién animar y mira la carrera.",casCrUI);
+casTab("casBjP","🃏 Veintiuno","🃏 Veintiuno Pokémon","Acércate a 21 sin pasarte y gana a la crupier Lis.",casBjUI);
+casTab("casPzP","🎁 Premios","🎁 Mostrador de premios","Canjea tus Puntos del Casino por objetos y Pokémon.",casPzUI);
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("button");if(!t||t.disabled)return;
+  if(t.id==="casSlGo")casSlPlay();else if(t.id==="casRuGo")casRuPlay();else if(t.id==="casCrGo")casCrPlay();else if(t.id==="casCrNew"){CAS.cr.mons=null;CAS.cr.sel=null;CAS.res.cr="";casCrUI();snd("ui")}
+  else if(t.id==="casBjDeal")casBjAct("dar");else if(t.id==="casBjHit")casBjAct("pedir");else if(t.id==="casBjStand")casBjAct("plantarse");else if(t.id==="casBjDbl")casBjAct("doblar");
+  else if(t.dataset.casty!=null&&!CAS.ru.spin){CAS.ru.t=+t.dataset.casty;snd("ui");casRuUI()}
+  else if(t.dataset.caslane!=null&&!CAS.cr.run){CAS.cr.sel=+t.dataset.caslane;snd("ui");casCrUI()}
+  else if(t.dataset.caspz)casPzBuy(t.dataset.caspz)});
+// las fichas se renuevan a medianoche (hora de Madrid) aunque tengas el Casino abierto
+setInterval(()=>{try{const o=S.casM;if(o&&o.d!==v8Day()){casSt();save();casHeadAll();CAS.ok=0}}catch(e){}},30000);
+addEventListener("resize",()=>{if(!CAS.sl.spin)casSlPos()});
+// aviso en el menú: fichas que te quedan hoy
+{const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{if(casOn()&&casF()>0)o.cas=casF()}catch(e){}return o}}
+
 </script>
 <script>
 window.startGameOnce=function(){if(window.__gs)return;window.__gs=1;var sc=document.createElement("script"),code=document.getElementById("game").textContent,dev=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!/[?&]wrap=1/.test(location.search);/* el juego va dentro de una función: los datos de la partida no se pueden tocar desde la consola (en localhost se deja abierto para probar) */sc.textContent=dev?code:"(function(){"+code+"\n}).call(window);";document.body.appendChild(sc)};
@@ -27419,7 +27764,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.19";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.20";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

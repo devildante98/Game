@@ -531,3 +531,98 @@ body.bngfs .hubw{will-change:auto!important;transform:none!important;animation:n
 body.bngfs #hubM{z-index:2147481900!important}
 body.bngfs #bngP{background:var(--bg,#f3f1fb)!important}
 body.bngfs #bngP .bngfsrow{background:var(--bg,#f3f1fb);padding:4px 0}
+/* ===================== 9.20 · CASINO POKÉMON ===================== */
+body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
+.cashead{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 14px;margin:0 0 12px;border-radius:16px;background:linear-gradient(135deg,#3b1d6e,#7a2b6b 55%,#c2410c);color:#fff;box-shadow:0 4px 14px rgba(60,20,90,.25)}
+.caschips{display:flex;flex-wrap:wrap;gap:4px;max-width:300px}
+.caschips i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.28);box-sizing:border-box}
+.caschips i.on{background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc62e 45%,#d68a00);border-color:#fff4c4;box-shadow:0 0 6px rgba(255,210,63,.7)}
+.casstat{display:flex;flex-direction:column;line-height:1.1}.casstat b{font-size:1.15rem}.casstat small{opacity:.8;font-size:.72rem}
+.casfree{flex:1 1 220px;text-align:right;opacity:.9;font-size:.78rem}
+.casnoacc{padding:18px;text-align:center}
+.casrow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 8px}
+.casgo{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:10px 22px!important;border-radius:14px!important;font-size:1.05rem!important;font-weight:800;background:linear-gradient(180deg,#ffcf3a,#f39c12)!important;color:#3a2200!important;border:3px solid #a8620a!important;box-shadow:0 4px 0 #a8620a,0 8px 16px rgba(0,0,0,.18);cursor:pointer;transition:transform .1s}
+.casgo small{font-size:.72rem;font-weight:700;opacity:.8}
+.casgo:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.05)}.casgo:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #a8620a}
+.casgo:disabled{filter:grayscale(.7);opacity:.6;cursor:default}
+.casgo.alt2{background:linear-gradient(180deg,#9ad8ff,#3f8ee8)!important;color:#08254a!important;border-color:#1e5aa8!important;box-shadow:0 4px 0 #1e5aa8}
+.casgo.alt3{background:linear-gradient(180deg,#e2b7ff,#9b59d6)!important;color:#2a0b45!important;border-color:#6a2fa0!important;box-shadow:0 4px 0 #6a2fa0}
+.casres{min-height:54px;margin:6px auto 12px;max-width:640px;padding:10px 14px;border-radius:14px;background:var(--panel,#fff);border:2px dashed var(--line,#ddd);text-align:center;display:flex;flex-direction:column;gap:3px;justify-content:center}
+.casres b{font-size:1.1rem}.casres span{font-weight:700;color:#0e7f63}
+.casres.in{animation:casIn .45s cubic-bezier(.2,1.5,.4,1)}
+.casres.mid{border:2px solid #f0b400;background:#fff9e3;color:#3a2a00}
+.casres.big{border:3px solid #f39c12;background:linear-gradient(135deg,#fff4c9,#ffe08a);color:#3a2200;box-shadow:0 0 0 4px rgba(243,156,18,.18)}
+.casres.big b{font-size:1.3rem}
+@keyframes casIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.castab{max-width:640px;margin:8px auto 4px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--panel,#fff) 90%,#f39c12);display:flex;flex-direction:column;gap:5px}
+.castr{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line,#eee);padding-top:5px}
+.castr>span{display:inline-flex;align-items:center;gap:2px;min-width:100px}.castr small{text-align:right}.castx{font-weight:700;font-size:.88rem}
+.cassym{display:block}
+/* tragaperras */
+.casslot{position:relative;max-width:520px;margin:6px auto 0;padding:20px 18px 18px;border-radius:26px;background:linear-gradient(180deg,#d6262b,#8e1218);border:5px solid #ffcf3a;box-shadow:inset 0 -8px 0 rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.3)}
+.casslot::before{content:"POKÉ SLOTS";position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:3px 18px;border-radius:12px;background:#ffcf3a;color:#8e1218;font-weight:900;letter-spacing:2px;font-size:.9rem;border:3px solid #8e1218;white-space:nowrap}
+.caslights{position:absolute;inset:6px;border-radius:20px;pointer-events:none;background:radial-gradient(circle,#fff6b0 0 3px,transparent 4px) 0 0/22px 22px;opacity:.55;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:5px;animation:casLights 1.2s steps(2) infinite}
+@keyframes casLights{50%{background-position:11px 0}}
+.casreels{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.casreel{--h:92px;position:relative;height:calc(var(--h) * 1.55);overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#cfcfd8,#fff 22%,#fff 78%,#cfcfd8);border:3px solid #3a0a0d;box-shadow:inset 0 6px 10px rgba(0,0,0,.25),inset 0 -6px 10px rgba(0,0,0,.25)}
+.casstrip{will-change:transform}
+.cascell{height:var(--h);display:grid;place-items:center}
+.casreel.spin .casstrip{animation:casSpin .32s linear infinite;filter:blur(1.5px)}
+@keyframes casSpin{from{transform:translateY(0)}to{transform:translateY(calc(var(--h) * -6))}}
+.casreel.win{border-color:#ffcf3a;box-shadow:0 0 0 3px #fff3b0,0 0 18px #ffcf3a,inset 0 6px 10px rgba(0,0,0,.15);animation:casWin .5s ease-in-out 3}
+@keyframes casWin{50%{transform:scale(1.05)}}
+.casline{position:absolute;left:12px;right:12px;top:50%;height:3px;margin-top:3px;background:rgba(255,207,58,.85);box-shadow:0 0 8px #ffcf3a;pointer-events:none;border-radius:3px}
+.casslot.flash{animation:casFlash .25s linear 6}
+@keyframes casFlash{50%{filter:brightness(1.35) saturate(1.3)}}
+@media (max-width:559px){.casreel{--h:64px}.casslot{padding:18px 10px 12px}}
+/* ruleta */
+.casrul{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:18px;align-items:start}
+@media (max-width:720px){.casrul{grid-template-columns:1fr}}
+.caswheelw{position:relative;width:100%;max-width:340px;margin:0 auto;aspect-ratio:1}
+.caswrot{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 6px #ffcf3a,0 0 0 10px #8e1218,0 12px 26px rgba(0,0,0,.35)}
+.caswheel{width:100%;height:100%;display:block}
+.caspin{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:2;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #ffcf3a;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.castypes{display:flex;flex-direction:column;gap:6px}
+.castrio{display:flex;flex-direction:column;gap:3px}.castrio>small{font-weight:800;opacity:.75;font-size:.75rem}
+.castrio>div{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.castype{padding:7px 6px!important;border-radius:10px!important;font-weight:800;font-size:.85rem!important;background:color-mix(in srgb,var(--tc) 30%,#fff)!important;color:#1d1830!important;border:2px solid color-mix(in srgb,var(--tc) 75%,#000)!important;cursor:pointer}
+.castype.on{background:var(--tc)!important;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--tc);transform:scale(1.04)}
+/* carreras */
+.castrack{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:18px;background:repeating-linear-gradient(90deg,#c98b4f 0 40px,#c4844a 40px 80px);border:4px solid #7b4a1e}
+.caslane{display:grid;grid-template-columns:28px 1fr minmax(150px,250px);align-items:center;gap:8px;padding:4px 8px!important;border-radius:12px!important;background:rgba(255,255,255,.82)!important;color:#2a1a08!important;border:2px solid transparent!important;cursor:pointer;text-align:left}
+.caslane.on{border-color:#f39c12!important;background:#fff6d6!important;box-shadow:0 0 0 3px rgba(243,156,18,.3)}
+.caslno{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#7b4a1e;color:#fff;font-weight:900}
+.caslt{position:relative;height:56px;border-right:6px dashed #222;background:linear-gradient(90deg,rgba(0,0,0,.04),rgba(0,0,0,0))}
+.casrun{--p:0;position:absolute;top:0;left:calc(var(--p) * (100% - 56px));width:56px;height:56px;display:grid;place-items:center;transform:scaleX(-1)}
+.castrack.go .casrun:not(.fin){animation:casHop .28s ease-in-out infinite alternate}
+@keyframes casHop{to{translate:0 -5px}}
+.casrun.fin{filter:drop-shadow(0 0 6px #ffcf3a)}
+.caslinfo{display:flex;flex-direction:column;line-height:1.15}.caslinfo small{font-size:.72rem;opacity:.85}.casodd{color:#0e7f63;font-weight:700}
+.cascount{font-size:2rem!important}
+@media (max-width:640px){.caslane{grid-template-columns:24px 1fr}.caslinfo{grid-column:1/-1}}
+/* veintiuno */
+.casfelt{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:24px;background:radial-gradient(ellipse at center,#1f8a4c,#0f5a30);border:6px solid #6b3f16;color:#fff;box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.casside>b{display:flex;align-items:center;gap:8px;font-size:1rem}
+.casval{font-style:normal;padding:1px 10px;border-radius:10px;background:rgba(0,0,0,.35);font-weight:900}.casval.bust{background:#c0392b}.casval.v21{background:#f39c12;color:#2a1600}
+.casdbl{font-style:normal;padding:1px 8px;border-radius:10px;background:#9b59d6}
+.cashand{display:flex;flex-wrap:wrap;gap:8px;min-height:112px;align-items:center;padding:6px 0}
+.cashand .mut{color:rgba(255,255,255,.75)}
+.casmid{text-align:center;min-height:30px;display:flex;flex-direction:column;align-items:center;justify-content:center}.casmid small{opacity:.85}
+.casbjr{font-size:1.25rem;padding:6px 16px;border-radius:14px;background:rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px}.casbjr span{font-size:.95rem;color:#ffe08a}
+.cascard{position:relative;width:76px;height:106px;border-radius:10px;background:#fffdf6;color:#1d1830;border:3px solid var(--tc,#888);box-shadow:0 4px 10px rgba(0,0,0,.35);display:grid;place-items:center}
+.cascard.deal{animation:casDeal .4s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0) * 0s)}
+@keyframes casDeal{from{transform:translate(40px,-60px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.cascn{position:absolute;top:3px;left:5px;font-weight:900;font-size:1rem;line-height:1;display:flex;flex-direction:column;align-items:center}.cascn i{font-style:normal;font-size:.7rem}
+.cascn.r{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
+.cascc img{width:48px;height:48px;image-rendering:pixelated}.casfig{font-size:2.1rem}
+.cascard.back{background:repeating-linear-gradient(45deg,#c0392b 0 8px,#a93226 8px 16px);border-color:#fff}
+.casbk{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center}
+/* mostrador */
+.casshop{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.casitem{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px;border-radius:16px;background:var(--panel,#fff);border:2px solid var(--line,#e4e0f0);text-align:center}
+.casitem small{opacity:.8;font-size:.75rem;min-height:2.2em}
+.casitem.no{opacity:.85}
+.casiic{height:52px;display:grid;place-items:center}.casemo{font-size:2.4rem}
+.casbar{width:100%;height:6px;border-radius:6px;background:var(--line,#eee);overflow:hidden}.casbar i{display:block;height:100%;background:linear-gradient(90deg,#ffcf3a,#f39c12)}
+.casitem .casgo{padding:6px 16px!important;font-size:.95rem!important}
+@media (prefers-reduced-motion:reduce){.caslights,.casreel.win,.casslot.flash,.castrack.go .casrun{animation:none!important}}

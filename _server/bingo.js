@@ -1,7 +1,7 @@
 // =====================================================================================
 // BINGO POKÉMON (8.3)
 // Hay tres salas, cada una con su precio de cartón. Cada 6 minutos empieza una partida en cada sala:
-//   · 0–90 s: se venden cartones (hasta 4 por jugador y partida, 40 al día entre todas las salas).
+//   · 0–90 s: se venden cartones (hasta 4 por jugador y partida; desde la 9.20 no hay límite al día).
 //   · desde los 90 s, el Entrenador virtual canta un Pokémon cada 3,5 s (60 Pokémon en el bombo).
 // Cada cartón tiene 15 Pokémon en 3 filas de 5. Línea = una fila entera; Bingo = el cartón entero.
 // Para ganar hay que «cantar» (como en el bingo de verdad) y hacerlo a tiempo: como mucho 3 bolas después de completar.
@@ -17,8 +17,9 @@
 const E = require("./economia");
 const D = require("./datos.json");
 
-// Pokémon sorpresa del premio del bingo: especies normales (sin megas, gigamax ni formas) comunes, raras o épicas
-const NOMS = new Set(D.P.map((p) => p[0])), PKB = {C: [], R: [], E: []};
+// Pokémon sorpresa del premio del bingo: especies normales (sin megas, gigamax ni formas) comunes, raras, épicas o
+// legendarias (9.20: las legendarias solo en las salas Ciudad y Liga)
+const NOMS = new Set(D.P.map((p) => p[0])), PKB = {C: [], R: [], E: [], L: []};
 D.P.forEach((p) => {
   const n = p[0];
   if (!PKB[p[2]] || /Mega-|Gigamax|Dinamax|Primigenio|Eternamax|\(/.test(n)) return;
@@ -30,14 +31,14 @@ const PER = 360000, LOB = 90000, CALL = 3500, POOL = 60, MAXC = 4, DIA = 40, GR 
 // salas: precio del cartón, objetos de premio (línea / bingo / bingo con 3 jugadores o más) y el Pokémon sorpresa del
 // bingo (probabilidad de cada rareza y de que salga variocolor)
 const SALAS = {
-  b: {p: 10000, l: {pb: 5}, b: {sb: 5}, b3: {cand: 1}, pk: {C: 0.6, R: 0.35, E: 0.05}, sh: 0.02},
-  c: {p: 1000000, l: {sb: 5}, b: {ub: 5}, b3: {cand: 3, ppmax: 1}, pk: {C: 0.3, R: 0.5, E: 0.2}, sh: 0.04},
-  l: {p: 100000000, l: {ub: 5}, b: {cand: 3, tshard: 2}, b3: {mb: 1, crys: 1}, pk: {C: 0, R: 0.4, E: 0.6}, sh: 0.08},
+  b: {p: 10000, l: {pb: 5}, b: {sb: 5}, b3: {cand: 1}, pk: {C: 0.55, R: 0.35, E: 0.1}, sh: 0.03},
+  c: {p: 1000000, l: {sb: 5}, b: {ub: 5}, b3: {cand: 3, ppmax: 1}, pk: {C: 0.2, R: 0.45, E: 0.3, L: 0.05}, sh: 0.05},
+  l: {p: 100000000, l: {ub: 5}, b: {cand: 3, tshard: 2}, b3: {mb: 1, crys: 1}, pk: {R: 0.15, E: 0.55, L: 0.3}, sh: 0.1},
 };
 function sorpresa(s, rnd) {
   const S = SALAS[s];
   let x = rnd(), r = "E";
-  for (const k of ["C", "R", "E"]) { if (x < S.pk[k]) { r = k; break; } x -= S.pk[k]; }
+  for (const k of ["C", "R", "E", "L"]) { const q = S.pk[k] || 0; if (x < q) { r = k; break; } x -= q; }
   const L = PKB[r];
   return {mon: L[Math.floor(rnd() * L.length) % L.length], sh: rnd() < S.sh, rar: r};
 }
@@ -106,7 +107,6 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd) {
     const ya = p && Array.isArray(p.c) ? p.c.length : 0;
     if (ya + n > MAXC) return {error: "bingo-max"};
     const dia = prevDia && prevDia.d === hoy ? Math.max(0, prevDia.n | 0) : 0;
-    if (dia + n > DIA) return {error: "bingo-dia"};
     const coste = SALAS[k.s].p * n;
     if (!(E.num(S.t) + 1e-6 >= coste)) return {error: "saldo", coste};
     S.t = E.num(S.t) - coste;

@@ -4,6 +4,7 @@ const HUB=[
   {k:"bag",n:"Mochila",ic:"🎒",c:"#d06a00",d:"Objetos, tienda y Centro Pokémon",tabs:[["bagU","Mochila"],["bagP","Tienda de objetos"],["healP","Centro Pokémon"]]},
   {k:"adv",n:"Aventura",ic:"🗺️",c:"#0e7f63",d:"Gimnasios y Liga Pokémon",tabs:[["gymP","Gimnasios"],["lgP","Liga Pokémon"]]},
   {k:"onl",n:"Online",ic:"🌐",c:"#7a4ae0",d:"PVP, temporada y clasificación",tabs:[["pvpP","PVP"],["rkP","Clasificación"]]},
+  {k:"cas",n:"Casino",ic:"🎲",c:"#c2410c",d:"Bingo y juegos con fichas gratis",tabs:[]},
   {k:"soc",n:"Social",ic:"👥",c:"#c42a5e",d:"Amigos, intercambios y gremio",tabs:[["frP","Amigos"],["gdP","Gremio"]]},
   {k:"prg",n:"Progreso",ic:"🏅",c:"#a87800",d:"Misiones, logros y prestigio",tabs:[["qP","Misiones"],["achP","Logros"],["prsP","Prestigio"]]},
   {k:"trn",n:"Tu entrenador",ic:"🧑",c:"#13a37f",d:"Personalización y logros conseguidos",tabs:[["trP","Tu entrenador"],["trAchP","Logros conseguidos"]]},

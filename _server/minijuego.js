@@ -20,7 +20,9 @@ const PORTIEMPO = {
   wgt: (s) => { const n = s / 0.45 + 3; return 175 * n + 5 * n * n; },
   hl: (s) => { const n = s / 0.45 + 3; return 175 * n + 5 * n * n; },
 };
-const diaUTC = (t) => new Date(t).toISOString().slice(0, 10);
+// (9.24) el día del juego es el de España peninsular (cambia a las 00:00 de Madrid), como today() del juego
+const DMF = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit"});
+const diaUTC = (t) => DMF.format(new Date(t));
 
 // ¿es posible esa puntuación? (inicio: hora en que empezó la partida según el servidor, o 0 si no consta)
 function puntosOk(g, sc, inicio, ahora) {

@@ -293,7 +293,7 @@ const G_WGT={id:"wgt",n:"Peso y altura",ic:"⚖️",c:"#13a37f",d:"Dos Pokémon:
 MGS.push(G_RUN,G_EXC,G_WGT);
 
 // ================= TORNEO SEMANAL DE RÉCORDS =================
-function isoWeek(d){d=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return d.getUTCFullYear()+"-W"+String(Math.ceil(((d-y)/864e5+1)/7)).padStart(2,"0")}
+function isoWeek(d){const q=madP(d.getTime());d=new Date(Date.UTC(q.y,q.m-1,q.d));const n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);const y=new Date(Date.UTC(d.getUTCFullYear(),0,1));return d.getUTCFullYear()+"-W"+String(Math.ceil(((d-y)/864e5+1)/7)).padStart(2,"0")}
 const tourWeek=()=>isoWeek(new Date());
 const tourPrevWeek=()=>isoWeek(new Date(Date.now()-7*864e5));
 // rotación fija del torneo: un minijuego nuevo entra a partir de una semana FUTURA (si se añadiera sin más,
@@ -304,7 +304,8 @@ function tourGameOf(w){const n=parseInt(String(w).split("-W")[1],10)+parseInt(w,
 // desde 2026-W44 el torneo usa la clasificación semanal de su minijuego (tours/{semana}_{juego}): así ambas coinciden siempre
 const TOUR_MGR_FROM="2026-W44",tourKey=w=>String(w)>=TOUR_MGR_FROM?w+"_"+tourGameOf(w).id:w;
 const tourBest=w=>Math.max(S.tour&&S.tour.w===w?S.tour.b|0:0,S.mgw&&S.mgw.w===w?(S.mgw.b[tourGameOf(w).id]|0):0);
-const tourEndsIn=()=>{const d=new Date(),k=(8-(d.getDay()||7))%7||7,e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+k);return e-d};
+// (9.24) hasta el lunes a las 00:00 de Madrid, como el servidor
+const tourEndsIn=()=>{const q=madP(),k=(8-(q.wd||7))%7||7;return Math.max(0,k*864e5-((q.h*60+q.mi)*60+q.s)*1000)};
 // premios del torneo: cada semana tiene su propio legendario, su forma especial y su variocolor de premio
 // premios fijados a mano (semana → {leg|mega|shy|top: nombre}); el servidor usa la misma tabla (datos.json → semanal)
 const TOUR_FIX={"2026-W47":{mega:"Mega-Pidgeot"}};

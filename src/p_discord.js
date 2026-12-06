@@ -26,29 +26,29 @@ function dcPlace(){const a=document.getElementById("dcb");if(!a)return;
   a.hidden=true;if(ac&&ac._dcR){ac.style.right="";ac._dcR=0}}
 // =====================================================================================
 // RELOJ DEL JUEGO (9.23): hora del juego (la de España peninsular, la misma del servidor) y cuánto falta
-// para el cambio de día. El cambio de día principal (regalo diario, racha, misiones, límites diarios: today() y
-// _server/diario.js) es a las 00:00 UTC, que en España es la 01:00 (invierno) o las 02:00 (verano); el Casino y
-// otras actividades nuevas (v8Day) cambian a las 00:00 de España. Va en la barra de arriba, a la izquierda de
-// Discord / chat / Guardar.
+// para el nuevo día: desde la 9.24 todo el juego cambia de día a las 00:00 de España (today(), v8Day y el servidor).
+// Si el aparato está en otra zona horaria, al tocarlo dice también a qué hora llega el nuevo día en su hora.
+// Va en la barra de arriba, a la izquierda de Discord / chat / Guardar.
 // Si no cabe con la cuenta atrás, sale solo la hora; si tampoco, se oculta.
 // =====================================================================================
 let CLKF=null;
 function clkParts(){const t=typeof window.srvNow==="function"?window.srvNow():Date.now(),o={};
   (CLKF||(CLKF=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}))).formatToParts(new Date(t)).forEach(x=>o[x.type]=x.value);
-  const h=(+o.hour)%24,m=+o.minute,sg=+o.second,nx=(Math.floor(t/864e5)+1)*864e5,q={};
-  CLKF.formatToParts(new Date(nx)).forEach(x=>q[x.type]=x.value);
-  return {h,m,s:sg,hm:String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"),rest:Math.max(1,Math.ceil((nx-t)/1000)),rhm:String((+q.hour)%24).padStart(2,"0")+":"+q.minute}}
+  const h=(+o.hour)%24,m=+o.minute,sg=+o.second,rest=Math.max(1,86400-(h*3600+m*60+sg)),hm=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+  // en la hora del aparato (solo si no coincide con la de España)
+  const lh=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"),ln=new Date(t),loc=lh(ln)!==hm?lh(new Date(t+rest*1000)):"";
+  return {h,m,s:sg,hm,rest,loc}}
 function clkCorto(r){const h=Math.floor(r/3600),m=Math.floor(r%3600/60);return h?h+"h "+m+"m":m?m+" min":r+" s"}
 function clkFalta(r){const h=Math.floor(r/3600),m=Math.floor(r%3600/60);return h?h+" h "+m+" min":m?m+" min":r+" s"}
 (function(){if(document.getElementById("gclk"))return;
   const b=document.createElement("button");b.id="gclk";b.type="button";b.hidden=true;
   b.innerHTML='<span class="clkic" aria-hidden="true">🕐</span><span class="clktx"><b></b><small></small></span>';
-  b.addEventListener("click",()=>{try{snd("ui")}catch(e){}const c=clkParts();toast("🕐 Son las "+c.hm+" (hora de España). Nuevo día a las "+c.rhm+" (faltan "+clkFalta(c.rest)+"): regalo diario, racha, misiones y límites diarios. Las fichas del Casino se renuevan a las 00:00.")});
+  b.addEventListener("click",()=>{try{snd("ui")}catch(e){}const c=clkParts();toast("🕐 Son las "+c.hm+" en España. El nuevo día llega a las 00:00 de España (faltan "+clkFalta(c.rest)+")"+(c.loc?", que en tu hora son las "+c.loc:"")+": regalo diario, racha, misiones, fichas del Casino…")});
   document.body.appendChild(b)})();
 function clkTick(){const b=document.getElementById("gclk");if(!b)return;const c=clkParts(),f=clkFalta(c.rest);
   const B=b.querySelector("b"),M=b.querySelector("small");if(B.textContent!==c.hm)B.textContent=c.hm;const tx="Nuevo día: "+clkCorto(c.rest);if(M.textContent!==tx)M.textContent=tx;
   b.classList.toggle("soon",c.rest<=900);
-  const ti="Hora del juego (España): "+c.hm+" · Nuevo día a las "+c.rhm+" (faltan "+f+"): regalo diario, racha y misiones";if(b.title!==ti){b.title=ti;b.setAttribute("aria-label",ti)}}
+  const ti="Hora del juego (España): "+c.hm+" · Nuevo día a las 00:00 de España"+(c.loc?" (las "+c.loc+" en tu hora)":"")+" · faltan "+f;if(b.title!==ti){b.title=ti;b.setAttribute("aria-label",ti)}}
 function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
   const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"};
   const R=["chb","fsb","optb"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);

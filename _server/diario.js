@@ -7,8 +7,11 @@ const D = require("./datos.json");
 const E = require("./economia");
 const R = D.racha;
 
-// el juego usa la fecha UTC (toISOString)
-const diaUTC = (t) => new Date(t).toISOString().slice(0, 10);
+// (9.24) el día del juego es el de España peninsular (cambia a las 00:00 de Madrid), como today() del juego
+const DMF = new Intl.DateTimeFormat("en-CA", {timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit"});
+const diaUTC = (t) => DMF.format(new Date(t));
+// el día anterior a una fecha AAAA-MM-DD (sin restar 24 h: los días del cambio de hora duran 23 o 25)
+const diaAntes = (d) => { const [y, m, x] = String(d).split("-").map(Number); return new Date(Date.UTC(y, m - 1, x - 1)).toISOString().slice(0, 10); };
 const regalo = (dg, S) => { const n = Math.min(60, Math.max(0, Math.floor(E.num(dg)))); return Math.round((15000 + 4500 * n + 450 * n * n) * E.RMUL(S)); };
 const temporada = (d) => Math.floor((Math.max(1, d) - 1) / 30);
 const SUMA = ["mb", "mint", "hold", "ppmax", "crys"];
@@ -35,7 +38,7 @@ function cuentaInicial(prev, cuentaSeg) {
 // S: la partida (se modifica) · dia: cuenta del servidor (o null) · prev: última partida guardada
 function cobrarDiario(S, dia, prev, ahora, cuentaSeg, rnd) {
   const c = Object.assign({}, dia && typeof dia === "object" && typeof dia.dg === "number" ? dia : cuentaInicial(prev, cuentaSeg));
-  const hoy = diaUTC(ahora), ayer = diaUTC(ahora - 864e5);
+  const hoy = diaUTC(ahora), ayer = diaAntes(hoy);
   const sk = () => ({n: c.n, last: c.last, best: c.best});
   if (c.d === hoy) {
     // ya cobrado hoy (en este u otro dispositivo): se devuelve la cuenta para que el juego se ponga al día

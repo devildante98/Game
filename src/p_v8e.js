@@ -2,10 +2,10 @@
 // RACHA DE REGALOS (8.1)
 // Con cada amigo: si los dos os enviáis un regalo el mismo día, la racha sube 🔥. Si un día uno de los dos no lo envía,
 // vuelve a empezar. Cada 3, 7, 14, 30, 60 y 100 días seguidos, los dos recibís un premio. Los días son los de la hora
-// UTC (como el regalo diario entre amigos). Firestore: gstreak/{a_b}; las reglas solo dejan subir la racha de 1 en 1.
+// de Madrid (9.24; antes UTC), como el regalo diario entre amigos. Firestore: gstreak/{a_b}; las reglas solo dejan subir la racha de 1 en 1.
 // =====================================================================================
 const GSTK={L:{},at:0,busy:false};
-const gsDayN=()=>Math.floor((typeof window.srvNow==="function"?window.srvNow():Date.now())/864e5);
+const gsDayN=()=>{const m=madP(typeof window.srvNow==="function"?window.srvNow():Date.now());return Math.round(Date.UTC(m.y,m.m-1,m.d)/864e5)};
 const gsOther=g=>g.a===v8Uid()?g.b:g.a;
 const gsMyF=g=>g.a===v8Uid()?"la":"lb",gsOtF=g=>g.a===v8Uid()?"lb":"la";
 // racha viva: el último día completo es hoy o ayer

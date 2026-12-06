@@ -435,9 +435,11 @@ match /ftours/{id} {
     allow delete: if isAdmin();
   }
 }
-// Racha de regalos entre dos amigos (gstreak/{a_b}, a < b): cada uno solo apunta HOY (día UTC según el servidor) como
+// Racha de regalos entre dos amigos (gstreak/{a_b}, a < b): cada uno solo apunta HOY (día de Madrid según el servidor) como
 // el día en que envió su regalo; la racha solo puede subir en 1 (o volver a 1) cuando los dos lo han enviado el mismo día
-function gsDay() { return math.floor(request.time.toMillis() / 86400000); }
+// (9.24) número de día de Madrid: hora UTC + 1 h (invierno) o + 2 h (verano: del último domingo de marzo al último de octubre, 2026-2035)
+function madOff(t) { return ((t >= 1774746000000 && t < 1792890000000) || (t >= 1806195600000 && t < 1824944400000) || (t >= 1837645200000 && t < 1856394000000) || (t >= 1869094800000 && t < 1887843600000) || (t >= 1901149200000 && t < 1919293200000) || (t >= 1932598800000 && t < 1950742800000) || (t >= 1964048400000 && t < 1982797200000) || (t >= 1995498000000 && t < 2014246800000) || (t >= 2026947600000 && t < 2045696400000) || (t >= 2058397200000 && t < 2077146000000)) ? 7200000 : 3600000; }
+function gsDay() { let t = request.time.toMillis(); return math.floor((t + madOff(t)) / 86400000); }
 function gsNew(id) { let d = request.resource.data; let me = request.auth.uid;
   return d.keys().hasOnly(['a', 'b', 'la', 'lb', 'n', 'best', 'd']) && d.a is string && d.b is string && d.a < d.b && id == d.a + '_' + d.b
     && (me == d.a || me == d.b) && d.n == 0 && d.best == 0 && d.d == 0

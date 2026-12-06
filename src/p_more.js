@@ -1,8 +1,8 @@
 // ================= eventos de temporada y Pokémon de la semana =================
 const EVENTS=[{n:"🎃 Halloween",t:["ghost","dark"],a:[10,24],b:[11,2]},{n:"🎄 Navidad",t:["ice","fairy"],a:[12,20],b:[1,6]},{n:"💘 San Valentín",t:["fairy","psychic"],a:[2,10],b:[2,16]},{n:"🌸 Primavera",t:["grass","bug"],a:[3,20],b:[4,10]},{n:"☀️ Verano",t:["water","fire"],a:[7,15],b:[8,31]}];
 const MESES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-function evNow(){const d=new Date(),v=(d.getMonth()+1)*100+d.getDate();return EVENTS.find(e=>{const a=e.a[0]*100+e.a[1],b=e.b[0]*100+e.b[1];return a<=b?v>=a&&v<=b:(v>=a||v<=b)})||null}
-const weekKey=()=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function evNow(){const q=madP(),v=q.m*100+q.d;return EVENTS.find(e=>{const a=e.a[0]*100+e.a[1],b=e.b[0]*100+e.b[1];return a<=b?v>=a&&v<=b:(v>=a||v<=b)})||null}
+const weekKey=()=>{const q=madP(),d=new Date(Date.UTC(q.y,q.m-1,q.d-((q.wd+6)%7),12));return d.toISOString().slice(0,10)};
 let _ft=null,_ftk="";
 function featured(){const k=weekKey();if(_ftk===k)return _ft;_ftk=k;const r=rngS(pvHash("feat"+k)),pool=P.filter(p=>(p[2]==="E"||p[2]==="R")&&p[3]<10);_ft=pool[Math.floor(r()*pool.length)];return _ft}
 function evBanUI(){
@@ -93,7 +93,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(!(S.team||[]).some(n=>n&&S.owned[n]&&S.hp[n]!==0)){$("gymMsg").textContent="Necesitas un equipo con al menos un Pokémon con PS.";return}
   startBattle({eteam:gymTeam(i),trainer:"Líder "+g[4],tsrc:{k:g[5]||(LGSPR[g[1]]||LGSPR.normal)[i%2],n:"Líder "+g[4]},gym:i})});
 // ================= temporadas PVP con rangos =================
-const seasonKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")};
+const seasonKey=()=>today().slice(0,7);
 const ssnField=()=>"s"+seasonKey().replace("-","");
 const TIERS=[[0,"🥉 Bronce"],[300,"🥈 Plata"],[600,"🥇 Oro"],[1000,"💠 Platino"],[1500,"💎 Diamante"],[2000,"👑 Maestro"]];
 const tierIdx=p=>{let t=0;TIERS.forEach((x,i)=>{if(p>=x[0])t=i});return t};

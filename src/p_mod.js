@@ -97,7 +97,7 @@ function spdCheck(){const K=window.PGC_SPD;if(!K||!K.on)return;
   if(sec>(prev.cur|0)||prev.sess!==K.at){const add=prev.sess===K.at?sec-(prev.cur|0):sec;
     S.spd={sess:K.at,cur:sec,sec:(prev.sec|0)+Math.max(0,add),tk:Math.round((prev.tk||0)+Math.max(0,add)*tps()),peak:Math.max(prev.peak||1,K.peak||1),n:(prev.n|0)+(prev.sess===K.at?0:1),first:prev.first||Date.now()};save()}
   // aviso al administrador: solo si el acelerador se ha medido varias veces y claramente (no un salto de reloj)
-  const d=new Date().toISOString().slice(0,10);
+  const d=today();
   if(K.on&&K.n>=4&&K.peak>=1.6&&S.spdRep!==d&&window.FB&&window.FB.reportAdd&&window.FB.uid&&window.FB.uid()){S.spdRep=d;save();const s=S.spd||{},nm=pvClean(pvNick()).slice(0,30);
     window.FB.reportAdd({u:window.FB.uid(),un:nm,by:window.FB.uid(),byn:"🤖 Sistema",why:"⏩ Acelerador de páginas",
       t:("Su navegador va ×"+(K.peak||1).toFixed(1)+" más rápido que la hora real. El juego ya lo frena: solo cuenta el tiempo real. "+
@@ -107,7 +107,7 @@ function spdCheck(){const K=window.PGC_SPD;if(!K||!K.on)return;
 setInterval(()=>{try{spdCheck()}catch(e){}},20000);
 // ================= PARTIDA EDITADA A MANO: aviso al administrador =================
 // La partida se guarda firmada. Si al cargarla la firma no cuadra, alguien ha cambiado los datos a mano.
-function sigReport(){try{if(typeof SIG0==="undefined"||SIG0!=="bad")return;const d=new Date().toISOString().slice(0,10);
+function sigReport(){try{if(typeof SIG0==="undefined"||SIG0!=="bad")return;const d=today();
   if(S.sigRep===d||!window.FB||!window.FB.reportAdd||!window.FB.uid||!window.FB.uid())return;S.sigRep=d;S.sigBad=(S.sigBad|0)+1;save();
   window.FB.reportAdd({u:window.FB.uid(),un:pvClean(pvNick()).slice(0,30),by:window.FB.uid(),byn:"🤖 Sistema",why:"💾 Partida editada a mano",
     t:("Los datos guardados de su partida se han modificado fuera del juego (la firma no coincide). Tickets: "+fmt(S.t)+" · Pokémon: "+Object.keys(S.owned||{}).length+" · Producción: "+fmt(tps())+" 🎟️/s · Veces detectado: "+S.sigBad).slice(0,300),img:0,at:Date.now()}).catch(()=>{S.sigRep=""})}catch(e){}}

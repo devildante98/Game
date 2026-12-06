@@ -744,7 +744,7 @@ const save=()=>{delete S._h;const j=sigAdd(JSON.stringify(S));try{localStorage.s
   S.team=mp(S.team);(S.sets||[]).forEach(st=>{st.team=mp(st.team)});
   if(ch)save();
 })();
-const today=()=>new Date().toISOString().slice(0,10);
+const MADF=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}),madP=t=>{const o={};MADF.formatToParts(new Date(t==null?Date.now():t)).forEach(x=>o[x.type]=x.value);return{y:+o.year,m:+o.month,d:+o.day,h:(+o.hour)%24,mi:+o.minute,s:+o.second,wd:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),day:o.year+"-"+o.month+"-"+o.day}};let _tdK=-1,_tdV="";const today=()=>{const k=Math.floor(Date.now()/1000);if(k!==_tdK){_tdK=k;_tdV=madP().day}return _tdV};
 
 // Tickets automáticos (también mientras estás fuera, hasta 100)
 const G=[["Entrenador",15,.1],["Granja de Miltank",100,.6],["Centro Pokémon",600,3],["Guardería",3500,15],["Liga Pokémon",20000,80]];

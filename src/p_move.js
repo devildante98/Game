@@ -2,7 +2,7 @@
 const MV_DOM="pokegachaonline.es";
 const mvOld=()=>!/(^|\.)pokegachaonline\.es$/.test(location.hostname);
 const mvGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},mvSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const mvToday=()=>new Date().toISOString().slice(0,10);
+const mvToday=()=>today();
 function mvBusy(){const vis=id=>{const e=document.getElementById(id);return e&&!e.hidden&&e.offsetParent!==null};
   return !!document.querySelector(".uidlg")||vis("welc")||vis("tutBox")||vis("newsM")||vis("privM")||vis("gLoad")||(typeof fcd!=="undefined"&&fcd)}
 function mvModal(html,btns){const M=document.createElement("div");M.className="uidlg mvdlg";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");

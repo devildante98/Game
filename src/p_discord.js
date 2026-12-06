@@ -21,9 +21,54 @@ function dcPlace(){const a=document.getElementById("dcb");if(!a)return;
   const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>e.id!=="acct"&&e.id!=="dcb").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
   const acOn=ac&&!ac.hidden&&ac.getBoundingClientRect().top<80,acW=acOn?ac.getBoundingClientRect().width:0;
   // con texto si cabe; si no, solo el logo; y si tampoco, se oculta (sigue en el menú Más)
-  for(const mini of [false,true]){a.classList.toggle("mini",mini);const w=a.getBoundingClientRect().width,leftAll=L-8-w-(acOn?10+acW:0);
+  for(const mini of a._pm?[true]:[false,true]){a.classList.toggle("mini",mini);if(!mini)a._fw=a.getBoundingClientRect().width;const w=a.getBoundingClientRect().width,leftAll=L-8-w-(acOn?10+acW:0);
     if(leftAll>edge+8){if(acOn){const r=Math.round(innerWidth-L+8+w+10);if(ac._dcR!==r){ac.style.right=r+"px";ac._dcR=r}}return}}
   a.hidden=true;if(ac&&ac._dcR){ac.style.right="";ac._dcR=0}}
+// =====================================================================================
+// RELOJ DEL JUEGO (9.23): hora del juego (la de España peninsular, la misma del servidor) y cuánto falta
+// para el cambio de día. El cambio de día principal (regalo diario, racha, misiones, límites diarios: today() y
+// _server/diario.js) es a las 00:00 UTC, que en España es la 01:00 (invierno) o las 02:00 (verano); el Casino y
+// otras actividades nuevas (v8Day) cambian a las 00:00 de España. Va en la barra de arriba, a la izquierda de
+// Discord / chat / Guardar.
+// Si no cabe con la cuenta atrás, sale solo la hora; si tampoco, se oculta.
+// =====================================================================================
+let CLKF=null;
+function clkParts(){const t=typeof window.srvNow==="function"?window.srvNow():Date.now(),o={};
+  (CLKF||(CLKF=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}))).formatToParts(new Date(t)).forEach(x=>o[x.type]=x.value);
+  const h=(+o.hour)%24,m=+o.minute,sg=+o.second,nx=(Math.floor(t/864e5)+1)*864e5,q={};
+  CLKF.formatToParts(new Date(nx)).forEach(x=>q[x.type]=x.value);
+  return {h,m,s:sg,hm:String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"),rest:Math.max(1,Math.ceil((nx-t)/1000)),rhm:String((+q.hour)%24).padStart(2,"0")+":"+q.minute}}
+function clkCorto(r){const h=Math.floor(r/3600),m=Math.floor(r%3600/60);return h?h+"h "+m+"m":m?m+" min":r+" s"}
+function clkFalta(r){const h=Math.floor(r/3600),m=Math.floor(r%3600/60);return h?h+" h "+m+" min":m?m+" min":r+" s"}
+(function(){if(document.getElementById("gclk"))return;
+  const b=document.createElement("button");b.id="gclk";b.type="button";b.hidden=true;
+  b.innerHTML='<span class="clkic" aria-hidden="true">🕐</span><span class="clktx"><b></b><small></small></span>';
+  b.addEventListener("click",()=>{try{snd("ui")}catch(e){}const c=clkParts();toast("🕐 Son las "+c.hm+" (hora de España). Nuevo día a las "+c.rhm+" (faltan "+clkFalta(c.rest)+"): regalo diario, racha, misiones y límites diarios. Las fichas del Casino se renuevan a las 00:00.")});
+  document.body.appendChild(b)})();
+function clkTick(){const b=document.getElementById("gclk");if(!b)return;const c=clkParts(),f=clkFalta(c.rest);
+  const B=b.querySelector("b"),M=b.querySelector("small");if(B.textContent!==c.hm)B.textContent=c.hm;const tx="Nuevo día: "+clkCorto(c.rest);if(M.textContent!==tx)M.textContent=tx;
+  b.classList.toggle("soon",c.rest<=900);
+  const ti="Hora del juego (España): "+c.hm+" · Nuevo día a las "+c.rhm+" (faltan "+f+"): regalo diario, racha y misiones";if(b.title!==ti){b.title=ti;b.setAttribute("aria-label",ti)}}
+function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
+  const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"};
+  const R=["chb","fsb","optb"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  if(!R.length||document.body.classList.contains("exfsOn")){b.hidden=true;return}
+  const ob=["dcb","acct"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  const L=Math.min(...R.concat(ob).map(r=>r.left)),top=R[0].top,h=R[0].height;
+  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","gclk"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
+  b.hidden=false;clkTick();b.classList.remove("below");b.style.left="";b.style.top=Math.round(top)+"px";b.style.height=Math.round(h)+"px";b.style.right=Math.round(innerWidth-L+8)+"px";
+  const dc=document.getElementById("dcb"),dcOn=dc&&vis(dc)&&dc.getBoundingClientRect().top<80;
+  for(const md of ["","noic","mini","mini tiny"]){b.classList.remove("mini","tiny","noic");if(md)b.classList.add(...md.split(" "));const w=b.getBoundingClientRect().width,room=L-8-edge-6;
+    if(dc&&dc._pm&&dcOn&&dc._fw&&md!=="mini"&&md!=="mini tiny"&&w<room-(dc._fw-40)-4){dc._pm=0;setTimeout(dcPlace,0);return}// vuelve a caber Discord con texto
+    if(md==="noic"&&dc){// con la cuenta atrás: si no cabe, el botón de Discord se queda solo con el logo
+      const sv=dc._pm||!dcOn?0:Math.max(0,(dc._fw||0)-40);
+      if(w<room){return}if(dcOn&&!dc._pm&&w<room+sv){dc._pm=1;setTimeout(dcPlace,0);return}if(dc._pm){dc._pm=0;setTimeout(dcPlace,0)}}
+    else if(w<room&&(md!=="mini tiny"||innerWidth>=700))return}
+  // móviles estrechos: debajo de la barra, centrado (solo en la pantalla del pueblo)
+  if(innerWidth<700&&!document.body.classList.contains("hubon")&&gt){b.classList.remove("mini","tiny","noic");b.classList.add("below");const gb=gt.getBoundingClientRect().bottom;
+    b.style.right="auto";b.style.left="50%";b.style.top=Math.round(gb+6)+"px";b.style.height="";return}
+  b.hidden=true}
+{const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}}}
 addEventListener("resize",dcPlace);setInterval(dcPlace,1000);setTimeout(dcPlace,300);
 // acceso en el menú Más
 {const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"])}}

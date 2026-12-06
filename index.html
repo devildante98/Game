@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.22.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.23"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796382882">
+<meta name="game-build" content="1796572328">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3170,6 +3170,16 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 #dcb:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 1px 0 #0a0f30}
 #dcb[hidden]{display:none!important}
 #dcb.mini{padding:0;width:40px;justify-content:center}#dcb.mini span{display:none}
+/* 9.23 · reloj del juego en la barra de arriba */
+#gclk{position:fixed;z-index:61;display:flex;align-items:center;gap:7px;padding:0 12px 0 9px;border-radius:13px;background:linear-gradient(#2c3770,#161d45);color:#fff;font:inherit;border:2px solid #0a0f30;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 #0a0f30;box-sizing:border-box;cursor:pointer;white-space:nowrap;line-height:1;transition:filter .12s}
+#gclk:hover{filter:brightness(1.12)}
+#gclk[hidden]{display:none!important}
+#gclk .clkic{font-size:1.1rem}
+#gclk .clktx{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#gclk b{font-size:1.02rem;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#gclk small{font-size:.66rem;font-weight:700;opacity:.82}
+#gclk.soon small{color:#ffcf5a;opacity:1}
+#gclk.mini{padding:0 9px;gap:5px}#gclk.mini small{display:none}#gclk.mini .clkic{font-size:.95rem}#gclk.below{transform:translateX(-50%);padding:4px 10px;border-radius:11px;gap:5px;z-index:60}#gclk.below .clktx{flex-direction:row;align-items:baseline;gap:6px}#gclk.below b{font-size:.88rem}#gclk.below small{font-size:.68rem}#gclk.below .clkic{font-size:.85rem}#gclk.noic .clkic{display:none}#gclk.noic{padding:0 11px}#gclk.tiny{padding:0 8px}#gclk.tiny .clkic{display:none}#gclk.tiny b{font-size:.95rem}
 #hubTabs [data-ha="discord"]{background:linear-gradient(#6b78ff,#4752c4)!important;color:#fff!important}
 /* ventanas emergentes (nxModal): nunca más altas que la pantalla; si no caben, se desplazan */
 #nxM>.nxmw{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
@@ -4007,7 +4017,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.22.1</small>
+    <small class="pcver">Versión 9.23</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8795,8 +8805,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.22.1";
+const GAME_VER="9.23";
 const NEWS=[
+{v:"2026-12-06-923",ver:"9.23",at:"2026-12-06T16:52",t:"🕐 Reloj del juego",tt:"Mira la hora del juego y cuánto falta para el nuevo día",l:["🕐 Nuevo reloj en la barra de arriba con la hora del juego (hora de España) y una cuenta atrás hasta el nuevo día","🎁 El nuevo día (regalo diario, racha, misiones y límites diarios) llega a la 01:00 hora de España (a las 02:00 en verano). Las fichas del Casino se renuevan a las 00:00","👆 Toca el reloj para ver los detalles. En el móvil aparece justo debajo de la barra"]},
 {v:"2026-12-04-9221",ver:"9.22.1",at:"2026-12-04T12:14",t:"🏆 La clasificación del Casino cuenta tus puntos de antes",tt:"Los Puntos del Casino que ya tenías suman en la clasificación de esta semana",l:["🏆 La clasificación semanal del Casino ahora incluye los Puntos del Casino ⭐ que ya habías ganado antes de que existiera: tu puntuación de esta semana es como mínimo los puntos que tienes ahora."]},
 {v:"2026-12-04-922",ver:"9.22",at:"2026-12-04T12:07",t:"🏆 Clasificación semanal del Casino",tt:"Compite cada semana por ser quien más Puntos del Casino gana",l:["🏆 Nueva pestaña Clasificación dentro del Casino: ranking semanal con los Puntos del Casino ⭐ que ganas jugando a la Tragaperras, la Ruleta, las Carreras y el Veintiuno","📈 Solo cuentan los puntos ganados esta semana, y canjearlos en el Mostrador no te quita puntuación","🎁 Cada lunes, los 25 primeros reciben premio: tickets que crecen con tu pueblo, Master Ball y Caramelos Raros para el podio","👀 Mira tu puntuación, tu puesto y cuánto falta para que acabe la semana"]},
 {v:"2026-12-04-9.21",ver:"9.21",at:"2026-12-04T11:59",t:"🪙 Casino: compra fichas con tickets",tt:"Sigue jugando en el Casino aunque se acaben las fichas gratis",l:["🪙 Nuevo botón «➕ Comprar fichas» en el Casino: compra 1, 5, 10, 25 o 50 fichas con tickets, sin límite. Si te quedas sin fichas, la ventana de compra se abre sola al jugar.","💰 Cada ficha cuesta 2 minutos de la producción de tu pueblo (sube a la vez que tus premios), y sigue sin apostarse nada: ¡cada jugada tiene premio!","🎁 Las fichas compradas no caducan y se gastan después de las 15 gratis de cada día. Con ellas también sumas Puntos del Casino para el Mostrador de premios."]},
@@ -9323,7 +9334,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796382882";
+const GAME_B="1796572328";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -23055,9 +23066,54 @@ function dcPlace(){const a=document.getElementById("dcb");if(!a)return;
   const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>e.id!=="acct"&&e.id!=="dcb").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
   const acOn=ac&&!ac.hidden&&ac.getBoundingClientRect().top<80,acW=acOn?ac.getBoundingClientRect().width:0;
   // con texto si cabe; si no, solo el logo; y si tampoco, se oculta (sigue en el menú Más)
-  for(const mini of [false,true]){a.classList.toggle("mini",mini);const w=a.getBoundingClientRect().width,leftAll=L-8-w-(acOn?10+acW:0);
+  for(const mini of a._pm?[true]:[false,true]){a.classList.toggle("mini",mini);if(!mini)a._fw=a.getBoundingClientRect().width;const w=a.getBoundingClientRect().width,leftAll=L-8-w-(acOn?10+acW:0);
     if(leftAll>edge+8){if(acOn){const r=Math.round(innerWidth-L+8+w+10);if(ac._dcR!==r){ac.style.right=r+"px";ac._dcR=r}}return}}
   a.hidden=true;if(ac&&ac._dcR){ac.style.right="";ac._dcR=0}}
+// =====================================================================================
+// RELOJ DEL JUEGO (9.23): hora del juego (la de España peninsular, la misma del servidor) y cuánto falta
+// para el cambio de día. El cambio de día principal (regalo diario, racha, misiones, límites diarios: today() y
+// _server/diario.js) es a las 00:00 UTC, que en España es la 01:00 (invierno) o las 02:00 (verano); el Casino y
+// otras actividades nuevas (v8Day) cambian a las 00:00 de España. Va en la barra de arriba, a la izquierda de
+// Discord / chat / Guardar.
+// Si no cabe con la cuenta atrás, sale solo la hora; si tampoco, se oculta.
+// =====================================================================================
+let CLKF=null;
+function clkParts(){const t=typeof window.srvNow==="function"?window.srvNow():Date.now(),o={};
+  (CLKF||(CLKF=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}))).formatToParts(new Date(t)).forEach(x=>o[x.type]=x.value);
+  const h=(+o.hour)%24,m=+o.minute,sg=+o.second,nx=(Math.floor(t/864e5)+1)*864e5,q={};
+  CLKF.formatToParts(new Date(nx)).forEach(x=>q[x.type]=x.value);
+  return {h,m,s:sg,hm:String(h).padStart(2,"0")+":"+String(m).padStart(2,"0"),rest:Math.max(1,Math.ceil((nx-t)/1000)),rhm:String((+q.hour)%24).padStart(2,"0")+":"+q.minute}}
+function clkCorto(r){const h=Math.floor(r/3600),m=Math.floor(r%3600/60);return h?h+"h "+m+"m":m?m+" min":r+" s"}
+function clkFalta(r){const h=Math.floor(r/3600),m=Math.floor(r%3600/60);return h?h+" h "+m+" min":m?m+" min":r+" s"}
+(function(){if(document.getElementById("gclk"))return;
+  const b=document.createElement("button");b.id="gclk";b.type="button";b.hidden=true;
+  b.innerHTML='<span class="clkic" aria-hidden="true">🕐</span><span class="clktx"><b></b><small></small></span>';
+  b.addEventListener("click",()=>{try{snd("ui")}catch(e){}const c=clkParts();toast("🕐 Son las "+c.hm+" (hora de España). Nuevo día a las "+c.rhm+" (faltan "+clkFalta(c.rest)+"): regalo diario, racha, misiones y límites diarios. Las fichas del Casino se renuevan a las 00:00.")});
+  document.body.appendChild(b)})();
+function clkTick(){const b=document.getElementById("gclk");if(!b)return;const c=clkParts(),f=clkFalta(c.rest);
+  const B=b.querySelector("b"),M=b.querySelector("small");if(B.textContent!==c.hm)B.textContent=c.hm;const tx="Nuevo día: "+clkCorto(c.rest);if(M.textContent!==tx)M.textContent=tx;
+  b.classList.toggle("soon",c.rest<=900);
+  const ti="Hora del juego (España): "+c.hm+" · Nuevo día a las "+c.rhm+" (faltan "+f+"): regalo diario, racha y misiones";if(b.title!==ti){b.title=ti;b.setAttribute("aria-label",ti)}}
+function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
+  const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"};
+  const R=["chb","fsb","optb"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  if(!R.length||document.body.classList.contains("exfsOn")){b.hidden=true;return}
+  const ob=["dcb","acct"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  const L=Math.min(...R.concat(ob).map(r=>r.left)),top=R[0].top,h=R[0].height;
+  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","gclk"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
+  b.hidden=false;clkTick();b.classList.remove("below");b.style.left="";b.style.top=Math.round(top)+"px";b.style.height=Math.round(h)+"px";b.style.right=Math.round(innerWidth-L+8)+"px";
+  const dc=document.getElementById("dcb"),dcOn=dc&&vis(dc)&&dc.getBoundingClientRect().top<80;
+  for(const md of ["","noic","mini","mini tiny"]){b.classList.remove("mini","tiny","noic");if(md)b.classList.add(...md.split(" "));const w=b.getBoundingClientRect().width,room=L-8-edge-6;
+    if(dc&&dc._pm&&dcOn&&dc._fw&&md!=="mini"&&md!=="mini tiny"&&w<room-(dc._fw-40)-4){dc._pm=0;setTimeout(dcPlace,0);return}// vuelve a caber Discord con texto
+    if(md==="noic"&&dc){// con la cuenta atrás: si no cabe, el botón de Discord se queda solo con el logo
+      const sv=dc._pm||!dcOn?0:Math.max(0,(dc._fw||0)-40);
+      if(w<room){return}if(dcOn&&!dc._pm&&w<room+sv){dc._pm=1;setTimeout(dcPlace,0);return}if(dc._pm){dc._pm=0;setTimeout(dcPlace,0)}}
+    else if(w<room&&(md!=="mini tiny"||innerWidth>=700))return}
+  // móviles estrechos: debajo de la barra, centrado (solo en la pantalla del pueblo)
+  if(innerWidth<700&&!document.body.classList.contains("hubon")&&gt){b.classList.remove("mini","tiny","noic");b.classList.add("below");const gb=gt.getBoundingClientRect().bottom;
+    b.style.right="auto";b.style.left="50%";b.style.top=Math.round(gb+6)+"px";b.style.height="";return}
+  b.hidden=true}
+{const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}}}
 addEventListener("resize",dcPlace);setInterval(dcPlace,1000);setTimeout(dcPlace,300);
 // acceso en el menú Más
 {const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"])}}
@@ -27837,7 +27893,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.22.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.23";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

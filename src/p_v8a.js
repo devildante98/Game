@@ -144,13 +144,25 @@ const SKSEA=[
   {k:"spring",n:"Primavera",ic:"🌸",d:"Flores sobre la hierba recién crecida.",a:[3,20],b:[4,10]},
   {k:"summer",n:"Verano",ic:"☀️",d:"Sol, olas y arena de playa.",a:[7,1],b:[8,31]},
   {k:"pumpkin",n:"Calabaza",ic:"🎃",d:"Una calabaza tallada con murciélagos.",a:[10,15],b:[11,2]}];
+// (9.28) fiestas que cambian de fecha cada año: se cuentan desde el domingo de Pascua (cálculo gregoriano)
+function skPascua(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return Date.UTC(y,mo-1,da)}
+// [desde, hasta] en días respecto al domingo de Pascua: la de este año o, si ya pasó, la del que viene
+const skMovR=(o0,o1)=>{const q=v8Mad(),t=Date.UTC(q.y,q.m-1,q.d);for(const y of [q.y,q.y+1]){const e=skPascua(y),a=e+o0*864e5,b=e+o1*864e5;if(t<=b)return [a,b,t]}return [0,0,t]};
+const skMovOk=(o0,o1)=>()=>{const[a,b,t]=skMovR(o0,o1);return t>=a&&t<=b};
+const skMovTxt=(o0,o1)=>{const[a,b]=skMovR(o0,o1),A=new Date(a),B=new Date(b);return skFech([A.getUTCMonth()+1,A.getUTCDate()],[B.getUTCMonth()+1,B.getUTCDate()])};
+const SKMOV=[
+  // Carnaval: del Jueves Lardero al Domingo de Piñata (52 a 42 días antes de Pascua)
+  {k:"carnival",n:"Carnaval",ic:"🎭",d:"Antifaz dorado con plumas, confeti y serpentinas.",o:[-52,-42],cuando:"Carnaval"},
+  // Pascua: de Domingo de Ramos al domingo después de Pascua
+  {k:"easter",n:"Pascua",ic:"🐣",d:"Un huevo de Pascua pintado con zigzag, ondas y lunares.",o:[-7,7],cuando:"Semana Santa y Pascua"}];
 const SKINS=[
   {k:"",n:"Clásica",d:"La de siempre.",how:"Siempre disponible",ok:()=>true},
   {k:"great",n:"Super Ball",d:"Azul con franjas rojas.",how:"En la tienda",price:5e6},
   {k:"ultra",n:"Ultra Ball",d:"Negra y amarilla, para entrenadores serios.",how:"En la tienda",price:5e7},
   {k:"luxury",n:"Lujo Ball",d:"Negra con detalles dorados y rojos.",how:"En la tienda",price:5e8},
   {k:"ice",n:"Hielo",d:"Escarcha brillante que nunca se derrite.",how:"Evento: disponible gratis todo diciembre",ok:()=>v8Mad().m===12,event:1},
-].concat(SKSEA.map(e=>({k:e.k,n:e.ic+" "+e.n,d:e.d,how:"Evento: gratis del "+skFech(e.a,e.b),ok:skEv(e.a,e.b),event:1,sea:1})),[
+].concat(SKSEA.map(e=>({k:e.k,n:e.ic+" "+e.n,d:e.d,how:"Evento: gratis del "+skFech(e.a,e.b),ok:skEv(e.a,e.b),event:1,sea:1})),
+  SKMOV.map(e=>({k:e.k,n:e.ic+" "+e.n,d:e.d,get how(){return "Evento de "+e.cuando+": gratis del "+skMovTxt(e.o[0],e.o[1])},ok:skMovOk(e.o[0],e.o[1]),event:1,sea:1})),[
   {k:"gold",n:"Dorada",d:"Oro macizo con un brillo que deslumbra.",how:"Logro: consigue 25 legendarios distintos",ok:()=>Object.keys(S.owned||{}).filter(n=>S.owned[n]>0&&PM[n]&&PM[n][2]==="L").length>=25,prog:()=>[Object.keys(S.owned||{}).filter(n=>S.owned[n]>0&&PM[n]&&PM[n][2]==="L").length,25]},
   {k:"galaxy",n:"Galáctica",d:"Un trocito de universo con estrellas que giran.",how:"Logro: 600 Pokémon distintos en la Pokédex",ok:()=>Object.keys(S.owned||{}).filter(n=>S.owned[n]>0).length>=600,prog:()=>[Object.keys(S.owned||{}).filter(n=>S.owned[n]>0).length,600]},
   {k:"magma",n:"Magma",d:"Roca volcánica con grietas de lava.",how:"Logro: 25 victorias seguidas en la Torre Batalla",ok:()=>((S.tw||{}).best|0)>=25,prog:()=>[(S.tw||{}).best|0,25]},
@@ -179,7 +191,7 @@ const skPend=()=>SKINS.filter(s=>s.event&&s.ok()&&!skinHas(s));
 {const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{const n=skPend().length;if(n)o.trn=(o.trn|0)+n}catch(e){}return o}}
 setInterval(()=>{try{if(!S||!S.owned||document.querySelector(".uidlg")||document.body.classList.contains("hubon"))return;const m=$("nxM");if(m&&!m.hidden)return;const tb=$("tutBox");if(tb&&!tb.hidden)return;
   const y=v8Mad().y,s=skPend().sort((a,b)=>(b.sea|0)-(a.sea|0)).find(x=>!(S.skNt&&S.skNt[x.k]===y));if(!s)return;S.skNt=S.skNt||{};S.skNt[s.k]=y;save();
-  nxModal('<div class="skball skpop"><button type="button" class="bigball skprev bs-'+s.k+'" tabindex="-1" aria-hidden="true"></button></div><h3>¡Nuevo aspecto de temporada!</h3><p><b>'+esc(s.n)+'</b>: '+esc(s.d)+'</p><small class="mut">🎁 '+esc(s.how.replace("Evento: ",""))+'. ¡Recógelo antes de que acabe y será tuyo para siempre!</small><button id="skGo" class="red">🎨 Conseguirlo</button>');
+  nxModal('<div class="skball skpop"><button type="button" class="bigball skprev bs-'+s.k+'" tabindex="-1" aria-hidden="true"></button></div><h3>¡Nuevo aspecto de temporada!</h3><p><b>'+esc(s.n)+'</b>: '+esc(s.d)+'</p><small class="mut">🎁 '+esc(s.how.replace(/^Evento[^:]*: /,""))+'. ¡Recógelo antes de que acabe y será tuyo para siempre!</small><button id="skGo" class="red">🎨 Conseguirlo</button>');
   $("skGo").onclick=()=>{nxModalClose();S.skins=S.skins||{};S.skins[s.k]=1;S.skin=s.k;save();render();skinApply();snd("lvl");toast("🎨 ¡Ya tienes el aspecto «"+s.n+"»!");try{diaryAdd("🎨","Nuevo aspecto para la Poké Ball: "+s.n+".",null,0,"o")}catch(e){}}}catch(e){}},15000);
 
 // ================= ESPECIALIDADES DE ENTRENADOR =================

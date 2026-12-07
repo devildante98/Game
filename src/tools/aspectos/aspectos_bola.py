@@ -98,6 +98,27 @@ SK.update({
                        '<path d="M6 46 Q14 40 22 46 Q30 52 38 46 Q46 40 54 46 Q62 52 70 46 Q78 40 86 46 Q90 49 94 46 L94 54 Q50 64 6 54Z" fill="#ffffff" opacity=".55"/><path d="M22 26 Q25 23 28 26 Q31 23 34 26" stroke="#fff" stroke-width="1.4" fill="none"/>',
                   deco_bot='<circle cx="26" cy="74" r="1.2" fill="#c89a50"/><circle cx="40" cy="84" r="1" fill="#c89a50"/><circle cx="66" cy="80" r="1.3" fill="#c89a50"/><path d="M70 70 l3 -4 l3 4 l-3 4z" fill="#ff8a6a"/>', glint='#ffffff', gop='.9'),
 })
+# (9.28) Pascua y Carnaval
+def confeti(pts):
+    C = ['#ff4a6a', '#ffd23a', '#3ad0ff', '#7aff6a', '#ff8ad8', '#ffffff']
+    return ''.join(f'<rect x="{x}" y="{y}" width="3" height="1.6" rx=".5" fill="{C[i % len(C)]}" transform="rotate({(i * 47) % 180} {x + 1.5} {y + .8})"/>' for i, (x, y) in enumerate(pts))
+SK.update({
+    # Pascua: huevo pintado con zigzag, ondas y lunares
+    'easter': svg(('#fffbe0', '#ffe98a', '#f6cc5a', '#c89a30'), bot=('#f6eeff', '#e2d2ff', '#c4acf0', '#9a80d0'), band='#6cc8a8', ring='#5a4a7a', btn=('#5a4a7a', '#d8fff0', '#ffffff'),
+                  deco='<path d="M6 24 L14 18 L22 24 L30 18 L38 24 L46 18 L54 24 L62 18 L70 24 L78 18 L86 24 L94 18 L94 23 L86 29 L78 23 L70 29 L62 23 L54 29 L46 23 L38 29 L30 23 L22 29 L14 23 L6 29Z" fill="#ff8ab8"/>'
+                       '<path d="M6 40 Q14 34 22 40 Q30 46 38 40 Q46 34 54 40 Q62 46 70 40 Q78 34 86 40 Q90 43 94 40 L94 45 Q90 48 86 45 Q78 39 70 45 Q62 51 54 45 Q46 39 38 45 Q30 51 22 45 Q14 39 6 45Z" fill="#6ab8ff"/>'
+                       '<circle cx="24" cy="33" r="2" fill="#6cc8a8"/><circle cx="44" cy="32" r="2" fill="#b08aff"/><circle cx="64" cy="33" r="2" fill="#6cc8a8"/><circle cx="80" cy="32" r="1.8" fill="#b08aff"/><circle cx="50" cy="12" r="1.8" fill="#6ab8ff"/>',
+                  deco_bot='<circle cx="22" cy="72" r="2.2" fill="#ffe98a"/><circle cx="34" cy="84" r="2" fill="#ff8ab8"/><circle cx="58" cy="78" r="2.4" fill="#6cc8a8"/><circle cx="72" cy="88" r="2" fill="#ffe98a"/><circle cx="80" cy="70" r="1.8" fill="#ff8ab8"/>', glint='#ffffff', gop='.85'),
+    # Carnaval: antifaz dorado con plumas, confeti y serpentinas
+    'carnival': svg(('#e07aff', '#a03ad8', '#6a1aa0', '#2e0850'), bot=('#ffffff', '#fff2f8', '#f2d4ea', '#d8a8cc'), band='#f0c030', ring='#2e0850', btn=('#2e0850', '#ffd23a', '#fff8d0'),
+                    deco='<path d="M64 26 Q70 8 84 10 Q74 16 70 26Z" fill="#3ad0ff"/><path d="M66 26 Q78 14 90 20 Q78 22 70 28Z" fill="#ff4a6a"/><path d="M62 25 Q62 10 72 4 Q68 14 67 25Z" fill="#7aff6a"/>'
+                         '<path d="M24 32 Q28 22 39 24 Q46 25 50 29 Q54 25 61 24 Q72 22 76 32 Q74 43 63 43 Q55 43 50 37 Q45 43 37 43 Q26 43 24 32Z" fill="#ffd23a" stroke="#a87800" stroke-width="1.2"/>'
+                         '<ellipse cx="38" cy="33" rx="5.5" ry="3.4" fill="#2e0850" transform="rotate(-8 38 33)"/><ellipse cx="62" cy="33" rx="5.5" ry="3.4" fill="#2e0850" transform="rotate(8 62 33)"/>'
+                         '<circle cx="50" cy="31" r="1.6" fill="#ff4a6a"/><circle cx="29" cy="35" r="1" fill="#fff6c0"/><circle cx="71" cy="35" r="1" fill="#fff6c0"/>'
+                         + confeti([(16, 22), (30, 14), (44, 16), (20, 46), (84, 40), (56, 12), (12, 34), (80, 28)]),
+                    deco_bot='<path d="M16 66 Q22 72 18 78 Q14 84 22 88" stroke="#ff4a6a" stroke-width="1.8" fill="none"/><path d="M70 68 Q64 74 70 80 Q76 86 68 90" stroke="#3ad0ff" stroke-width="1.8" fill="none"/>'
+                             + confeti([(30, 74), (44, 86), (56, 72), (60, 88), (82, 78), (26, 84)]), glint='#ffd8ff'),
+})
 css = ['/* aspectos de la Poké Ball (generado por src/tools/aspectos/aspectos_bola.py; no editar a mano) */']
 for k, url in SK.items():
     css.append(f'.bigball.bs-{k}{{background:{url} center/100% 100% no-repeat!important}}')
@@ -116,6 +137,8 @@ css.append('.bigball.bs-pumpkin{animation:bsPu 1.3s ease-in-out infinite alterna
 css.append('.bigball.bs-valentine{animation:bsVa 1.2s ease-in-out infinite}@keyframes bsVa{0%,40%,100%{filter:drop-shadow(0 0 8px rgba(255,90,150,.5))}15%,30%{filter:drop-shadow(0 0 20px rgba(255,60,130,.9))}}')
 css.append('.bigball.bs-spring{filter:drop-shadow(0 0 12px rgba(255,170,215,.6))}')
 css.append('.bigball.bs-summer{animation:bsSu 3s ease-in-out infinite alternate}@keyframes bsSu{to{filter:drop-shadow(0 0 16px rgba(255,210,60,.8)) brightness(1.05)}}')
+css.append('.bigball.bs-easter{animation:bsEa 2.6s ease-in-out infinite}@keyframes bsEa{0%,100%{filter:drop-shadow(0 0 10px rgba(255,200,230,.6))}50%{filter:drop-shadow(0 0 14px rgba(140,200,255,.75))}}')
+css.append('.bigball.bs-carnival{animation:bsCa 4s linear infinite}@keyframes bsCa{0%{filter:drop-shadow(0 0 12px rgba(255,80,200,.7))}33%{filter:drop-shadow(0 0 12px rgba(255,210,60,.8))}66%{filter:drop-shadow(0 0 12px rgba(60,210,255,.8))}100%{filter:drop-shadow(0 0 12px rgba(255,80,200,.7))}}')
 css.append('@media (prefers-reduced-motion:reduce){.bigball[class*="bs-"]{animation:none!important}}')
 open(OUT, 'w').write('\n'.join(css) + '\n')
 print('p_skins.css:', len(SK), 'aspectos')

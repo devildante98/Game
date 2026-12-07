@@ -23,7 +23,7 @@ function calEvents(){
   // evento de temporada
   {const ev=evNow();if(ev){const d=new Date(),y=d.getFullYear(),e=new Date(ev.b[0]<ev.a[0]&&d.getMonth()+1>=ev.a[0]?y+1:y,ev.b[0]-1,ev.b[1],23,59).getTime();L.push({a:now,b:e,ic:"🎊",t:"Evento "+ev.n,d:"Más Pokémon de tipo "+ev.t.map(t=>TIPO[t]).join(" y ")+" en tiradas y combates",c:"#13a37f",long:1})}}
   // reinicios
-  {const d=new Date();d.setHours(24,0,0,0);L.push({a:d.getTime(),b:d.getTime(),ic:"📅",t:"Nuevas misiones diarias y minijuegos con premio",d:"Cada día a medianoche",c:"#2f6fd8",pt:1})}
+  {const q=madP(),d=new Date(Math.round((Date.now()+(86400-(q.h*3600+q.mi*60+q.s))*1000)/6e4)*6e4);L.push({a:d.getTime(),b:d.getTime(),ic:"📅",t:"Nuevas misiones diarias y minijuegos con premio",d:"Cada día a medianoche (hora de España)",c:"#2f6fd8",pt:1})}
   return L.sort((x,y)=>x.a-y.a);
 }
 function calUI(){

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.28"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.29"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796641373">
+<meta name="game-build" content="1796642077">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4057,7 +4057,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.28</small>
+    <small class="pcver">Versión 9.29</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8845,8 +8845,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.28";
+const GAME_VER="9.29";
 const NEWS=[
+{v:"2026-12-07-929",ver:"9.29",at:"2026-12-07T12:14",t:"🎃 El pueblo se decora en cada fiesta",tt:"Como en Navidad, ahora el pueblo también cambia en Halloween, San Valentín, Carnaval, Pascua y verano",l:["🎃 Halloween (15 de octubre – 2 de noviembre): calabazas talladas en las puertas que se encienden de noche, una calabaza gigante sobre paja, luces naranjas y moradas, cielo morado y murciélagos al anochecer","💘 San Valentín (7–16 de febrero): un corazón gigante con bombillas, globos de corazón en cada puerta, luces rosas y corazones que suben flotando","🎭 Carnaval: banderines de colores entre los edificios, una carpa de feria a rayas, luces de colores y confeti cayendo","🐣 Pascua: huevos pintados junto a las puertas y escondidos por el prado, un huevo gigante en su nido y luces pastel","☀️ Verano (julio y agosto): palmera, sombrillas en las terrazas y en la orilla del lago, flotadores en el agua y farolillos de verbena que se encienden de noche","📅 Las mismas fechas que los aspectos de Poké Ball de cada fiesta: llegan y se van solas"]},
 {v:"2026-12-07-928",ver:"9.28",at:"2026-12-07T12:02",t:"🎭 Aspectos de Carnaval y Pascua",tt:"Dos aspectos de Poké Ball más para el calendario de eventos",l:["🎭 Poké Ball de Carnaval: antifaz dorado con plumas, confeti y serpentinas. Gratis del Jueves Lardero al Domingo de Piñata (en 2027, del 4 al 14 de febrero)","🐣 Poké Ball de Pascua: un huevo pintado con zigzag, ondas y lunares. Gratis de Domingo de Ramos al domingo después de Pascua (en 2027, del 21 de marzo al 4 de abril)","📅 Sus fechas cambian cada año y el juego las calcula solo: las verás en Tu entrenador → Aspectos de Poké Ball"]},
 {v:"2026-12-07-927",ver:"9.27",at:"2026-12-07T12:00",t:"🎄 Poké Ball navideña y aspectos de temporada",tt:"Nuevos aspectos de Poké Ball para cada evento del año, ¡empezando por Navidad!",l:["🎄 ¡Ya puedes recoger gratis la Poké Ball Navideña (del 1 de diciembre al 6 de enero)! Te avisamos al entrar y la tienes en Tu entrenador → Aspectos de Poké Ball","🎆 Más aspectos de temporada durante el año: Año Nuevo (28 dic – 6 ene), San Valentín (7 – 16 feb), Primavera (20 mar – 10 abr), Verano (julio y agosto) y Calabaza para Halloween (15 oct – 2 nov)","✨ Cada uno con su propio brillo animado. Recógelo mientras dura el evento y será tuyo para siempre"]},
 {v:"2026-12-07-926",ver:"9.26",at:"2026-12-07T11:48",t:"📅 Nuevas misiones diarias",tt:"Misiones Fácil, Normal y Difícil con premios que crecen con tu pueblo, cofre diario y cofres semanales",l:["📅 Cada día tienes una misión Fácil ★, una Normal ★★ y una Difícil ★★★ (con prestigio 5, otra Normal más), con más variedad: minijuegos, Casino, evoluciones, duelos…","💰 Los premios crecen con la producción de tu pueblo: de 15 minutos a 1 hora de lo que produces, más objetos. ¡Si mejoras el pueblo, suben!","🎁 Nuevo cofre diario al reclamar todas las misiones del día","⭐ Cada misión da estrellas (y el cofre, 2 más): junta 12, 28 y 45 ★ en la semana para abrir los cofres semanales, con hasta 6 horas de producción, Caramelos Raros y una Master Ball","🔄 Al cambiar una misión, te sale otra de la misma dificultad"]},
@@ -9379,7 +9380,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796641373";
+const GAME_B="1796642077";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -20555,7 +20556,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
   gl.useProgram(pr);const U=k=>gl.getUniformLocation(pr,k),uM=U("m"),uL=U("L"),uA=U("amb"),uG=U("gnd"),uS=U("sun"),uF=U("fog"),uFc=U("fogc"),aP=gl.getAttribLocation(pr,"p"),aN=gl.getAttribLocation(pr,"n"),aC=gl.getAttribLocation(pr,"c");
   gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aN);gl.enableVertexAttribArray(aC);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   // dos búferes: lo fijo (relieve, árboles) y lo que se mueve (cielo, agua, nubes, pájaros)
-  const mkB=n=>({a:new Float32Array(n*9),n:0,max:n,vbo:gl.createBuffer()});const ST=mkB(260000),DY=mkB(90000);let B=ST;
+  const mkB=n=>({a:new Float32Array(n*9),n:0,max:n,vbo:gl.createBuffer()});const ST=mkB(340000),DY=mkB(90000);let B=ST;
   const bind=b=>{gl.bindBuffer(gl.ARRAY_BUFFER,b.vbo);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,36,0);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,36,12);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,36,24)};
   const V=(x,y,z,nx,ny,nz,c)=>{if(B.n>=B.max)return;const i=B.n*9,a=B.a;a[i]=x;a[i+1]=y;a[i+2]=z;a[i+3]=nx;a[i+4]=ny;a[i+5]=nz;a[i+6]=c[0];a[i+7]=c[1];a[i+8]=c[2];B.n++};
   // ---------- matrices ----------
@@ -20597,7 +20598,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
   const H=(x,z)=>{const h=H0(x,z);if(z>70||z<0||x<-60||x>60)return h;const[w,y]=padW(x,z),rd=roadD(x,z),hr=rd<2.4?(1-rd/2.4)*.25:0;return h+(y-h)*w-hr};
   const EYE=[0,15,-28];
   // entorno (p_weather.js): SNW = suelo nevado, XMAS = adornos de Navidad; XM = bombillas de los árboles
-  let SNW=0,XMAS=0,SEA="";const XM=[],XTREE=[37,47];/* el árbol de Navidad (9.8.6): al fondo, entre Entrenadores y la Granja Miltank, por encima de los tejados; antes estaba entre la Liga y el Estadio, justo donde se pone el Pokémon compañero, que lo tapaba */
+  let SNW=0,XMAS=0,SEA="",EVK="";/* EVK (9.29): fiesta del momento fuera de Navidad (halloween, valentine, carnival, easter, summer) */const XM=[],XTREE=[37,47];/* el árbol de Navidad (9.8.6): al fondo, entre Entrenadores y la Granja Miltank, por encima de los tejados; antes estaba entre la Liga y el Estadio, justo donde se pone el Pokémon compañero, que lo tapaba */
   // ---------- paletas de la hora del día ----------
   const PAL={day:{top:"#3f86dc",hor:"#cfe6fb",low:"#f2f6ee",sun:[1,.97,.86],sunCol:"#fff6d8",amb:[.55,.6,.7],gnd:[.42,.4,.32],lit:[.62,.6,.52],sunDir:[-.35,.62,.7],water:"#3a7fbf",waterHi:"#a9d4f2",fog:[120,520],star:0,mtTint:[1,1,1]},
     dawn:{top:"#4d6fb8",hor:"#ffc8a0",low:"#ffe6cc",sun:[1,.8,.6],sunCol:"#ffd9a8",amb:[.5,.48,.58],gnd:[.42,.34,.32],lit:[.78,.58,.44],sunDir:[.75,.18,.62],water:"#5a6fa8",waterHi:"#ffc8a6",fog:[100,460],star:.15,mtTint:[1,.9,.9]},
@@ -20622,7 +20623,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
     if(SNW){const flat=Math.max(0,Math.min(1,(ny-.62)/.25)),sn=mix([.9,.93,.98],[.98,.99,1],fbm(x*.15,z*.15,2));let k=.95*flat;
       if(z>0&&z<70&&Math.abs(x)<60&&roadD(x,z)<1.8)k*=.55;if(y<-.15)k=0;c=mix(c,sn,k*SNW)}
     return c};
-  const buildStatic=()=>{B=ST;B.n=0;XM.length=0;
+  const buildStatic=()=>{B=ST;B.n=0;XM.length=0;const LT=XMAS||/^(halloween|valentine|carnival|easter)$/.test(EVK);
     // rejilla del terreno, más tupida cerca y más espaciada lejos
     const xs=[],zs=[];for(let x=-320;x<=320;x+=x*x<4000?3:x*x<25000?5:9)xs.push(x);xs.push(320);
     {let z=-6;while(z<520){zs.push(z);z+=z<60?2.5:z<160?4.5:8}}
@@ -20642,7 +20643,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
       const dens=fbm(x*.022+3,z*.022+9,3);if(dens<.47&&hsh(k,11)>.1)continue;if(Math.abs(x)<10&&z<40)continue;if(z<62&&Math.abs(x)<62&&(TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+3.5)||roadD(x,z)<3.2))continue;
       const s=(.8+hsh(k,13)*.7)*(1+z/260),pine=hsh(k,17)<.62||y>14,tone=hsh(k,19);n++;
       if(pine){const g=mix([.12,.36,.2],[.2,.46,.24],tone);let g2=mix(g,[1,1,1],.1);if(SNW)g2=mix(g2,[.95,.97,1],.82);
-        if(XMAS&&XM.length<520&&z<110&&Math.abs(x)<110&&hsh(k,29)<.5)for(let q=0;q<6;q++){const f=.12+q/6*.8,ang=q*2.399+k,rr=(1.7-1.1*f)*s*.92;XM.push({p:[x+Math.cos(ang)*rr,y+.9*s+f*4.6*s,z+Math.sin(ang)*rr],c:q%4,r:.32*s,ph:hsh(k,q)*6})}
+        if(LT&&XM.length<520&&z<110&&Math.abs(x)<110&&hsh(k,29)<.5)for(let q=0;q<6;q++){const f=.12+q/6*.8,ang=q*2.399+k,rr=(1.7-1.1*f)*s*.92;XM.push({p:[x+Math.cos(ang)*rr,y+.9*s+f*4.6*s,z+Math.sin(ang)*rr],c:q%4,r:.32*s,ph:hsh(k,q)*6})}
         trunk(x,y-.2,z,.22*s,1.2*s,[.36,.24,.16]);cone(x,y+.9*s,z,1.7*s,2.6*s,g,g2);cone(x,y+2.2*s,z,1.3*s,2.3*s,g,g2);cone(x,y+3.4*s,z,.9*s,2*s,g2,mix(g2,[1,1,1],.08))}
       else{let g=mix([.24,.5,.2],[.42,.62,.26],tone);
         if(!SNW){if(SEA==="oto"){const L=[[.86,.42,.1],[.76,.2,.1],[.92,.7,.18],[.6,.5,.16]];g=L[Math.floor(hsh(k,47)*L.length)%L.length]}
@@ -20659,6 +20660,66 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
       for(let q=0;q<70;q++){const f=q/70,ang=f*6.283*4.5,yy=1.9+f*9.2,rr=4.15*(1-f*.86)+.12;XM.push({p:[x+Math.cos(ang)*rr,y+yy,z+Math.sin(ang)*rr],c:q%4,r:.42,ph:q*.5,big:1})}
       XM.push({p:[x,y+11.8,z],c:4,r:1.1,ph:0,star:1})}
 
+    // (9.29) decoración de las fiestas fuera de Navidad (las mismas fechas que los aspectos de la Poké Ball)
+    if(!XMAS&&EVK){const E=EVK,XT=window._xt||XTREE,ex=XT[0],ez=XT[1],ey=H(ex,ez)-.1;
+      // dos rincones delante de cada edificio, a los lados de la puerta
+      const SP=[];TOWN.forEach((b,i)=>{const fx=b.x-b.sa*(b.r+.4),fz=b.z-b.ca*(b.r+.4);for(const sg of[1,-1]){const x=fx+b.ca*b.r*.8*sg,z=fz-b.sa*b.r*.8*sg;SP.push({x,z,y:H(x,z),b:i,sg})}});
+      const free=(x,z,m)=>!TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+m);
+      // cono a franjas (tejado de la carpa, sombrilla)
+      const scone=(x,y,z,r,h,cols,seg)=>{const tp=[x,y+h,z];for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,c=cols[k%cols.length],p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r];tri(p0,p1,tp,c,c,mix(c,[1,1,1],.15),[Math.cos(a0)*.7,.7,Math.sin(a0)*.7],[Math.cos(a1)*.7,.7,Math.sin(a1)*.7],[0,1,0])}};
+      // huevo a bandas de colores (más estrecho por arriba)
+      const egg=(x,y,z,r,ry,cols,R,S)=>{R=R||8;S=S||10;const pt=(i,j)=>{const v=i/R*Math.PI,u=j/S*6.283,w=Math.sin(v)*(1-.16*Math.cos(v));return{p:[x+Math.cos(u)*w*r,y+Math.cos(v)*ry,z+Math.sin(u)*w*r],n:[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)]}};
+        for(let i=0;i<R;i++){const c=cols[i%cols.length];for(let j=0;j<S;j++){const a=pt(i,j),b=pt(i,j+1),q=pt(i+1,j+1),d=pt(i+1,j);tri(a.p,b.p,q.p,c,c,c,a.n,b.n,q.n);tri(a.p,q.p,d.p,c,c,c,a.n,q.n,d.n)}}};
+      // cilindro a franjas (paredes de la carpa)
+      const cyl=(x,y,z,r,h,cols,seg)=>{for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,c=cols[k%cols.length],p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],q0=[p0[0],y+h,p0[2]],q1=[p1[0],y+h,p1[2]],n0=[Math.cos(a0),0,Math.sin(a0)],n1=[Math.cos(a1),0,Math.sin(a1)];tri(p0,p1,q1,c,c,c,n0,n1,n1);tri(p0,q1,q0,c,c,c,n0,n1,n0)}};
+      // calabaza (la cara se pinta en lifePass: oscura de día, encendida de noche)
+      const pump=(x,y,z,r,face)=>{blob(x,y+r*.7,z,r,r*.72,[.93,.45,.07],[1,.6,.15]);trunk(x,y+r*1.28,z,r*.1,r*.38,[.3,.42,.14]);if(face)XM.push({p:[x,y+r*.72,z-r*1.14],r,face:1,c:0,ph:hsh(Math.round(x*7),Math.round(z*7))*6})};
+      // guirnaldas entre edificios vecinos (banderines en Carnaval, farolillos de verbena en verano)
+      const lines=fn=>{for(let i=0;i<TOWN.length-1;i++){let best=null;for(const a of SP)if(a.b===i)for(const b of SP)if(b.b===i+1){const d=Math.hypot(a.x-b.x,a.z-b.z);if(!best||d<best.d)best={a,b,d}}
+        const{a,b,d}=best;if(d>16)continue;trunk(a.x,a.y-.1,a.z,.09,4.7,[.92,.92,.95]);trunk(b.x,b.y-.1,b.z,.09,4.7,[.92,.92,.95]);
+        const P=f=>[a.x+(b.x-a.x)*f,a.y+4.5+(b.y-a.y)*f-Math.sin(f*Math.PI)*1.1,a.z+(b.z-a.z)*f],sc=[.25,.22,.2];for(let k=0;k<16;k++){const A=P(k/16),Bq=P((k+1)/16),n=[0,0,-1];tri(A,Bq,[Bq[0],Bq[1]-.07,Bq[2]],sc,sc,sc,n,n,n);tri(A,[Bq[0],Bq[1]-.07,Bq[2]],[A[0],A[1]-.07,A[2]],sc,sc,sc,n,n,n)}fn(P,Math.max(4,Math.round(d/.85)))}};
+      if(E==="halloween"){
+        SP.forEach((p,i)=>{if(!free(p.x,p.z,.3))return;pump(p.x,p.y,p.z,.62+hsh(i,5)*.25,1);if(hsh(i,6)<.6){const x=p.x+(p.sg>0?.9:-.9),z=p.z+.5;pump(x,H(x,z),z,.38,0)}});
+        // gran calabaza iluminada sobre un montón de paja, con calabacitas alrededor
+        for(let q=0;q<6;q++){const a=q/6*6.283;blob(ex+Math.cos(a)*1.7,ey+.9,ez+Math.sin(a)*1.7,1.5,1,[.82,.68,.32],[.92,.8,.42])}blob(ex,ey+2.4,ez,2.2,1.4,[.82,.68,.32],[.92,.8,.42]);
+        pump(ex,ey+3.2,ez,3.3,1);[[-3.8,-1.6],[3.6,-2],[-2.4,-3.6],[2.2,-3.8]].forEach(([dx,dz])=>pump(ex+dx,H(ex+dx,ez+dz),ez+dz,.75,1))}
+      else if(E==="valentine"){const rd=[.88,.1,.24],rd2=[1,.42,.56],pk=[.98,.5,.68],pk2=[1,.76,.86];
+        // corazón gigante sobre un mástil, con un contorno de bombillas
+        trunk(ex,ey,ez,.22,5,[.9,.9,.92]);blob(ex-1.55,ey+8.6,ez,2.15,2.15,rd,rd2);blob(ex+1.55,ey+8.6,ez,2.15,2.15,rd,rd2);cone(ex,ey+8.7,ez,3.35,-5.8,rd,mix(rd,[0,0,0],.2),14);
+        for(let q=0;q<44;q++){const u=q/44*6.283,hx=16*Math.pow(Math.sin(u),3),hy=13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u);XM.push({p:[ex+hx*.25,ey+7.2+hy*.25,ez-2.6],c:q%5,r:.42,ph:q*.7,big:1})}
+        // globos en forma de corazón a los lados de cada puerta
+        SP.forEach((p,i)=>{if(!free(p.x,p.z,.3))return;const h=3.4+hsh(i,8)*1.4,c=i%2?rd:pk,c2=i%2?rd2:pk2;trunk(p.x,p.y,p.z,.03,h,[.95,.95,.95]);blob(p.x-.26,p.y+h+.5,p.z,.42,.42,c,c2);blob(p.x+.26,p.y+h+.5,p.z,.42,.42,c,c2);cone(p.x,p.y+h+.55,p.z,.62,-.85,c,c,8)})}
+      else if(E==="carnival"){const CC=[[.95,.2,.3],[1,.82,.18],[.2,.55,.95],[.3,.82,.4],[.75,.35,.9],[1,.55,.15]];
+        lines((P,N)=>{for(let k=0;k<N;k++){const A=P(k/N),Bq=P((k+.8)/N),M=P((k+.4)/N),c=CC[k%CC.length];tri(A,Bq,[M[0],M[1]-.75,M[2]],c,c,mix(c,[0,0,0],.15),[0,.2,-1],[0,.2,-1],[0,.2,-1])}});
+        // carpa de feria a franjas con banderín en lo alto y bombillas en el borde del tejado
+        cyl(ex,ey,ez,3.6,4.4,[[.95,.92,.88],[.9,.18,.25]],16);scone(ex,ey+4.4,ez,4.4,4.6,[[.9,.18,.25],[1,.85,.25],[.2,.5,.92],[.95,.92,.88]],16);trunk(ex,ey+8.9,ez,.08,2.6,[.85,.85,.85]);
+        tri([ex,ey+11.4,ez],[ex,ey+10.6,ez],[ex+1.4,ey+11,ez],[1,.82,.18],[1,.82,.18],[1,.6,.1],[0,0,-1],[0,0,-1],[0,0,-1]);
+        for(let q=0;q<26;q++){const a=q/26*6.283;XM.push({p:[ex+Math.cos(a)*4.45,ey+4.35,ez+Math.sin(a)*4.45],c:q%5,r:.36,ph:q*.9,big:1})}}
+      else if(E==="easter"){const PS=[[1,.72,.82],[.66,.84,1],[1,.94,.55],[.7,.95,.72],[.84,.74,1],[1,.8,.6]];
+        // huevos pintados escondidos por el prado
+        const E1=(x,z,k,s)=>{const y=H(x,z),c1=PS[k%6],c2=PS[(k+2+Math.floor(hsh(k,85)*3))%6];egg(x,y+.62*s,z,.46*s,.64*s,hsh(k,87)<.5?[c1,c2,c1,[1,1,1],c1,c2]:[c1,c1,c2,c2,c1,c1],6,8)};
+          SP.forEach((p,i)=>{if(!free(p.x,p.z,.3))return;E1(p.x,p.z,i,1);E1(p.x+(p.sg>0?.85:-.85),p.z-.35,i+3,.8);if(hsh(i,9)<.5)E1(p.x+(p.sg>0?.3:-.3),p.z-.95,i+5,.7)});
+          let n=0;for(let k=0;k<500&&n<34;k++){const x=(hsh(k,81)-.5)*116,z=8+hsh(k,83)*38,y=H(x,z);if(y<.5||!free(x,z,.8)||roadD(x,z)<1.4)continue;E1(x,z,k,.85);n++}
+        // huevo gigante en un nido de paja
+        for(let q=0;q<9;q++){const a=q/9*6.283;blob(ex+Math.cos(a)*2.9,ey+.7,ez+Math.sin(a)*2.9,1.25,.75,[.7,.54,.28],[.84,.7,.4])}
+        egg(ex,ey+4.9,ez,3.2,4.7,[PS[0],PS[0],[1,1,1],PS[1],PS[2],PS[2],[1,1,1],PS[3],PS[4],PS[4],[1,1,1],PS[5]],12,16)}
+      else if(E==="summer"){
+        // verbena: farolillos de colores entre los edificios (se encienden de noche)
+        lines((P,N)=>{for(let k=1;k<N;k+=2){const M=P(k/N);trunk(M[0],M[1]-.35,M[2],.02,.35,[.3,.3,.3]);XM.push({p:[M[0],M[1]-.5,M[2]-.05],c:k%5,r:.75,ph:k*.6,big:1})}});
+        // sombrillas y toallas en la arena, y flotadores en el agua
+        const ST2=[[[.95,.25,.3],[.97,.97,.95]],[[.2,.55,.95],[.97,.97,.95]],[[1,.8,.2],[.95,.4,.2]],[[.3,.8,.5],[.97,.97,.95]]];let n=0;const pl=[];
+        SP.forEach((p,i)=>{if(!free(p.x,p.z,.3)||hsh(i,12)<.35)return;const c=ST2[i%4];trunk(p.x,p.y-.1,p.z,.06,2.5,[.92,.92,.92]);scone(p.x,p.y+2.1,p.z,1.35,.6,c,12);trunk(p.x,p.y-.1,p.z,.55,.8,[.95,.95,.95]);trunk(p.x,p.y+.68,p.z,.62,.06,[.86,.82,.76])});
+        for(let k=0;k<900&&n<9;k++){const x=(hsh(k,91)-.5)*130,z=24+hsh(k,93)*40,y=H(x,z);if(y<.15||y>1.25||!free(x,z,1)||roadD(x,z)<2||pl.some(q=>Math.hypot(q[0]-x,q[1]-z)<7))continue;pl.push([x,z]);const c=ST2[n%4];
+          trunk(x,y-.1,z,.07,2.7,[.92,.92,.92]);scone(x,y+2.3,z,1.7,.75,c,12);const tx=x+1.2,tz=z-1;tri([tx-.6,H(tx,tz)+.05,tz-1],[tx+.6,H(tx,tz)+.05,tz-1],[tx+.6,H(tx,tz)+.05,tz+1],c[0],c[0],c[0],[0,1,0],[0,1,0],[0,1,0]);tri([tx-.6,H(tx,tz)+.05,tz-1],[tx+.6,H(tx,tz)+.05,tz+1],[tx-.6,H(tx,tz)+.05,tz+1],c[1],c[1],c[1],[0,1,0],[0,1,0],[0,1,0]);n++}
+        n=0;for(let k=0;k<900&&n<6;k++){const x=(hsh(k,95)-.5)*110,z=42+hsh(k,97)*26;if(H(x,z)>-1)continue;n++;const R=.62,r=.2;for(let i=0;i<14;i++){const a0=i/14*6.283,a1=(i+1)/14*6.283,c=i%2?[.97,.97,.95]:[.95,.25,.28];for(let j=0;j<6;j++){const b0=j/6*6.283,b1=(j+1)/6*6.283,P=(a,b)=>[x+Math.cos(a)*(R+Math.cos(b)*r),.08+Math.sin(b)*r,z+Math.sin(a)*(R+Math.cos(b)*r)],Nn=(a,b)=>[Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b)];
+          tri(P(a0,b0),P(a1,b0),P(a1,b1),c,c,c,Nn(a0,b0),Nn(a1,b0),Nn(a1,b1));tri(P(a0,b0),P(a1,b1),P(a0,b1),c,c,c,Nn(a0,b0),Nn(a1,b1),Nn(a0,b1))}}}
+        // palmera
+        {let px=ex,py=ey,pz=ez;for(let q=0;q<7;q++){const nx=ex+Math.sin(q*.28)*q*.28;trunk(px,py,pz,.48-q*.035,1.55,q%2?[.55,.4,.24]:[.62,.46,.28]);px=nx;py+=1.5}
+          for(let q=0;q<4;q++)blob(px+Math.cos(q*1.6)*.45,py-.2,pz+Math.sin(q*1.6)*.45,.32,.32,[.42,.28,.14],[.5,.34,.18]);
+          for(let q=0;q<9;q++){const a=q/9*6.283+.3,L=4.6,ca=Math.cos(a),sa=Math.sin(a),g=q%2?[.2,.55,.2]:[.26,.62,.24],g2=mix(g,[1,1,.6],.15),m=[px+ca*L*.55,py+.6,pz+sa*L*.55],e=[px+ca*L,py-1.7,pz+sa*L],w=[-sa*.8,0,ca*.8];
+            tri([px,py,pz],[m[0]+w[0],m[1],m[2]+w[2]],m,g,g2,g,[0,1,0],[0,1,0],[0,1,0]);tri([px,py,pz],m,[m[0]-w[0],m[1],m[2]-w[2]],g,g,g2,[0,1,0],[0,1,0],[0,1,0]);
+            tri([m[0]+w[0],m[1],m[2]+w[2]],e,m,g2,g,g,[0,1,0],[0,1,0],[0,1,0]);tri(m,e,[m[0]-w[0],m[1],m[2]-w[2]],g,g,g2,[0,1,0],[0,1,0],[0,1,0])}}}}
+    if(window._stN!==undefined)window._stN=ST.n;
     gl.bindBuffer(gl.ARRAY_BUFFER,ST.vbo);gl.bufferData(gl.ARRAY_BUFFER,ST.a.subarray(0,ST.n*9),gl.STATIC_DRAW)};
   // ---------- los edificios del pueblo (tamaño fijo; al subir de nivel solo ganan detalles) ----------
   const TW=mkB(120000),TB=[];let townKey="";
@@ -20896,6 +20957,10 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
         ell(cx+.15,.52,cz,.32,.14,.27,[1,.82,.88]);for(const[lx,lz]of[[-.38,-.22],[.38,-.22],[-.38,.22],[.38,.22]])cyl(cx+lx,0,cz+lz,.08,.5,[.98,.9,.8],null,5);ell(cx+.68,.72,cz+tl,.04,.22,.04,[.95,.66,.72],5);ell(cx+.7,.5,cz+tl*1.6,.07,.08,.07,[.32,.24,.24],5)}}
     B=B0;gl.bindBuffer(gl.ARRAY_BUFFER,LV.vbo);gl.bufferData(gl.ARRAY_BUFFER,LV.a.subarray(0,LV.n*9),gl.DYNAMIC_DRAW)};
   // humo (transparencia normal) y luces de noche (se suman a lo de detrás, como un resplandor)
+  // colores de las bombillas: Navidad y (9.29) las demás fiestas
+  const XCP={xmas:[[1,.18,.2],[1,.82,.25],[.25,.55,1],[.3,1,.45],[1,.9,.45]],halloween:[[1,.5,.06],[.62,.22,1],[.45,1,.25],[1,.68,.12],[.85,.3,1]],
+    valentine:[[1,.2,.4],[1,.55,.75],[1,.82,.9],[.92,.1,.28],[1,.4,.6]],carnival:[[1,.2,.3],[1,.85,.2],[.2,.6,1],[.3,1,.5],[.9,.4,1]],
+    easter:[[1,.72,.84],[.7,.88,1],[1,.95,.55],[.72,1,.78],[.88,.76,1]],summer:[[1,.45,.2],[1,.85,.3],[.3,.8,1],[1,.3,.45],[.5,1,.45]]};
   const lifePass=(t,P,VP,night)=>{if(!prC)return;LB.n=0;const A=LB.a,V4=(x,y,z,c,a)=>{if(LB.n>=60000)return;const i=LB.n*7;A[i]=x;A[i+1]=y;A[i+2]=z;A[i+3]=c[0];A[i+4]=c[1];A[i+5]=c[2];A[i+6]=a;LB.n++};
     const disc=(c,r,col,a,seg,inner)=>{seg=seg||12;const ri=inner||0;for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
         if(ri){const p0=[c[0]+c0*r*ri,c[1]+s0*r*ri,c[2]],p1=[c[0]+c1*r*ri,c[1]+s1*r*ri,c[2]];V4(c[0],c[1],c[2],col,a);V4(p0[0],p0[1],p0[2],col,a*.85);V4(p1[0],p1[1],p1[2],col,a*.85);
@@ -20904,11 +20969,13 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
     const sc=night?mix([.4,.43,.52],P.hor,.25):mix([.96,.96,.97],P.hor,.12);
     LIFE.smk.forEach((c,ci)=>{for(let k=0;k<10;k++){const ph=(t*.16+k/10+ci*.37)%1,r=.2+ph*.85,a=(night?.34:.55)*(1-ph)*Math.min(1,ph*6);
       disc([c[0]+ph*ph*1.8+Math.sin(t*.7+k*1.3)*.12,c[1]+ph*3.8,c[2]+ph*.5],r,mix(sc,P.hor,ph*.35),a,12,.55)}});
-    const XC=[[1,.18,.2],[1,.82,.25],[.25,.55,1],[.3,1,.45],[1,.9,.45]],on=b=>b.star||Math.sin(t*2.4+b.ph)>-.35;
-    if(XM.length)for(const b of XM){const c=XC[b.c];if(b.star){const r=b.r,cc=[1,.86,.3];for(let q=0;q<5;q++){const a0=q/5*6.283+t*.4,a1=a0+.628,a2=a0+1.256;V4(b.p[0],b.p[1],b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a0)*r*1.6,b.p[1]+Math.cos(a0)*r*1.6,b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a1)*r*.6,b.p[1]+Math.cos(a1)*r*.6,b.p[2]-.2,cc,1);V4(b.p[0],b.p[1],b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a1)*r*.6,b.p[1]+Math.cos(a1)*r*.6,b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a2)*r*1.6,b.p[1]+Math.cos(a2)*r*1.6,b.p[2]-.2,cc,1)}continue}
+    const XC=XMAS?XCP.xmas:(XCP[EVK]||XCP.xmas),on=b=>b.star||Math.sin(t*2.4+b.ph)>-.35,fl=b=>.8+.2*Math.sin(t*9+b.ph)*Math.sin(t*5.3+b.ph);
+    if(XM.length)for(const b of XM){if(b.face){const r=b.r,x=b.p[0],y=b.p[1],z=b.p[2],c=night?mix([1,.5,.08],[1,.85,.35],fl(b)):[.2,.08,.03],T=(ax,ay,bx,by,cx2,cy2)=>{V4(x+ax*r,y+ay*r,z,c,1);V4(x+bx*r,y+by*r,z,c,1);V4(x+cx2*r,y+cy2*r,z,c,1)};
+        T(-.52,.08,-.14,.08,-.33,.44);T(.14,.08,.52,.08,.33,.44);T(-.1,-.02,.1,-.02,0,.18);T(-.62,-.14,.62,-.14,.36,-.46);T(-.62,-.14,.36,-.46,-.36,-.46);continue}
+      const c=XC[b.c];if(b.star){const r=b.r,cc=[1,.86,.3];for(let q=0;q<5;q++){const a0=q/5*6.283+t*.4,a1=a0+.628,a2=a0+1.256;V4(b.p[0],b.p[1],b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a0)*r*1.6,b.p[1]+Math.cos(a0)*r*1.6,b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a1)*r*.6,b.p[1]+Math.cos(a1)*r*.6,b.p[2]-.2,cc,1);V4(b.p[0],b.p[1],b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a1)*r*.6,b.p[1]+Math.cos(a1)*r*.6,b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a2)*r*1.6,b.p[1]+Math.cos(a2)*r*1.6,b.p[2]-.2,cc,1)}continue}
       const lit=night?on(b):true;disc(b.p,b.r*(b.big?.55:.42),lit?mix(c,[1,1,1],night?.35:.1):mix(c,[0,0,0],.45),1,6)}
     const nS=LB.n;
-    if(night&&XM.length)for(const b of XM){if(!on(b))continue;const c=XC[b.c];disc(b.p,b.r*(b.star?4.5:b.big?2.6:2.1),c,b.star?.8:.55,10)}
+    if(night&&XM.length)for(const b of XM){if(b.face){disc(b.p,b.r*2.3,[1,.55,.12],.42*fl(b),12);continue}if(!on(b))continue;const c=XC[b.c];disc(b.p,b.r*(b.star?4.5:b.big?2.6:2.1),c,b.star?.8:.55,10)}
     if(night){for(const g of LIFE.glo.concat(LIFE.wg)){const a=g.blink?(Math.sin(t*3.2)>.2?.9:0):.5;if(a)disc(g.p,g.r,g.c,a,14)}
       for(const[h,e]of LIFE.beam){const dx=e[0]-h[0],dy=e[1]-h[1],l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l,c=[1,.95,.82],w0=.35,w1=3;
         V4(h[0]-px*w0,h[1]-py*w0,h[2],c,.22);V4(h[0]+px*w0,h[1]+py*w0,h[2],c,.22);V4(e[0]+px*w1,e[1]+py*w1,e[2],c,0);V4(h[0]-px*w0,h[1]-py*w0,h[2],c,.22);V4(e[0]+px*w1,e[1]+py*w1,e[2],c,0);V4(e[0]-px*w1,e[1]-py*w1,e[2],c,0)}}
@@ -20968,6 +21035,13 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
         x=cx+((h1*170+Math.sin(t*.9+i)*2.4+t*(1.2+W.wind))%170)-85,sp=t*(2+h2*3)+i,r=(.09+h2*.07+z*.0014)*(SE==="oto"?1.3:1);if(y<Hc(x,z)-.1)continue;
         const c=PC[i%3],cw=Math.abs(Math.cos(sp)),a=(night?.55:.92)*(1-z/120);
         V4(x-r*cw,y,z,c,a);V4(x,y+r*.8,z,c,a);V4(x+r*cw,y,z,c,a);V4(x-r*cw,y,z,c,a);V4(x+r*cw,y,z,c,a);V4(x,y-r*.8,z,c,a)}}
+    // (9.29) confeti de colores que cae en Carnaval y corazones que suben en San Valentín (sin lluvia fuerte ni nieve)
+    if(!XMAS&&(EVK==="carnival"||EVK==="valentine")&&W.rain<.3&&W.snow<.05){const cv2=EVK==="carnival",n=Math.round((cv2?320:90)*lite),PC=cv2?XCP.carnival:[[1,.3,.5],[1,.55,.72],[.95,.18,.3]];
+      for(let i=0;i<n;i++){const h1=hsh(i,111),h2=hsh(i,112),h3=hsh(i,113),z=-8+h3*h3*(cv2?90:70),c=PC[i%PC.length],a=(night?.6:.95)*(1-z/(cv2?100:80));
+        if(cv2){const v=1+h1*1.2,Hh=22+z*.28,y=Hh-((t*v+h2*Hh)%Hh),x=cx+((h1*170+Math.sin(t*1.3+i)*1.6+t*W.wind)%170)-85,r=.1+h2*.06+z*.0012,sp=t*(3+h2*5)+i,cw=Math.abs(Math.cos(sp));if(y<Hc(x,z))continue;
+          V4(x-r*cw,y-r,z,c,a);V4(x+r*cw,y-r,z,c,a);V4(x+r*cw,y+r,z,c,a);V4(x-r*cw,y-r,z,c,a);V4(x+r*cw,y+r,z,c,a);V4(x-r*cw,y+r,z,c,a)}
+        else{const v=.5+h1*.6,Hh=18+z*.25,e=(t*v+h2*Hh)%Hh,x=cx+(h1*150-75)+Math.sin(t*.8+i)*1.2,y=Hc(x,z)+e,r=.22+h2*.14+z*.003,k=a*Math.min(1,e/2)*(1-e/Hh),q=(ax,ay)=>V4(x+ax*r,y+ay*r,z,c,k);
+          q(0,-1);q(-1,.25);q(1,.25);q(-1,.25);q(-.5,.8);q(0,.4);q(0,.4);q(.5,.8);q(1,.25);q(-1,.25);q(0,.4);q(1,.25)}}}
     const nN=WB.n;
     // destellos del sol en el agua (verano, de día)
     if(SE==="ver"&&!night&&W.cloud<.6&&W.rain<.1){for(let i=0;i<Math.round(160*lite);i++){const h1=hsh(i,71),h2=hsh(i,72),z=40+h2*80,x=Math.max(-74,Math.min(74,cx+(h1*150-75)));if(Hc(x,z)>-.3)continue;const b=Math.pow(Math.max(0,Math.sin(t*(2+h1*3)+i*1.3)),6);if(b<.05)continue;
@@ -21015,11 +21089,14 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
         const a=[x0,w(x0,z0),z0],b=[x1,w(x1,z0),z0],c=[x1,w(x1,z1),z1],d=[x0,w(x0,z1),z1];ut(a,b,c,col(x0,z0),col(x1,z0),col(x1,z1));ut(a,c,d,col(x0,z0),col(x1,z1),col(x0,z1))}}
     // pájaros
     if(P.star<.5)for(let i=0;i<7;i++){const ph=(t*.035+hash(i+40))%1,x=-260+ph*520,y=48+hash(i+41)*26+Math.sin(t+i)*2,z=150+hash(i+42)*90,f=Math.sin(t*7+i*2)*1.6,c=[.18,.18,.22];ut([x-3.2,y+f,z],[x,y,z],[x-.6,y-.5,z],c);ut([x+3.2,y+f,z],[x+.6,y-.5,z],[x,y,z],c)}
+    // (9.29) Halloween: murciélagos revoloteando sobre el pueblo al atardecer y de noche
+    if(EVK==="halloween"&&!XMAS&&P.star>.2)for(let i=0;i<12;i++){const sp=.35+hash(i+60)*.4,a=t*sp*(i%2?1:-1)+hash(i+61)*6.283,x=Math.cos(a)*(18+hash(i+62)*30),z=46+Math.sin(a)*(10+hash(i+63)*14),y=17+hash(i+64)*10+Math.sin(t*2.3+i)*1.4,f=Math.sin(t*14+i*3)*.9,c=[.07,.04,.1],s=.55+hash(i+65)*.35;
+      ut([x-2.2*s,y+f*s,z],[x,y+.2*s,z],[x-.9*s,y-.35*s,z],c);ut([x-2.2*s,y+f*s,z],[x-.9*s,y-.35*s,z],[x-1.5*s,y-.15*s+f*.5*s,z],c);ut([x+2.2*s,y+f*s,z],[x+.9*s,y-.35*s,z],[x,y+.2*s,z],c);ut([x+2.2*s,y+f*s,z],[x+1.5*s,y-.15*s+f*.5*s,z],[x+.9*s,y-.35*s,z],c);ut([x-.3*s,y+.45*s,z],[x+.3*s,y+.45*s,z],[x,y-.5*s,z],c)}
     gl.bindBuffer(gl.ARRAY_BUFFER,DY.vbo);gl.bufferData(gl.ARRAY_BUFFER,DY.a.subarray(0,DY.n*9),gl.DYNAMIC_DRAW)};
   let vw=1,vh=1,built=false,cur=null,curK="";
   const R={ok:true,
     resize(w,h,scale){vw=w;vh=h;cv.width=Math.max(1,Math.round(w*scale));cv.height=Math.max(1,Math.round(h*scale));gl.viewport(0,0,cv.width,cv.height)},
-    draw(t,tod){const EV=R.env||{},sn=EV.cover?1:0,xm=EV.xmas?1:0,se=EV.sea||"";if(sn!==SNW||xm!==XMAS||se!==SEA){SNW=sn;XMAS=xm;SEA=se;built=false;townKey=""}if(!built){buildStatic();built=true}
+    draw(t,tod){const EV=R.env||{},sn=EV.cover?1:0,xm=EV.xmas?1:0,se=EV.sea||"",ev=EV.ev||"";if(sn!==SNW||xm!==XMAS||se!==SEA||ev!==EVK){SNW=sn;XMAS=xm;SEA=se;EVK=ev;built=false;townKey=""}if(!built){buildStatic();built=true}
       // la luz cambia poco a poco al pasar de una hora del día a otra
       const tgt=PAL[tod]||PAL.day;if(!cur){cur=JSON.parse(JSON.stringify(tgt));curK=tod}
       if(curK!==tod){R.from=R.from||{p:lerpP(PAL[curK]||PAL.day,PAL[curK]||PAL.day,0),t:t};const k=Math.min(1,(t-R.from.t)/4);cur=lerpP(R.from.p,tgt,k);if(k>=1){curK=tod;R.from=null}}
@@ -21028,6 +21105,8 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
       {const tw=EV.wx||{},W=R.W=R.W||{cloud:0,rain:0,snow:0,fog:0,storm:0,wind:0,fw:0},dt=Math.min(1,Math.max(0,t-(R._wt||t)));R._wt=t;for(const k in W){const v=+(k==="fw"?EV.fw:tw[k])||0;W[k]+=(v-W[k])*Math.min(1,dt*.6+(R._wf?0:1))}R._wf=1;wxPal(P,W,t)}
       // (8.3) verano: luz de sol un poco más cálida y fuerte de día
       if(SEA==="ver"&&tod!=="night"){P.lit=[P.lit[0]*1.1,P.lit[1]*1.05,P.lit[2]*.95];if(tod==="day"&&(R.W?R.W.cloud:0)<.5){const tc=typeof P.top==="string"?hex(P.top):P.top;P.top=mix(tc,[.1,.42,.92],.45)}}
+      // (9.29) Halloween: al atardecer y de noche el cielo se vuelve morado y la luna, anaranjada
+      if(EVK==="halloween"&&!XMAS&&P.star>.1){const k=Math.min(1,P.star),cv=v=>typeof v==="string"?hex(v):v;P.top=mix(cv(P.top),[.22,.06,.3],.5*k);P.hor=mix(cv(P.hor),[.5,.2,.45],.4*k);P.low=mix(cv(P.low),[.45,.25,.4],.3*k);if(P.star>.5)P.sunCol=mix(cv(P.sunCol),[1,.66,.3],.6)}
       // cámara: un balanceo muy lento
       R.pan+=(R.panT-R.pan)*.18;const asp=vw/vh,cam=R.cam||{E:EYE[1],p:Math.atan2(1.5,168)},sw=0,ex=EYE[0]+R.pan+sw,eye=[ex,cam.E,EYE[2]],tg=[R.pan+sw*.5,cam.E+Math.tan(cam.p)*168,140],VP=mul(persp((R.fov||(asp<1?62:44))*Math.PI/180,asp,1,1400),look(eye,tg));
       buildDyn(t,P);
@@ -22462,7 +22541,7 @@ function rwEnv(){const d=new Date(rwNow()),mo=d.getMonth()+1,day=d.getDate(),dec
   if(!rwOff()){if(RW.code!=null){const k=rwKind(RW.code,RW.cloud);w=Object.assign(w,k);name=k.n;w.wind=Math.min(3,RW.wind/12)}
     // en diciembre, siempre nieva (si de verdad nieva, con la fuerza real; si no, una nevada tranquila)
     if(dec){w={cloud:Math.max(.45,Math.min(.8,w.cloud)),rain:0,snow:Math.max(.6,w.snow||0),fog:Math.min(.3,w.fog||0),storm:0,wind:Math.min(1.2,w.wind)};name="❄️ Nieve (¡es diciembre!)"}}
-  return{wx:w,cover:dec||(!rwOff()&&w.snow>.55)?1:0,xmas,fw:rwFw(),name,city:RW.city,sea:rwSeason(d)}}
+  return{wx:w,cover:dec||(!rwOff()&&w.snow>.55)?1:0,xmas,fw:rwFw(),name,city:RW.city,sea:rwSeason(d),ev:typeof evDeco==="function"?evDeco():""}}
 // (8.3) estación del año en el pueblo: primavera (marzo-mayo), verano (junio-agosto), otoño (septiembre-noviembre) e invierno
 // (diciembre-febrero; en diciembre, además, la nieve). window.SEA_FORCE la fija a mano (para probar).
 function rwSeason(d){const f=window.SEA_FORCE;if(f&&/^(pri|ver|oto|inv)$/.test(f))return f;const mo=(d||new Date(rwNow())).getMonth()+1;return mo>=3&&mo<=5?"pri":mo>=6&&mo<=8?"ver":mo>=9&&mo<=11?"oto":"inv"}
@@ -23781,6 +23860,10 @@ const SKMOV=[
   {k:"carnival",n:"Carnaval",ic:"🎭",d:"Antifaz dorado con plumas, confeti y serpentinas.",o:[-52,-42],cuando:"Carnaval"},
   // Pascua: de Domingo de Ramos al domingo después de Pascua
   {k:"easter",n:"Pascua",ic:"🐣",d:"Un huevo de Pascua pintado con zigzag, ondas y lunares.",o:[-7,7],cuando:"Semana Santa y Pascua"}];
+// (9.29) fiesta que decora el pueblo (fuera de Navidad), con las mismas fechas que los aspectos de temporada. San Valentín
+// manda sobre Carnaval del 12 al 16 de febrero si coinciden. window.EV_FORCE la fija a mano (para probar)
+function evDeco(){const f=window.EV_FORCE;if(f!=null)return f;try{const q=v8Mad(),v=q.m*100+q.d;if(v>=212&&v<=216)return "valentine";if(skMovOk(-52,-42)())return "carnival";
+  if(skEv([2,7],[2,16])())return "valentine";if(skMovOk(-7,7)())return "easter";if(skEv([10,15],[11,2])())return "halloween";if(skEv([7,1],[8,31])())return "summer"}catch(e){}return ""}
 const SKINS=[
   {k:"",n:"Clásica",d:"La de siempre.",how:"Siempre disponible",ok:()=>true},
   {k:"great",n:"Super Ball",d:"Azul con franjas rojas.",how:"En la tienda",price:5e6},
@@ -28064,7 +28147,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.28";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.29";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

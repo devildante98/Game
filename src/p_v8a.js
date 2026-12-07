@@ -155,6 +155,10 @@ const SKMOV=[
   {k:"carnival",n:"Carnaval",ic:"🎭",d:"Antifaz dorado con plumas, confeti y serpentinas.",o:[-52,-42],cuando:"Carnaval"},
   // Pascua: de Domingo de Ramos al domingo después de Pascua
   {k:"easter",n:"Pascua",ic:"🐣",d:"Un huevo de Pascua pintado con zigzag, ondas y lunares.",o:[-7,7],cuando:"Semana Santa y Pascua"}];
+// (9.29) fiesta que decora el pueblo (fuera de Navidad), con las mismas fechas que los aspectos de temporada. San Valentín
+// manda sobre Carnaval del 12 al 16 de febrero si coinciden. window.EV_FORCE la fija a mano (para probar)
+function evDeco(){const f=window.EV_FORCE;if(f!=null)return f;try{const q=v8Mad(),v=q.m*100+q.d;if(v>=212&&v<=216)return "valentine";if(skMovOk(-52,-42)())return "carnival";
+  if(skEv([2,7],[2,16])())return "valentine";if(skMovOk(-7,7)())return "easter";if(skEv([10,15],[11,2])())return "halloween";if(skEv([7,1],[8,31])())return "summer"}catch(e){}return ""}
 const SKINS=[
   {k:"",n:"Clásica",d:"La de siempre.",how:"Siempre disponible",ok:()=>true},
   {k:"great",n:"Super Ball",d:"Azul con franjas rojas.",how:"En la tienda",price:5e6},

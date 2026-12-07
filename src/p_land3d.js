@@ -63,7 +63,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
   const H=(x,z)=>{const h=H0(x,z);if(z>70||z<0||x<-60||x>60)return h;const[w,y]=padW(x,z),rd=roadD(x,z),hr=rd<2.4?(1-rd/2.4)*.25:0;return h+(y-h)*w-hr};
   const EYE=[0,15,-28];
   // entorno (p_weather.js): SNW = suelo nevado, XMAS = adornos de Navidad; XM = bombillas de los árboles
-  let SNW=0,XMAS=0,SEA="",EVK="";/* EVK (9.29): fiesta del momento fuera de Navidad (halloween, valentine, carnival, easter, summer) */const XM=[],XTREE=[37,47];/* el árbol de Navidad (9.8.6): al fondo, entre Entrenadores y la Granja Miltank, por encima de los tejados; antes estaba entre la Liga y el Estadio, justo donde se pone el Pokémon compañero, que lo tapaba */
+  let SNW=0,XMAS=0,SEA="",EVK="";const XM2=[],ELN=[],XTc=()=>window._xt||XTREE;/* EVK (9.29): fiesta del momento fuera de Navidad (halloween, valentine, carnival, easter, summer) */const XM=[],XTREE=[37,47];/* el árbol de Navidad (9.8.6): al fondo, entre Entrenadores y la Granja Miltank, por encima de los tejados; antes estaba entre la Liga y el Estadio, justo donde se pone el Pokémon compañero, que lo tapaba */
   // ---------- paletas de la hora del día ----------
   const PAL={day:{top:"#3f86dc",hor:"#cfe6fb",low:"#f2f6ee",sun:[1,.97,.86],sunCol:"#fff6d8",amb:[.55,.6,.7],gnd:[.42,.4,.32],lit:[.62,.6,.52],sunDir:[-.35,.62,.7],water:"#3a7fbf",waterHi:"#a9d4f2",fog:[120,520],star:0,mtTint:[1,1,1]},
     dawn:{top:"#4d6fb8",hor:"#ffc8a0",low:"#ffe6cc",sun:[1,.8,.6],sunCol:"#ffd9a8",amb:[.5,.48,.58],gnd:[.42,.34,.32],lit:[.78,.58,.44],sunDir:[.75,.18,.62],water:"#5a6fa8",waterHi:"#ffc8a6",fog:[100,460],star:.15,mtTint:[1,.9,.9]},
@@ -88,6 +88,33 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
     if(SNW){const flat=Math.max(0,Math.min(1,(ny-.62)/.25)),sn=mix([.9,.93,.98],[.98,.99,1],fbm(x*.15,z*.15,2));let k=.95*flat;
       if(z>0&&z<70&&Math.abs(x)<60&&roadD(x,z)<1.8)k*=.55;if(y<-.15)k=0;c=mix(c,sn,k*SNW)}
     return c};
+  // ---------- (9.29) piezas para los adornos de las fiestas ----------
+  const dCone=(x,y,z,r,h,c,c2,seg)=>{seg=seg||7;const tp=[x,y+h,z];for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r];
+      tri(p0,p1,tp,c,c,c2,[Math.cos(a0)*.8,.6,Math.sin(a0)*.8],[Math.cos(a1)*.8,.6,Math.sin(a1)*.8],[Math.cos((a0+a1)/2)*.5,.85,Math.sin((a0+a1)/2)*.5])}};
+  const dBlob=(x,y,z,r,ry,col,c2)=>{const R=5,S=8,pt=(i,j)=>{const v=i/R*Math.PI,u=j/S*6.283,n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)],w=1+.12*Math.sin(u*3+v*2+x);return{p:[x+n[0]*r*w,y+n[1]*ry*w,z+n[2]*r*w],n}};
+    for(let i=0;i<R;i++)for(let j=0;j<S;j++){const a=pt(i,j),b=pt(i,j+1),q=pt(i+1,j+1),d=pt(i+1,j),ca=i<2?c2:col,cb=i+1<2?c2:col;tri(a.p,b.p,q.p,ca,ca,cb,a.n,b.n,q.n);tri(a.p,q.p,d.p,ca,cb,cb,a.n,q.n,d.n)}};
+  // bola lisa (sin abultamientos), para globos
+  const dBall=(x,y,z,r,ry,col,c2)=>{const R=6,S=10,pt=(i,j)=>{const v=i/R*Math.PI,u=j/S*6.283,n=[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)];return{p:[x+n[0]*r,y+n[1]*ry,z+n[2]*r],n}};
+    for(let i=0;i<R;i++)for(let j=0;j<S;j++){const a=pt(i,j),b=pt(i,j+1),q=pt(i+1,j+1),d=pt(i+1,j),ca=i<2?c2:col,cb=i+1<2?c2:col;tri(a.p,b.p,q.p,ca,ca,cb,a.n,b.n,q.n);tri(a.p,q.p,d.p,ca,cb,cb,a.n,q.n,d.n)}};
+  const dTrunk=(x,y,z,r,h,c)=>{for(let k=0;k<5;k++){const a0=k/5*6.283,a1=(k+1)/5*6.283,p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],q0=[p0[0],y+h,p0[2]],q1=[p1[0],y+h,p1[2]],n0=[Math.cos(a0),0,Math.sin(a0)],n1=[Math.cos(a1),0,Math.sin(a1)];tri(p0,p1,q1,c,c,c,n0,n1,n1);tri(p0,q1,q0,c,c,c,n0,n1,n0)}};
+  // cono a franjas (tejado de la carpa, sombrilla) y cilindro a franjas (paredes de la carpa)
+  const dScone=(x,y,z,r,h,cols,seg)=>{const tp=[x,y+h,z];for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,c=cols[k%cols.length],p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r];tri(p0,p1,tp,c,c,mix(c,[1,1,1],.15),[Math.cos(a0)*.7,.7,Math.sin(a0)*.7],[Math.cos(a1)*.7,.7,Math.sin(a1)*.7],[0,1,0])}};
+  const dCyl=(x,y,z,r,h,cols,seg)=>{for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,c=cols[k%cols.length],p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],q0=[p0[0],y+h,p0[2]],q1=[p1[0],y+h,p1[2]],n0=[Math.cos(a0),0,Math.sin(a0)],n1=[Math.cos(a1),0,Math.sin(a1)];tri(p0,p1,q1,c,c,c,n0,n1,n1);tri(p0,q1,q0,c,c,c,n0,n1,n0)}};
+  // huevo a bandas de colores (más estrecho por arriba); dEggS: huevo pequeño pintado, apoyado en el suelo
+  const dEgg=(x,y,z,r,ry,cols,R,S)=>{R=R||8;S=S||10;const pt=(i,j)=>{const v=i/R*Math.PI,u=j/S*6.283,w=Math.sin(v)*(1-.16*Math.cos(v));return{p:[x+Math.cos(u)*w*r,y+Math.cos(v)*ry,z+Math.sin(u)*w*r],n:[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)]}};
+    for(let i=0;i<R;i++){const c=cols[i%cols.length];for(let j=0;j<S;j++){const a=pt(i,j),b=pt(i,j+1),q=pt(i+1,j+1),d=pt(i+1,j);tri(a.p,b.p,q.p,c,c,c,a.n,b.n,q.n);tri(a.p,q.p,d.p,c,c,c,a.n,q.n,d.n)}}};
+  const EGC=[[1,.72,.82],[.66,.84,1],[1,.94,.55],[.7,.95,.72],[.84,.74,1],[1,.8,.6]];
+  const dEggS=(x,z,k,s)=>{const y=H(x,z),c1=EGC[k%6],c2=EGC[(k+2+Math.floor(hsh(k,85)*3))%6];dEgg(x,y+.6*s,z,.44*s,.62*s,hsh(k,87)<.5?[c1,c2,c1,[1,1,1],c1,c2]:[c1,c1,c2,c2,c1,c1],7,9)};
+  // calabaza (la cara se pinta en lifePass: oscura de día, encendida de noche)
+  const dPump=(x,y,z,r,xa)=>{dBlob(x,y+r*.7,z,r,r*.72,[.93,.45,.07],[1,.6,.15]);dTrunk(x,y+r*1.28,z,r*.1,r*.38,[.3,.42,.14]);if(xa)xa.push({p:[x,y+r*.72,z-r*1.14],r,face:1,c:0,ph:hsh(Math.round(x*7),Math.round(z*7))*6})};
+  // sombrilla de playa (con toalla) o de terraza (con mesa)
+  const PSOL=[[[.95,.25,.3],[.97,.97,.95]],[[.2,.55,.95],[.97,.97,.95]],[[1,.8,.2],[.95,.4,.2]],[[.3,.8,.5],[.97,.97,.95]]];
+  const dParasol=(x,y,z,k,beach)=>{const c=PSOL[k%4],up=[0,1,0];dTrunk(x,y-.1,z,.06,beach?2.6:2.35,[.92,.92,.92]);dScone(x,y+(beach?2.2:1.95),z,beach?1.6:1.05,beach?.7:.5,c,12);
+    if(beach){const tx=x+1.1,tz=z-.9,ty=H(tx,tz)+.06;tri([tx-.55,ty,tz-.95],[tx+.55,ty,tz-.95],[tx+.55,ty,tz+.95],c[0],c[0],c[0],up,up,up);tri([tx-.55,ty,tz-.95],[tx+.55,ty,tz+.95],[tx-.55,ty,tz+.95],c[1],c[1],c[1],up,up,up)}
+    else{dCyl(x,y-.1,z,.5,.78,[[.95,.95,.95]],10);dCyl(x,y+.66,z,.56,.05,[[.86,.82,.76]],10)}};
+  // flotador a rayas en el agua
+  const dRing=(x,z,k)=>{const R=.62,r=.2,c0=k%2?[.95,.25,.28]:[1,.6,.15];for(let i=0;i<14;i++){const a0=i/14*6.283,a1=(i+1)/14*6.283,c=i%2?[.97,.97,.95]:c0;for(let j=0;j<6;j++){const b0=j/6*6.283,b1=(j+1)/6*6.283,P=(a,b)=>[x+Math.cos(a)*(R+Math.cos(b)*r),.08+Math.sin(b)*r,z+Math.sin(a)*(R+Math.cos(b)*r)],Nn=(a,b)=>[Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b)];
+      tri(P(a0,b0),P(a1,b0),P(a1,b1),c,c,c,Nn(a0,b0),Nn(a1,b0),Nn(a1,b1));tri(P(a0,b0),P(a1,b1),P(a0,b1),c,c,c,Nn(a0,b0),Nn(a1,b1),Nn(a0,b1))}}};
   const buildStatic=()=>{B=ST;B.n=0;XM.length=0;const LT=XMAS||/^(halloween|valentine|carnival|easter)$/.test(EVK);
     // rejilla del terreno, más tupida cerca y más espaciada lejos
     const xs=[],zs=[];for(let x=-320;x<=320;x+=x*x<4000?3:x*x<25000?5:9)xs.push(x);xs.push(320);
@@ -105,7 +132,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
     const trunk=(x,y,z,r,h,c)=>{for(let k=0;k<5;k++){const a0=k/5*6.283,a1=(k+1)/5*6.283,p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],q0=[p0[0],y+h,p0[2]],q1=[p1[0],y+h,p1[2]],n0=[Math.cos(a0),0,Math.sin(a0)],n1=[Math.cos(a1),0,Math.sin(a1)];tri(p0,p1,q1,c,c,c,n0,n1,n1);tri(p0,q1,q0,c,c,c,n0,n1,n0)}};
     let n=0;for(let k=0;k<6000&&n<1500;k++){const x=(hsh(k,3)-.5)*560,z=30+hsh(k,7)**1.1*300;const y=H(x,z);if(y<1.6||y>34)continue;if(z<90&&Math.abs(x)<70&&hsh(k,23)<.75)continue;
       const e=1.5,sl=Math.abs(H(x+e,z)-H(x-e,z))+Math.abs(H(x,z+e)-H(x,z-e));if(sl>3.4)continue;
-      const dens=fbm(x*.022+3,z*.022+9,3);if(dens<.47&&hsh(k,11)>.1)continue;if(Math.abs(x)<10&&z<40)continue;if(z<62&&Math.abs(x)<62&&(TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+3.5)||roadD(x,z)<3.2))continue;
+      const dens=fbm(x*.022+3,z*.022+9,3);if(dens<.47&&hsh(k,11)>.1)continue;if((XMAS||EVK)&&Math.hypot(x-XTc()[0],z-XTc()[1])<7.5)continue;if(Math.abs(x)<10&&z<40)continue;if(z<62&&Math.abs(x)<62&&(TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+3.5)||roadD(x,z)<3.2))continue;
       const s=(.8+hsh(k,13)*.7)*(1+z/260),pine=hsh(k,17)<.62||y>14,tone=hsh(k,19);n++;
       if(pine){const g=mix([.12,.36,.2],[.2,.46,.24],tone);let g2=mix(g,[1,1,1],.1);if(SNW)g2=mix(g2,[.95,.97,1],.82);
         if(LT&&XM.length<520&&z<110&&Math.abs(x)<110&&hsh(k,29)<.5)for(let q=0;q<6;q++){const f=.12+q/6*.8,ang=q*2.399+k,rr=(1.7-1.1*f)*s*.92;XM.push({p:[x+Math.cos(ang)*rr,y+.9*s+f*4.6*s,z+Math.sin(ang)*rr],c:q%4,r:.32*s,ph:hsh(k,q)*6})}
@@ -115,7 +142,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
           else if(SEA==="pri"&&hsh(k,47)<.35)g=mix([.98,.72,.84],[.96,.86,.92],tone);else if(SEA==="ver")g=mix([.16,.44,.14],[.3,.56,.18],tone);else if(SEA==="inv")g=mix([.46,.42,.34],[.56,.54,.48],tone)}
         let g2=mix(g,[1,.95,.6],.18);if(SNW)g2=mix(g2,[.95,.97,1],.85);trunk(x,y-.2,z,.25*s,1.8*s,[.4,.28,.18]);blob(x,y+2.8*s,z,(SEA==="inv"&&!SNW?1.5:1.9)*s,(SEA==="inv"&&!SNW?1.25:1.6)*s,g,g2)}}
     // rocas sueltas en el prado y en la orilla
-    for(let k=0;k<70;k++){const x=(hsh(k,31)-.5)*200,z=4+hsh(k,37)*120,y=H(x,z);if(y<.2)continue;if(z<62&&Math.abs(x)<62&&(TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+2)||roadD(x,z)<2.5))continue;const r=.5+hsh(k,41)*1.4,c=mix([.5,.5,.5],[.62,.6,.56],hsh(k,43));blob(x,y,z,r,r*.6,c,SNW?[.94,.96,1]:mix(c,[1,1,1],.1))}
+    for(let k=0;k<70;k++){const x=(hsh(k,31)-.5)*200,z=4+hsh(k,37)*120,y=H(x,z);if(y<.2)continue;if((XMAS||EVK)&&Math.hypot(x-XTc()[0],z-XTc()[1])<7)continue;if(z<62&&Math.abs(x)<62&&(TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+2)||roadD(x,z)<2.5))continue;const r=.5+hsh(k,41)*1.4,c=mix([.5,.5,.5],[.62,.6,.56],hsh(k,43));blob(x,y,z,r,r*.6,c,SNW?[.94,.96,1]:mix(c,[1,1,1],.1))}
     // el gran árbol de Navidad del pueblo (entre la Liga y el Estadio)
     if(XMAS){const XT=window._xt||XTREE,x=XT[0],z=XT[1],y=H(x,z)-.1,dg=[.09,.32,.17],dg2=SNW?[.9,.94,.98]:[.16,.42,.22];trunk(x,y,z,.42,2.2,[.36,.22,.12]);
       // maceta
@@ -125,70 +152,100 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
       for(let q=0;q<70;q++){const f=q/70,ang=f*6.283*4.5,yy=1.9+f*9.2,rr=4.15*(1-f*.86)+.12;XM.push({p:[x+Math.cos(ang)*rr,y+yy,z+Math.sin(ang)*rr],c:q%4,r:.42,ph:q*.5,big:1})}
       XM.push({p:[x,y+11.8,z],c:4,r:1.1,ph:0,star:1})}
 
-    // (9.29) decoración de las fiestas fuera de Navidad (las mismas fechas que los aspectos de la Poké Ball)
+    // (9.29) fiestas fuera de Navidad: la pieza central (donde va el árbol de Navidad) y, en verano, la orilla del lago.
+    // Lo de junto a los edificios va en buildTown, que sabe dónde queda hueco libre
     if(!XMAS&&EVK){const E=EVK,XT=window._xt||XTREE,ex=XT[0],ez=XT[1],ey=H(ex,ez)-.1;
-      // dos rincones delante de cada edificio, a los lados de la puerta
-      const SP=[];TOWN.forEach((b,i)=>{const fx=b.x-b.sa*(b.r+.4),fz=b.z-b.ca*(b.r+.4);for(const sg of[1,-1]){const x=fx+b.ca*b.r*.8*sg,z=fz-b.sa*b.r*.8*sg;SP.push({x,z,y:H(x,z),b:i,sg})}});
-      const free=(x,z,m)=>!TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+m);
-      // cono a franjas (tejado de la carpa, sombrilla)
-      const scone=(x,y,z,r,h,cols,seg)=>{const tp=[x,y+h,z];for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,c=cols[k%cols.length],p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r];tri(p0,p1,tp,c,c,mix(c,[1,1,1],.15),[Math.cos(a0)*.7,.7,Math.sin(a0)*.7],[Math.cos(a1)*.7,.7,Math.sin(a1)*.7],[0,1,0])}};
-      // huevo a bandas de colores (más estrecho por arriba)
-      const egg=(x,y,z,r,ry,cols,R,S)=>{R=R||8;S=S||10;const pt=(i,j)=>{const v=i/R*Math.PI,u=j/S*6.283,w=Math.sin(v)*(1-.16*Math.cos(v));return{p:[x+Math.cos(u)*w*r,y+Math.cos(v)*ry,z+Math.sin(u)*w*r],n:[Math.sin(v)*Math.cos(u),Math.cos(v),Math.sin(v)*Math.sin(u)]}};
-        for(let i=0;i<R;i++){const c=cols[i%cols.length];for(let j=0;j<S;j++){const a=pt(i,j),b=pt(i,j+1),q=pt(i+1,j+1),d=pt(i+1,j);tri(a.p,b.p,q.p,c,c,c,a.n,b.n,q.n);tri(a.p,q.p,d.p,c,c,c,a.n,q.n,d.n)}}};
-      // cilindro a franjas (paredes de la carpa)
-      const cyl=(x,y,z,r,h,cols,seg)=>{for(let k=0;k<seg;k++){const a0=k/seg*6.283,a1=(k+1)/seg*6.283,c=cols[k%cols.length],p0=[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],p1=[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],q0=[p0[0],y+h,p0[2]],q1=[p1[0],y+h,p1[2]],n0=[Math.cos(a0),0,Math.sin(a0)],n1=[Math.cos(a1),0,Math.sin(a1)];tri(p0,p1,q1,c,c,c,n0,n1,n1);tri(p0,q1,q0,c,c,c,n0,n1,n0)}};
-      // calabaza (la cara se pinta en lifePass: oscura de día, encendida de noche)
-      const pump=(x,y,z,r,face)=>{blob(x,y+r*.7,z,r,r*.72,[.93,.45,.07],[1,.6,.15]);trunk(x,y+r*1.28,z,r*.1,r*.38,[.3,.42,.14]);if(face)XM.push({p:[x,y+r*.72,z-r*1.14],r,face:1,c:0,ph:hsh(Math.round(x*7),Math.round(z*7))*6})};
-      // guirnaldas entre edificios vecinos (banderines en Carnaval, farolillos de verbena en verano)
-      const lines=fn=>{for(let i=0;i<TOWN.length-1;i++){let best=null;for(const a of SP)if(a.b===i)for(const b of SP)if(b.b===i+1){const d=Math.hypot(a.x-b.x,a.z-b.z);if(!best||d<best.d)best={a,b,d}}
-        const{a,b,d}=best;if(d>16)continue;trunk(a.x,a.y-.1,a.z,.09,4.7,[.92,.92,.95]);trunk(b.x,b.y-.1,b.z,.09,4.7,[.92,.92,.95]);
-        const P=f=>[a.x+(b.x-a.x)*f,a.y+4.5+(b.y-a.y)*f-Math.sin(f*Math.PI)*1.1,a.z+(b.z-a.z)*f],sc=[.25,.22,.2];for(let k=0;k<16;k++){const A=P(k/16),Bq=P((k+1)/16),n=[0,0,-1];tri(A,Bq,[Bq[0],Bq[1]-.07,Bq[2]],sc,sc,sc,n,n,n);tri(A,[Bq[0],Bq[1]-.07,Bq[2]],[A[0],A[1]-.07,A[2]],sc,sc,sc,n,n,n)}fn(P,Math.max(4,Math.round(d/.85)))}};
       if(E==="halloween"){
-        SP.forEach((p,i)=>{if(!free(p.x,p.z,.3))return;pump(p.x,p.y,p.z,.62+hsh(i,5)*.25,1);if(hsh(i,6)<.6){const x=p.x+(p.sg>0?.9:-.9),z=p.z+.5;pump(x,H(x,z),z,.38,0)}});
         // gran calabaza iluminada sobre un montón de paja, con calabacitas alrededor
-        for(let q=0;q<6;q++){const a=q/6*6.283;blob(ex+Math.cos(a)*1.7,ey+.9,ez+Math.sin(a)*1.7,1.5,1,[.82,.68,.32],[.92,.8,.42])}blob(ex,ey+2.4,ez,2.2,1.4,[.82,.68,.32],[.92,.8,.42]);
-        pump(ex,ey+3.2,ez,3.3,1);[[-3.8,-1.6],[3.6,-2],[-2.4,-3.6],[2.2,-3.8]].forEach(([dx,dz])=>pump(ex+dx,H(ex+dx,ez+dz),ez+dz,.75,1))}
-      else if(E==="valentine"){const rd=[.88,.1,.24],rd2=[1,.42,.56],pk=[.98,.5,.68],pk2=[1,.76,.86];
+        for(let q=0;q<6;q++){const a=q/6*6.283;dBlob(ex+Math.cos(a)*1.7,ey+.9,ez+Math.sin(a)*1.7,1.5,1,[.82,.68,.32],[.92,.8,.42])}dBlob(ex,ey+2.4,ez,2.2,1.4,[.82,.68,.32],[.92,.8,.42]);
+        dPump(ex,ey+3.2,ez,3.3,XM);[[-3.9,-1.4],[3.8,-1.8],[-2.6,-3.6],[2.4,-3.8]].forEach(([dx,dz])=>dPump(ex+dx,H(ex+dx,ez+dz),ez+dz,.75,XM))}
+      else if(E==="valentine"){const rd=[.88,.1,.24],rd2=[1,.42,.56];
         // corazón gigante sobre un mástil, con un contorno de bombillas
-        trunk(ex,ey,ez,.22,5,[.9,.9,.92]);blob(ex-1.55,ey+8.6,ez,2.15,2.15,rd,rd2);blob(ex+1.55,ey+8.6,ez,2.15,2.15,rd,rd2);cone(ex,ey+8.7,ez,3.35,-5.8,rd,mix(rd,[0,0,0],.2),14);
-        for(let q=0;q<44;q++){const u=q/44*6.283,hx=16*Math.pow(Math.sin(u),3),hy=13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u);XM.push({p:[ex+hx*.25,ey+7.2+hy*.25,ez-2.6],c:q%5,r:.42,ph:q*.7,big:1})}
-        // globos en forma de corazón a los lados de cada puerta
-        SP.forEach((p,i)=>{if(!free(p.x,p.z,.3))return;const h=3.4+hsh(i,8)*1.4,c=i%2?rd:pk,c2=i%2?rd2:pk2;trunk(p.x,p.y,p.z,.03,h,[.95,.95,.95]);blob(p.x-.26,p.y+h+.5,p.z,.42,.42,c,c2);blob(p.x+.26,p.y+h+.5,p.z,.42,.42,c,c2);cone(p.x,p.y+h+.55,p.z,.62,-.85,c,c,8)})}
-      else if(E==="carnival"){const CC=[[.95,.2,.3],[1,.82,.18],[.2,.55,.95],[.3,.82,.4],[.75,.35,.9],[1,.55,.15]];
-        lines((P,N)=>{for(let k=0;k<N;k++){const A=P(k/N),Bq=P((k+.8)/N),M=P((k+.4)/N),c=CC[k%CC.length];tri(A,Bq,[M[0],M[1]-.75,M[2]],c,c,mix(c,[0,0,0],.15),[0,.2,-1],[0,.2,-1],[0,.2,-1])}});
+        dTrunk(ex,ey,ez,.22,5,[.9,.9,.92]);dBlob(ex-1.55,ey+8.6,ez,2.15,2.15,rd,rd2);dBlob(ex+1.55,ey+8.6,ez,2.15,2.15,rd,rd2);dCone(ex,ey+8.7,ez,3.35,-5.8,rd,mix(rd,[0,0,0],.2),14);
+        for(let q=0;q<44;q++){const u=q/44*6.283,hx=16*Math.pow(Math.sin(u),3),hy=13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u);XM.push({p:[ex+hx*.25,ey+7.2+hy*.25,ez-2.6],c:q%5,r:.42,ph:q*.7,big:1})}}
+      else if(E==="carnival"){
         // carpa de feria a franjas con banderín en lo alto y bombillas en el borde del tejado
-        cyl(ex,ey,ez,3.6,4.4,[[.95,.92,.88],[.9,.18,.25]],16);scone(ex,ey+4.4,ez,4.4,4.6,[[.9,.18,.25],[1,.85,.25],[.2,.5,.92],[.95,.92,.88]],16);trunk(ex,ey+8.9,ez,.08,2.6,[.85,.85,.85]);
+        dCyl(ex,ey,ez,3.6,4.4,[[.95,.92,.88],[.9,.18,.25]],16);dScone(ex,ey+4.4,ez,4.4,4.6,[[.9,.18,.25],[1,.85,.25],[.2,.5,.92],[.95,.92,.88]],16);dTrunk(ex,ey+8.9,ez,.08,2.6,[.85,.85,.85]);
         tri([ex,ey+11.4,ez],[ex,ey+10.6,ez],[ex+1.4,ey+11,ez],[1,.82,.18],[1,.82,.18],[1,.6,.1],[0,0,-1],[0,0,-1],[0,0,-1]);
         for(let q=0;q<26;q++){const a=q/26*6.283;XM.push({p:[ex+Math.cos(a)*4.45,ey+4.35,ez+Math.sin(a)*4.45],c:q%5,r:.36,ph:q*.9,big:1})}}
-      else if(E==="easter"){const PS=[[1,.72,.82],[.66,.84,1],[1,.94,.55],[.7,.95,.72],[.84,.74,1],[1,.8,.6]];
-        // huevos pintados escondidos por el prado
-        const E1=(x,z,k,s)=>{const y=H(x,z),c1=PS[k%6],c2=PS[(k+2+Math.floor(hsh(k,85)*3))%6];egg(x,y+.62*s,z,.46*s,.64*s,hsh(k,87)<.5?[c1,c2,c1,[1,1,1],c1,c2]:[c1,c1,c2,c2,c1,c1],6,8)};
-          SP.forEach((p,i)=>{if(!free(p.x,p.z,.3))return;E1(p.x,p.z,i,1);E1(p.x+(p.sg>0?.85:-.85),p.z-.35,i+3,.8);if(hsh(i,9)<.5)E1(p.x+(p.sg>0?.3:-.3),p.z-.95,i+5,.7)});
-          let n=0;for(let k=0;k<500&&n<34;k++){const x=(hsh(k,81)-.5)*116,z=8+hsh(k,83)*38,y=H(x,z);if(y<.5||!free(x,z,.8)||roadD(x,z)<1.4)continue;E1(x,z,k,.85);n++}
-        // huevo gigante en un nido de paja
-        for(let q=0;q<9;q++){const a=q/9*6.283;blob(ex+Math.cos(a)*2.9,ey+.7,ez+Math.sin(a)*2.9,1.25,.75,[.7,.54,.28],[.84,.7,.4])}
-        egg(ex,ey+4.9,ez,3.2,4.7,[PS[0],PS[0],[1,1,1],PS[1],PS[2],PS[2],[1,1,1],PS[3],PS[4],PS[4],[1,1,1],PS[5]],12,16)}
+      else if(E==="easter"){
+        // huevo gigante en un nido de paja, con huevos pequeños alrededor
+        for(let q=0;q<9;q++){const a=q/9*6.283;dBlob(ex+Math.cos(a)*2.9,ey+.7,ez+Math.sin(a)*2.9,1.25,.75,[.7,.54,.28],[.84,.7,.4])}
+        dEgg(ex,ey+4.9,ez,3.2,4.7,[EGC[0],EGC[0],[1,1,1],EGC[1],EGC[2],EGC[2],[1,1,1],EGC[3],EGC[4],EGC[4],[1,1,1],EGC[5]],12,16);
+        [[-4.6,-1],[4.5,-1.6],[-3.4,-3.4],[3.2,-3.6],[.2,-4.6]].forEach(([dx,dz],k)=>dEggS(ex+dx,ez+dz,k,1.1))}
       else if(E==="summer"){
-        // verbena: farolillos de colores entre los edificios (se encienden de noche)
-        lines((P,N)=>{for(let k=1;k<N;k+=2){const M=P(k/N);trunk(M[0],M[1]-.35,M[2],.02,.35,[.3,.3,.3]);XM.push({p:[M[0],M[1]-.5,M[2]-.05],c:k%5,r:.75,ph:k*.6,big:1})}});
-        // sombrillas y toallas en la arena, y flotadores en el agua
-        const ST2=[[[.95,.25,.3],[.97,.97,.95]],[[.2,.55,.95],[.97,.97,.95]],[[1,.8,.2],[.95,.4,.2]],[[.3,.8,.5],[.97,.97,.95]]];let n=0;const pl=[];
-        SP.forEach((p,i)=>{if(!free(p.x,p.z,.3)||hsh(i,12)<.35)return;const c=ST2[i%4];trunk(p.x,p.y-.1,p.z,.06,2.5,[.92,.92,.92]);scone(p.x,p.y+2.1,p.z,1.35,.6,c,12);trunk(p.x,p.y-.1,p.z,.55,.8,[.95,.95,.95]);trunk(p.x,p.y+.68,p.z,.62,.06,[.86,.82,.76])});
-        for(let k=0;k<900&&n<9;k++){const x=(hsh(k,91)-.5)*130,z=24+hsh(k,93)*40,y=H(x,z);if(y<.15||y>1.25||!free(x,z,1)||roadD(x,z)<2||pl.some(q=>Math.hypot(q[0]-x,q[1]-z)<7))continue;pl.push([x,z]);const c=ST2[n%4];
-          trunk(x,y-.1,z,.07,2.7,[.92,.92,.92]);scone(x,y+2.3,z,1.7,.75,c,12);const tx=x+1.2,tz=z-1;tri([tx-.6,H(tx,tz)+.05,tz-1],[tx+.6,H(tx,tz)+.05,tz-1],[tx+.6,H(tx,tz)+.05,tz+1],c[0],c[0],c[0],[0,1,0],[0,1,0],[0,1,0]);tri([tx-.6,H(tx,tz)+.05,tz-1],[tx+.6,H(tx,tz)+.05,tz+1],[tx-.6,H(tx,tz)+.05,tz+1],c[1],c[1],c[1],[0,1,0],[0,1,0],[0,1,0]);n++}
-        n=0;for(let k=0;k<900&&n<6;k++){const x=(hsh(k,95)-.5)*110,z=42+hsh(k,97)*26;if(H(x,z)>-1)continue;n++;const R=.62,r=.2;for(let i=0;i<14;i++){const a0=i/14*6.283,a1=(i+1)/14*6.283,c=i%2?[.97,.97,.95]:[.95,.25,.28];for(let j=0;j<6;j++){const b0=j/6*6.283,b1=(j+1)/6*6.283,P=(a,b)=>[x+Math.cos(a)*(R+Math.cos(b)*r),.08+Math.sin(b)*r,z+Math.sin(a)*(R+Math.cos(b)*r)],Nn=(a,b)=>[Math.cos(a)*Math.cos(b),Math.sin(b),Math.sin(a)*Math.cos(b)];
-          tri(P(a0,b0),P(a1,b0),P(a1,b1),c,c,c,Nn(a0,b0),Nn(a1,b0),Nn(a1,b1));tri(P(a0,b0),P(a1,b1),P(a0,b1),c,c,c,Nn(a0,b0),Nn(a1,b1),Nn(a0,b1))}}}
         // palmera
-        {let px=ex,py=ey,pz=ez;for(let q=0;q<7;q++){const nx=ex+Math.sin(q*.28)*q*.28;trunk(px,py,pz,.48-q*.035,1.55,q%2?[.55,.4,.24]:[.62,.46,.28]);px=nx;py+=1.5}
-          for(let q=0;q<4;q++)blob(px+Math.cos(q*1.6)*.45,py-.2,pz+Math.sin(q*1.6)*.45,.32,.32,[.42,.28,.14],[.5,.34,.18]);
-          for(let q=0;q<9;q++){const a=q/9*6.283+.3,L=4.6,ca=Math.cos(a),sa=Math.sin(a),g=q%2?[.2,.55,.2]:[.26,.62,.24],g2=mix(g,[1,1,.6],.15),m=[px+ca*L*.55,py+.6,pz+sa*L*.55],e=[px+ca*L,py-1.7,pz+sa*L],w=[-sa*.8,0,ca*.8];
-            tri([px,py,pz],[m[0]+w[0],m[1],m[2]+w[2]],m,g,g2,g,[0,1,0],[0,1,0],[0,1,0]);tri([px,py,pz],m,[m[0]-w[0],m[1],m[2]-w[2]],g,g,g2,[0,1,0],[0,1,0],[0,1,0]);
-            tri([m[0]+w[0],m[1],m[2]+w[2]],e,m,g2,g,g,[0,1,0],[0,1,0],[0,1,0]);tri(m,e,[m[0]-w[0],m[1],m[2]-w[2]],g,g,g2,[0,1,0],[0,1,0],[0,1,0])}}}}
-    if(window._stN!==undefined)window._stN=ST.n;
+        {let px=ex,py=ey,pz=ez;for(let q=0;q<7;q++){const nx=ex+Math.sin(q*.28)*q*.28;dTrunk(px,py,pz,.48-q*.035,1.55,q%2?[.55,.4,.24]:[.62,.46,.28]);px=nx;py+=1.5}
+          for(let q=0;q<4;q++)dBlob(px+Math.cos(q*1.6)*.45,py-.2,pz+Math.sin(q*1.6)*.45,.32,.32,[.42,.28,.14],[.5,.34,.18]);
+          for(let q=0;q<9;q++){const a=q/9*6.283+.3,Lf=4.6,ca=Math.cos(a),sa=Math.sin(a),g=q%2?[.2,.55,.2]:[.26,.62,.24],g2=mix(g,[1,1,.6],.15),m=[px+ca*Lf*.55,py+.6,pz+sa*Lf*.55],e=[px+ca*Lf,py-1.7,pz+sa*Lf],w=[-sa*.8,0,ca*.8],up=[0,1,0];
+            tri([px,py,pz],[m[0]+w[0],m[1],m[2]+w[2]],m,g,g2,g,up,up,up);tri([px,py,pz],m,[m[0]-w[0],m[1],m[2]-w[2]],g,g,g2,up,up,up);
+            tri([m[0]+w[0],m[1],m[2]+w[2]],e,m,g2,g,g,up,up,up);tri(m,e,[m[0]-w[0],m[1],m[2]-w[2]],g,g,g2,up,up,up)}}
+        // sombrillas y toallas en la arena de la orilla (lejos del camino de atrás y de los árboles), y flotadores en el agua
+        let n=0;const pl=[];for(let k=0;k<1500&&n<8;k++){const x=(hsh(k,91)-.5)*120,z=44+hsh(k,93)*26,y=H(x,z);if(y<.2||y>1.1||roadD(x,z)<3.6||TOWN.some(b=>Math.hypot(x-b.x,z-b.z)<b.r+3)||pl.some(q=>Math.hypot(q[0]-x,q[1]-z)<6))continue;
+          const e=1.5,sl=Math.abs(H(x+e,z)-H(x-e,z))+Math.abs(H(x,z+e)-H(x,z-e));if(sl>1.2)continue;pl.push([x,z]);dParasol(x,y,z,n,1);n++}
+        n=0;const rg=[];for(let k=0;k<1500&&n<6;k++){const x=(hsh(k,95)-.5)*90,z=50+hsh(k,97)*16;if(H(x,z)>-1.2||H(x+1.5,z)>-1||H(x-1.5,z)>-1||H(x,z-1.5)>-1||rg.some(q=>Math.hypot(q[0]-x,q[1]-z)<5))continue;rg.push([x,z]);n++;dRing(x,z,n)}}}
     gl.bindBuffer(gl.ARRAY_BUFFER,ST.vbo);gl.bufferData(gl.ARRAY_BUFFER,ST.a.subarray(0,ST.n*9),gl.STATIC_DRAW)};
   // ---------- los edificios del pueblo (tamaño fijo; al subir de nivel solo ganan detalles) ----------
-  const TW=mkB(120000),TB=[];let townKey="";
-  const buildTown=(tiers,night)=>{B=TW;B.n=0;LIFE.smk=[];LIFE.glo=[];LIFE.beam=[];LIFE.cow=null;
+  const TW=mkB(160000),TB=[];let townKey="";
+  // ---------- (9.29) adornos de las fiestas junto a los edificios ----------
+  // Se buscan huecos libres a los lados de cada edificio: un mapa de lo ocupado (muros, tejados, farolas, vallas, árboles,
+  // Miltank...) a partir de la geometría ya construida, sin pisar el camino (por donde pasea la gente) ni quedar delante
+  // de la fachada (donde va el cartel del edificio). Así nada se solapa, suba el edificio de nivel o no.
+  const evTown=starts=>{const E=EVK,A=TW.a,cs=.35,OC=new Map(),kk=(x,z)=>Math.round(x/cs)*100000+Math.round(z/cs);
+    const mark=(x,z,y)=>{const k=kk(x,z),v=OC.get(k);if(v===undefined||y>v)OC.set(k,y)};
+    for(let i=0;i<TOWN.length;i++){const gy=TOWN[i].y+.04;for(let t=starts[i];t+2<starts[i+1];t+=3){const o0=t*9,o1=o0+9,o2=o1+9;if(A[o0+1]<gy&&A[o1+1]<gy&&A[o2+1]<gy)continue;
+      const e=Math.max(Math.hypot(A[o0]-A[o1],A[o0+2]-A[o1+2]),Math.hypot(A[o1]-A[o2],A[o1+2]-A[o2+2]),Math.hypot(A[o2]-A[o0],A[o2+2]-A[o0+2])),m=Math.max(1,Math.ceil(e/(cs*.8)));
+      for(let a=0;a<=m;a++)for(let b=0;b<=m-a;b++){const u=a/m,v=b/m,w=1-u-v;mark(A[o0]*u+A[o1]*v+A[o2]*w,A[o0+2]*u+A[o1+2]*v+A[o2+2]*w,A[o0+1]*u+A[o1+1]*v+A[o2+1]*w-gy)}}}
+    // las Miltank se mueven (no están en la geometría fija): se aparta su prado
+    if(LIFE.cow){const b=TOWN[LIFE.cow.i];for(let k=0;k<LIFE.cow.n;k++){const lx=(-2.8+k*2)*.88,lz=-3.6*.88,x=b.x+lx*b.ca+lz*b.sa,z=b.z-lx*b.sa+lz*b.ca;for(let dx=-1.3;dx<=1.3;dx+=cs/2)for(let dz=-1.3;dz<=1.3;dz+=cs/2)if(dx*dx+dz*dz<1.7)mark(x+dx,z+dz,1.4)}}
+    const hit=(x,z,rr,yMin)=>{for(let dx=-rr;dx<=rr+1e-6;dx+=cs/2)for(let dz=-rr;dz<=rr+1e-6;dz+=cs/2){if(dx*dx+dz*dz>rr*rr)continue;const v=OC.get(kk(x+dx,z+dz));if(v!==undefined&&v>(yMin||0))return true}return false};
+    // y, vista desde la cámara, que no quede delante ni detrás de otra cosa (una Miltank, una valla, otro edificio...):
+    // se mira la franja de la línea de visión por delante y por detrás, siguiendo la perspectiva
+    // (h: altura del adorno. Por detrás solo se solapa lo que queda a menos de h·distancia/15 de fondo; por delante, lo que
+    // abulta más de lo que la distancia deja ver por encima)
+    const vis=(x,z,rr,h)=>{const k0=z-EYE[2],cam=EYE[1]-H(x,z),back=Math.min(9,h*k0/cam);for(let zz=z-6;zz<=z+rr+.25+back;zz+=cs/2){const dz=zz-z;if(Math.abs(dz)<rr+.25)continue;
+        const xc=x*(zz-EYE[2])/k0,w=rr*(zz-EYE[2])/k0;for(let dx=-w;dx<=w+1e-6;dx+=cs/2){const v=OC.get(kk(xc+dx,zz));if(v===undefined)continue;if(dz>0||v>(-dz)*cam/k0*.8)return false}}return true};
+    // delante de la fachada de cualquier edificio está su cartel: ahí no va nada
+    const lab=(x,z,rr)=>LOC.some((L,k)=>x>TOWN[k].x+L.x0-rr-.2&&x<TOWN[k].x+L.x1+rr+.2&&z<TOWN[k].z+L.zf+1.2);
+    const ok=(x,z,rr,h)=>!hit(x,z,rr)&&roadD(x,z)>1.5+rr*.75&&Math.hypot(x-XTc()[0],z-XTc()[1])>8&&!lab(x,z,rr)&&vis(x,z,rr,h||1);
+    const take=(x,z,rr,h)=>{for(let dx=-rr;dx<=rr;dx+=cs/2)for(let dz=-rr;dz<=rr;dz+=cs/2)if(dx*dx+dz*dz<=rr*rr)mark(x+dx,z+dz,h||2)};
+    // medidas de cada edificio tal como se ve (x a lo ancho de la pantalla, z hacia el fondo), con farolas y banderas incluidas:
+    // los adornos van a los lados (nunca delante, donde está el cartel)
+    const LOC=TOWN.map((b,i)=>{let x0=1e9,x1=-1e9,zf=1e9;for(let t=starts[i];t<starts[i+1];t++){if(A[t*9+1]<b.y+1.4)continue;const dx=A[t*9]-b.x,dz=A[t*9+2]-b.z;if(dx<x0)x0=dx;if(dx>x1)x1=dx;if(dz<zf)zf=dz}
+      if(x0>x1){x0=-3;x1=3;zf=-3}return{x0,x1,zf,w:(lx,lz)=>[b.x+lx,b.z+lz]}});
+    // el mejor hueco a un lado (s = -1 / 1) del edificio i para algo de radio rr: lo más pegado al edificio y cerca de la fachada
+    const spot=(i,s,rr,opt)=>{opt=opt||{};const L=LOC[i],edge=s>0?L.x1:L.x0,ZS=opt.zs||[1.3,.6,2,2.8,3.6,4.4,5.2,6];
+      for(let j=0;j<12;j++)for(const dzf of ZS){const lx=edge+s*(.25+rr+j*.4),lz=L.zf+dzf,[x,z]=L.w(lx,lz);if(ok(x,z,rr,opt.h))return{x,z,y:H(x,z),lx,lz,s}}return null};
+    const XA=XM2;let nb=0;
+    for(const pl of ELN)for(let k=0;k<pl.length-1;k++){const a=pl[k],b=pl[k+1],d=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),n=Math.max(1,Math.round(d/.62));
+      for(let q=k?1:0;q<=n;q++){const f=q/n;if(k===pl.length-2&&q===n&&Math.hypot(pl[0][0]-b[0],pl[0][2]-b[2])<.05)continue;XA.push({p:[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f+.06,a[2]+(b[2]-a[2])*f-.18],c:nb%5,r:.4,ph:nb*1.7});nb++}}
+    if(E==="halloween"){TOWN.forEach((b,i)=>{for(const s of[-1,1]){const p=spot(i,s,1.05,{h:1.2});if(!p)continue;take(p.x,p.z,1.05);const r=.66+hsh(i,s+5)*.16;dPump(p.x-s*.25,p.y,p.z+.1,r,XA);const[x2,z2]=LOC[i].w(p.lx+s*.62,p.lz-.55);dPump(x2,H(x2,z2),z2,.4,null)}})}
+    else if(E==="valentine"){const rd=[.88,.1,.24],rd2=[1,.42,.56],pk=[.98,.5,.68],pk2=[1,.76,.86],wh=[.96,.9,.92];
+      TOWN.forEach((b,i)=>{for(const s of[-1,1]){const p=spot(i,s,.8,{h:2});if(!p)continue;take(p.x,p.z,.8,6);dTrunk(p.x,p.y,p.z,.09,.25,[.6,.6,.62]);
+        // tres globos atados al mismo peso: uno de corazón y dos redondos
+        [[0,4.3,0,1],[-.5,3.5,.15,0],[.48,3.7,-.1,0]].forEach(([ox,h,oz,heart],q)=>{const c=(i+q)%3===0?rd:(i+q)%3===1?pk:wh,c2=c===rd?rd2:c===pk?pk2:[1,1,1],x=p.x+ox,z=p.z+oz,y=p.y+h;
+          tri([p.x,p.y+.25,p.z],[p.x+.02,p.y+.25,p.z],[x,y-.55,z],[.95,.95,.95],[.95,.95,.95],[.95,.95,.95],[0,0,-1],[0,0,-1],[0,0,-1]);
+          if(heart){dBall(x-.25,y+.12,z,.36,.36,c,c2);dBall(x+.25,y+.12,z,.36,.36,c,c2);dCone(x,y+.16,z,.56,-.78,c,c,10)}else{dBall(x,y,z,.4,.48,c,c2);dCone(x,y-.5,z,.07,.12,c,c,6)}})}})}
+    else if(E==="easter"){TOWN.forEach((b,i)=>{for(const s of[-1,1]){const p=spot(i,s,.95,{h:1.1});if(!p)continue;take(p.x,p.z,.95);
+        [[0,0,1],[s*.62,-.32,.78],[-s*.2,-.72,.66]].forEach(([ox,oz,sc],q)=>{const[x,z]=LOC[i].w(p.lx+ox,p.lz+oz);dEggS(x,z,i*3+q+(s>0?1:0),sc)});
+        // una mata de hierba con flores junto a los huevos
+        const[gx,gz]=LOC[i].w(p.lx-s*.55,p.lz+.45);dBlob(gx,H(gx,gz)+.15,gz,.42,.3,[.3,.6,.25],[.42,.72,.3])}})}
+    else if(E==="summer"){TOWN.forEach((b,i)=>{for(const s of[-1,1]){if(hsh(i,s+12)<.3)continue;const p=spot(i,s,1.15,{h:2.5});if(!p)continue;take(p.x,p.z,1.15,3);dParasol(p.x,p.y,p.z,i*2+(s>0?1:0),0)}})}
+    // guirnaldas entre edificios vecinos: banderines en Carnaval, farolillos de verbena en verano. Postes a los lados que se
+    // miran; si el cordel tocase algún tejado o muro, se prueban otras alturas de poste y, si no hay forma, ese tramo se deja
+    if(E==="carnival"||E==="summer"){const CC=[[.95,.2,.3],[1,.82,.18],[.2,.55,.95],[.3,.82,.4],[.75,.35,.9],[1,.55,.15]];
+      for(let i=0;i<TOWN.length-1;i++){const sa=Math.sign(TOWN[i+1].x-TOWN[i].x),sb=-sa;
+        const PA=[],PB=[];for(const zs of[[1.2],[.4],[2],[-.4],[2.8]]){const a=spot(i,sa,.3,{zs,h:1}),b=spot(i+1,sb,.3,{zs,h:1});if(a)PA.push(a);if(b)PB.push(b)}
+        let best=null;for(const a of PA)for(const b of PB){const d=Math.hypot(a.x-b.x,a.z-b.z);if(d<2.5||d>14)continue;for(const hp of[4.6,5.4,3.9]){let clear=true;const top=f=>a.y+hp+(b.y-a.y)*f-Math.sin(f*Math.PI)*Math.min(1.1,d*.09);
+            for(let k=1;k<24&&clear;k++){const f=k/24,x=a.x+(b.x-a.x)*f,z=a.z+(b.z-a.z)*f;if(hit(x,z,.45,top(f)-H(x,z)-1.1))clear=false}
+            if(clear&&(!best||d<best.d))best={a,b,d,hp,top};if(clear)break}}
+        if(!best)continue;const{a,b,d,hp,top}=best;take(a.x,a.z,.3,hp);take(b.x,b.z,.3,hp);dTrunk(a.x,a.y-.1,a.z,.09,hp+.2,[.92,.92,.95]);dTrunk(b.x,b.y-.1,b.z,.09,hp+.2,[.92,.92,.95]);
+        const P=f=>[a.x+(b.x-a.x)*f,top(f),a.z+(b.z-a.z)*f],sc=[.25,.22,.2],nz=[0,0,-1];
+        for(let k=0;k<16;k++){const A2=P(k/16),B2=P((k+1)/16);tri(A2,B2,[B2[0],B2[1]-.07,B2[2]],sc,sc,sc,nz,nz,nz);tri(A2,[B2[0],B2[1]-.07,B2[2]],[A2[0],A2[1]-.07,A2[2]],sc,sc,sc,nz,nz,nz)}
+        const N=Math.max(4,Math.round(d/.85));
+        if(E==="carnival")for(let k=0;k<N;k++){const A2=P(k/N),B2=P((k+.8)/N),M=P((k+.4)/N),c=CC[(k+i)%CC.length];tri(A2,B2,[M[0],M[1]-.75,M[2]],c,c,mix(c,[0,0,0],.15),[0,.2,-1],[0,.2,-1],[0,.2,-1])}
+        else for(let k=1;k<N;k+=2){const M=P(k/N);dTrunk(M[0],M[1]-.3,M[2],.02,.3,[.3,.3,.3]);XA.push({p:[M[0],M[1]-.5,M[2]-.05],c:(k+i)%5,r:.75,ph:k*.6,big:1})}}}};
+  const buildTown=(tiers,night)=>{B=TW;B.n=0;ELN.length=0;LIFE.smk=[];LIFE.glo=[];LIFE.beam=[];LIFE.cow=null;
     const starts=[];for(let i=0;i<TOWN.length;i++){starts.push(B.n);const b=TOWN[i],t=tiers[i]|0;
       // ---- coordenadas del edificio: x a la derecha de la fachada, y arriba, z hacia dentro (la fachada mira a -z) ----
       const SC=.88,P=(x,y,z)=>[b.x+(x*b.ca+z*b.sa)*SC,b.y+y*SC,b.z+(-x*b.sa+z*b.ca)*SC],N=v=>[v[0]*b.ca+v[2]*b.sa,v[1],-v[0]*b.sa+v[2]*b.ca];
@@ -288,7 +345,7 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
         cyl(4.8,0,1.1,1.05,5,[.8,.8,.82],null,16);for(let k=1;k<6;k++)cyl(4.8,k*.85,1.1,1.075,.06,[.6,.62,.66],null,16);ell(4.8,5,1.1,1.07,.8,1.07,[.55,.58,.62],12);box(4.8,0,1.1-1.1,.12,2.4,.04,[.55,.55,.58],null,0);
         // cercado, abrevadero y Miltank
         const fc=[.92,.88,.8];fence(-4.4,3.6,-4.6,fc);fence(-4.4,-4.4+.01,-4.6,fc);box(2.2,0,-3.9,.7,.22,.25,[.45,.35,.25],[.4,.6,.8]);
-        LIFE.cow={ell,cyl,n:Math.min(3,1+Math.floor(t/2))};
+        LIFE.cow={ell,cyl,n:Math.min(3,1+Math.floor(t/2)),i};
         if(t>=2){for(const[x,z]of[[-4.7,1.6],[-4.6,.3],[-4.7,1]]){cyl(x,0,z,.5,.85,[.9,.76,.34],[.95,.86,.48],10)}}if(t>=3)lamp(4.2,-3.4);if(t>=4)flag(-4.3,-1.9,[.95,.85,.3]);if(tr5)box(0,5.47,0,.1,.05,2.95,gold)}
       else if(i===2){// ---- Centro Pokémon: fachada acristalada, marquesina roja, tejado a cuatro aguas y emblema ----
         const wall=[.97,.95,.92],red=[.86,.18,.2];body(0,0,3.6,2.6,3.4,wall,{tr:[.9,.88,.86],band:red,bandY:.3,bandH:.16});
@@ -353,12 +410,23 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
         cyl(2.6,4.7,1.4,.04,1.6,[.75,.77,.8],null,5);if(night){LIFE.glo.push({p:P(2.6,6.32,1.25),r:.8,c:[1,.15,.12],blink:1});glw([2.52,6.25,1.32],[2.68,6.25,1.32],[2.68,6.38,1.32],[2.52,6.38,1.32],[1,.2,.2])}else ell(2.6,6.32,1.4,.07,.07,.07,[.9,.2,.2],6);
         if(t>=2)for(let k=0;k<4;k++){const c=[-2.9+k*.95,3.25,-1.4];obox(c,X,[0,.87,-.5],[0,.5,.87],.4,.02,.55,[.18,.26,.48],[.25,.36,.62],0)}
         if(tr5)box(1.6,4.72,.4,1.85,.04,1.85,gold);if(t>=3)lamp(-4.2,-2.4);if(t>=4)flag(4,-1.3,[.3,.6,.95])}
+      // (9.29) fiestas: contorno de luces en tejados y cornisas (en las coordenadas del edificio; evTown pone las bombillas)
+      if(!XMAS&&EVK){const gab=(hx,ye,ze,yr)=>[[-hx,ye,ze],[hx,ye,ze],[hx,yr,0],[-hx,yr,0],[-hx,ye,ze]];
+        const EL=[[gab(3.65,4.1,-2.65,6.47)],
+          [[[-3.85,2.85,-2.9],[-2.17,4.49,-2.9],[0,5.45,-2.9],[2.17,4.49,-2.9],[3.85,2.85,-2.9]],[[3.88,2.85,-2.85],[3.88,2.85,2.85]]],
+          [[[-3.62,3.44,-2.64],[3.62,3.44,-2.64]]],
+          [gab(3.35,2.8,-2.55,5.07)],
+          [[[-3.6,3.62,-2.95],[0,4.95,-2.95],[3.6,3.62,-2.95],[-3.6,3.62,-2.95]]],
+          [Array.from({length:23},(_,k)=>{const a=Math.PI*(1+k/22);return[Math.cos(a)*4.92,2.42,Math.sin(a)*3.72]})],
+          [[[-3.62,3.14,-2.54],[3.62,3.14,-2.54],[3.62,3.14,2.54]],[[-.2,4.72,-1.42],[3.42,4.72,-1.42]]]][i]||[];
+        for(const pl of EL)ELN.push(pl.map(q=>P(...q)))}
       // árbol junto a cada edificio, por detrás, para que no quede suelto en el prado
       {const g=mix([.24,.5,.2],[.38,.6,.26],(i*.37)%1),x=(i%2?-1:1)*b.r*.45,z=b.r*.95;if(i!==5){cyl(x,0,z,.22,1.6,[.4,.28,.18],null,6);ell(x,2.4,z,1.3,1.1,1.3,g,9);ell(x+.6,2.9,z+.3,.8,.7,.8,lt(g,.06),8)}}}
     starts.push(B.n);TB.length=0;R.TB=TB;
     for(let i=0;i<TOWN.length;i++){const o={r0:starts[i],r1:starts[i+1],x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,z0:1e9,z1:-1e9},A=TW.a,tp={},bt={};
       for(let k=o.r0;k<o.r1;k++){const x=A[k*9],y=A[k*9+1],z=A[k*9+2];if(y<TOWN[i].y-.15)continue;if(x<o.x0)o.x0=x;if(x>o.x1)o.x1=x;if(y<o.y0)o.y0=y;if(y>o.y1)o.y1=y;if(z<o.z0)o.z0=z;if(z>o.z1)o.z1=z;const b=Math.round(z*4);if(!(tp[b]>=y))tp[b]=y;if(!(bt[b]<=y))bt[b]=y}
         o.top=Object.keys(tp).map(b=>[tp[b],b/4]);o.bot=Object.keys(bt).map(b=>[bt[b],b/4]);TB.push(o)}
+    XM2.length=0;if(!XMAS&&EVK)try{evTown(starts)}catch(e){console.error(e)}
     R.camKey="";gl.bindBuffer(gl.ARRAY_BUFFER,TW.vbo);gl.bufferData(gl.ARRAY_BUFFER,TW.a.subarray(0,TW.n*9),gl.STATIC_DRAW)};
   // ---------- lo que se mueve ----------
   const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -435,12 +503,13 @@ function LAND3(cv){let gl=null;try{gl=cv.getContext("webgl",{antialias:true,alph
     LIFE.smk.forEach((c,ci)=>{for(let k=0;k<10;k++){const ph=(t*.16+k/10+ci*.37)%1,r=.2+ph*.85,a=(night?.34:.55)*(1-ph)*Math.min(1,ph*6);
       disc([c[0]+ph*ph*1.8+Math.sin(t*.7+k*1.3)*.12,c[1]+ph*3.8,c[2]+ph*.5],r,mix(sc,P.hor,ph*.35),a,12,.55)}});
     const XC=XMAS?XCP.xmas:(XCP[EVK]||XCP.xmas),on=b=>b.star||Math.sin(t*2.4+b.ph)>-.35,fl=b=>.8+.2*Math.sin(t*9+b.ph)*Math.sin(t*5.3+b.ph);
-    if(XM.length)for(const b of XM){if(b.face){const r=b.r,x=b.p[0],y=b.p[1],z=b.p[2],c=night?mix([1,.5,.08],[1,.85,.35],fl(b)):[.2,.08,.03],T=(ax,ay,bx,by,cx2,cy2)=>{V4(x+ax*r,y+ay*r,z,c,1);V4(x+bx*r,y+by*r,z,c,1);V4(x+cx2*r,y+cy2*r,z,c,1)};
+    const XA=XM2.length?XM.concat(XM2):XM;
+    if(XA.length)for(const b of XA){if(b.face){const r=b.r,x=b.p[0],y=b.p[1],z=b.p[2],c=night?mix([1,.5,.08],[1,.85,.35],fl(b)):[.2,.08,.03],T=(ax,ay,bx,by,cx2,cy2)=>{V4(x+ax*r,y+ay*r,z,c,1);V4(x+bx*r,y+by*r,z,c,1);V4(x+cx2*r,y+cy2*r,z,c,1)};
         T(-.52,.08,-.14,.08,-.33,.44);T(.14,.08,.52,.08,.33,.44);T(-.1,-.02,.1,-.02,0,.18);T(-.62,-.14,.62,-.14,.36,-.46);T(-.62,-.14,.36,-.46,-.36,-.46);continue}
       const c=XC[b.c];if(b.star){const r=b.r,cc=[1,.86,.3];for(let q=0;q<5;q++){const a0=q/5*6.283+t*.4,a1=a0+.628,a2=a0+1.256;V4(b.p[0],b.p[1],b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a0)*r*1.6,b.p[1]+Math.cos(a0)*r*1.6,b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a1)*r*.6,b.p[1]+Math.cos(a1)*r*.6,b.p[2]-.2,cc,1);V4(b.p[0],b.p[1],b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a1)*r*.6,b.p[1]+Math.cos(a1)*r*.6,b.p[2]-.2,cc,1);V4(b.p[0]+Math.sin(a2)*r*1.6,b.p[1]+Math.cos(a2)*r*1.6,b.p[2]-.2,cc,1)}continue}
       const lit=night?on(b):true;disc(b.p,b.r*(b.big?.55:.42),lit?mix(c,[1,1,1],night?.35:.1):mix(c,[0,0,0],.45),1,6)}
     const nS=LB.n;
-    if(night&&XM.length)for(const b of XM){if(b.face){disc(b.p,b.r*2.3,[1,.55,.12],.42*fl(b),12);continue}if(!on(b))continue;const c=XC[b.c];disc(b.p,b.r*(b.star?4.5:b.big?2.6:2.1),c,b.star?.8:.55,10)}
+    if(night&&XA.length)for(const b of XA){if(b.face){disc(b.p,b.r*2.3,[1,.55,.12],.42*fl(b),12);continue}if(!on(b))continue;const c=XC[b.c];disc(b.p,b.r*(b.star?4.5:b.big?2.6:2.1),c,b.star?.8:.55,10)}
     if(night){for(const g of LIFE.glo.concat(LIFE.wg)){const a=g.blink?(Math.sin(t*3.2)>.2?.9:0):.5;if(a)disc(g.p,g.r,g.c,a,14)}
       for(const[h,e]of LIFE.beam){const dx=e[0]-h[0],dy=e[1]-h[1],l=Math.hypot(dx,dy)||1,px=-dy/l,py=dx/l,c=[1,.95,.82],w0=.35,w1=3;
         V4(h[0]-px*w0,h[1]-py*w0,h[2],c,.22);V4(h[0]+px*w0,h[1]+py*w0,h[2],c,.22);V4(e[0]+px*w1,e[1]+py*w1,e[2],c,0);V4(h[0]-px*w0,h[1]-py*w0,h[2],c,.22);V4(e[0]+px*w1,e[1]+py*w1,e[2],c,0);V4(e[0]-px*w1,e[1]-py*w1,e[2],c,0)}}

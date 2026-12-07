@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.29.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.30"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796643153">
+<meta name="game-build" content="1796643903">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3170,6 +3170,11 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 #dcb:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 1px 0 #0a0f30}
 #dcb[hidden]{display:none!important}
 #dcb.mini{padding:0;width:40px;justify-content:center}#dcb.mini span{display:none}
+#wab{position:fixed;z-index:61;display:flex;align-items:center;gap:7px;padding:0 14px 0 11px;border-radius:13px;background:linear-gradient(#3fe07f,#1aa356);color:#fff;font-weight:900;font-size:.95rem;text-decoration:none;border:2px solid #06301b;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #06301b;box-sizing:border-box;transition:transform .12s,filter .12s;white-space:nowrap;text-shadow:0 1px 0 rgba(0,60,25,.45)}
+#wab:hover{transform:translateY(-1px);filter:brightness(1.08)}
+#wab:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 1px 0 #06301b}
+#wab[hidden]{display:none!important}
+#wab.mini{padding:0;width:40px;justify-content:center}#wab.mini span{display:none}
 /* 9.23 · reloj del juego en la barra de arriba */
 #gclk{position:fixed;z-index:61;display:flex;align-items:center;gap:7px;padding:0 12px 0 9px;border-radius:13px;background:linear-gradient(#2c3770,#161d45);color:#fff;font:inherit;border:2px solid #0a0f30;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 #0a0f30;box-sizing:border-box;cursor:pointer;white-space:nowrap;line-height:1;transition:filter .12s}
 #gclk:hover{filter:brightness(1.12)}
@@ -4057,7 +4062,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.29.1</small>
+    <small class="pcver">Versión 9.30</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8845,8 +8850,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.29.1";
+const GAME_VER="9.30";
 const NEWS=[
+{v:"2026-12-07-930",ver:"9.30",at:"2026-12-07T12:45",t:"🟢 Grupo de WhatsApp",tt:"Ya hay grupo de WhatsApp de Poke Gacha Online",l:["🟢 Botón «WhatsApp» arriba, junto al de Discord: entra al grupo con un toque","📱 En el móvil lo tienes en el menú Más, debajo de Discord","💬 Avisos, dudas y charla con el resto de entrenadores"]},
 {v:"2026-12-07-9291",ver:"9.29.1",at:"2026-12-07T12:32",t:"✨ Decoración de fiestas, más cuidada",tt:"Los adornos del pueblo ya no tapan nada y cada edificio luce su guirnalda de luces",l:["🧭 Cada adorno busca un hueco libre a los lados de su edificio: nunca delante de los carteles, ni encima del camino, las vallas, las farolas o las Miltank, y tampoco tapado por otra cosa","💡 Guirnaldas de luces en los tejados y cornisas de todos los edificios, con los colores de cada fiesta (de noche brillan)","🌳 Ya no hay árboles delante de la pieza central de cada fiesta (ni del árbol de Navidad)","📱 También se ve bien en el móvil y con edificios aún en obras"]},
 {v:"2026-12-07-929",ver:"9.29",at:"2026-12-07T12:14",t:"🎃 El pueblo se decora en cada fiesta",tt:"Como en Navidad, ahora el pueblo también cambia en Halloween, San Valentín, Carnaval, Pascua y verano",l:["🎃 Halloween (15 de octubre – 2 de noviembre): calabazas talladas en las puertas que se encienden de noche, una calabaza gigante sobre paja, luces naranjas y moradas, cielo morado y murciélagos al anochecer","💘 San Valentín (7–16 de febrero): un corazón gigante con bombillas, globos de corazón en cada puerta, luces rosas y corazones que suben flotando","🎭 Carnaval: banderines de colores entre los edificios, una carpa de feria a rayas, luces de colores y confeti cayendo","🐣 Pascua: huevos pintados junto a las puertas y escondidos por el prado, un huevo gigante en su nido y luces pastel","☀️ Verano (julio y agosto): palmera, sombrillas en las terrazas y en la orilla del lago, flotadores en el agua y farolillos de verbena que se encienden de noche","📅 Las mismas fechas que los aspectos de Poké Ball de cada fiesta: llegan y se van solas"]},
 {v:"2026-12-07-928",ver:"9.28",at:"2026-12-07T12:02",t:"🎭 Aspectos de Carnaval y Pascua",tt:"Dos aspectos de Poké Ball más para el calendario de eventos",l:["🎭 Poké Ball de Carnaval: antifaz dorado con plumas, confeti y serpentinas. Gratis del Jueves Lardero al Domingo de Piñata (en 2027, del 4 al 14 de febrero)","🐣 Poké Ball de Pascua: un huevo pintado con zigzag, ondas y lunares. Gratis de Domingo de Ramos al domingo después de Pascua (en 2027, del 21 de marzo al 4 de abril)","📅 Sus fechas cambian cada año y el juego las calcula solo: las verás en Tu entrenador → Aspectos de Poké Ball"]},
@@ -9381,7 +9387,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796643153";
+const GAME_B="1796643903";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -23245,24 +23251,33 @@ setTimeout(rfWinCheck,8000);setInterval(()=>{rfWinCheck().then(()=>setTimeout(rf
 const DISCORD_URL="https://discord.gg/Eqt62JDPGF";
 const DC_IC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.3 5.4A16.6 16.6 0 0 0 15.2 4l-.5 1.1a15.3 15.3 0 0 0-5.4 0L8.8 4a16.6 16.6 0 0 0-4.1 1.4C2.1 9.3 1.4 13.1 1.8 16.8a16.8 16.8 0 0 0 5 2.6l1.1-1.7c-.6-.2-1.2-.5-1.7-.9l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3c-.5.4-1.1.7-1.7.9l1.1 1.7a16.8 16.8 0 0 0 5-2.6c.5-4.3-.8-8.1-2.9-11.4zM8.7 14.6c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.8.9 1.8 2.1-.8 2.1-1.8 2.1zm6.6 0c-1 0-1.8-.9-1.8-2.1s.8-2.1 1.8-2.1 1.8.9 1.8 2.1-.8 2.1-1.8 2.1z"/></svg>';
 function dcOpen(){try{snd("ui")}catch(e){}window.open(DISCORD_URL,"_blank","noopener")}
+// (9.30) WHATSAPP: grupo de WhatsApp de los jugadores; su botón va pegado a la izquierda del de Discord y los dos se
+// encogen o se ocultan juntos. En cualquier pantalla también está en el menú Más.
+const WA_URL="https://chat.whatsapp.com/KVuYBCb68g30o0gF1s4Ob2";
+const WA_IC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.9a9.1 9.1 0 0 0-7.9 13.6L3 20.9l4.5-1.2A9.1 9.1 0 1 0 12 2.9z"/><path fill="currentColor" d="M8.9 7.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5a6.4 6.4 0 0 0 2.5 2.4c.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.3.3.5 0 .5-.2 1.1-.6 1.5-.5.5-1.4.8-2.2.6-1.3-.3-2.9-1.2-4.2-2.5-1.3-1.3-2-2.7-2.2-3.7-.2-.9 0-1.7.5-2.3z"/></svg>';
+function waOpen(){try{snd("ui")}catch(e){}window.open(WA_URL,"_blank","noopener")}
 (function(){if(document.getElementById("dcb"))return;
   const a=document.createElement("a");a.id="dcb";a.href=DISCORD_URL;a.target="_blank";a.rel="noopener";a.title="Únete al servidor de Discord de Poke Gacha Online";a.setAttribute("aria-label",a.title);
-  a.innerHTML=DC_IC+'<span>Discord</span>';a.addEventListener("click",()=>{try{snd("ui")}catch(e){}});document.body.appendChild(a)})();
+  a.innerHTML=DC_IC+'<span>Discord</span>';a.addEventListener("click",()=>{try{snd("ui")}catch(e){}});document.body.appendChild(a);
+  const w=document.createElement("a");w.id="wab";w.href=WA_URL;w.target="_blank";w.rel="noopener";w.hidden=true;w.title="Únete al grupo de WhatsApp de Poke Gacha Online";w.setAttribute("aria-label",w.title);
+  w.innerHTML=WA_IC+'<span>WhatsApp</span>';w.addEventListener("click",()=>{try{snd("ui")}catch(e){}});document.body.appendChild(w)})();
 // colocación: a la izquierda del primero de los botones redondos de arriba (chat, pantalla completa, ajustes)
-function dcPlace(){const a=document.getElementById("dcb");if(!a)return;
+function dcPlace(){const a=document.getElementById("dcb"),wa=document.getElementById("wab");if(!a)return;
   const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"};// (son fijos: offsetParent siempre es null)
   const R=["chb","fsb","optb"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
   const ac=document.getElementById("acct");
-  if(innerWidth<900||!R.length||document.body.classList.contains("hubon")||document.body.classList.contains("exfsOn")){a.hidden=true;if(ac&&ac._dcR){ac.style.right="";ac._dcR=0}return}
+  if(innerWidth<900||!R.length||document.body.classList.contains("hubon")||document.body.classList.contains("exfsOn")){a.hidden=true;if(wa)wa.hidden=true;if(ac&&ac._dcR){ac.style.right="";ac._dcR=0}return}
   const L=Math.min(...R.map(r=>r.left)),top=R[0].top,h=R[0].height;a.hidden=false;
-  a.style.right=Math.round(innerWidth-L+8)+"px";a.style.top=Math.round(top)+"px";a.style.height=Math.round(h)+"px";
+  a.style.right=Math.round(innerWidth-L+8)+"px";a.style.top=Math.round(top)+"px";a.style.height=Math.round(h)+"px";if(wa){wa.hidden=false;wa.style.top=a.style.top;wa.style.height=a.style.height}
   // hasta dónde llega lo de la izquierda de la barra (avatar, tickets, racha, nivel)
-  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>e.id!=="acct"&&e.id!=="dcb").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
+  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>e.id!=="acct"&&e.id!=="dcb"&&e.id!=="wab").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
   const acOn=ac&&!ac.hidden&&ac.getBoundingClientRect().top<80,acW=acOn?ac.getBoundingClientRect().width:0;
   // con texto si cabe; si no, solo el logo; y si tampoco, se oculta (sigue en el menú Más)
-  for(const mini of a._pm?[true]:[false,true]){a.classList.toggle("mini",mini);if(!mini)a._fw=a.getBoundingClientRect().width;const w=a.getBoundingClientRect().width,leftAll=L-8-w-(acOn?10+acW:0);
+  // (con WhatsApp, «w» es el ancho de los dos juntos; _fw guarda lo que el reloj puede ganar encogiéndolos: _fw-40)
+  const gw=()=>{const d=a.getBoundingClientRect().width;if(!wa)return d;const x=wa.getBoundingClientRect().width;wa.style.right=Math.round(innerWidth-L+8+d+6)+"px";return d+6+x};
+  for(const mini of a._pm?[true]:[false,true]){a.classList.toggle("mini",mini);if(wa)wa.classList.toggle("mini",mini);if(!mini)a._fw=gw()-(wa?46:0);const w=gw(),leftAll=L-8-w-(acOn?10+acW:0);
     if(leftAll>edge+8){if(acOn){const r=Math.round(innerWidth-L+8+w+10);if(ac._dcR!==r){ac.style.right=r+"px";ac._dcR=r}}return}}
-  a.hidden=true;if(ac&&ac._dcR){ac.style.right="";ac._dcR=0}}
+  a.hidden=true;if(wa)wa.hidden=true;if(ac&&ac._dcR){ac.style.right="";ac._dcR=0}}
 // =====================================================================================
 // RELOJ DEL JUEGO (9.23): hora del juego (la de España peninsular, la misma del servidor) y cuánto falta
 // para el nuevo día: desde la 9.24 todo el juego cambia de día a las 00:00 de España (today(), v8Day y el servidor).
@@ -23292,9 +23307,9 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
   const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"};
   const R=["chb","fsb","optb"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
   if(!R.length||document.body.classList.contains("exfsOn")){b.hidden=true;return}
-  const ob=["dcb","acct"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  const ob=["dcb","wab","acct"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
   const L=Math.min(...R.concat(ob).map(r=>r.left)),top=R[0].top,h=R[0].height;
-  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","gclk"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
+  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","wab","gclk"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
   b.hidden=false;clkTick();b.classList.remove("below");b.style.left="";b.style.top=Math.round(top)+"px";b.style.height=Math.round(h)+"px";b.style.right=Math.round(innerWidth-L+8)+"px";
   const dc=document.getElementById("dcb"),dcOn=dc&&vis(dc)&&dc.getBoundingClientRect().top<80;
   for(const md of ["","noic","mini","mini tiny"]){b.classList.remove("mini","tiny","noic");if(md)b.classList.add(...md.split(" "));const w=b.getBoundingClientRect().width,room=L-8-edge-6;
@@ -23310,8 +23325,8 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
 {const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}}}
 addEventListener("resize",dcPlace);setInterval(dcPlace,1000);setTimeout(dcPlace,300);
 // acceso en el menú Más
-{const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"])}}
-document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest('#hubTabs [data-ha="discord"]');if(b){e.preventDefault();dcOpen()}});
+{const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"]);if(!g.act.some(x=>x[1]==="whatsapp"))g.act.splice(1,0,["🟢 WhatsApp","whatsapp"])}}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest('#hubTabs [data-ha="discord"]');if(b){e.preventDefault();dcOpen()}const w=t.closest('#hubTabs [data-ha="whatsapp"]');if(w){e.preventDefault();waOpen()}});
 
 // =====================================================================================
 // MOTOR 3D LIGERO (WebGL, sin librerías) para los minijuegos 3D y la Base secreta
@@ -28217,7 +28232,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.29.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.30";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

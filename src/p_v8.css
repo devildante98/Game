@@ -669,3 +669,4 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .dmxwc small{color:var(--mute)}.dmxwc.ready{border:2px solid #f0b429}.dmxwc.got{opacity:.75}
 .dmxwc button{padding:6px 12px}
 .dmxbig{font-size:3rem;text-align:center}
+.skpop{height:140px;margin:0 auto 4px}.skpop .bigball.skprev{width:120px!important;height:120px!important;pointer-events:none}

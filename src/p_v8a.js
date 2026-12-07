@@ -133,12 +133,24 @@ const _chTxtPdd=chTxt;chTxt=function(t){try{const c=pddChatCard(t);if(c)return c
 
 // ================= ASPECTOS PARA LA POKÉ BALL =================
 // Cambian la Poké Ball grande del gacha (y sus destellos al tocarla). Se consiguen con logros, en eventos o comprándolos.
+// (9.27) aspectos de temporada: gratis mientras dura cada evento (fechas de Madrid; [mes,día] de inicio y de fin)
+const skEv=(a,b)=>()=>{const q=v8Mad(),v=q.m*100+q.d,x=a[0]*100+a[1],y=b[0]*100+b[1];return x<=y?v>=x&&v<=y:(v>=x||v<=y)};
+const SKMES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const skFech=(a,b)=>a[1]+" de "+SKMES[a[0]-1]+" al "+b[1]+" de "+SKMES[b[0]-1];
+const SKSEA=[
+  {k:"xmas",n:"Navideña",ic:"🎄",d:"Gorro de Papá Noel, acebo y copos de nieve.",a:[12,1],b:[1,6]},
+  {k:"newyear",n:"Año Nuevo",ic:"🎆",d:"Fuegos artificiales en el cielo de medianoche.",a:[12,28],b:[1,6]},
+  {k:"valentine",n:"San Valentín",ic:"💘",d:"Rosa y llena de corazones.",a:[2,7],b:[2,16]},
+  {k:"spring",n:"Primavera",ic:"🌸",d:"Flores sobre la hierba recién crecida.",a:[3,20],b:[4,10]},
+  {k:"summer",n:"Verano",ic:"☀️",d:"Sol, olas y arena de playa.",a:[7,1],b:[8,31]},
+  {k:"pumpkin",n:"Calabaza",ic:"🎃",d:"Una calabaza tallada con murciélagos.",a:[10,15],b:[11,2]}];
 const SKINS=[
   {k:"",n:"Clásica",d:"La de siempre.",how:"Siempre disponible",ok:()=>true},
   {k:"great",n:"Super Ball",d:"Azul con franjas rojas.",how:"En la tienda",price:5e6},
   {k:"ultra",n:"Ultra Ball",d:"Negra y amarilla, para entrenadores serios.",how:"En la tienda",price:5e7},
   {k:"luxury",n:"Lujo Ball",d:"Negra con detalles dorados y rojos.",how:"En la tienda",price:5e8},
   {k:"ice",n:"Hielo",d:"Escarcha brillante que nunca se derrite.",how:"Evento: disponible gratis todo diciembre",ok:()=>v8Mad().m===12,event:1},
+].concat(SKSEA.map(e=>({k:e.k,n:e.ic+" "+e.n,d:e.d,how:"Evento: gratis del "+skFech(e.a,e.b),ok:skEv(e.a,e.b),event:1,sea:1})),[
   {k:"gold",n:"Dorada",d:"Oro macizo con un brillo que deslumbra.",how:"Logro: consigue 25 legendarios distintos",ok:()=>Object.keys(S.owned||{}).filter(n=>S.owned[n]>0&&PM[n]&&PM[n][2]==="L").length>=25,prog:()=>[Object.keys(S.owned||{}).filter(n=>S.owned[n]>0&&PM[n]&&PM[n][2]==="L").length,25]},
   {k:"galaxy",n:"Galáctica",d:"Un trocito de universo con estrellas que giran.",how:"Logro: 600 Pokémon distintos en la Pokédex",ok:()=>Object.keys(S.owned||{}).filter(n=>S.owned[n]>0).length>=600,prog:()=>[Object.keys(S.owned||{}).filter(n=>S.owned[n]>0).length,600]},
   {k:"magma",n:"Magma",d:"Roca volcánica con grietas de lava.",how:"Logro: 25 victorias seguidas en la Torre Batalla",ok:()=>((S.tw||{}).best|0)>=25,prog:()=>[(S.tw||{}).best|0,25]},
@@ -146,7 +158,7 @@ const SKINS=[
   {k:"leaf",n:"Hoja",d:"Hojas verdes que se mecen con el viento.",how:"Logro: gana 5 concursos Pokémon",ok:()=>((S.con||{}).w|0)>=5,prog:()=>[(S.con||{}).w|0,5]},
   {k:"thunder",n:"Trueno",d:"Electricidad pura recorriendo la superficie.",how:"Logro: racha de 14 días en el Pokémon del día",ok:()=>((S.pdd||{}).best|0)>=14,prog:()=>[(S.pdd||{}).best|0,14]},
   {k:"rainbow",n:"Arcoíris",d:"Todos los colores a la vez.",how:"Logro: título Beta-Tester o 50 variocolores",ok:()=>!!S.beta||Object.keys(S.shiny||{}).filter(n=>S.shiny[n]>0).length>=50,prog:()=>[Object.keys(S.shiny||{}).filter(n=>S.shiny[n]>0).length,50]},
-];
+]);
 // los de logro se quedan para siempre en cuanto se cumple; los de evento hay que recogerlos mientras dura
 const skinHas=s=>{if(!s.k||(S.skins&&S.skins[s.k]))return true;if(!s.price&&!s.event&&s.ok&&s.ok()){S.skins=S.skins||{};S.skins[s.k]=1;return true}return false};
 function skinApply(){const k=S.skin||"";const cur=SKINS.find(s=>s.k===k);const ok=cur&&skinHas(cur);document.querySelectorAll(".bigball:not(.skprev)").forEach(b=>{SKINS.forEach(s=>{if(s.k)b.classList.toggle("bs-"+s.k,ok&&s.k===k)})})}
@@ -156,11 +168,19 @@ function skinUI(){const b=$("skinPB");if(!b)return;const cur=S.skin||"";
   b.innerHTML='<div class="skgrid">'+SKINS.map(s=>{const has=skinHas(s),on=s.k===cur&&has,pr=s.prog?s.prog():null;
     return '<div class="skc'+(on?' on':'')+(has?'':s.price?' buy':' lock')+'"><div class="skball"><button type="button" class="bigball skprev'+(s.k?' bs-'+s.k:'')+'" tabindex="-1" aria-hidden="true"></button></div><b>'+esc(s.n)+'</b><small>'+esc(s.d)+'</small><small class="skhow">'+(s.event?'🎉 ':'')+esc(s.how)+'</small>'+
       (pr&&!has?'<div class="bar"><i style="width:'+Math.min(100,pr[0]/pr[1]*100)+'%"></i></div><small class="mut">'+fmt(Math.min(pr[0],pr[1]))+' / '+fmt(pr[1])+'</small>':'')+
-      (on?'<span class="skon">✓ Puesta</span>':has?'<button class="red" data-sku="'+s.k+'">Ponérmela</button>':s.price?'<button data-skb="'+s.k+'"'+(S.t<v8Disc(s.price)?' disabled':'')+'>Comprar · '+fmt(v8Disc(s.price))+' 🎟️</button>':s.event&&s.ok()?'<button class="red" data-skb="'+s.k+'">🎁 Conseguir gratis</button>':'<span class="mut">🔒 Bloqueada</span>')+'</div>'}).join("")+'</div>'}
+      (on?'<span class="skon">✓ Puesta</span>':has?'<button class="red" data-sku="'+s.k+'">Ponérmela</button>':s.price?'<button data-skb="'+s.k+'"'+(S.t<v8Disc(s.price)?' disabled':'')+'>Comprar · '+fmt(v8Disc(s.price))+' 🎟️</button>':s.event&&s.ok()?'<button class="red" data-skb="'+s.k+'">🎁 Conseguir gratis</button>':'<span class="mut">'+(s.event?'📅 Fuera de temporada':'🔒 Bloqueada')+'</span>')+'</div>'}).join("")+'</div>'}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#skinPB [data-sku],#skinPB [data-skb]");if(!t)return;
   if(t.dataset.sku!=null){S.skin=t.dataset.sku;save();skinApply();snd("ui");toast("🎨 ¡Aspecto cambiado!");skinUI();return}
   const s=SKINS.find(x=>x.k===t.dataset.skb);if(!s||skinHas(s))return;if(s.event){if(!s.ok())return}else{if(!s.price)return;const pr=v8Disc(s.price);if(S.t<pr){toast("No tienes tickets suficientes.");return}S.t-=pr;qEv("buy",1)}
   S.skins=S.skins||{};S.skins[s.k]=1;S.skin=s.k;save();render();skinApply();snd("lvl");toast("🎨 ¡Ya tienes el aspecto «"+s.n+"»!");diaryAdd("🎨","Nuevo aspecto para la Poké Ball: "+s.n+".",null,0,"o");skinUI()});
+
+// aviso (una vez por temporada) y marca en el menú cuando hay un aspecto de evento por recoger
+const skPend=()=>SKINS.filter(s=>s.event&&s.ok()&&!skinHas(s));
+{const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{const n=skPend().length;if(n)o.trn=(o.trn|0)+n}catch(e){}return o}}
+setInterval(()=>{try{if(!S||!S.owned||document.querySelector(".uidlg")||document.body.classList.contains("hubon"))return;const m=$("nxM");if(m&&!m.hidden)return;const tb=$("tutBox");if(tb&&!tb.hidden)return;
+  const y=v8Mad().y,s=skPend().sort((a,b)=>(b.sea|0)-(a.sea|0)).find(x=>!(S.skNt&&S.skNt[x.k]===y));if(!s)return;S.skNt=S.skNt||{};S.skNt[s.k]=y;save();
+  nxModal('<div class="skball skpop"><button type="button" class="bigball skprev bs-'+s.k+'" tabindex="-1" aria-hidden="true"></button></div><h3>¡Nuevo aspecto de temporada!</h3><p><b>'+esc(s.n)+'</b>: '+esc(s.d)+'</p><small class="mut">🎁 '+esc(s.how.replace("Evento: ",""))+'. ¡Recógelo antes de que acabe y será tuyo para siempre!</small><button id="skGo" class="red">🎨 Conseguirlo</button>');
+  $("skGo").onclick=()=>{nxModalClose();S.skins=S.skins||{};S.skins[s.k]=1;S.skin=s.k;save();render();skinApply();snd("lvl");toast("🎨 ¡Ya tienes el aspecto «"+s.n+"»!");try{diaryAdd("🎨","Nuevo aspecto para la Poké Ball: "+s.n+".",null,0,"o")}catch(e){}}}catch(e){}},15000);
 
 // ================= ESPECIALIDADES DE ENTRENADOR =================
 // Criador (huevos), Coleccionista (variocolores) o Estratega (experiencia). Cada una sube de rango (1 a 3) con lo que

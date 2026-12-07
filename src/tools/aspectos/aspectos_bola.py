@@ -49,6 +49,55 @@ SK = {
                    deco='<path d="M44 12 L34 36 L46 36 L38 56 L64 28 L50 28 L58 12Z" fill="#1a1a22" opacity=".85"/>', glint='#ffffff'),
     'rainbow': svg(('#ff7ad0', '#ff5a5a', '#ffb02a', '#5ac8ff'), deco='<path d="M6 30 Q50 6 94 30 L94 36 Q50 12 6 36Z" fill="#ffe23a"/><path d="M6 36 Q50 12 94 36 L94 42 Q50 18 6 42Z" fill="#5ae07a"/><path d="M6 42 Q50 18 94 42 L94 48 Q50 24 6 48Z" fill="#4aa8ff"/><path d="M6 48 Q50 24 94 48 L94 54 Q50 30 6 54Z" fill="#a46aff"/>'),
 }
+
+# ---- aspectos de temporada (9.27): se recogen gratis mientras dura cada evento ----
+def heart(cx, cy, r, fill, op='1'):
+    return (f'<path d="M{cx} {cy + r * .9:.1f} C{cx - r * 1.6:.1f} {cy - r * .1:.1f} {cx - r * .8:.1f} {cy - r * 1.3:.1f} {cx} {cy - r * .45:.1f} '
+            f'C{cx + r * .8:.1f} {cy - r * 1.3:.1f} {cx + r * 1.6:.1f} {cy - r * .1:.1f} {cx} {cy + r * .9:.1f}Z" fill="{fill}" opacity="{op}"/>')
+def flor(cx, cy, r, c):
+    import math
+    p = ''.join(f'<circle cx="{cx + r * math.cos(a * 1.2566):.1f}" cy="{cy + r * math.sin(a * 1.2566):.1f}" r="{r * .8:.1f}" fill="{c}"/>' for a in range(5))
+    return p + f'<circle cx="{cx}" cy="{cy}" r="{r * .6:.1f}" fill="#ffd23a"/>'
+def murcielago(x, y, k=1):
+    return (f'<path d="M{x - 6 * k} {y} Q{x - 3 * k} {y - 3 * k} {x} {y} Q{x + 3 * k} {y - 3 * k} {x + 6 * k} {y} Q{x + 3 * k} {y + 1 * k} {x + 2 * k} {y + 3 * k} '
+            f'Q{x} {y + 1 * k} {x - 2 * k} {y + 3 * k} Q{x - 3 * k} {y + 1 * k} {x - 6 * k} {y}Z" fill="#14081f"/>')
+def estallido(cx, cy, r, c):
+    import math
+    L = ''.join(f'<path d="M{cx + r * .3 * math.cos(a * .7854):.1f} {cy + r * .3 * math.sin(a * .7854):.1f} L{cx + r * math.cos(a * .7854):.1f} {cy + r * math.sin(a * .7854):.1f}" stroke="{c}" stroke-width="1.6" stroke-linecap="round"/>' for a in range(8))
+    return L + ''.join(f'<circle cx="{cx + r * 1.2 * math.cos(a * .7854 + .39):.1f}" cy="{cy + r * 1.2 * math.sin(a * .7854 + .39):.1f}" r=".9" fill="{c}"/>' for a in range(8))
+copo = lambda x, y, c='#ffffff', o='.85': f'<path d="M{x} {y - 3} L{x} {y + 3} M{x - 2.6} {y - 1.5} L{x + 2.6} {y + 1.5} M{x + 2.6} {y - 1.5} L{x - 2.6} {y + 1.5}" stroke="{c}" stroke-width="1" opacity="{o}" stroke-linecap="round"/>'
+SK.update({
+    # Navidad: gorro de Papá Noel (rojo con ribete blanco), acebo y copos
+    'xmas': svg(('#ff7a7a', '#e02a2a', '#a81414', '#5a0606'), bot=('#ffffff', '#f2f7ff', '#cfe0f0', '#9fb8d0'), band='#1f7a3a', ring='#3a0a0a', btn=('#1f7a3a', '#ffe48a', '#fffbe6'),
+                deco='<path d="M6 46 Q12 40 18 45 Q24 39 30 45 Q36 39 42 45 Q48 39 54 45 Q60 39 66 45 Q72 39 78 45 Q84 39 90 45 Q93 42 94 46 L94 54 Q50 64 6 54Z" fill="#ffffff"/>'
+                     '<path d="M50 16 Q40 10 34 18 Q42 18 44 24 Q46 18 50 16Z" fill="#2f9e4a"/><path d="M50 16 Q60 10 66 18 Q58 18 56 24 Q54 18 50 16Z" fill="#268a3e"/>'
+                     '<circle cx="47" cy="19" r="2.6" fill="#ff3a3a" stroke="#7a0a0a" stroke-width=".6"/><circle cx="53" cy="19" r="2.6" fill="#ff3a3a" stroke="#7a0a0a" stroke-width=".6"/><circle cx="50" cy="15" r="2.6" fill="#ff4a4a" stroke="#7a0a0a" stroke-width=".6"/>'
+                     + copo(22, 30) + copo(76, 32) + copo(32, 38, o='.6') + copo(68, 40, o='.6'),
+                deco_bot=copo(24, 72, '#7aa8d8') + copo(74, 70, '#7aa8d8') + copo(58, 86, '#9ac0e0') + copo(36, 84, '#9ac0e0'), glint='#ffd0d0'),
+    # Año Nuevo: cielo de medianoche con fuegos artificiales dorados
+    'newyear': svg(('#5a5a9a', '#2a2a5a', '#14143a', '#06061a'), bot=('#fff6d8', '#f6e2a0', '#d8b860', '#a07c28'), band='#e0b030', ring='#1a1430', btn=('#1a1430', '#ffe27a', '#fffbe0'),
+                   deco=estallido(30, 30, 9, '#ffd23a') + estallido(66, 24, 7, '#ff8ad8') + estallido(58, 44, 5, '#7ae0ff') + '<circle cx="18" cy="44" r="1" fill="#fff"/><circle cx="44" cy="14" r="1" fill="#fff"/><circle cx="82" cy="40" r="1.2" fill="#fff"/>',
+                   deco_bot='<circle cx="22" cy="70" r="1.4" fill="#fff8c0"/><circle cx="70" cy="74" r="1.6" fill="#fff8c0"/><circle cx="50" cy="86" r="1.2" fill="#fff8c0"/><circle cx="34" cy="80" r="1" fill="#fff"/>', glint='#e0d8ff'),
+    # Halloween: calabaza tallada con murciélagos
+    'pumpkin': svg(('#ffc078', '#ff8a1a', '#d0560a', '#6a2a04'), bot=('#7a5a9a', '#4f346e', '#2f1a4a', '#160a26'), band='#2f7a1a', ring='#2a1204', btn=('#2a1204', '#ffd23a', '#fff6c0'),
+                   deco='<path d="M30 12 Q22 32 26 54 M50 6 L50 56 M70 12 Q78 32 74 54" stroke="#c0500a" stroke-width="2.2" fill="none" opacity=".7"/>'
+                        '<path d="M28 34 L37 20 L45 34Z" fill="#3a1604"/><path d="M55 34 L63 20 L72 34Z" fill="#3a1604"/><path d="M31 32.5 L37 23.5 L42 32.5Z" fill="#ffd23a"/><path d="M58 32.5 L63 23.5 L69 32.5Z" fill="#ffd23a"/>'
+                        '<path d="M24 38 L31 44 L37 39 L44 46 L50 40 L56 46 L63 39 L69 44 L76 38 Q50 58 24 38Z" fill="#3a1604"/><path d="M28 40.5 L31 43 L37 41 L44 47.5 L50 42 L56 47.5 L63 41 L69 43 L72 40.5 Q50 54 28 40.5Z" fill="#ffd23a"/>',
+                   deco_bot=murcielago(26, 72) + murcielago(70, 76, 1.2) + murcielago(48, 86, .8) + '<circle cx="78" cy="66" r="4" fill="#fff6c0" opacity=".85"/>', glint='#fff0c0'),
+    # San Valentín: corazones
+    'valentine': svg(('#ffc8dc', '#ff6fa8', '#e0367a', '#7a0f3c'), bot=('#ffffff', '#fff0f5', '#f8cadb', '#e09ab4'), band='#c0205a', ring='#5a0a2a', btn=('#5a0a2a', '#ffd0e0', '#ffffff'),
+                     deco=heart(30, 30, 7, '#ffffff', '.95') + heart(64, 22, 5, '#ffe0ec', '.9') + heart(70, 42, 4, '#ff2a6a') + heart(46, 44, 3.5, '#ffffff', '.8') + heart(18, 46, 3, '#ff2a6a', '.9'),
+                     deco_bot=heart(26, 74, 4, '#ff6fa8', '.8') + heart(72, 72, 5, '#ff4a8a', '.8') + heart(52, 86, 3.5, '#ff8ab8', '.8'), glint='#ffffff', gop='.85'),
+    # Primavera: flores sobre la hierba
+    'spring': svg(('#fff0f8', '#ffb6dc', '#f08abc', '#a84a7c'), bot=('#e8ffd8', '#c0f0a0', '#8ad070', '#4e9a3a'), band='#5aa83a', ring='#2a4a1a', btn=('#2a4a1a', '#fff0a0', '#ffffff'),
+                  deco=flor(28, 30, 4, '#ffffff') + flor(64, 22, 3.4, '#fff6fb') + flor(70, 44, 3, '#ffe0f0') + flor(44, 44, 2.6, '#ffffff'),
+                  deco_bot='<path d="M14 80 L17 70 L20 80 M30 88 L33 76 L36 88 M62 90 L65 78 L68 90 M80 78 L83 68 L86 78" stroke="#3a8a2a" stroke-width="2" fill="none" stroke-linecap="round"/>' + flor(48, 78, 2.6, '#ffd0e8'), glint='#ffffff', gop='.8'),
+    # Verano: sol y cielo arriba, olas y arena abajo
+    'summer': svg(('#c8f4ff', '#4cc8f0', '#1a8ad0', '#0c4a80'), bot=('#fff8dc', '#f8e2a4', '#e8c272', '#b88a40'), band='#ff7a3a', ring='#0c3a60', btn=('#0c3a60', '#ffe27a', '#ffffff'),
+                  deco='<circle cx="64" cy="26" r="9" fill="#ffd23a"/><circle cx="64" cy="26" r="6" fill="#ffe680"/>' + ''.join(f'<path d="M{64 + 12 * c:.1f} {26 + 12 * s:.1f} L{64 + 16 * c:.1f} {26 + 16 * s:.1f}" stroke="#ffd23a" stroke-width="2" stroke-linecap="round"/>' for c, s in [(1, 0), (.707, .707), (0, 1), (-.707, .707), (-1, 0), (-.707, -.707), (0, -1), (.707, -.707)]) +
+                       '<path d="M6 46 Q14 40 22 46 Q30 52 38 46 Q46 40 54 46 Q62 52 70 46 Q78 40 86 46 Q90 49 94 46 L94 54 Q50 64 6 54Z" fill="#ffffff" opacity=".55"/><path d="M22 26 Q25 23 28 26 Q31 23 34 26" stroke="#fff" stroke-width="1.4" fill="none"/>',
+                  deco_bot='<circle cx="26" cy="74" r="1.2" fill="#c89a50"/><circle cx="40" cy="84" r="1" fill="#c89a50"/><circle cx="66" cy="80" r="1.3" fill="#c89a50"/><path d="M70 70 l3 -4 l3 4 l-3 4z" fill="#ff8a6a"/>', glint='#ffffff', gop='.9'),
+})
 css = ['/* aspectos de la Poké Ball (generado por src/tools/aspectos/aspectos_bola.py; no editar a mano) */']
 for k, url in SK.items():
     css.append(f'.bigball.bs-{k}{{background:{url} center/100% 100% no-repeat!important}}')
@@ -61,6 +110,12 @@ css.append('.bigball.bs-thunder{animation:bsThu 2.4s steps(1) infinite}@keyframe
 css.append('.bigball.bs-rainbow{animation:bsRai 6s linear infinite}@keyframes bsRai{to{filter:hue-rotate(360deg)}}')
 css.append('.bigball.bs-magma{animation:bsMag 2s ease-in-out infinite alternate}@keyframes bsMag{to{filter:drop-shadow(0 0 16px rgba(255,110,30,.75))}}')
 css.append('.bigball.bs-ice{filter:drop-shadow(0 0 12px rgba(160,230,255,.75))}')
+css.append('.bigball.bs-xmas{animation:bsXm 2.4s ease-in-out infinite}@keyframes bsXm{0%,100%{filter:drop-shadow(0 0 12px rgba(255,70,70,.7))}50%{filter:drop-shadow(0 0 14px rgba(60,200,100,.75))}}')
+css.append('.bigball.bs-newyear{animation:bsNy 1.8s steps(1) infinite}@keyframes bsNy{0%,70%,100%{filter:drop-shadow(0 0 10px rgba(255,210,60,.55))}75%,85%{filter:brightness(1.3) drop-shadow(0 0 18px rgba(255,220,120,.95))}}')
+css.append('.bigball.bs-pumpkin{animation:bsPu 1.3s ease-in-out infinite alternate}@keyframes bsPu{from{filter:drop-shadow(0 0 8px rgba(255,140,20,.5))}to{filter:drop-shadow(0 0 18px rgba(255,170,40,.9)) brightness(1.06)}}')
+css.append('.bigball.bs-valentine{animation:bsVa 1.2s ease-in-out infinite}@keyframes bsVa{0%,40%,100%{filter:drop-shadow(0 0 8px rgba(255,90,150,.5))}15%,30%{filter:drop-shadow(0 0 20px rgba(255,60,130,.9))}}')
+css.append('.bigball.bs-spring{filter:drop-shadow(0 0 12px rgba(255,170,215,.6))}')
+css.append('.bigball.bs-summer{animation:bsSu 3s ease-in-out infinite alternate}@keyframes bsSu{to{filter:drop-shadow(0 0 16px rgba(255,210,60,.8)) brightness(1.05)}}')
 css.append('@media (prefers-reduced-motion:reduce){.bigball[class*="bs-"]{animation:none!important}}')
 open(OUT, 'w').write('\n'.join(css) + '\n')
 print('p_skins.css:', len(SK), 'aspectos')

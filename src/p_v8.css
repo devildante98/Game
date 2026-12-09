@@ -681,8 +681,8 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchb{padding:8px 10px 10px}
 .bngchl{height:118px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;font-size:.88rem;padding-right:4px;overscroll-behavior:contain}
 .bngchl p{margin:auto 0;text-align:center}
-.bngchm{padding:3px 9px;border-radius:10px;background:var(--bg,#f5f3ff);align-self:flex-start;max-width:92%;overflow-wrap:anywhere}
-.bngchm b{color:#7c3aed}.bngchm.me{align-self:flex-end;background:#ede9fe}.bngchm.me b{color:#be185d}
+.bngchm{padding:3px 9px;border-radius:10px;background:var(--bg,#f5f3ff);color:var(--ink,#1c1f3a);align-self:flex-start;max-width:92%;overflow-wrap:anywhere}
+.bngchm b{color:#8b5cf6}.bngchm.me{align-self:flex-end;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}.bngchm.me b{color:#fde68a}.bngchm.tmp{opacity:.75}
 .bngchq{display:flex;gap:6px;overflow-x:auto;margin:8px 0 6px;padding-bottom:2px;scrollbar-width:none}
 .bngchq[hidden],.bngchf[hidden],.bngchno[hidden]{display:none}
 .bngchq button{flex:0 0 auto;padding:4px 10px!important;border-radius:999px!important;font-size:.8rem!important;background:var(--bg,#f5f3ff)!important;color:var(--ink,#222)!important;border:1px solid var(--line,#ddd6fe)!important;box-shadow:none!important}

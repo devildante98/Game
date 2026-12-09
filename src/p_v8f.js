@@ -526,9 +526,9 @@ setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))b
 
 // ================= CHAT TEMPORAL DE LA PARTIDA DEL BINGO (9.31) =================
 // Debajo de la sala, fijo abajo mientras bajas: los mensajes son de la partida que se está jugando en la sala que miras
-// y desaparecen cuando empieza la siguiente. Leen todos los que miran la sala; escriben los que tienen cartones en ella.
+// y desaparecen cuando empieza la siguiente. Leen y escriben todos los que miran la sala (también los espectadores).
 // Firestore: bingo/{sala_ronda}/ch/{m} = {u, n, t (80 letras), at}. Las reglas no dejan escribir pasada la partida.
-const BCH={id:"",un:null,l:[],last:0,lastT:"",seen:{},err:0};
+const BCH={id:"",un:null,l:[],pend:[],last:0,lastT:"",seen:{},err:0};
 const BCH_Q=["¡Suerte a todos! 🍀","¡Me falta una! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏"];
 function bchOpen(){const o=bngSt();return o.chOpen==null?innerWidth>700:!!o.chOpen}
 function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)return c;
@@ -537,15 +537,17 @@ function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)retu
     '<div class="bngchb"><div class="bngchl" id="bngChL" aria-live="polite"></div>'+
     '<div class="bngchq" id="bngChQ">'+BCH_Q.map(t=>'<button type="button" data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div>'+
     '<form class="bngchf" id="bngChF" autocomplete="off"><input id="bngChI" maxlength="80" placeholder="Escribe algo a la sala…" enterkeyhint="send"><button class="red mini" type="submit">Enviar</button></form>'+
-    '<small class="mut bngchno" id="bngChNo" hidden>🎫 Compra un cartón de esta partida para escribir en el chat.</small></div>';
+    '<small class="mut bngchno" id="bngChNo" hidden>Inicia sesión con tu cuenta para escribir en el chat.</small></div>';
   p.appendChild(c);return c}
-function bchCanWrite(){const id=BCH.id;return !!(id&&(BG.mine[id]||[]).length)}
-function bchDraw(){const c=bchBox();if(!c)return;const on=bchOpen(),me=v8Uid(),L=BCH.l.filter(m=>!(typeof chMuted==="function"&&chMuted(m.u)));
+function bchCanWrite(){return !!(BCH.id&&v8Uid())}
+function bchDraw(){const c=bchBox();if(!c)return;const on=bchOpen(),me=v8Uid(),now=Date.now();
+  BCH.pend=BCH.pend.filter(q=>q.id===BCH.id&&now-q.at<20000&&!BCH.l.some(m=>m.u===q.u&&m.t===q.t&&m.at>=q.at-60000));
+  const L=BCH.l.concat(BCH.pend).filter(m=>!(typeof chMuted==="function"&&chMuted(m.u)));
   c.classList.toggle("min",!on);c.hidden=!me;$("bngChA").textContent=on?"▾":"▴";
   const nu=on?0:L.filter(m=>m.u!==me&&m.at>(BCH.seen[BCH.id]||0)).length,nb=$("bngChN");nb.hidden=!nu;nb.textContent=nu>9?"9+":String(nu);
   if(on&&L.length)BCH.seen[BCH.id]=L[L.length-1].at;
   const box=$("bngChL"),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<30;
-  box.innerHTML=L.length?L.map(m=>'<div class="bngchm'+(m.u===me?' me':'')+'"><b>'+esc(m.n||"Entrenador")+'</b> '+esc(m.t)+'</div>').join(""):'<p class="mut">Aún no hay mensajes en esta partida. ¡Saluda a la sala! 👋</p>';
+  box.innerHTML=L.length?L.map(m=>'<div class="bngchm'+(m.u===me?' me':'')+(m.tmp?' tmp':'')+'"><b>'+esc(m.n||"Entrenador")+'</b> '+esc(m.t)+'</div>').join(""):'<p class="mut">Aún no hay mensajes en esta partida. ¡Saluda a la sala! 👋</p>';
   if(atEnd||BCH.mine)box.scrollTop=box.scrollHeight;BCH.mine=0;
   const w=bchCanWrite();$("bngChF").hidden=!w;$("bngChQ").hidden=!w;$("bngChNo").hidden=w}
 // cambia de partida (o de sala): deja de escuchar la anterior y vacía el chat
@@ -556,12 +558,12 @@ function bchSync(){const F=window.FB;if(!F||!F.bchWatch||!v8Uid()||!nxOpen("bngP
   bchDraw()}
 async function bchSend(t){const F=window.FB;t=typeof chClean==="function"?chClean(t):String(t||"").trim();t=t.slice(0,80);if(!t||!F||!F.bchSend)return false;
   if(typeof MOD!=="undefined"&&typeof banActive==="function"&&banActive(MOD.ban)){toast("🔇 Estás silenciado en el chat.");return false}
-  if(!bchCanWrite()){toast("🎫 Compra un cartón de esta partida para escribir en el chat.");return false}
+  if(!bchCanWrite()){toast("Inicia sesión con tu cuenta para escribir en el chat.");return false}
   const now=Date.now();if(now-BCH.last<2500){toast("⏳ Espera un momento antes de escribir otra vez.");return false}
   if(t===BCH.lastT&&now-BCH.last<20000){toast("Ya has enviado ese mensaje.");return false}
-  BCH.last=now;BCH.lastT=t;BCH.mine=1;
-  try{await F.bchSend(BCH.id,v8Nick().slice(0,20),t);snd("click");return true}catch(e){toast("No se ha podido enviar el mensaje.");return false}}
-document.addEventListener("submit",async e=>{if(e.target.id!=="bngChF")return;e.preventDefault();const i=$("bngChI");if(await bchSend(i.value))i.value=""});
+  BCH.last=now;BCH.lastT=t;BCH.mine=1;const nk=v8Nick().slice(0,20),q={id:BCH.id,u:v8Uid(),n:nk,t,at:now,tmp:1};BCH.pend.push(q);bchDraw();
+  try{await F.bchSend(BCH.id,nk,t);snd("click");return true}catch(e){BCH.pend=BCH.pend.filter(x=>x!==q);BCH.mine=1;bchDraw();toast("No se ha podido enviar el mensaje.");return false}}
+document.addEventListener("submit",async e=>{if(e.target.id!=="bngChF")return;e.preventDefault();const i=$("bngChI"),v=i.value;i.value="";if(!await bchSend(v)&&!i.value)i.value=v});
 document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-bchq]");if(q){bchSend(q.dataset.bchq);return}
   if(e.target.closest&&e.target.closest("#bngChT")){const o=bngSt();o.chOpen=bchOpen()?0:1;save();snd("ui");bchDraw();if(o.chOpen){const b=$("bngChL");if(b)b.scrollTop=b.scrollHeight}}});
 // las teclas del chat no deben llegar a los atajos del juego

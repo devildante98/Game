@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.31"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.31.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796810281">
+<meta name="game-build" content="1796810658">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4008,8 +4008,8 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchb{padding:8px 10px 10px}
 .bngchl{height:118px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;font-size:.88rem;padding-right:4px;overscroll-behavior:contain}
 .bngchl p{margin:auto 0;text-align:center}
-.bngchm{padding:3px 9px;border-radius:10px;background:var(--bg,#f5f3ff);align-self:flex-start;max-width:92%;overflow-wrap:anywhere}
-.bngchm b{color:#7c3aed}.bngchm.me{align-self:flex-end;background:#ede9fe}.bngchm.me b{color:#be185d}
+.bngchm{padding:3px 9px;border-radius:10px;background:var(--bg,#f5f3ff);color:var(--ink,#1c1f3a);align-self:flex-start;max-width:92%;overflow-wrap:anywhere}
+.bngchm b{color:#8b5cf6}.bngchm.me{align-self:flex-end;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}.bngchm.me b{color:#fde68a}.bngchm.tmp{opacity:.75}
 .bngchq{display:flex;gap:6px;overflow-x:auto;margin:8px 0 6px;padding-bottom:2px;scrollbar-width:none}
 .bngchq[hidden],.bngchf[hidden],.bngchno[hidden]{display:none}
 .bngchq button{flex:0 0 auto;padding:4px 10px!important;border-radius:999px!important;font-size:.8rem!important;background:var(--bg,#f5f3ff)!important;color:var(--ink,#222)!important;border:1px solid var(--line,#ddd6fe)!important;box-shadow:none!important}
@@ -4082,7 +4082,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.31</small>
+    <small class="pcver">Versión 9.31.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8870,8 +8870,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.31";
+const GAME_VER="9.31.1";
 const NEWS=[
+{v:"2026-12-09-9.31.1",ver:"9.31.1",at:"2026-12-09T11:03",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo para todos",l:["💬 Ahora también pueden escribir en el chat de la partida los que miran la sala sin cartones.","👀 Tus mensajes se ven bien en el tema oscuro (antes salían con fondo claro y letras blancas) y aparecen al instante al enviarlos."]},
 {v:"2026-12-09-9.31",ver:"9.31",at:"2026-12-09T10:55",t:"💬 Chat en el Bingo",tt:"Habla con la sala mientras juegas",l:["💬 Nuevo chat de la partida en el Bingo, abajo en la sala: se queda fijo mientras bajas para ver los cartones.","🎫 Pueden leerlo todos los que miran la sala; para escribir hay que tener cartones en esa partida.","⏱️ Es temporal: cada partida tiene su propio chat y los mensajes desaparecen cuando empieza la siguiente.","⚡ Frases rápidas con un toque: «¡Suerte a todos! 🍀», «¡Me falta una! 😱», «¡Enhorabuena! 🎉»…","➖ Puedes minimizarlo pulsando su barra; si llegan mensajes mientras está minimizado, verás cuántos."]},
 {v:"2026-12-07-930",ver:"9.30",at:"2026-12-07T12:45",t:"🟢 Grupo de WhatsApp",tt:"Ya hay grupo de WhatsApp de Poke Gacha Online",l:["🟢 Botón «WhatsApp» arriba, junto al de Discord: entra al grupo con un toque","📱 En el móvil lo tienes en el menú Más, debajo de Discord","💬 Avisos, dudas y charla con el resto de entrenadores"]},
 {v:"2026-12-07-9291",ver:"9.29.1",at:"2026-12-07T12:32",t:"✨ Decoración de fiestas, más cuidada",tt:"Los adornos del pueblo ya no tapan nada y cada edificio luce su guirnalda de luces",l:["🧭 Cada adorno busca un hueco libre a los lados de su edificio: nunca delante de los carteles, ni encima del camino, las vallas, las farolas o las Miltank, y tampoco tapado por otra cosa","💡 Guirnaldas de luces en los tejados y cornisas de todos los edificios, con los colores de cada fiesta (de noche brillan)","🌳 Ya no hay árboles delante de la pieza central de cada fiesta (ni del árbol de Navidad)","📱 También se ve bien en el móvil y con edificios aún en obras"]},
@@ -9408,7 +9409,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796810281";
+const GAME_B="1796810658";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25390,9 +25391,9 @@ setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))b
 
 // ================= CHAT TEMPORAL DE LA PARTIDA DEL BINGO (9.31) =================
 // Debajo de la sala, fijo abajo mientras bajas: los mensajes son de la partida que se está jugando en la sala que miras
-// y desaparecen cuando empieza la siguiente. Leen todos los que miran la sala; escriben los que tienen cartones en ella.
+// y desaparecen cuando empieza la siguiente. Leen y escriben todos los que miran la sala (también los espectadores).
 // Firestore: bingo/{sala_ronda}/ch/{m} = {u, n, t (80 letras), at}. Las reglas no dejan escribir pasada la partida.
-const BCH={id:"",un:null,l:[],last:0,lastT:"",seen:{},err:0};
+const BCH={id:"",un:null,l:[],pend:[],last:0,lastT:"",seen:{},err:0};
 const BCH_Q=["¡Suerte a todos! 🍀","¡Me falta una! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏"];
 function bchOpen(){const o=bngSt();return o.chOpen==null?innerWidth>700:!!o.chOpen}
 function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)return c;
@@ -25401,15 +25402,17 @@ function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)retu
     '<div class="bngchb"><div class="bngchl" id="bngChL" aria-live="polite"></div>'+
     '<div class="bngchq" id="bngChQ">'+BCH_Q.map(t=>'<button type="button" data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div>'+
     '<form class="bngchf" id="bngChF" autocomplete="off"><input id="bngChI" maxlength="80" placeholder="Escribe algo a la sala…" enterkeyhint="send"><button class="red mini" type="submit">Enviar</button></form>'+
-    '<small class="mut bngchno" id="bngChNo" hidden>🎫 Compra un cartón de esta partida para escribir en el chat.</small></div>';
+    '<small class="mut bngchno" id="bngChNo" hidden>Inicia sesión con tu cuenta para escribir en el chat.</small></div>';
   p.appendChild(c);return c}
-function bchCanWrite(){const id=BCH.id;return !!(id&&(BG.mine[id]||[]).length)}
-function bchDraw(){const c=bchBox();if(!c)return;const on=bchOpen(),me=v8Uid(),L=BCH.l.filter(m=>!(typeof chMuted==="function"&&chMuted(m.u)));
+function bchCanWrite(){return !!(BCH.id&&v8Uid())}
+function bchDraw(){const c=bchBox();if(!c)return;const on=bchOpen(),me=v8Uid(),now=Date.now();
+  BCH.pend=BCH.pend.filter(q=>q.id===BCH.id&&now-q.at<20000&&!BCH.l.some(m=>m.u===q.u&&m.t===q.t&&m.at>=q.at-60000));
+  const L=BCH.l.concat(BCH.pend).filter(m=>!(typeof chMuted==="function"&&chMuted(m.u)));
   c.classList.toggle("min",!on);c.hidden=!me;$("bngChA").textContent=on?"▾":"▴";
   const nu=on?0:L.filter(m=>m.u!==me&&m.at>(BCH.seen[BCH.id]||0)).length,nb=$("bngChN");nb.hidden=!nu;nb.textContent=nu>9?"9+":String(nu);
   if(on&&L.length)BCH.seen[BCH.id]=L[L.length-1].at;
   const box=$("bngChL"),atEnd=box.scrollHeight-box.scrollTop-box.clientHeight<30;
-  box.innerHTML=L.length?L.map(m=>'<div class="bngchm'+(m.u===me?' me':'')+'"><b>'+esc(m.n||"Entrenador")+'</b> '+esc(m.t)+'</div>').join(""):'<p class="mut">Aún no hay mensajes en esta partida. ¡Saluda a la sala! 👋</p>';
+  box.innerHTML=L.length?L.map(m=>'<div class="bngchm'+(m.u===me?' me':'')+(m.tmp?' tmp':'')+'"><b>'+esc(m.n||"Entrenador")+'</b> '+esc(m.t)+'</div>').join(""):'<p class="mut">Aún no hay mensajes en esta partida. ¡Saluda a la sala! 👋</p>';
   if(atEnd||BCH.mine)box.scrollTop=box.scrollHeight;BCH.mine=0;
   const w=bchCanWrite();$("bngChF").hidden=!w;$("bngChQ").hidden=!w;$("bngChNo").hidden=w}
 // cambia de partida (o de sala): deja de escuchar la anterior y vacía el chat
@@ -25420,12 +25423,12 @@ function bchSync(){const F=window.FB;if(!F||!F.bchWatch||!v8Uid()||!nxOpen("bngP
   bchDraw()}
 async function bchSend(t){const F=window.FB;t=typeof chClean==="function"?chClean(t):String(t||"").trim();t=t.slice(0,80);if(!t||!F||!F.bchSend)return false;
   if(typeof MOD!=="undefined"&&typeof banActive==="function"&&banActive(MOD.ban)){toast("🔇 Estás silenciado en el chat.");return false}
-  if(!bchCanWrite()){toast("🎫 Compra un cartón de esta partida para escribir en el chat.");return false}
+  if(!bchCanWrite()){toast("Inicia sesión con tu cuenta para escribir en el chat.");return false}
   const now=Date.now();if(now-BCH.last<2500){toast("⏳ Espera un momento antes de escribir otra vez.");return false}
   if(t===BCH.lastT&&now-BCH.last<20000){toast("Ya has enviado ese mensaje.");return false}
-  BCH.last=now;BCH.lastT=t;BCH.mine=1;
-  try{await F.bchSend(BCH.id,v8Nick().slice(0,20),t);snd("click");return true}catch(e){toast("No se ha podido enviar el mensaje.");return false}}
-document.addEventListener("submit",async e=>{if(e.target.id!=="bngChF")return;e.preventDefault();const i=$("bngChI");if(await bchSend(i.value))i.value=""});
+  BCH.last=now;BCH.lastT=t;BCH.mine=1;const nk=v8Nick().slice(0,20),q={id:BCH.id,u:v8Uid(),n:nk,t,at:now,tmp:1};BCH.pend.push(q);bchDraw();
+  try{await F.bchSend(BCH.id,nk,t);snd("click");return true}catch(e){BCH.pend=BCH.pend.filter(x=>x!==q);BCH.mine=1;bchDraw();toast("No se ha podido enviar el mensaje.");return false}}
+document.addEventListener("submit",async e=>{if(e.target.id!=="bngChF")return;e.preventDefault();const i=$("bngChI"),v=i.value;i.value="";if(!await bchSend(v)&&!i.value)i.value=v});
 document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-bchq]");if(q){bchSend(q.dataset.bchq);return}
   if(e.target.closest&&e.target.closest("#bngChT")){const o=bngSt();o.chOpen=bchOpen()?0:1;save();snd("ui");bchDraw();if(o.chOpen){const b=$("bngChL");if(b)b.scrollTop=b.scrollHeight}}});
 // las teclas del chat no deben llegar a los atajos del juego
@@ -28300,7 +28303,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.31";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.31.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

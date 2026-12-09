@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.32.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.33"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796813695">
+<meta name="game-build" content="1796814600">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4013,6 +4013,7 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchm b{color:#8b5cf6}.bngchm.me{align-self:flex-end;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}.bngchm.me b{color:#fde68a}.bngchm.tmp{opacity:.75}
 .bngchq{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
 .bngchq[hidden],.bngchf[hidden],.bngchno[hidden]{display:none}
+.bngchq:not(.more) .bx{display:none}.bngchq button.bmore{background:linear-gradient(90deg,#7c3aed,#db2777)!important;color:#fff!important;border-color:transparent!important;font-weight:700}
 .bngchq button{flex:0 0 auto;padding:3px 9px!important;border-radius:999px!important;font-size:.8rem!important;background:var(--bg,#f5f3ff)!important;color:var(--ink,#222)!important;border:1px solid var(--line,#ddd6fe)!important;box-shadow:none!important}
 .bngchf{display:flex;gap:6px}.bngchf input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:2px solid var(--line,#ddd6fe);font:inherit;font-size:.9rem;background:var(--panel,#fff);color:var(--ink,#222)}
 .bngchno{display:block;margin-top:6px;text-align:center}
@@ -4083,7 +4084,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.32.1</small>
+    <small class="pcver">Versión 9.33</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8871,8 +8872,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.32.1";
+const GAME_VER="9.33";
 const NEWS=[
+{v:"2026-12-09-9.33",ver:"9.33",at:"2026-12-09T12:09",t:"💬 Más frases rápidas en el Bingo",tt:"17 frases para el chat de la partida",l:["💬 El chat de la partida del Bingo tiene ahora 17 frases rápidas: «¡Hola a todos! 👋», «¡Qué nervios! 😬», «¡No me sale ninguno! 😩», «¡Esta es la mía! 😎», «¡Bea, saca el mío! 🙏», «¡Qué suerte tienes! 😮», «¡Jajaja! 😂», «¡Gracias! 💜», «¡Otra partida! 🔁», «¡Hasta la próxima! 👋»…","➕ Las más usadas se ven siempre; pulsa «➕ Más» para ver el resto."]},
 {v:"2026-12-09-9.32.1",ver:"9.32.1",at:"2026-12-09T11:54",t:"🔧 Arreglos/Mejoras",tt:"Tabla de premios del Casino corregida",l:["🎰 Las tablas de premios del Casino (Tragaperras, Ruleta, Carreras y Veintiuno) ya no cuentan el «Evento ×2» de producción, que no se aplica a los premios. Antes, con el ×2 activo, la tabla prometía el doble de tickets de los que se recibían."]},
 {v:"2026-12-09-9.32",ver:"9.32",at:"2026-12-09T11:10",t:"🎱 ¡Dos salas nuevas de Bingo!",tt:"Sala Campeones y Sala Leyenda, para los más ricos",l:["👑 Sala Campeones: cartón a 500.000.000 🎟️. Premios: 3 Caramelos Raros por la línea; Master Ball y 3 Teralitos por el bingo (con 3 jugadores o más, además 2 Cristales Supremos y 3 Caramelos Raros). Pokémon sorpresa: épico o legendario al 50 %, y un 15 % de variocolor.","🌌 Sala Leyenda: cartón a 1.000.000.000 🎟️. Premios: 5 Caramelos Raros y un Teralito por la línea; 2 Master Balls y un Cristal Supremo por el bingo (con 3 jugadores o más, además 3 Teralitos y 5 Caramelos Raros). Pokémon sorpresa: legendario el 70 % de las veces, y un 20 % de variocolor.","💰 Como en las demás salas, el bote es el 90 % de lo que se vende y cada partida tiene su chat.","💬 Chat del Bingo: la frase rápida «¡Me falta una!» ahora son dos: «¡Una para Línea! 🙋» y «¡Una para Bingo! 😱»."]},
 {v:"2026-12-09-9.31.2",ver:"9.31.2",at:"2026-12-09T11:07",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo más cómodo",l:["📐 La ventana del chat de la partida es más grande en el ordenador.","💬 Las frases rápidas se ven todas: pasan a una segunda fila en vez de cortarse por la derecha."]},
@@ -9413,7 +9415,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796813695";
+const GAME_B="1796814600";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25400,16 +25402,19 @@ setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))b
 // y desaparecen cuando empieza la siguiente. Leen y escriben todos los que miran la sala (también los espectadores).
 // Firestore: bingo/{sala_ronda}/ch/{m} = {u, n, t (80 letras), at}. Las reglas no dejan escribir pasada la partida.
 const BCH={id:"",un:null,l:[],pend:[],last:0,lastT:"",seen:{},err:0};
-const BCH_Q=["¡Suerte a todos! 🍀","¡Una para Línea! 🙋","¡Una para Bingo! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏"];
+// (9.33) las 8 primeras se ven siempre; el resto, con «➕ Más»
+const BCH_Q=["¡Hola a todos! 👋","¡Suerte a todos! 🍀","¡Una para Línea! 🙋","¡Una para Bingo! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏",
+  "¡Qué nervios! 😬","¡No me sale ninguno! 😩","¡Esta es la mía! 😎","¡Bea, saca el mío! 🙏","¡Qué suerte tienes! 😮","¡Jajaja! 😂","¡Gracias! 💜","¡Otra partida! 🔁","¡Hasta la próxima! 👋"],BCH_QN=8;
 function bchOpen(){const o=bngSt();return o.chOpen==null?innerWidth>700:!!o.chOpen}
 function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)return c;
   c=document.createElement("div");c.id="bngCh";c.className="bngch";
   c.innerHTML='<button type="button" class="bngchh" id="bngChT"><b>💬 Chat de la partida</b><small>se borra al acabar</small><span class="bngchn" id="bngChN" hidden></span><i id="bngChA">▾</i></button>'+
     '<div class="bngchb"><div class="bngchl" id="bngChL" aria-live="polite"></div>'+
-    '<div class="bngchq" id="bngChQ">'+BCH_Q.map(t=>'<button type="button" data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div>'+
+    '<div class="bngchq" id="bngChQ">'+BCH_Q.map((t,i)=>'<button type="button"'+(i>=BCH_QN?' class="bx"':'')+' data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<button type="button" class="bmore" data-bchmore="1">➕ Más</button></div>'+
     '<form class="bngchf" id="bngChF" autocomplete="off"><input id="bngChI" maxlength="80" placeholder="Escribe algo a la sala…" enterkeyhint="send"><button class="red mini" type="submit">Enviar</button></form>'+
     '<small class="mut bngchno" id="bngChNo" hidden>Inicia sesión con tu cuenta para escribir en el chat.</small></div>';
   p.appendChild(c);return c}
+function bchMoreTxt(){const w=$("bngChQ"),b=w&&w.querySelector(".bmore");if(b)b.textContent=w.classList.contains("more")?"➖ Menos":"➕ Más"}
 function bchCanWrite(){return !!(BCH.id&&v8Uid())}
 function bchDraw(){const c=bchBox();if(!c)return;const on=bchOpen(),me=v8Uid(),now=Date.now();
   BCH.pend=BCH.pend.filter(q=>q.id===BCH.id&&now-q.at<20000&&!BCH.l.some(m=>m.u===q.u&&m.t===q.t&&m.at>=q.at-60000));
@@ -25435,7 +25440,8 @@ async function bchSend(t){const F=window.FB;t=typeof chClean==="function"?chClea
   BCH.last=now;BCH.lastT=t;BCH.mine=1;const nk=v8Nick().slice(0,20),q={id:BCH.id,u:v8Uid(),n:nk,t,at:now,tmp:1};BCH.pend.push(q);bchDraw();
   try{await F.bchSend(BCH.id,nk,t);snd("click");return true}catch(e){BCH.pend=BCH.pend.filter(x=>x!==q);BCH.mine=1;bchDraw();toast("No se ha podido enviar el mensaje.");return false}}
 document.addEventListener("submit",async e=>{if(e.target.id!=="bngChF")return;e.preventDefault();const i=$("bngChI"),v=i.value;i.value="";if(!await bchSend(v)&&!i.value)i.value=v});
-document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-bchq]");if(q){bchSend(q.dataset.bchq);return}
+document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-bchq]");if(q){bchSend(q.dataset.bchq);const w=$("bngChQ");if(w&&q.classList.contains("bx")){w.classList.remove("more");bchMoreTxt()}return}
+  const mo=e.target.closest&&e.target.closest("[data-bchmore]");if(mo){const w=$("bngChQ");w.classList.toggle("more");bchMoreTxt();snd("ui");return}
   if(e.target.closest&&e.target.closest("#bngChT")){const o=bngSt();o.chOpen=bchOpen()?0:1;save();snd("ui");bchDraw();if(o.chOpen){const b=$("bngChL");if(b)b.scrollTop=b.scrollHeight}}});
 // las teclas del chat no deben llegar a los atajos del juego
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="bngChI"&&e.key!=="Escape")e.stopPropagation()},true);
@@ -28310,7 +28316,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.32.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.33";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

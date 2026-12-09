@@ -686,6 +686,7 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchm b{color:#8b5cf6}.bngchm.me{align-self:flex-end;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}.bngchm.me b{color:#fde68a}.bngchm.tmp{opacity:.75}
 .bngchq{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
 .bngchq[hidden],.bngchf[hidden],.bngchno[hidden]{display:none}
+.bngchq:not(.more) .bx{display:none}.bngchq button.bmore{background:linear-gradient(90deg,#7c3aed,#db2777)!important;color:#fff!important;border-color:transparent!important;font-weight:700}
 .bngchq button{flex:0 0 auto;padding:3px 9px!important;border-radius:999px!important;font-size:.8rem!important;background:var(--bg,#f5f3ff)!important;color:var(--ink,#222)!important;border:1px solid var(--line,#ddd6fe)!important;box-shadow:none!important}
 .bngchf{display:flex;gap:6px}.bngchf input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:2px solid var(--line,#ddd6fe);font:inherit;font-size:.9rem;background:var(--panel,#fff);color:var(--ink,#222)}
 .bngchno{display:block;margin-top:6px;text-align:center}

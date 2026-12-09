@@ -531,16 +531,19 @@ setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))b
 // y desaparecen cuando empieza la siguiente. Leen y escriben todos los que miran la sala (también los espectadores).
 // Firestore: bingo/{sala_ronda}/ch/{m} = {u, n, t (80 letras), at}. Las reglas no dejan escribir pasada la partida.
 const BCH={id:"",un:null,l:[],pend:[],last:0,lastT:"",seen:{},err:0};
-const BCH_Q=["¡Suerte a todos! 🍀","¡Una para Línea! 🙋","¡Una para Bingo! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏"];
+// (9.33) las 8 primeras se ven siempre; el resto, con «➕ Más»
+const BCH_Q=["¡Hola a todos! 👋","¡Suerte a todos! 🍀","¡Una para Línea! 🙋","¡Una para Bingo! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏",
+  "¡Qué nervios! 😬","¡No me sale ninguno! 😩","¡Esta es la mía! 😎","¡Bea, saca el mío! 🙏","¡Qué suerte tienes! 😮","¡Jajaja! 😂","¡Gracias! 💜","¡Otra partida! 🔁","¡Hasta la próxima! 👋"],BCH_QN=8;
 function bchOpen(){const o=bngSt();return o.chOpen==null?innerWidth>700:!!o.chOpen}
 function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)return c;
   c=document.createElement("div");c.id="bngCh";c.className="bngch";
   c.innerHTML='<button type="button" class="bngchh" id="bngChT"><b>💬 Chat de la partida</b><small>se borra al acabar</small><span class="bngchn" id="bngChN" hidden></span><i id="bngChA">▾</i></button>'+
     '<div class="bngchb"><div class="bngchl" id="bngChL" aria-live="polite"></div>'+
-    '<div class="bngchq" id="bngChQ">'+BCH_Q.map(t=>'<button type="button" data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'</div>'+
+    '<div class="bngchq" id="bngChQ">'+BCH_Q.map((t,i)=>'<button type="button"'+(i>=BCH_QN?' class="bx"':'')+' data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<button type="button" class="bmore" data-bchmore="1">➕ Más</button></div>'+
     '<form class="bngchf" id="bngChF" autocomplete="off"><input id="bngChI" maxlength="80" placeholder="Escribe algo a la sala…" enterkeyhint="send"><button class="red mini" type="submit">Enviar</button></form>'+
     '<small class="mut bngchno" id="bngChNo" hidden>Inicia sesión con tu cuenta para escribir en el chat.</small></div>';
   p.appendChild(c);return c}
+function bchMoreTxt(){const w=$("bngChQ"),b=w&&w.querySelector(".bmore");if(b)b.textContent=w.classList.contains("more")?"➖ Menos":"➕ Más"}
 function bchCanWrite(){return !!(BCH.id&&v8Uid())}
 function bchDraw(){const c=bchBox();if(!c)return;const on=bchOpen(),me=v8Uid(),now=Date.now();
   BCH.pend=BCH.pend.filter(q=>q.id===BCH.id&&now-q.at<20000&&!BCH.l.some(m=>m.u===q.u&&m.t===q.t&&m.at>=q.at-60000));
@@ -566,7 +569,8 @@ async function bchSend(t){const F=window.FB;t=typeof chClean==="function"?chClea
   BCH.last=now;BCH.lastT=t;BCH.mine=1;const nk=v8Nick().slice(0,20),q={id:BCH.id,u:v8Uid(),n:nk,t,at:now,tmp:1};BCH.pend.push(q);bchDraw();
   try{await F.bchSend(BCH.id,nk,t);snd("click");return true}catch(e){BCH.pend=BCH.pend.filter(x=>x!==q);BCH.mine=1;bchDraw();toast("No se ha podido enviar el mensaje.");return false}}
 document.addEventListener("submit",async e=>{if(e.target.id!=="bngChF")return;e.preventDefault();const i=$("bngChI"),v=i.value;i.value="";if(!await bchSend(v)&&!i.value)i.value=v});
-document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-bchq]");if(q){bchSend(q.dataset.bchq);return}
+document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest("[data-bchq]");if(q){bchSend(q.dataset.bchq);const w=$("bngChQ");if(w&&q.classList.contains("bx")){w.classList.remove("more");bchMoreTxt()}return}
+  const mo=e.target.closest&&e.target.closest("[data-bchmore]");if(mo){const w=$("bngChQ");w.classList.toggle("more");bchMoreTxt();snd("ui");return}
   if(e.target.closest&&e.target.closest("#bngChT")){const o=bngSt();o.chOpen=bchOpen()?0:1;save();snd("ui");bchDraw();if(o.chOpen){const b=$("bngChL");if(b)b.scrollTop=b.scrollHeight}}});
 // las teclas del chat no deben llegar a los atajos del juego
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="bngChI"&&e.key!=="Escape")e.stopPropagation()},true);

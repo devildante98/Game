@@ -17,7 +17,8 @@ const CAS_TXT={"casino-fichas":"Te has quedado sin fichas: mañana tendrás "+CA
   "casino-puntos":"Aún no tienes Puntos del Casino suficientes.","casino-sin-mano":"No hay ninguna mano en juego.","casino-doblar":"Solo puedes doblar con tus dos primeras cartas.",
   "casino-premio":"Ese premio no existe.","casino-op":"Jugada no válida.",accion:"El Casino está abriendo sus puertas: inténtalo dentro de unos minutos (o recarga la página)."};
 // premio de una jugada: minutos de producción de tu pueblo (como mínimo 3.000 🎟️ por minuto), como en el servidor
-const casMin=()=>Math.round(Math.max(3000,prodH(1/60))*RMUL());
+// (9.32.1) sin el «Evento ×2» de producción: el servidor no lo aplica a los premios (antes la tabla prometía el doble)
+const casMin=()=>{let b=1;try{b=window.UTX?Math.max(1,+UTX.boost()||1):1}catch(e){}return Math.round(Math.max(3000,prodH(1/60)/b)*RMUL())};
 const casTk=m=>fmt(Math.round(casMin()*m));
 // (9.21) x: fichas compradas sin usar (no caducan) · pr: precio de una ficha que dijo el servidor
 function casSt(){const d=v8Day();let o=S.casM&&typeof S.casM==="object"?S.casM:null;if(!o){o=S.casM={d,f:CAS_FMAX,x:0,p:0,n:0}}if(o.d!==d){o.d=d;o.f=CAS_FMAX+(o.x|0)}return o}

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.32"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.32.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796811102">
+<meta name="game-build" content="1796813695">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4083,7 +4083,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.32</small>
+    <small class="pcver">Versión 9.32.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8871,8 +8871,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.32";
+const GAME_VER="9.32.1";
 const NEWS=[
+{v:"2026-12-09-9.32.1",ver:"9.32.1",at:"2026-12-09T11:54",t:"🔧 Arreglos/Mejoras",tt:"Tabla de premios del Casino corregida",l:["🎰 Las tablas de premios del Casino (Tragaperras, Ruleta, Carreras y Veintiuno) ya no cuentan el «Evento ×2» de producción, que no se aplica a los premios. Antes, con el ×2 activo, la tabla prometía el doble de tickets de los que se recibían."]},
 {v:"2026-12-09-9.32",ver:"9.32",at:"2026-12-09T11:10",t:"🎱 ¡Dos salas nuevas de Bingo!",tt:"Sala Campeones y Sala Leyenda, para los más ricos",l:["👑 Sala Campeones: cartón a 500.000.000 🎟️. Premios: 3 Caramelos Raros por la línea; Master Ball y 3 Teralitos por el bingo (con 3 jugadores o más, además 2 Cristales Supremos y 3 Caramelos Raros). Pokémon sorpresa: épico o legendario al 50 %, y un 15 % de variocolor.","🌌 Sala Leyenda: cartón a 1.000.000.000 🎟️. Premios: 5 Caramelos Raros y un Teralito por la línea; 2 Master Balls y un Cristal Supremo por el bingo (con 3 jugadores o más, además 3 Teralitos y 5 Caramelos Raros). Pokémon sorpresa: legendario el 70 % de las veces, y un 20 % de variocolor.","💰 Como en las demás salas, el bote es el 90 % de lo que se vende y cada partida tiene su chat.","💬 Chat del Bingo: la frase rápida «¡Me falta una!» ahora son dos: «¡Una para Línea! 🙋» y «¡Una para Bingo! 😱»."]},
 {v:"2026-12-09-9.31.2",ver:"9.31.2",at:"2026-12-09T11:07",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo más cómodo",l:["📐 La ventana del chat de la partida es más grande en el ordenador.","💬 Las frases rápidas se ven todas: pasan a una segunda fila en vez de cortarse por la derecha."]},
 {v:"2026-12-09-9.31.1",ver:"9.31.1",at:"2026-12-09T11:03",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo para todos",l:["💬 Ahora también pueden escribir en el chat de la partida los que miran la sala sin cartones.","👀 Tus mensajes se ven bien en el tema oscuro (antes salían con fondo claro y letras blancas) y aparecen al instante al enviarlos."]},
@@ -9412,7 +9413,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796811102";
+const GAME_B="1796813695";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -27599,7 +27600,8 @@ const CAS_TXT={"casino-fichas":"Te has quedado sin fichas: mañana tendrás "+CA
   "casino-puntos":"Aún no tienes Puntos del Casino suficientes.","casino-sin-mano":"No hay ninguna mano en juego.","casino-doblar":"Solo puedes doblar con tus dos primeras cartas.",
   "casino-premio":"Ese premio no existe.","casino-op":"Jugada no válida.",accion:"El Casino está abriendo sus puertas: inténtalo dentro de unos minutos (o recarga la página)."};
 // premio de una jugada: minutos de producción de tu pueblo (como mínimo 3.000 🎟️ por minuto), como en el servidor
-const casMin=()=>Math.round(Math.max(3000,prodH(1/60))*RMUL());
+// (9.32.1) sin el «Evento ×2» de producción: el servidor no lo aplica a los premios (antes la tabla prometía el doble)
+const casMin=()=>{let b=1;try{b=window.UTX?Math.max(1,+UTX.boost()||1):1}catch(e){}return Math.round(Math.max(3000,prodH(1/60)/b)*RMUL())};
 const casTk=m=>fmt(Math.round(casMin()*m));
 // (9.21) x: fichas compradas sin usar (no caducan) · pr: precio de una ficha que dijo el servidor
 function casSt(){const d=v8Day();let o=S.casM&&typeof S.casM==="object"?S.casM:null;if(!o){o=S.casM={d,f:CAS_FMAX,x:0,p:0,n:0}}if(o.d!==d){o.d=d;o.f=CAS_FMAX+(o.x|0)}return o}
@@ -28308,7 +28310,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.32";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.32.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

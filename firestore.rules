@@ -520,7 +520,7 @@ match /bingo/{id} {
       && request.resource.data.u == request.auth.uid
       && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 80
       && str(request.resource.data.n, 20) && request.resource.data.at == request.time
-      && id.matches('[bcl]_[0-9]+')
+      && id.matches('[bclmx]_[0-9]+')
       && request.time.toMillis() < (int(id.split('_')[1]) + 1) * 360000;
     allow update: if false;
     allow delete: if isAdmin();

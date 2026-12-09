@@ -34,6 +34,9 @@ const SALAS = {
   b: {p: 10000, l: {pb: 5}, b: {sb: 5}, b3: {cand: 1}, pk: {C: 0.55, R: 0.35, E: 0.1}, sh: 0.03},
   c: {p: 1000000, l: {sb: 5}, b: {ub: 5}, b3: {cand: 3, ppmax: 1}, pk: {C: 0.2, R: 0.45, E: 0.3, L: 0.05}, sh: 0.05},
   l: {p: 100000000, l: {ub: 5}, b: {cand: 3, tshard: 2}, b3: {mb: 1, crys: 1}, pk: {R: 0.15, E: 0.55, L: 0.3}, sh: 0.1},
+  // 9.32: salas Campeones (500 millones) y Leyenda (1.000 millones)
+  m: {p: 500000000, l: {cand: 3}, b: {mb: 1, tshard: 3}, b3: {crys: 2, cand: 3}, pk: {E: 0.5, L: 0.5}, sh: 0.15},
+  x: {p: 1000000000, l: {cand: 5, tshard: 1}, b: {mb: 2, crys: 1}, b3: {tshard: 3, cand: 5}, pk: {E: 0.3, L: 0.7}, sh: 0.2},
 };
 function sorpresa(s, rnd) {
   const S = SALAS[s];

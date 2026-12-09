@@ -139,7 +139,9 @@ const BNG={PER:360000,LOB:90000,CALL:3500,POOL:60,MAXC:4,DIA:40,GR:3};
 const BNG_S={
   b:{n:"Sala Bosque",ic:"🌳",p:10000,l:{pb:5},b:{sb:5},b3:{cand:1},pk:{C:.55,R:.35,E:.1},sh:.03},
   c:{n:"Sala Ciudad",ic:"🏙️",p:1000000,l:{sb:5},b:{ub:5},b3:{cand:3,ppmax:1},pk:{C:.2,R:.45,E:.3,L:.05},sh:.05},
-  l:{n:"Sala Liga",ic:"🏆",p:100000000,l:{ub:5},b:{cand:3,tshard:2},b3:{mb:1,crys:1},pk:{R:.15,E:.55,L:.3},sh:.1}};
+  l:{n:"Sala Liga",ic:"🏆",p:100000000,l:{ub:5},b:{cand:3,tshard:2},b3:{mb:1,crys:1},pk:{R:.15,E:.55,L:.3},sh:.1},
+  m:{n:"Sala Campeones",ic:"👑",p:500000000,l:{cand:3},b:{mb:1,tshard:3},b3:{crys:2,cand:3},pk:{E:.5,L:.5},sh:.15},
+  x:{n:"Sala Leyenda",ic:"🌌",p:1000000000,l:{cand:5,tshard:1},b:{mb:2,crys:1},b3:{tshard:3,cand:5},pk:{E:.3,L:.7},sh:.2}};
 // Pokémon sorpresa del bingo (lo sortea el servidor al cobrar): probabilidades de cada rareza y de variocolor
 const bngPkTxt=s=>{const S2=BNG_S[s];return["C","R","E","L"].filter(r=>S2.pk[r]).map(r=>STAR[r]+" "+Math.round(S2.pk[r]*100)+" %").join(" · ")+" · ✨ "+Math.round(S2.sh*100)+" %"};
 const BNG_HOST="Bea";
@@ -529,7 +531,7 @@ setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))b
 // y desaparecen cuando empieza la siguiente. Leen y escriben todos los que miran la sala (también los espectadores).
 // Firestore: bingo/{sala_ronda}/ch/{m} = {u, n, t (80 letras), at}. Las reglas no dejan escribir pasada la partida.
 const BCH={id:"",un:null,l:[],pend:[],last:0,lastT:"",seen:{},err:0};
-const BCH_Q=["¡Suerte a todos! 🍀","¡Me falta una! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏"];
+const BCH_Q=["¡Suerte a todos! 🍀","¡Una para Línea! 🙋","¡Una para Bingo! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏"];
 function bchOpen(){const o=bngSt();return o.chOpen==null?innerWidth>700:!!o.chOpen}
 function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)return c;
   c=document.createElement("div");c.id="bngCh";c.className="bngch";

@@ -692,3 +692,13 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchno{display:block;margin-top:6px;text-align:center}
 @media (max-width:700px){.bngchl{height:92px}.bngchh small{display:none}}
 @media (min-width:901px){.bngch{width:min(500px,100%);margin-left:auto}.bngch.min{width:min(320px,100%)}.bngchl{height:170px}}
+/* 9.34 · racha de victorias del Bingo */
+.bngracha{display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--panel,#fff);border:2px solid var(--line,#ddd6fe)}
+.bngracha.hot{border-color:#f97316;background:linear-gradient(90deg,rgba(249,115,22,.14),rgba(219,39,119,.1));box-shadow:0 0 0 3px rgba(249,115,22,.15)}
+.bngrf{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;height:56px;border-radius:14px;background:linear-gradient(160deg,#f97316,#db2777);color:#fff;font-size:1.3rem;line-height:1}
+.bngrf b{font-size:1.25rem}.bngracha:not(.hot) .bngrf{background:var(--bg,#f5f3ff);color:var(--ink,#222)}
+.bngrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.bngrt>small{font-size:.8rem;color:var(--mute,#6b6f90)}.bngrt>small b{color:var(--ink,#222)}
+.bngrh{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:.74rem}
+.bngrh span{padding:2px 8px;border-radius:999px;background:var(--bg,#f5f3ff);border:1px solid var(--line,#ddd6fe)}.bngrh span b{margin-right:4px}
+.bngrh span.ok{background:linear-gradient(90deg,#f97316,#db2777);color:#fff;border-color:transparent}
+.bngrh span.mut{background:none;border:0;padding:0}

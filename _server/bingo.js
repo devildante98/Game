@@ -94,7 +94,7 @@ const idOk = (ac) => {
 
 // ac: {k:"bingo", op:"comprar"|"cantar"|"cobrar", s: sala, r: ronda, n?: cartones, t?: "l"|"b"}
 // prevDia: {d, n} cartones comprados hoy (del documento del usuario) · hoy: AAAA-MM-DD
-async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd) {
+async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
   rnd = rnd || Math.random;
   const op = ac && ac.op, k = idOk(ac);
   if (!k) return {error: "bingo-sala"};
@@ -102,6 +102,8 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd) {
   const rs = await tx.get(ref), ps = await tx.get(pref);
   const d = rs.exists ? rs.data() : {s: k.s, r: k.r, n: 0, np: 0, x: 0, nk: []}, p = ps.exists ? ps.data() : null;
   const ahoraR = Math.floor(ahora / PER);
+
+  if (op === "ver") return {out: {op, s: k.s, r: k.r}};
 
   if (op === "comprar") {
     const n = Math.floor(Number(ac.n));
@@ -124,6 +126,7 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd) {
     if (d.bn) out.bn = d.bn;
     tx.set(ref, out);
     tx.set(pref, Object.assign({}, p || {}, {c: (p && Array.isArray(p.c) ? p.c : []).concat(nuevos), nk, at: ahora}));
+    if (!R.p.includes(k.id)) R.p.push(k.id);
     return {out: {op, s: k.s, r: k.r, c: nuevos, coste}, dia: {d: hoy, n: dia + n}};
   }
 
@@ -163,6 +166,16 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd) {
     if (!pl && cerrado(d.ln) && (d.ln.w || []).includes(uid)) { const w = d.ln.w.length; t += Math.floor(b.l / w); it = sumar(it, w === 1 ? b.il : {}); pl = true; ok |= 1; }
     if (!pb && cerrado(d.bn) && (d.bn.w || []).includes(uid)) { const w = d.bn.w.length; t += Math.floor(b.b / w); it = sumar(it, b.ib); pb = true; ok |= 2; pk = sorpresa(k.s, rnd); }
     if (!ok) return {error: "bingo-nada"};
+    // (9.34) racha: esta partida cuenta como victoria (si había 2 jugadores o más) y el premio lleva el bonus
+    if ((d.np | 0) >= 2) rachaGana(R, k.id);
+    const rn = R.g[k.id] | 0, mul = rachaMul(rn);
+    let rb = null;
+    if (rn) {
+      const extra = Math.floor(t * mul) - t;
+      t += extra;
+      rb = {n: rn, mul, t: extra, it: {}};
+      if (!R.b.includes(k.id)) { R.b.push(k.id); rb.it = rachaExtra(rn); it = sumar(it, rb.it); }
+    }
     S.t = E.num(S.t) + t;
     S.bag = S.bag && typeof S.bag === "object" ? S.bag : {};
     for (const i in it) S.bag[i] = E.num(S.bag[i]) + it[i];
@@ -172,9 +185,67 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd) {
       if (pk.sh) { S.shiny = S.shiny && typeof S.shiny === "object" ? S.shiny : {}; S.shiny[pk.mon] = E.num(S.shiny[pk.mon]) + 1; }
     }
     tx.set(pref, Object.assign({}, p, {pl, pb}, pk ? {pk: pk.mon, psh: pk.sh} : {}));
-    return {out: Object.assign({op, s: k.s, r: k.r, t, it, l: !!(ok & 1), b: !!(ok & 2)}, pk ? {mon: pk.mon, sh: pk.sh, rar: pk.rar} : {})};
+    return {out: Object.assign({op, s: k.s, r: k.r, t, it, l: !!(ok & 1), b: !!(ok & 2)}, pk ? {mon: pk.mon, sh: pk.sh, rar: pk.rar} : {}, rb ? {rb} : {})};
   }
   return {error: "bingo-op"};
+}
+
+// =====================================================================================
+// (9.34) RACHA DE VICTORIAS: partidas seguidas en las que cantas la línea o el bingo ganador. Solo cuentan las partidas
+// con 2 jugadores o más (jugando solo siempre se gana). Si juegas una partida así y no ganas nada, la racha vuelve a 0.
+// Con racha N, los tickets del premio suben un 20 % por cada victoria seguida anterior (hasta +200 % con 11 o más) y,
+// una vez por partida ganada, hay objetos extra: 3+ → 2 Caramelos Raros, 5+ → y una Master Ball, 10+ → y un Cristal Supremo.
+// Se guarda en users/{uid}.bgr (solo el servidor): {n: racha, m: mejor racha, p: partidas tuyas sin resolver,
+//   g: {partida: racha con la que se ganó}, b: partidas cuyo regalo extra ya se dio}
+// =====================================================================================
+const RACHA_MAX = 10;
+const rachaMul = (n) => (n > 0 ? 1 + 0.2 * Math.min(RACHA_MAX, n - 1) : 1);
+function rachaExtra(n) {
+  const it = {};
+  if (n >= 3) it.cand = 2;
+  if (n >= 5) it.mb = 1;
+  if (n >= 10) it.crys = 1;
+  return it;
+}
+const idTxt = (x) => typeof x === "string" && /^[a-z]_[0-9]+$/.test(x);
+const ronda = (id) => Number(String(id).split("_")[1]) || 0;
+function rachaLimpia(x) {
+  x = x && typeof x === "object" ? x : {};
+  const g = {};
+  const gk = Object.keys(x.g && typeof x.g === "object" ? x.g : {}).filter(idTxt).sort((a, b) => ronda(a) - ronda(b)).slice(-12);
+  gk.forEach((k) => { g[k] = Math.max(0, Math.floor(Number(x.g[k]) || 0)); });
+  return {n: Math.max(0, Math.floor(Number(x.n) || 0)), m: Math.max(0, Math.floor(Number(x.m) || 0)),
+    p: (Array.isArray(x.p) ? x.p : []).filter(idTxt).slice(-8), g, b: (Array.isArray(x.b) ? x.b : []).filter(idTxt).slice(-12)};
+}
+function rachaGana(R, id) {
+  if (R.g[id]) return;
+  R.n += 1; R.m = Math.max(R.m, R.n); R.g[id] = R.n;
+  R.p = R.p.filter((x) => x !== id);
+}
+function rachaPierde(R, id) { if (!R.g[id]) R.n = 0; R.p = R.p.filter((x) => x !== id); }
+// ¿ha terminado ya esa partida? (bingo cantado y cerrado, o se acabó su tiempo)
+function terminada(d, id, ahora) {
+  const r = ronda(id);
+  if (ahora >= (r + 1) * PER) return true;
+  return !!(d && d.bn && bolaT(r, ahora) > d.bn.c + GR);
+}
+// envoltura: resuelve las partidas tuyas ya terminadas (en orden) antes de la jugada, y devuelve la racha
+async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, prevRacha) {
+  const R = rachaLimpia(prevRacha);
+  const docs = {};
+  for (const id of R.p) { const sn = await tx.get(db.doc("bingo/" + id)); docs[id] = sn.exists ? sn.data() : null; }
+  R.p.slice().sort((a, b) => ronda(a) - ronda(b)).forEach((id) => {
+    const d = docs[id];
+    if (!terminada(d, id, ahora)) return;
+    if (!d || (d.np | 0) < 2) { R.p = R.p.filter((x) => x !== id); return; } // partidas de 1 jugador: no cuentan
+    const gano = (x) => x && (x.w || []).includes(uid);
+    if (gano(d.ln) || gano(d.bn)) rachaGana(R, id); else rachaPierde(R, id);
+  });
+  const k = await bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R);
+  if (k.error) return k;
+  k.out.racha = {n: R.n, m: R.m};
+  k.racha = R;
+  return k;
 }
 
 // (9.31) borra el chat temporal de partidas ya terminadas de esa sala (se llama al comprar cartones para otra)
@@ -191,4 +262,4 @@ async function limpiarChat(db, s, r) {
   return n;
 }
 
-module.exports = {bingo, limpiarChat, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};
+module.exports = {bingo, limpiarChat, rachaMul, rachaExtra, rachaLimpia, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};

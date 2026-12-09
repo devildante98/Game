@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.33"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.34"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796814600">
+<meta name="game-build" content="1796815285">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4019,6 +4019,16 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchno{display:block;margin-top:6px;text-align:center}
 @media (max-width:700px){.bngchl{height:92px}.bngchh small{display:none}}
 @media (min-width:901px){.bngch{width:min(500px,100%);margin-left:auto}.bngch.min{width:min(320px,100%)}.bngchl{height:170px}}
+/* 9.34 · racha de victorias del Bingo */
+.bngracha{display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--panel,#fff);border:2px solid var(--line,#ddd6fe)}
+.bngracha.hot{border-color:#f97316;background:linear-gradient(90deg,rgba(249,115,22,.14),rgba(219,39,119,.1));box-shadow:0 0 0 3px rgba(249,115,22,.15)}
+.bngrf{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;height:56px;border-radius:14px;background:linear-gradient(160deg,#f97316,#db2777);color:#fff;font-size:1.3rem;line-height:1}
+.bngrf b{font-size:1.25rem}.bngracha:not(.hot) .bngrf{background:var(--bg,#f5f3ff);color:var(--ink,#222)}
+.bngrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.bngrt>small{font-size:.8rem;color:var(--mute,#6b6f90)}.bngrt>small b{color:var(--ink,#222)}
+.bngrh{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:.74rem}
+.bngrh span{padding:2px 8px;border-radius:999px;background:var(--bg,#f5f3ff);border:1px solid var(--line,#ddd6fe)}.bngrh span b{margin-right:4px}
+.bngrh span.ok{background:linear-gradient(90deg,#f97316,#db2777);color:#fff;border-color:transparent}
+.bngrh span.mut{background:none;border:0;padding:0}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -4084,7 +4094,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.33</small>
+    <small class="pcver">Versión 9.34</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8872,8 +8882,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.33";
+const GAME_VER="9.34";
 const NEWS=[
+{v:"2026-12-09-9.34",ver:"9.34",at:"2026-12-09T12:21",t:"🔥 ¡Racha de victorias en el Bingo!",tt:"Gana partidas seguidas y los premios crecen",l:["🔥 Cada partida seguida en la que cantas la línea o el bingo ganador suma 1 a tu racha. Si juegas una partida y no ganas nada, vuelve a 0.","🎟️ Bonus de racha: los tickets del premio suben un 20 % por cada victoria seguida anterior (×1,2 con 2 seguidas, ×1,4 con 3… hasta ×3 con 11 o más).","🎁 Regalos extra al ganar con racha de 3 o más: 2 Caramelos Raros; con 5 o más, además una Master Ball; con 10 o más, además un Cristal Supremo.","👥 Solo cuentan las partidas con 2 jugadores o más (jugando solo no sube ni se corta).","📊 Arriba en la sala ves tu racha, tu mejor racha y lo que ganarías de más en la próxima. La lleva el servidor, como los premios."]},
 {v:"2026-12-09-9.33",ver:"9.33",at:"2026-12-09T12:09",t:"💬 Más frases rápidas en el Bingo",tt:"17 frases para el chat de la partida",l:["💬 El chat de la partida del Bingo tiene ahora 17 frases rápidas: «¡Hola a todos! 👋», «¡Qué nervios! 😬», «¡No me sale ninguno! 😩», «¡Esta es la mía! 😎», «¡Bea, saca el mío! 🙏», «¡Qué suerte tienes! 😮», «¡Jajaja! 😂», «¡Gracias! 💜», «¡Otra partida! 🔁», «¡Hasta la próxima! 👋»…","➕ Las más usadas se ven siempre; pulsa «➕ Más» para ver el resto."]},
 {v:"2026-12-09-9.32.1",ver:"9.32.1",at:"2026-12-09T11:54",t:"🔧 Arreglos/Mejoras",tt:"Tabla de premios del Casino corregida",l:["🎰 Las tablas de premios del Casino (Tragaperras, Ruleta, Carreras y Veintiuno) ya no cuentan el «Evento ×2» de producción, que no se aplica a los premios. Antes, con el ×2 activo, la tabla prometía el doble de tickets de los que se recibían."]},
 {v:"2026-12-09-9.32",ver:"9.32",at:"2026-12-09T11:10",t:"🎱 ¡Dos salas nuevas de Bingo!",tt:"Sala Campeones y Sala Leyenda, para los más ricos",l:["👑 Sala Campeones: cartón a 500.000.000 🎟️. Premios: 3 Caramelos Raros por la línea; Master Ball y 3 Teralitos por el bingo (con 3 jugadores o más, además 2 Cristales Supremos y 3 Caramelos Raros). Pokémon sorpresa: épico o legendario al 50 %, y un 15 % de variocolor.","🌌 Sala Leyenda: cartón a 1.000.000.000 🎟️. Premios: 5 Caramelos Raros y un Teralito por la línea; 2 Master Balls y un Cristal Supremo por el bingo (con 3 jugadores o más, además 3 Teralitos y 5 Caramelos Raros). Pokémon sorpresa: legendario el 70 % de las veces, y un 20 % de variocolor.","💰 Como en las demás salas, el bote es el 90 % de lo que se vende y cada partida tiene su chat.","💬 Chat del Bingo: la frase rápida «¡Me falta una!» ahora son dos: «¡Una para Línea! 🙋» y «¡Una para Bingo! 😱»."]},
@@ -9415,7 +9426,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796814600";
+const GAME_B="1796815285";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25055,8 +25066,8 @@ function bngWatch(){const F=window.FB;if(!F||!F.bingoWatch||!v8Uid())return;cons
   Object.keys(BG.un).forEach(id=>{if(!need.has(id)){try{BG.un[id]()}catch(e){}delete BG.un[id]}})}
 // acciones en el servidor
 async function bngAct(ac,apply){if(typeof window.srvAccion!=="function"||!v8Uid()){toast("Inicia sesión con tu cuenta para jugar al Bingo.");return null}
-  try{const r=await window.srvAccion(Object.assign({k:"bingo"},ac),srvJ,x=>{if(x&&x.bingo)apply(x.bingo)});if(!r||!r.ok){const m=(r&&BNG_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m&&ac.op!=="cobrar")toast("⚠️ "+m)}return r}
-  catch(e){toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}}
+  try{const r=await window.srvAccion(Object.assign({k:"bingo"},ac),srvJ,x=>{if(x&&x.bingo){bngRachaSet(x.bingo.racha);if(apply)apply(x.bingo)}});if(!r||!r.ok){const m=(r&&BNG_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m&&ac.op!=="cobrar"&&ac.op!=="ver")toast("⚠️ "+m)}return r}
+  catch(e){if(ac.op!=="ver")toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}}
 async function bngBuy(s,r,n){if(BG.busy)return;const o=bngSt(),S2=BNG_S[s],id=bngId(s,r),ya=(BG.mine[id]||[]).length;
   if(ya+n>BNG.MAXC){toast(BNG_TXT["bingo-max"]);return}if((S.t||0)<S2.p*n){toast("No tienes tickets suficientes: cada cartón cuesta "+fmt(S2.p)+" 🎟️.");return}
   BG.busy=true;bngUI(true);
@@ -25071,6 +25082,7 @@ async function bngPay(id){const o=bngSt(),x=o.my.find(y=>y.id===id);if(!x||BG.pa
     if(y.mon&&PM[y.mon]){const lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;giveMon(y.mon,lv,!!y.sh)}
     save();render();snd("lvl");
     const tx=[y.t?fmt(y.t)+" 🎟️":"",bngItTxt(y.it),y.mon?(y.sh?"✨ ":"")+y.mon+(y.sh?" variocolor":""):""].filter(Boolean).join(" + ");toast("🏆 ¡Premio del Bingo"+(y.b?" (¡BINGO!)":" (línea)")+": "+tx+"!");
+    if(y.rb&&y.rb.n>=2)setTimeout(()=>toast("🔥 ¡Racha de "+y.rb.n+" victorias! Bonus: +"+Math.round((y.rb.mul-1)*100)+" % ("+fmt(y.rb.t||0)+" 🎟️)"+(bngItTxt(y.rb.it)?" + "+bngItTxt(y.rb.it):"")+" ya incluido."),1800);
     if(y.b)diaryAdd("🎱","¡Bingo en la "+BNG_S[x.s].n+"! Premio: "+tx,y.mon||null,y.sh?1:0,"o");
     if(y.mon&&PM[y.mon])setTimeout(()=>bngMonShow(y.mon,!!y.sh),600);try{burst("🎉",{x:innerWidth/2,y:innerHeight/2},18,160,26)}catch(e){}});
   if(r&&!r.ok&&r.why==="bingo-nada"){const d=BG.d[id];if(d&&d.bn&&(d.bn.c+BNG.GR<bngBT(x.r,bngNow())))o.paid[id]=(o.paid[id]|0)|4}
@@ -25143,7 +25155,7 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
   const o=bngSt(),s=o.s,now=bngNow(),R=Math.floor(now/BNG.PER),id=bngId(s,R),ph=bngPhase(s,R,now),d=ph.d||{},pool=bngPool(s,R),S2=BNG_S[s];
   if(pool.length<BNG.POOL){b.innerHTML='<p class="mut">⏳ Cargando…</p>';return}
   // solo se repinta entero cuando cambia algo; la cuenta atrás se actualiza aparte
-  const sig=[s,R,ph.k,ph.cur|0,d.n|0,d.np|0,d.x|0,JSON.stringify(d.ln||0),JSON.stringify(d.bn||0),(BG.mine[id]||[]).length,(BG.mine[bngId(s,R+1)]||[]).length,BG.busy,o.auto,o.voz,o.day.n,!!BG.d[bngId(s,R+1)],JSON.stringify([...Object.keys(BG.sang)]),Object.keys(BG.mk[id]||{}).map(k=>BG.mk[id][k].size).join(),o.paid[id]|0,Math.floor((S.t||0)/S2.p)].join("~");
+  const sig=[s,R,ph.k,ph.cur|0,d.n|0,d.np|0,d.x|0,JSON.stringify(d.ln||0),JSON.stringify(d.bn||0),(BG.mine[id]||[]).length,(BG.mine[bngId(s,R+1)]||[]).length,BG.busy,o.auto,o.voz,o.day.n,JSON.stringify(o.rc||0),!!BG.d[bngId(s,R+1)],JSON.stringify([...Object.keys(BG.sang)]),Object.keys(BG.mk[id]||{}).map(k=>BG.mk[id][k].size).join(),o.paid[id]|0,Math.floor((S.t||0)/S2.p)].join("~");
   if(!force&&sig===BG.sig){b.querySelectorAll(".bngcd").forEach(e=>{e.textContent=bngMS(+e.dataset.cd-now)});return}
   BG.sig=sig;
   const ord=d.x!=null&&ph.cur?bngBolas(s,R,d.x):[],cur=ph.cur|0,lastV=cur?ord[cur-1]:-1,lastN=lastV>=0?pool[lastV]:"",prevL=ord.slice(Math.max(0,cur-6),Math.max(0,cur-1)).reverse();
@@ -25161,7 +25173,7 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
   const players=(d.nk||[]).length?'<div class="bngpl"><b>👥 En la sala:</b> '+(d.nk||[]).slice(-30).map(n=>'<span>'+esc(n)+'</span>').join("")+'</div>':'';
   const nextMine=ph.k!=="lob"&&(BG.mine[bngId(s,R+1)]||[]).length?'<small class="mut">✅ Tienes '+BG.mine[bngId(s,R+1)].length+' cartón'+(BG.mine[bngId(s,R+1)].length>1?'es':'')+' para la próxima partida.</small>':'';
   const fsb='<div class="bngfsrow"><button type="button" class="alt mini" id="bngFs">'+(document.body.classList.contains("bngfs")?'✕ Salir de pantalla completa':'⛶ Pantalla completa')+'</button></div>';
-  b.innerHTML=fsb+tabs+'<div class="bngstage">'+host+'<div class="bngnow">'+stage+'</div>'+results+'</div>'+
+  b.innerHTML=fsb+tabs+bngRachaBox()+'<div class="bngstage">'+host+'<div class="bngnow">'+stage+'</div>'+results+'</div>'+
     ((ph.k==="lob"||ph.k==="juego"||ph.k==="fin")?bngCards(id,s,R,ph):'')+
     '<div class="bngside">'+nextPz+nextBox+nextMine+'</div>'+players+((ph.k==="juego"||ph.k==="fin")?bngBoard(s,R,ph):'')+
     '<div class="bngopts"><button class="alt mini" id="bngInv">✉️ Invitar por el chat</button><label><input type="checkbox" id="bngAuto"'+(o.auto?' checked':'')+'> 🤖 Marcar y cantar solo</label><label><input type="checkbox" id="bngVoz"'+(o.voz?' checked':'')+'> 🔊 Voz de la presentadora</label></div>'+
@@ -25446,6 +25458,28 @@ document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest
 // las teclas del chat no deben llegar a los atajos del juego
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="bngChI"&&e.key!=="Escape")e.stopPropagation()},true);
 setInterval(()=>{try{bchSync()}catch(e){}},1000);
+
+// ================= RACHA DE VICTORIAS DEL BINGO (9.34) =================
+// La lleva el servidor (_server/bingo.js): partidas seguidas en las que cantas la línea o el bingo ganador, solo las de
+// 2 jugadores o más. Con racha N, el premio da un 20 % más de tickets por cada victoria seguida anterior (hasta +200 %)
+// y regalos extra al llegar a 3, 5 y 10. Si juegas una partida así y no ganas nada, vuelve a 0.
+const BNG_RMAX=10,bngRMul=n=>n>0?1+.2*Math.min(BNG_RMAX,n-1):1;
+const BNG_RHITO=[[3,{cand:2}],[5,{cand:2,mb:1}],[10,{cand:2,mb:1,crys:1}]];
+const bngRExtra=n=>{let it={};BNG_RHITO.forEach(h=>{if(n>=h[0])it=h[1]});return it};
+function bngRachaSet(rc){if(!rc||typeof rc.n!=="number")return;const o=bngSt(),old=o.rc||{n:0,m:0};o.rc={n:rc.n|0,m:rc.m|0};
+  if(old.n>0&&o.rc.n===0)toast("💔 Se ha cortado tu racha de "+old.n+" victoria"+(old.n>1?"s":"")+" seguida"+(old.n>1?"s":"")+" en el Bingo.");
+  if(o.rc.n!==old.n||o.rc.m!==old.m){save();try{bngUI(true)}catch(e){}}}
+function bngRachaBox(){const o=bngSt(),rc=o.rc||{n:0,m:0},n=rc.n|0,nx=n+1,pct=Math.round((bngRMul(nx)-1)*100),ex=bngRExtra(nx);
+  const hitos=BNG_RHITO.map(h=>'<span class="'+(n>=h[0]?'ok':'')+'"><b>'+h[0]+'</b>'+esc(bngItTxt(h[0]===3?{cand:2}:h[0]===5?{mb:1}:{crys:1}))+'</span>').join("");
+  return '<div class="bngracha'+(n>=3?' hot':'')+'"><div class="bngrf">'+(n?'🔥':'🕯️')+'<b>'+n+'</b></div><div class="bngrt"><b>'+(n?'¡Racha de '+n+' victoria'+(n>1?'s':'')+' seguida'+(n>1?'s':'')+'!':'Racha de victorias')+'</b>'+
+    '<small>Si ganas la próxima partida (línea o bingo): '+(pct?'<b>+'+pct+' % de tickets</b>':'empiezas la racha')+(bngItTxt(ex)?' y <b>'+esc(bngItTxt(ex))+'</b> extra':'')+'. Si juegas y no ganas nada, vuelve a 0.'+(rc.m?' · Tu mejor racha: '+rc.m:'')+'</small>'+
+    '<div class="bngrh">'+hitos+'<span class="mut">Solo cuentan las partidas con 2 jugadores o más</span></div></div></div>'}
+// la racha al abrir la sala y al terminar cada partida en la que has jugado (el servidor la resuelve)
+BG.rv={};
+function bngRachaVer(s,r){bngAct({op:"ver",s,r}).catch(()=>{})}
+setInterval(()=>{try{if(!v8Uid()||typeof S==="undefined"||!S)return;const o=bngSt(),now=bngNow();
+  if(nxOpen("bngP")&&!BG.rv0){BG.rv0=1;bngRachaVer(o.s,Math.floor(now/BNG.PER));return}
+  for(const x of o.my){if(BG.rv[x.id])continue;const ph=bngPhase(x.s,x.r,now);if(ph.k==="fin"&&(BG.mine[x.id]||[]).length&&ph.d&&(ph.d.np|0)>=2){BG.rv[x.id]=1;setTimeout(()=>bngRachaVer(x.s,x.r),4000+Math.random()*3000);break}}}catch(e){}},2000);
 
 // =====================================================================================
 // EXPLORACIÓN · ASPECTO MÁS CLÁSICO (8.8)
@@ -28316,7 +28350,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.33";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.34";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

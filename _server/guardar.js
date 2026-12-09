@@ -132,10 +132,11 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
       dataOut = firmar(next, uid);
     } else if (ac && ac.k === "bingo") {
       // bingo: comprar cartones, cantar línea o bingo y cobrar el premio (bingo.js)
-      const k = await bingo.bingo(tx, db, uid, next, ac, ahora, cur && cur.bgd, diaMadrid(ahora), rnd || rndCripto);
+      const k = await bingo.bingo(tx, db, uid, next, ac, ahora, cur && cur.bgd, diaMadrid(ahora), rnd || rndCripto, cur && cur.bgr);
       if (k.error) return {ok: false, why: k.error, coste: k.coste};
       Object.assign(extra, {bingo: k.out});
       if (k.dia) extra.bgd = k.dia;
+      if (k.racha) extra.bgr = k.racha;
       dataOut = firmar(next, uid);
     } else if (ac && ac.k === "casino") {
       // casino (9.20): fichas gratis cada día, juegos sin apuestas y Mostrador de premios (casino.js)
@@ -171,6 +172,9 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
     const bgd = extra.bgd || (cur && cur.bgd);
     if (bgd) doc.bgd = bgd; // cartones de bingo comprados hoy
     delete extra.bgd;
+    const bgr = extra.bgr || (cur && cur.bgr);
+    if (bgr) doc.bgr = bgr; // (9.34) racha de victorias del bingo
+    delete extra.bgr;
     const cas = extra.cas || (cur && cur.cas);
     if (cas) doc.cas = cas; // casino: fichas de hoy, puntos y mano del Veintiuno
     delete extra.cas;

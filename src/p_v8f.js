@@ -184,8 +184,8 @@ function bngWatch(){const F=window.FB;if(!F||!F.bingoWatch||!v8Uid())return;cons
   Object.keys(BG.un).forEach(id=>{if(!need.has(id)){try{BG.un[id]()}catch(e){}delete BG.un[id]}})}
 // acciones en el servidor
 async function bngAct(ac,apply){if(typeof window.srvAccion!=="function"||!v8Uid()){toast("Inicia sesión con tu cuenta para jugar al Bingo.");return null}
-  try{const r=await window.srvAccion(Object.assign({k:"bingo"},ac),srvJ,x=>{if(x&&x.bingo)apply(x.bingo)});if(!r||!r.ok){const m=(r&&BNG_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m&&ac.op!=="cobrar")toast("⚠️ "+m)}return r}
-  catch(e){toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}}
+  try{const r=await window.srvAccion(Object.assign({k:"bingo"},ac),srvJ,x=>{if(x&&x.bingo){bngRachaSet(x.bingo.racha);if(apply)apply(x.bingo)}});if(!r||!r.ok){const m=(r&&BNG_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m&&ac.op!=="cobrar"&&ac.op!=="ver")toast("⚠️ "+m)}return r}
+  catch(e){if(ac.op!=="ver")toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}}
 async function bngBuy(s,r,n){if(BG.busy)return;const o=bngSt(),S2=BNG_S[s],id=bngId(s,r),ya=(BG.mine[id]||[]).length;
   if(ya+n>BNG.MAXC){toast(BNG_TXT["bingo-max"]);return}if((S.t||0)<S2.p*n){toast("No tienes tickets suficientes: cada cartón cuesta "+fmt(S2.p)+" 🎟️.");return}
   BG.busy=true;bngUI(true);
@@ -200,6 +200,7 @@ async function bngPay(id){const o=bngSt(),x=o.my.find(y=>y.id===id);if(!x||BG.pa
     if(y.mon&&PM[y.mon]){const lv=typeof clampL==="function"?clampL(Math.max(5,Math.min(typeof lvCap==="function"?lvCap():50,typeof leadLevel==="function"?leadLevel():5))):5;giveMon(y.mon,lv,!!y.sh)}
     save();render();snd("lvl");
     const tx=[y.t?fmt(y.t)+" 🎟️":"",bngItTxt(y.it),y.mon?(y.sh?"✨ ":"")+y.mon+(y.sh?" variocolor":""):""].filter(Boolean).join(" + ");toast("🏆 ¡Premio del Bingo"+(y.b?" (¡BINGO!)":" (línea)")+": "+tx+"!");
+    if(y.rb&&y.rb.n>=2)setTimeout(()=>toast("🔥 ¡Racha de "+y.rb.n+" victorias! Bonus: +"+Math.round((y.rb.mul-1)*100)+" % ("+fmt(y.rb.t||0)+" 🎟️)"+(bngItTxt(y.rb.it)?" + "+bngItTxt(y.rb.it):"")+" ya incluido."),1800);
     if(y.b)diaryAdd("🎱","¡Bingo en la "+BNG_S[x.s].n+"! Premio: "+tx,y.mon||null,y.sh?1:0,"o");
     if(y.mon&&PM[y.mon])setTimeout(()=>bngMonShow(y.mon,!!y.sh),600);try{burst("🎉",{x:innerWidth/2,y:innerHeight/2},18,160,26)}catch(e){}});
   if(r&&!r.ok&&r.why==="bingo-nada"){const d=BG.d[id];if(d&&d.bn&&(d.bn.c+BNG.GR<bngBT(x.r,bngNow())))o.paid[id]=(o.paid[id]|0)|4}
@@ -272,7 +273,7 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
   const o=bngSt(),s=o.s,now=bngNow(),R=Math.floor(now/BNG.PER),id=bngId(s,R),ph=bngPhase(s,R,now),d=ph.d||{},pool=bngPool(s,R),S2=BNG_S[s];
   if(pool.length<BNG.POOL){b.innerHTML='<p class="mut">⏳ Cargando…</p>';return}
   // solo se repinta entero cuando cambia algo; la cuenta atrás se actualiza aparte
-  const sig=[s,R,ph.k,ph.cur|0,d.n|0,d.np|0,d.x|0,JSON.stringify(d.ln||0),JSON.stringify(d.bn||0),(BG.mine[id]||[]).length,(BG.mine[bngId(s,R+1)]||[]).length,BG.busy,o.auto,o.voz,o.day.n,!!BG.d[bngId(s,R+1)],JSON.stringify([...Object.keys(BG.sang)]),Object.keys(BG.mk[id]||{}).map(k=>BG.mk[id][k].size).join(),o.paid[id]|0,Math.floor((S.t||0)/S2.p)].join("~");
+  const sig=[s,R,ph.k,ph.cur|0,d.n|0,d.np|0,d.x|0,JSON.stringify(d.ln||0),JSON.stringify(d.bn||0),(BG.mine[id]||[]).length,(BG.mine[bngId(s,R+1)]||[]).length,BG.busy,o.auto,o.voz,o.day.n,JSON.stringify(o.rc||0),!!BG.d[bngId(s,R+1)],JSON.stringify([...Object.keys(BG.sang)]),Object.keys(BG.mk[id]||{}).map(k=>BG.mk[id][k].size).join(),o.paid[id]|0,Math.floor((S.t||0)/S2.p)].join("~");
   if(!force&&sig===BG.sig){b.querySelectorAll(".bngcd").forEach(e=>{e.textContent=bngMS(+e.dataset.cd-now)});return}
   BG.sig=sig;
   const ord=d.x!=null&&ph.cur?bngBolas(s,R,d.x):[],cur=ph.cur|0,lastV=cur?ord[cur-1]:-1,lastN=lastV>=0?pool[lastV]:"",prevL=ord.slice(Math.max(0,cur-6),Math.max(0,cur-1)).reverse();
@@ -290,7 +291,7 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
   const players=(d.nk||[]).length?'<div class="bngpl"><b>👥 En la sala:</b> '+(d.nk||[]).slice(-30).map(n=>'<span>'+esc(n)+'</span>').join("")+'</div>':'';
   const nextMine=ph.k!=="lob"&&(BG.mine[bngId(s,R+1)]||[]).length?'<small class="mut">✅ Tienes '+BG.mine[bngId(s,R+1)].length+' cartón'+(BG.mine[bngId(s,R+1)].length>1?'es':'')+' para la próxima partida.</small>':'';
   const fsb='<div class="bngfsrow"><button type="button" class="alt mini" id="bngFs">'+(document.body.classList.contains("bngfs")?'✕ Salir de pantalla completa':'⛶ Pantalla completa')+'</button></div>';
-  b.innerHTML=fsb+tabs+'<div class="bngstage">'+host+'<div class="bngnow">'+stage+'</div>'+results+'</div>'+
+  b.innerHTML=fsb+tabs+bngRachaBox()+'<div class="bngstage">'+host+'<div class="bngnow">'+stage+'</div>'+results+'</div>'+
     ((ph.k==="lob"||ph.k==="juego"||ph.k==="fin")?bngCards(id,s,R,ph):'')+
     '<div class="bngside">'+nextPz+nextBox+nextMine+'</div>'+players+((ph.k==="juego"||ph.k==="fin")?bngBoard(s,R,ph):'')+
     '<div class="bngopts"><button class="alt mini" id="bngInv">✉️ Invitar por el chat</button><label><input type="checkbox" id="bngAuto"'+(o.auto?' checked':'')+'> 🤖 Marcar y cantar solo</label><label><input type="checkbox" id="bngVoz"'+(o.voz?' checked':'')+'> 🔊 Voz de la presentadora</label></div>'+
@@ -575,3 +576,25 @@ document.addEventListener("click",e=>{const q=e.target.closest&&e.target.closest
 // las teclas del chat no deben llegar a los atajos del juego
 document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="bngChI"&&e.key!=="Escape")e.stopPropagation()},true);
 setInterval(()=>{try{bchSync()}catch(e){}},1000);
+
+// ================= RACHA DE VICTORIAS DEL BINGO (9.34) =================
+// La lleva el servidor (_server/bingo.js): partidas seguidas en las que cantas la línea o el bingo ganador, solo las de
+// 2 jugadores o más. Con racha N, el premio da un 20 % más de tickets por cada victoria seguida anterior (hasta +200 %)
+// y regalos extra al llegar a 3, 5 y 10. Si juegas una partida así y no ganas nada, vuelve a 0.
+const BNG_RMAX=10,bngRMul=n=>n>0?1+.2*Math.min(BNG_RMAX,n-1):1;
+const BNG_RHITO=[[3,{cand:2}],[5,{cand:2,mb:1}],[10,{cand:2,mb:1,crys:1}]];
+const bngRExtra=n=>{let it={};BNG_RHITO.forEach(h=>{if(n>=h[0])it=h[1]});return it};
+function bngRachaSet(rc){if(!rc||typeof rc.n!=="number")return;const o=bngSt(),old=o.rc||{n:0,m:0};o.rc={n:rc.n|0,m:rc.m|0};
+  if(old.n>0&&o.rc.n===0)toast("💔 Se ha cortado tu racha de "+old.n+" victoria"+(old.n>1?"s":"")+" seguida"+(old.n>1?"s":"")+" en el Bingo.");
+  if(o.rc.n!==old.n||o.rc.m!==old.m){save();try{bngUI(true)}catch(e){}}}
+function bngRachaBox(){const o=bngSt(),rc=o.rc||{n:0,m:0},n=rc.n|0,nx=n+1,pct=Math.round((bngRMul(nx)-1)*100),ex=bngRExtra(nx);
+  const hitos=BNG_RHITO.map(h=>'<span class="'+(n>=h[0]?'ok':'')+'"><b>'+h[0]+'</b>'+esc(bngItTxt(h[0]===3?{cand:2}:h[0]===5?{mb:1}:{crys:1}))+'</span>').join("");
+  return '<div class="bngracha'+(n>=3?' hot':'')+'"><div class="bngrf">'+(n?'🔥':'🕯️')+'<b>'+n+'</b></div><div class="bngrt"><b>'+(n?'¡Racha de '+n+' victoria'+(n>1?'s':'')+' seguida'+(n>1?'s':'')+'!':'Racha de victorias')+'</b>'+
+    '<small>Si ganas la próxima partida (línea o bingo): '+(pct?'<b>+'+pct+' % de tickets</b>':'empiezas la racha')+(bngItTxt(ex)?' y <b>'+esc(bngItTxt(ex))+'</b> extra':'')+'. Si juegas y no ganas nada, vuelve a 0.'+(rc.m?' · Tu mejor racha: '+rc.m:'')+'</small>'+
+    '<div class="bngrh">'+hitos+'<span class="mut">Solo cuentan las partidas con 2 jugadores o más</span></div></div></div>'}
+// la racha al abrir la sala y al terminar cada partida en la que has jugado (el servidor la resuelve)
+BG.rv={};
+function bngRachaVer(s,r){bngAct({op:"ver",s,r}).catch(()=>{})}
+setInterval(()=>{try{if(!v8Uid()||typeof S==="undefined"||!S)return;const o=bngSt(),now=bngNow();
+  if(nxOpen("bngP")&&!BG.rv0){BG.rv0=1;bngRachaVer(o.s,Math.floor(now/BNG.PER));return}
+  for(const x of o.my){if(BG.rv[x.id])continue;const ph=bngPhase(x.s,x.r,now);if(ph.k==="fin"&&(BG.mine[x.id]||[]).length&&ph.d&&(ph.d.np|0)>=2){BG.rv[x.id]=1;setTimeout(()=>bngRachaVer(x.s,x.r),4000+Math.random()*3000);break}}}catch(e){}},2000);

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.31.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.31.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796810658">
+<meta name="game-build" content="1796810831">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4010,13 +4010,13 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchl p{margin:auto 0;text-align:center}
 .bngchm{padding:3px 9px;border-radius:10px;background:var(--bg,#f5f3ff);color:var(--ink,#1c1f3a);align-self:flex-start;max-width:92%;overflow-wrap:anywhere}
 .bngchm b{color:#8b5cf6}.bngchm.me{align-self:flex-end;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}.bngchm.me b{color:#fde68a}.bngchm.tmp{opacity:.75}
-.bngchq{display:flex;gap:6px;overflow-x:auto;margin:8px 0 6px;padding-bottom:2px;scrollbar-width:none}
+.bngchq{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
 .bngchq[hidden],.bngchf[hidden],.bngchno[hidden]{display:none}
-.bngchq button{flex:0 0 auto;padding:4px 10px!important;border-radius:999px!important;font-size:.8rem!important;background:var(--bg,#f5f3ff)!important;color:var(--ink,#222)!important;border:1px solid var(--line,#ddd6fe)!important;box-shadow:none!important}
+.bngchq button{flex:0 0 auto;padding:3px 9px!important;border-radius:999px!important;font-size:.8rem!important;background:var(--bg,#f5f3ff)!important;color:var(--ink,#222)!important;border:1px solid var(--line,#ddd6fe)!important;box-shadow:none!important}
 .bngchf{display:flex;gap:6px}.bngchf input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:2px solid var(--line,#ddd6fe);font:inherit;font-size:.9rem;background:var(--panel,#fff);color:var(--ink,#222)}
 .bngchno{display:block;margin-top:6px;text-align:center}
 @media (max-width:700px){.bngchl{height:92px}.bngchh small{display:none}}
-@media (min-width:901px){.bngch{width:min(420px,100%);margin-left:auto}.bngch.min{width:min(300px,100%)}.bngchl{height:130px}}
+@media (min-width:901px){.bngch{width:min(500px,100%);margin-left:auto}.bngch.min{width:min(320px,100%)}.bngchl{height:170px}}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -4082,7 +4082,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.31.1</small>
+    <small class="pcver">Versión 9.31.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8870,8 +8870,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.31.1";
+const GAME_VER="9.31.2";
 const NEWS=[
+{v:"2026-12-09-9.31.2",ver:"9.31.2",at:"2026-12-09T11:07",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo más cómodo",l:["📐 La ventana del chat de la partida es más grande en el ordenador.","💬 Las frases rápidas se ven todas: pasan a una segunda fila en vez de cortarse por la derecha."]},
 {v:"2026-12-09-9.31.1",ver:"9.31.1",at:"2026-12-09T11:03",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo para todos",l:["💬 Ahora también pueden escribir en el chat de la partida los que miran la sala sin cartones.","👀 Tus mensajes se ven bien en el tema oscuro (antes salían con fondo claro y letras blancas) y aparecen al instante al enviarlos."]},
 {v:"2026-12-09-9.31",ver:"9.31",at:"2026-12-09T10:55",t:"💬 Chat en el Bingo",tt:"Habla con la sala mientras juegas",l:["💬 Nuevo chat de la partida en el Bingo, abajo en la sala: se queda fijo mientras bajas para ver los cartones.","🎫 Pueden leerlo todos los que miran la sala; para escribir hay que tener cartones en esa partida.","⏱️ Es temporal: cada partida tiene su propio chat y los mensajes desaparecen cuando empieza la siguiente.","⚡ Frases rápidas con un toque: «¡Suerte a todos! 🍀», «¡Me falta una! 😱», «¡Enhorabuena! 🎉»…","➖ Puedes minimizarlo pulsando su barra; si llegan mensajes mientras está minimizado, verás cuántos."]},
 {v:"2026-12-07-930",ver:"9.30",at:"2026-12-07T12:45",t:"🟢 Grupo de WhatsApp",tt:"Ya hay grupo de WhatsApp de Poke Gacha Online",l:["🟢 Botón «WhatsApp» arriba, junto al de Discord: entra al grupo con un toque","📱 En el móvil lo tienes en el menú Más, debajo de Discord","💬 Avisos, dudas y charla con el resto de entrenadores"]},
@@ -9409,7 +9410,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796810658";
+const GAME_B="1796810831";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -28303,7 +28304,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.31.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.31.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

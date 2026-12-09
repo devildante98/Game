@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.31.1";
+const GAME_VER="9.31.2";
 const NEWS=[
+{v:"2026-12-09-9.31.2",ver:"9.31.2",at:"2026-12-09T11:07",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo más cómodo",l:["📐 La ventana del chat de la partida es más grande en el ordenador.","💬 Las frases rápidas se ven todas: pasan a una segunda fila en vez de cortarse por la derecha."]},
 {v:"2026-12-09-9.31.1",ver:"9.31.1",at:"2026-12-09T11:03",t:"🔧 Arreglos/Mejoras",tt:"Chat del Bingo para todos",l:["💬 Ahora también pueden escribir en el chat de la partida los que miran la sala sin cartones.","👀 Tus mensajes se ven bien en el tema oscuro (antes salían con fondo claro y letras blancas) y aparecen al instante al enviarlos."]},
 {v:"2026-12-09-9.31",ver:"9.31",at:"2026-12-09T10:55",t:"💬 Chat en el Bingo",tt:"Habla con la sala mientras juegas",l:["💬 Nuevo chat de la partida en el Bingo, abajo en la sala: se queda fijo mientras bajas para ver los cartones.","🎫 Pueden leerlo todos los que miran la sala; para escribir hay que tener cartones en esa partida.","⏱️ Es temporal: cada partida tiene su propio chat y los mensajes desaparecen cuando empieza la siguiente.","⚡ Frases rápidas con un toque: «¡Suerte a todos! 🍀», «¡Me falta una! 😱», «¡Enhorabuena! 🎉»…","➖ Puedes minimizarlo pulsando su barra; si llegan mensajes mientras está minimizado, verás cuántos."]},
 {v:"2026-12-07-930",ver:"9.30",at:"2026-12-07T12:45",t:"🟢 Grupo de WhatsApp",tt:"Ya hay grupo de WhatsApp de Poke Gacha Online",l:["🟢 Botón «WhatsApp» arriba, junto al de Discord: entra al grupo con un toque","📱 En el móvil lo tienes en el menú Más, debajo de Discord","💬 Avisos, dudas y charla con el resto de entrenadores"]},

@@ -670,3 +670,23 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .dmxwc button{padding:6px 12px}
 .dmxbig{font-size:3rem;text-align:center}
 .skpop{height:140px;margin:0 auto 4px}.skpop .bigball.skprev{width:120px!important;height:120px!important;pointer-events:none}
+/* 9.31 · chat temporal de la partida del Bingo: fijo abajo de la sala */
+.bngch{position:sticky;bottom:0;z-index:6;margin:12px 0 0;border:2px solid var(--line,#ddd6fe);border-radius:14px;background:var(--panel,#fff);box-shadow:0 -6px 18px rgba(30,20,70,.16);overflow:hidden}
+.bngch[hidden]{display:none}
+.bngchh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;padding:8px 12px;cursor:pointer;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff}
+.bngchh b{font-size:.95rem}.bngchh small{opacity:.85;font-size:.75rem}.bngchh i{margin-left:auto;font-style:normal}
+.bngchn{min-width:20px;padding:1px 6px;border-radius:999px;background:#fff;color:#be185d;font-weight:800;font-size:.75rem;text-align:center}
+.bngchn[hidden]{display:none}
+.bngch.min .bngchb{display:none}
+.bngchb{padding:8px 10px 10px}
+.bngchl{height:118px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;font-size:.88rem;padding-right:4px;overscroll-behavior:contain}
+.bngchl p{margin:auto 0;text-align:center}
+.bngchm{padding:3px 9px;border-radius:10px;background:var(--bg,#f5f3ff);align-self:flex-start;max-width:92%;overflow-wrap:anywhere}
+.bngchm b{color:#7c3aed}.bngchm.me{align-self:flex-end;background:#ede9fe}.bngchm.me b{color:#be185d}
+.bngchq{display:flex;gap:6px;overflow-x:auto;margin:8px 0 6px;padding-bottom:2px;scrollbar-width:none}
+.bngchq[hidden],.bngchf[hidden],.bngchno[hidden]{display:none}
+.bngchq button{flex:0 0 auto;padding:4px 10px!important;border-radius:999px!important;font-size:.8rem!important;background:var(--bg,#f5f3ff)!important;color:var(--ink,#222)!important;border:1px solid var(--line,#ddd6fe)!important;box-shadow:none!important}
+.bngchf{display:flex;gap:6px}.bngchf input{flex:1;min-width:0;padding:8px 10px;border-radius:10px;border:2px solid var(--line,#ddd6fe);font:inherit;font-size:.9rem;background:var(--panel,#fff);color:var(--ink,#222)}
+.bngchno{display:block;margin-top:6px;text-align:center}
+@media (max-width:700px){.bngchl{height:92px}.bngchh small{display:none}}
+@media (min-width:901px){.bngch{width:min(420px,100%);margin-left:auto}.bngch.min{width:min(300px,100%)}.bngchl{height:130px}}

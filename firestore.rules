@@ -511,6 +511,21 @@ match /bingo/{id} {
     allow get: if request.auth != null && request.auth.uid == u;
     allow list, write: if false;
   }
+  // 9.31 · chat temporal de la partida: lo lee cualquiera con cuenta y solo escribe quien tiene cartones en ella,
+  // mientras dura (hasta que empieza la siguiente ronda, 6 minutos después). El servidor lo borra después.
+  match /ch/{m} {
+    allow read: if request.auth != null;
+    allow create: if request.auth != null && !banned()
+      && request.resource.data.keys().hasOnly(['u', 'n', 't', 'at'])
+      && request.resource.data.u == request.auth.uid
+      && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 80
+      && str(request.resource.data.n, 20) && request.resource.data.at == request.time
+      && id.matches('[bcl]_[0-9]+')
+      && request.time.toMillis() < (int(id.split('_')[1]) + 1) * 360000
+      && exists(/databases/$(database)/documents/bingo/$(id)/p/$(request.auth.uid));
+    allow update: if false;
+    allow delete: if isAdmin();
+  }
 }
 // 9.22 · Clasificación semanal del Casino: solo la escribe el servidor (Puntos del Casino ganados en la semana)
 match /casrank/{week} {

@@ -10,6 +10,7 @@ const {getFirestore} = require("firebase-admin/firestore");
 const {getAuth} = require("firebase-admin/auth");
 const {guardar} = require("./guardar");
 const discord = require("./discord");
+const bingo = require("./bingo");
 
 initializeApp();
 const db = getFirestore();
@@ -33,6 +34,11 @@ exports.guardar = onCall({memory: "512MiB", timeoutSeconds: 30}, async (req) => 
     }
   }
   const r = await guardar(db, uid, req.data, Date.now(), cuentaSeg);
+  // (9.31) al comprar cartones, se borra el chat de las partidas ya terminadas de esa sala
+  try {
+    const ac = req.data && req.data.accion;
+    if (r && r.ok && ac && ac.k === "bingo" && ac.op === "comprar") await bingo.limpiarChat(db, String(ac.s || ""), Math.floor(Number(ac.r)));
+  } catch (e) { /* nunca afecta a la compra */ }
   // el primer guardado de la semana nueva anuncia en Discord el podio del torneo de la anterior (una sola vez)
   try { await discord.torneoSemanal(db, Date.now()); } catch (e) { /* un fallo de Discord nunca afecta al guardado */ }
   // (8.0) llegada del Mercader misterioso y pista adelantada del tesoro semanal

@@ -174,4 +174,18 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd) {
   return {error: "bingo-op"};
 }
 
-module.exports = {bingo, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};
+// (9.31) borra el chat temporal de partidas ya terminadas de esa sala (se llama al comprar cartones para otra)
+async function limpiarChat(db, s, r) {
+  if (!SALAS[s] || !(r > 2)) return 0;
+  let n = 0;
+  for (const rr of [r - 2, r - 3]) {
+    const sn = await db.collection("bingo/" + s + "_" + rr + "/ch").limit(200).get();
+    if (sn.empty) continue;
+    const b = db.batch();
+    sn.docs.forEach((d) => { b.delete(d.ref); n++; });
+    await b.commit();
+  }
+  return n;
+}
+
+module.exports = {bingo, limpiarChat, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};

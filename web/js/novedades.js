@@ -2,7 +2,7 @@
    Lee novedades.json (el juego lo genera solo en cada versión) y rellena:
    - la insignia de la versión actual en la portada,
    - la tabla «Últimas versiones»,
-   - las tarjetas «Lo último, al detalle» y la lista de todas las novedades.
+   - las tarjetas «Lo último, al detalle» (las 4 más recientes) y la lista «Ver las demás novedades» (el resto).
    Si no se puede leer, se queda lo que ya trae la página. */
 (function () {
   "use strict";
@@ -27,8 +27,8 @@
     return t;
   }
 
-  // versión principal (9.35) frente a arreglos (9.35.1)
-  function principal(n) { return /^\d+\.\d+$/.test(n.ver || "") && !/Arreglos/.test(n.t || ""); }
+  // cuántas novedades se ven a la vista (las demás van en «Ver las demás novedades»)
+  var VER = 4;
 
   function pintar(datos) {
     var L = (datos && datos.n) || [];
@@ -45,7 +45,7 @@
     // tabla de últimas versiones
     var tb = document.getElementById("novTabla");
     if (tb) {
-      var filas = L.filter(principal).slice(0, 8);
+      var filas = L.slice(0, VER);
       if (filas.length) {
         tb.textContent = "";
         filas.forEach(function (n) {
@@ -58,10 +58,11 @@
       }
     }
 
-    // tarjetas con el detalle de las últimas versiones principales
+    // tarjetas con el detalle de las 4 novedades más recientes
     var cont = document.getElementById("novTarjetas");
     if (cont) {
-      L.filter(principal).slice(0, 6).forEach(function (n, i) {
+      cont.textContent = "";
+      L.slice(0, VER).forEach(function (n, i) {
         var a = el("article", "nov-tarjeta" + (i === 0 ? " nov-nueva" : ""));
         var cab = el("p", "nov-cab");
         cab.appendChild(el("span", "version", n.ver));
@@ -80,10 +81,11 @@
       });
     }
 
-    // lista completa (incluye los arreglos)
-    var ol = document.getElementById("novTodas");
+    // el resto de novedades, de la 5.ª hacia atrás
+    var ol = document.getElementById("novTodas"), resto = L.slice(VER);
     if (ol) {
-      L.forEach(function (n) {
+      ol.textContent = "";
+      resto.forEach(function (n) {
         var li = el("li");
         var d = el("details");
         var s = el("summary");
@@ -100,7 +102,9 @@
         ol.appendChild(li);
       });
       var sum = document.querySelector(".nov-todas > summary");
-      if (sum) sum.textContent = "Ver todas las novedades (" + L.length + ")";
+      if (sum) sum.textContent = "Ver las demás novedades (" + resto.length + ")";
+      var tod = document.querySelector(".nov-todas");
+      if (tod) tod.hidden = !resto.length;
     }
 
     var det = document.getElementById("novDetalle");

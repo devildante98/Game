@@ -76,56 +76,70 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 const PDD_N=6;
 const pddPool=()=>P.filter(p=>v8Base(p)&&window._spr&&window._spr[p[0]]);
 const pddNum=day=>Math.round((Date.UTC(+day.slice(0,4),+day.slice(5,7)-1,+day.slice(8,10))-Date.UTC(2026,10,25))/864e5)+1;
-function pddAns(day){const L=pddPool();if(!L.length)return null;const r=v8Rng("pdd|"+day);r();return L[Math.floor(r()*L.length)]}
+// (9.36) El Pokémon de cada día lo elige el SERVIDOR (_server/pdd.js) y el juego no lo conoce hasta terminar: cada
+// intento se manda al servidor, que devuelve las pistas, la racha y el premio. Hace falta tener cuenta.
 const pddKg=p=>{try{const id=window._spr[p[0]];const w=typeof WTH!=="undefined"?WTH[id]:null;return w?w/10:null}catch(e){return null}};
 function pddSt(){const d=v8Day();S.pdd=S.pdd&&typeof S.pdd==="object"?S.pdd:{st:0,best:0,n:0,w:0};if(S.pdd.d!==d){S.pdd.d=d;S.pdd.g=[];S.pdd.ok=0;S.pdd.done=0}return S.pdd}
-// racha: se rompe si ayer no lo resolviste
-function pddStreakFix(s){const y=v8Day(Date.now()-864e5);if(s.last&&s.last!==y&&s.last!==s.d)s.st=0}
-function pddClue(g,a){const tg=tys(g),ta=tys(a),c=[];
-  [0,1].forEach(i=>{const x=tg[i]||null,y=ta[i]||null;c.push(!x&&!y?{v:"—",k:"ok"}:x===y?{v:x?EM[x]+" "+TIPO[x]:"—",k:"ok"}:x&&ta.includes(x)?{v:EM[x]+" "+TIPO[x],k:"mid"}:{v:x?EM[x]+" "+TIPO[x]:"—",k:"no"})});
-  const gg=g[3]|0,ga=a[3]|0;c.push({v:"Gen "+gg,k:gg===ga?"ok":"no",ar:gg===ga?"":gg<ga?"⬆️":"⬇️"});
-  const rg=V8RAR[g[2]]||1,ra=V8RAR[a[2]]||1;c.push({v:v8Stars(g[2]),k:rg===ra?"ok":"no",ar:rg===ra?"":rg<ra?"⬆️":"⬇️"});
-  const wg=pddKg(g),wa=pddKg(a);c.push(wg==null||wa==null?{v:"?",k:"no"}:{v:(wg>=100?Math.round(wg):wg.toFixed(1).replace(".",","))+" kg",k:Math.abs(wg-wa)<=Math.max(1,wa*.1)?"ok":"no",ar:Math.abs(wg-wa)<=Math.max(1,wa*.1)?"":wg<wa?"⬆️":"⬇️"});
-  return c}
+const PDD={v:null,busy:0,t:0,rw:null};
+const pddOn=()=>!!(v8Uid()&&typeof window.srvAccion==="function");
+const PDD_TXT={"pdd-fin":"Ya has terminado el Pokémon del día de hoy.","pdd-nombre":"Ese Pokémon no puede ser el Pokémon del día. Elige uno de la lista.","pdd-repetido":"Ya lo has probado."};
+// copia en la partida (para avisos, logros y el aspecto «Trueno»), con lo que dice el servidor
+function pddMirror(v){const s=pddSt();s.d=v.d;s.g=v.g.map(x=>x.n);s.ok=v.ok?1:0;s.done=v.fin?1:0;s.st=v.st|0;s.best=Math.max(s.best|0,v.best|0);s.w=v.w|0;if(v.ok)s.last=v.d}
+async function pddAct(ac){
+  if(!pddOn())return null;let out=null;
+  try{const r=await window.srvAccion(Object.assign({k:"pdd"},ac),srvJ,x=>{if(x&&x.pdd){out=x.pdd;const rw=out.rw;if(rw){S.t=(S.t||0)+(rw.t||0);S.bag=S.bag||{};Object.keys(rw.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+rw.it[k]})}}});
+    if(!r||!r.ok){if(ac.op!=="ver"){const m=(r&&PDD_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";if(m)toast("⚠️ "+m)}return null}}
+  catch(e){if(ac.op!=="ver")toast("⚠️ No hay conexión con el servidor. Inténtalo en un momento.");return null}
+  if(out){PDD.v=out;PDD.t=Date.now();pddMirror(out)}
+  return out}
+// casillas de un intento: el texto sale de los datos del propio Pokémon probado; el color y la flecha, del servidor
+function pddCells(n,c){const g=PM[n];if(!g)return[];const tg=tys(g),K={g:"ok",m:"mid",n:"no"},A={u:"⬆️",d:"⬇️"},w=pddKg(g);
+  const v=[0,1].map(i=>tg[i]?EM[tg[i]]+" "+TIPO[tg[i]]:"—").concat(["Gen "+(g[3]|0),v8Stars(g[2]),w==null?"?":(w>=100?Math.round(w):w.toFixed(1).replace(".",","))+" kg"]);
+  return v.map((x,i)=>({v:x,k:K[(c[i]||[])[0]]||"no",ar:A[(c[i]||[])[1]]||""}))}
 v8Tab("ret","pddP","Pokémon del día","🔎 Pokémon del día","Adivina el Pokémon de hoy en 6 intentos. Cada intento te da pistas: tipos, generación, rareza y peso. Es el mismo para todos los entrenadores, ¡y cambia cada día a medianoche!",()=>pddUI(),0);
-function pddUI(){const b=$("pddPB");if(!b)return;const s=pddSt(),a=pddAns(s.d);if(!a){b.innerHTML='<p class="mut">Cargando…</p>';return}pddStreakFix(s);
-  const fin=s.ok||s.g.length>=PDD_N,num=pddNum(s.d);
-  let h='<div class="pddtop"><span>🗓️ Reto n.º <b>'+num+'</b></span><span>🔥 Racha <b>'+(s.st|0)+'</b></span><span>🏆 Mejor <b>'+(s.best|0)+'</b></span><span>✅ Resueltos <b>'+(s.w|0)+'</b></span></div>'+
-    (fin?'<div class="pddsil rev">'+icoHD(a,150,false,false)+'</div>':s.g.length>=4?'<div class="pddsil blur" title="Pista: su silueta">'+icoHD(a,150,false,false)+'</div>':'<div class="pddsil q"><span>❓</span><small class="mut">Su silueta aparecerá como pista en el 5.º intento</small></div>')+
+function pddUI(){const b=$("pddPB");if(!b)return;
+  if(!pddOn()){b.innerHTML='<p class="mut">🔐 Inicia sesión con tu cuenta para jugar al Pokémon del día. Es el mismo para todos los entrenadores y lo comprueba el servidor, así nadie puede hacer trampas.</p>';return}
+  const v=PDD.v;
+  if(!v||v.d!==v8Day()){b.innerHTML='<p class="mut">Cargando el Pokémon del día…</p>';if(!PDD.busy&&Date.now()-(PDD.rq||0)>4000){PDD.busy=1;PDD.rq=Date.now();pddAct({op:"ver"}).then(x=>{PDD.busy=0;if(x)pddUI();else b.innerHTML='<p class="mut">No se ha podido cargar. <button class="alt" id="pddRe">Reintentar</button></p>'})}return}
+  const fin=!!v.fin,ans=v.a&&PM[v.a]?PM[v.a]:null,sil=v.sil&&PM[v.sil]?PM[v.sil]:null;
+  let h='<div class="pddtop"><span>🗓️ Reto n.º <b>'+v.n+'</b></span><span>🔥 Racha <b>'+(v.st|0)+'</b></span><span>🏆 Mejor <b>'+(v.best|0)+'</b></span><span>✅ Resueltos <b>'+(v.w|0)+'</b></span></div>'+
+    (fin&&ans?'<div class="pddsil rev">'+icoHD(ans,150,false,false)+'</div>':sil?'<div class="pddsil blur" title="Pista: su silueta">'+icoHD(sil,150,false,false)+'</div>':'<div class="pddsil q"><span>❓</span><small class="mut">Su silueta aparecerá como pista en el 5.º intento</small></div>')+
     '<div class="pddgrid"><div class="pddh"><span>Pokémon</span><span>Tipo 1</span><span>Tipo 2</span><span>Generación</span><span>Rareza</span><span>Peso</span></div>';
-  s.g.forEach(n=>{const g=PM[n];if(!g)return;const c=pddClue(g,a);h+='<div class="pddr"><span class="pddn">'+icoHD(g,34,false,false)+'<b>'+esc(n)+'</b></span>'+c.map(x=>'<span class="pddc '+x.k+'">'+esc(x.v)+(x.ar?' '+x.ar:'')+'</span>').join("")+'</div>'});
-  for(let i=s.g.length;i<PDD_N;i++)h+='<div class="pddr empty"><span class="pddn">'+(i+1)+'</span><span></span><span></span><span></span><span></span><span></span></div>';
+  v.g.forEach(x=>{const g=PM[x.n];if(!g)return;h+='<div class="pddr"><span class="pddn">'+icoHD(g,34,false,false)+'<b>'+esc(x.n)+'</b></span>'+pddCells(x.n,x.c).map(c=>'<span class="pddc '+c.k+'">'+esc(c.v)+(c.ar?' '+c.ar:'')+'</span>').join("")+'</div>'});
+  for(let i=v.g.length;i<PDD_N;i++)h+='<div class="pddr empty"><span class="pddn">'+(i+1)+'</span><span></span><span></span><span></span><span></span><span></span></div>';
   h+='</div>';
-  if(!fin)h+='<div class="pddin"><input id="pddQ" list="pddL" placeholder="Escribe un Pokémon…" autocomplete="off" aria-label="Escribe un Pokémon"><button class="red" id="pddGo">Probar</button></div><datalist id="pddL"></datalist><small class="mut">Intento '+(s.g.length+1)+' de '+PDD_N+'. ✅ = igual · 🟨 = es su otro tipo · ⬆️⬇️ = el de hoy es mayor o menor.</small>';
-  else h+='<div class="pddres '+(s.ok?'ok':'no')+'"><b>'+(s.ok?'¡Era '+esc(a[0])+'! Lo has adivinado en '+s.g.length+(s.g.length===1?' intento':' intentos')+'.':'Era <b>'+esc(a[0])+'</b>. ¡Mañana más!')+'</b>'+(s.rw?'<small>Premio: '+rwTxt(s.rw)+'</small>':'')+'<div class="pddbtns"><button id="pddCh">💬 Compartir en el chat</button><button class="alt" id="pddSh">📋 Copiar (sin destripar)</button></div><small class="mut">Nuevo Pokémon del día en '+pddLeft()+'.</small></div>';
+  if(!fin)h+='<div class="pddin"><input id="pddQ" list="pddL" placeholder="Escribe un Pokémon…" autocomplete="off" aria-label="Escribe un Pokémon"><button class="red" id="pddGo"'+(PDD.busy?' disabled':'')+'>Probar</button></div><datalist id="pddL"></datalist><small class="mut">Intento '+(v.g.length+1)+' de '+PDD_N+'. ✅ = igual · 🟨 = es su otro tipo · ⬆️⬇️ = el de hoy es mayor o menor.</small>';
+  else if(v.imp)h+='<div class="pddres '+(v.ok?'ok':'no')+'"><b>'+(ans?'El de hoy es '+esc(ans[0])+'.':'')+' Hoy ya lo habías jugado antes de que el Pokémon del día pasara al servidor.</b><small class="mut">Este resultado no se puede compartir. Nuevo Pokémon del día en '+pddLeft()+'.</small></div>';
+  else{const rw=PDD.rw&&PDD.rw.d===v.d?PDD.rw.rw:null;
+    h+='<div class="pddres '+(v.ok?'ok':'no')+'"><b>'+(v.ok?'¡Era '+esc(ans?ans[0]:"")+'! Lo has adivinado en '+v.k+(v.k===1?' intento':' intentos')+'.':'Era <b>'+esc(ans?ans[0]:"")+'</b>. ¡Mañana más!')+'</b>'+(rw?'<small>Premio: '+rwTxt(rw)+'</small>':'')+'<div class="pddbtns"><button id="pddCh">💬 Compartir en el chat</button><button class="alt" id="pddSh">📋 Copiar (sin destripar)</button></div><small class="mut">Nuevo Pokémon del día en '+pddLeft()+'.</small></div>'}
   b.innerHTML=h;const q=$("pddQ");if(q){const dl=$("pddL");q.oninput=()=>{const v=nrm(q.value);if(v.length<2){dl.innerHTML="";return}dl.innerHTML=pddPool().filter(p=>nrm(p[0]).startsWith(v)).slice(0,12).map(p=>'<option value="'+esc(p[0])+'">').join("")};
     q.onkeydown=e=>{if(e.key==="Enter")pddTry()};$("pddGo").onclick=pddTry}
   const sh=$("pddSh");if(sh)sh.onclick=()=>v8Copy(pddShare());const cb=$("pddCh");if(cb)cb.onclick=()=>pddChat()}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="pddRe"){PDD.rq=0;pddUI()}});
 const pddLeft=()=>{const m=v8Mad(),left=(24-m.h)*60-m.mi;return Math.floor(left/60)+" h "+(left%60)+" min"};
-function pddTry(){const q=$("pddQ");if(!q)return;const s=pddSt(),a=pddAns(s.d),v=nrm(q.value.trim()),p=pddPool().find(x=>nrm(x[0])===v);
-  if(!p){toast("No encuentro ese Pokémon. Elige uno de la lista.");return}if(s.g.includes(p[0])){toast("Ya lo has probado.");return}if(s.ok||s.g.length>=PDD_N)return;
-  s.g.push(p[0]);snd("ui");
-  if(p===a){s.ok=1;pddStreakFix(s);s.st=(s.st|0)+1;s.best=Math.max(s.best|0,s.st);s.w=(s.w|0)+1;s.last=s.d;
-    const k=s.g.length,rk8=specRank("R"),rw={t:Math.round(v8Tk(k<=2?1:k<=4?.6:.35,k<=2?600000:300000)*(1+.2*rk8)),it:k===1?{cand:1,ub:3}:k<=3?{ub:2}:{sb:3}};if(s.st%7===0)rw.it.mb=(rw.it.mb||0)+1;
-    s.rw=rw;grant(rw);snd("lvl");setTimeout(()=>snd("win"),300);try{cry(a[0])}catch(e){}toast("🔎 ¡Era "+a[0]+"! "+rwTxt(rw)+(s.st%7===0?" · ¡Racha de "+s.st+" días: Master Ball de regalo!":""));
-    if(s.st===7||s.st===30)diaryAdd("🔎","¡Racha de "+s.st+" días acertando el Pokémon del día!",a[0],0,"lg")}
-  else if(s.g.length>=PDD_N){s.st=0;snd("miss")}
+async function pddTry(){const q=$("pddQ");if(!q||PDD.busy)return;const v=PDD.v;if(!v||v.fin)return;const n=nrm(q.value.trim()),p=pddPool().find(x=>nrm(x[0])===n);
+  if(!p){toast("No encuentro ese Pokémon. Elige uno de la lista.");return}if(v.g.some(x=>x.n===p[0])){toast("Ya lo has probado.");return}
+  PDD.busy=1;const bt=$("pddGo");if(bt)bt.disabled=true;snd("ui");
+  const o=await pddAct({op:"probar",n:p[0]});PDD.busy=0;
+  if(!o){pddUI();return}
+  if(o.acierto){const a=PM[o.a];PDD.rw=o.rw?{d:o.d,rw:o.rw}:null;snd("lvl");setTimeout(()=>snd("win"),300);try{cry(o.a)}catch(e){}
+    toast("🔎 ¡Era "+o.a+"! "+(o.rw?rwTxt(o.rw):"")+(o.st%7===0?" · ¡Racha de "+o.st+" días: Master Ball de regalo!":""));
+    if(o.st===7||o.st===30)diaryAdd("🔎","¡Racha de "+o.st+" días acertando el Pokémon del día!",o.a,0,"lg")}
+  else if(o.fin)snd("miss");
   save();render();pddUI()}
-function pddShare(){const s=pddSt(),a=pddAns(s.d);const em={ok:"🟩",mid:"🟨",no:"⬛"};const rows=s.g.map(n=>pddClue(PM[n],a).map(c=>em[c.k]).join("")).join("\n");
-  return "🔎 Pokémon del día n.º "+pddNum(s.d)+" — "+(s.ok?s.g.length:"X")+"/"+PDD_N+(s.st>1?" · 🔥"+s.st:"")+"\n"+rows+"\nhttps://pokegachaonline.es"}
+function pddShare(){const v=PDD.v;if(!v||!v.fin)return "";const em={g:"🟩",m:"🟨",n:"⬛"},q=String(v.q||""),rows=[];for(let i=0;i<q.length;i+=5)rows.push([...q.slice(i,i+5)].map(c=>em[c]||"⬛").join(""));
+  return "🔎 Pokémon del día n.º "+v.n+" — "+(v.ok?v.k:"X")+"/"+PDD_N+(v.st>1?" · 🔥"+v.st:"")+"\n"+rows.join("\n")+"\nhttps://pokegachaonline.es"}
 // compartir en el chat global: el resultado sale como en Discord, con la cuadrícula de colores (sin destripar)
 async function pddChat(){
   const me=typeof chMe==="function"?chMe():null;if(!window.FB||!window.FB.chSend||!me){toast("Inicia sesión para compartirlo en el chat.");return}
   if(Date.now()-CH.last<CH_WAIT){toast("Espera un momento antes de enviar otro mensaje.");return}CH.last=Date.now();
-  const s0=pddSt();if(!s0.ok&&s0.g.length<PDD_N){toast("Termina antes el Pokémon del día de hoy.");return}
+  const v0=PDD.v;if(!v0||!v0.fin||v0.d!==v8Day()){toast("Termina antes el Pokémon del día de hoy.");return}if(v0.imp){toast("El resultado de hoy no se puede compartir.");return}
   const t=pddShare().split("\n").filter(l=>!/^https?:/.test(l)).join(" ").slice(0,CH_MAX);
   const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,at:Date.now()};
   // (9.35.1) el resultado va también como datos (pd): el chat dibuja la tarjeta con ellos y no con el texto, y las reglas
   // de Firestore solo aceptan el número del Pokémon del día de hoy. Así no se puede copiar el de otro día y cambiarle el número.
-  d.pd={n:pddNum(s0.d),k:s0.ok?s0.g.length:0,st:s0.st|0,q:pddGrid(s0)};
+  d.pd={n:v0.n,k:v0.ok?v0.k:0,st:v0.st|0,q:String(v0.q||"")};
   try{await window.FB.chSend("global","global",d);snd("click");toast("💬 ¡Compartido en el chat global!")}catch(e){toast("No se ha podido compartir en el chat.")}}
-// (9.35.1) cuadrícula en letras: g = verde, m = amarillo, n = gris (5 casillas por intento)
-function pddGrid(s){const a=pddAns(s.d),K={ok:"g",mid:"m",no:"n"};return s.g.map(n=>pddClue(PM[n],a).map(c=>K[c.k]||"n").join("")).join("")}
 // tarjeta a partir de los datos del botón; solo vale si el número es el del día en que se envió el mensaje
 function pddCardPd(m){const p=m&&m.pd;if(!p||typeof p!=="object")return null;
   const n=p.n|0,k=p.k|0,st=p.st|0,q=String(p.q||"");if(!n||k<0||k>PDD_N||!/^[gmn]*$/.test(q))return null;
@@ -149,7 +163,7 @@ const _chTxtPdd=chTxt;chTxt=function(t,m){
   // (9.35.1) el texto solo ya no se dibuja como tarjeta: se podía copiar el resultado de otro día y cambiarle el número
   try{if(pddFake(t))return '<span class="chpddx">⚠️ Resultado copiado a mano (no verificado)</span>'+_chTxtPdd(t)}catch(e){}
   return _chTxtPdd(t)};
-{const _hb=hubBadges;hubBadges=function(){const o=_hb();try{const s=pddSt();if(!s.ok&&s.g.length<PDD_N)o.ret=(o.ret|0)+1}catch(e){}return o}}
+{const _hb=hubBadges;hubBadges=function(){const o=_hb();try{const s=pddSt();if(pddOn()&&!s.ok&&!s.done&&s.g.length<PDD_N)o.ret=(o.ret|0)+1}catch(e){}return o}}
 
 // ================= ASPECTOS PARA LA POKÉ BALL =================
 // Cambian la Poké Ball grande del gacha (y sus destellos al tocarla). Se consiguen con logros, en eventos o comprándolos.

@@ -23,6 +23,7 @@ const codigo = require("./codigo");
 const sorteo = require("./sorteo");
 const bingo = require("./bingo");
 const casino = require("./casino");
+const pdd = require("./pdd");
 
 const MAX = 1000000;
 const VMIN = [7, 2];
@@ -69,7 +70,7 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
   const q = p && typeof p.q === "number" && isFinite(p.q) ? p.q : 0;
   if (typeof data !== "string" || data.length > MAX) return {ok: false, why: "formato"};
   if (!leer(data)) return {ok: false, why: "formato"};
-  if (ac && !["tirar", "mejorar", "semana", "diario", "minijuego", "codigo", "sorteo", "bingo", "casino"].includes(ac.k)) return {ok: false, why: "accion"};
+  if (ac && !["tirar", "mejorar", "semana", "diario", "minijuego", "codigo", "sorteo", "bingo", "casino", "pdd"].includes(ac.k)) return {ok: false, why: "accion"};
 
   let flags = [];
   const out = await db.runTransaction(async (tx) => {
@@ -145,6 +146,13 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
       Object.assign(extra, {casino: k.out});
       extra.cas = k.cas;
       dataOut = firmar(next, uid);
+    } else if (ac && ac.k === "pdd") {
+      // (9.36) Pokémon del día: el servidor elige el Pokémon, da las pistas, lleva la racha y paga el premio (pdd.js)
+      const k = await pdd.pdd(tx, db, uid, next, ac, ahora, diaMadrid(ahora), rnd || rndCripto, cur && cur.pdd);
+      if (k.error) return {ok: false, why: k.error};
+      Object.assign(extra, {pdd: k.out});
+      extra.pddS = k.st;
+      dataOut = firmar(next, uid);
     } else if (ac && ac.k === "minijuego") {
       // premio de una partida de minijuego: puntuación comprobada y 3 partidas con premio al día, contadas aquí
       const m = await minijuego.premioMinijuego(db, uid, next, cur && cur.mgd, prev, ac, ahora, rnd || rndCripto);
@@ -175,6 +183,9 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
     const bgr = extra.bgr || (cur && cur.bgr);
     if (bgr) doc.bgr = bgr; // (9.34) racha de victorias del bingo
     delete extra.bgr;
+    const pddS = extra.pddS || (cur && cur.pdd);
+    if (pddS) doc.pdd = pddS; // (9.36) Pokémon del día de esta cuenta
+    delete extra.pddS;
     const cas = extra.cas || (cur && cur.cas);
     if (cas) doc.cas = cas; // casino: fichas de hoy, puntos y mano del Veintiuno
     delete extra.cas;

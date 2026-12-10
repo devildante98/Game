@@ -81,14 +81,19 @@ function msgOk(sysOk) {
 }
 // 9.35.1 · resultado del Pokémon del día compartido con el botón: solo el número de HOY (el día del juego es el de
 // España, que va 1 o 2 horas por delante de UTC: desde las 22:00 UTC se acepta ya el del día siguiente)
+// 9.36 · y tiene que ser idéntico al que ha guardado el SERVIDOR en users/{uid}.pdd (número, intentos, racha y cuadrícula),
+// que es quien elige el Pokémon y comprueba cada intento: no se puede compartir un resultado inventado
 function pddOk(p) {
   let ms = request.time.toMillis() - 1795564800000;
   let u = math.floor(ms / 86400000) + 1;
+  let s = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('pdd', {});
   return p is map && p.keys().hasOnly(['n', 'k', 'st', 'q'])
     && p.n is int && (p.n == u || (p.n == u + 1 && ms % 86400000 >= 79200000))
     && p.k is int && p.k >= 0 && p.k <= 6
     && p.st is int && p.st >= 0 && p.st <= 100000
-    && p.q is string && p.q.size() <= 30 && p.q.matches('[gmn]*');
+    && p.q is string && p.q.size() <= 30 && p.q.matches('[gmn]*')
+    && s.get('fin', 0) == 1 && s.get('imp', 0) != 1
+    && p.n == s.get('n', -1) && p.k == s.get('k', -1) && p.st == s.get('st', -1) && p.q == s.get('q', '');
 }
 match /chats/{room}/msgs/{m} {
   allow read: if request.auth != null && room == "global";
@@ -576,6 +581,10 @@ match /gifts/{id} {
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
+    }
+    // 9.36 · Pokémon de cada día del Pokémon del día: solo lo lee y escribe el servidor (_server/pdd.js)
+    match /pddDia/{d} {
+      allow read, write: if false;
     }
     // guardados raros o rechazados que ha apuntado el servidor, para revisarlos en el panel de moderación
     match /flags/{id} {

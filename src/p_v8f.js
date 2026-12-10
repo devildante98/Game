@@ -180,6 +180,12 @@ function bngNP(s,now){const R=Math.floor(now/BNG.PER),t=now-R*BNG.PER,np=r=>{con
 function bngNPBadge(s,now){const x=bngNP(s,now),n=x.sala,cl=n>=2?"ok":n===1?"one":"none";
   const tt=(n?n+" jugador"+(n===1?"":"es")+" con cartones para la "+(x.jug||now-Math.floor(now/BNG.PER)*BNG.PER>=BNG.LOB?"próxima partida":"partida que va a empezar")+(n===1?" (falta 1 más para que se juegue)":""):"Nadie apuntado todavía")+(x.jug?" · "+x.jug+" jugando ahora":"");
   return '<span class="bngnp" title="'+tt+'">'+(x.jug?'<i class="jug">🎱 '+x.jug+'</i>':'')+'<i class="'+cl+'">👥 '+n+'</i></span>'}
+// (9.41.2) partida que se enseña en la sala: si la de ahora no se juega (sin jugadores o con uno solo) o ya ha
+// terminado hace un rato, se pasa enseguida a la sala de espera de la siguiente (sus jugadores, su cuenta atrás y sus cartones)
+function bngViewR(s,now){const R=Math.floor(now/BNG.PER),ph=bngPhase(s,R,now);if(ph.k==="sola"||ph.k==="vacia")return R+1;
+  if(ph.k==="fin"){const d=ph.d,b=d&&d.bn,closeT=b?R*BNG.PER+BNG.LOB+(b.c+BNG.GR)*BNG.CALL:(R+1)*BNG.PER;if(now-closeT>25000)return R+1}return R}
+// la siguiente partida, antes de empezar su venta oficial, se enseña como su sala de espera
+function bngPhaseV(s,r,now){const ph=bngPhase(s,r,now);return ph.k==="pre"?{k:"lob",d:ph.d,left:r*BNG.PER+BNG.LOB-now,pre:1}:ph}
 // fase de una partida: venta, juego (con la bola actual) o terminada
 function bngPhase(s,r,now){const t=now-r*BNG.PER,d=BG.d[bngId(s,r)]||null;if(t<0)return{k:"pre",d};if(t<BNG.LOB)return{k:"lob",d,left:BNG.LOB-t};
   // (9.18) en cuanto alguien canta bingo, el bombo se para en esa bola (los demás aún pueden cantar si lo tenían con la misma)
@@ -289,7 +295,7 @@ function bngCards(id,s,r,ph){const L=BG.mine[id]||[];if(!L.length)return "";cons
 function bngBoard(s,r,ph){const pool=bngPool(s,r),d=ph.d||{},ord=d.x!=null?bngBolas(s,r,d.x):[],called=new Set(ord.slice(0,ph.cur||0));
   return '<details class="bngbd"'+(BG.bd?' open':'')+'><summary>📋 Tablero ('+(ph.cur||0)+'/'+BNG.POOL+' bolas)</summary><div class="bngboard">'+pool.map((n,i)=>'<span class="'+(called.has(i)?'on':'')+'" title="'+esc(n)+'">'+(i+1)+'</span>').join("")+'</div></details>'}
 function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='<p class="mut">Inicia sesión con tu cuenta para jugar al Bingo online con otros entrenadores.</p>';return}
-  const o=bngSt(),s=o.s,now=bngNow(),R=Math.floor(now/BNG.PER),id=bngId(s,R),ph=bngPhase(s,R,now),d=ph.d||{},pool=bngPool(s,R),S2=BNG_S[s];
+  const o=bngSt(),s=o.s,now=bngNow(),R0=Math.floor(now/BNG.PER),R=bngViewR(s,now),id=bngId(s,R),ph=bngPhaseV(s,R,now),ph0=R>R0?bngPhase(s,R0,now):null,d=ph.d||{},pool=bngPool(s,R),S2=BNG_S[s];
   if(pool.length<BNG.POOL){b.innerHTML='<p class="mut">⏳ Cargando…</p>';return}
   // solo se repinta entero cuando cambia algo; la cuenta atrás se actualiza aparte
   const sig=[Object.keys(BNG_S).map(k=>{const x=bngNP(k,now);return x.sala+"/"+x.jug}).join(),now-R*BNG.PER<BNG.LOB,s,R,ph.k,ph.cur|0,d.n|0,d.np|0,d.x|0,JSON.stringify(d.ln||0),JSON.stringify(d.bn||0),(BG.mine[id]||[]).length,(BG.mine[bngId(s,R+1)]||[]).length,BG.busy,o.auto,o.voz,o.day.n,JSON.stringify(o.rc||0),!!BG.d[bngId(s,R+1)],JSON.stringify([...Object.keys(BG.sang)]),Object.keys(BG.mk[id]||{}).map(k=>BG.mk[id][k].size).join(),o.paid[id]|0,Math.floor((S.t||0)/S2.p)].join("~");
@@ -299,7 +305,8 @@ function bngUI(force){const b=$("bngPB");if(!b)return;if(!v8Uid()){b.innerHTML='
   const tabs='<div class="bngtabs">'+Object.keys(BNG_S).map(k=>'<button class="'+(k===s?'on':'')+'" data-bngsala="'+k+'">'+bngNPBadge(k,now)+'<b>'+BNG_S[k].ic+' '+BNG_S[k].n+'</b><small>'+fmt(BNG_S[k].p)+' 🎟️/cartón</small></button>').join("")+'</div>'+
     '<small class="mut bngnph">👥 jugadores apuntados a la próxima partida de cada sala'+(now-R*BNG.PER>=BNG.LOB?' · 🎱 jugando ahora':'')+' · hacen falta 2 para jugar</small>';
   let stage,say;
-  if(ph.k==="lob"){say="¡Bienvenidos a la "+S2.n+"! Comprad vuestros cartones: la partida empieza enseguida.";stage='<div class="bngball wait">🎱</div><div class="bngst"><b>La partida empieza en <span class="bngcd" data-cd="'+(R*BNG.PER+BNG.LOB)+'">'+bngMS(ph.left)+'</span></b><small>'+((d.np|0)?(d.np+' jugador'+(d.np===1?'':'es')+' en la sala'):'Aún no ha entrado nadie. ¡Sé el primero!')+((d.np|0)<2?' · 👥 Hacen falta 2 jugadores para empezar (si no, se devuelven los cartones)':'')+'</small></div>'}
+  if(ph.k==="lob"){say="¡Bienvenidos a la "+S2.n+"! Comprad vuestros cartones: la partida empieza enseguida.";stage='<div class="bngball wait">🎱</div><div class="bngst"><b>La partida empieza en <span class="bngcd" data-cd="'+(R*BNG.PER+BNG.LOB)+'">'+bngMS(ph.left)+'</span></b><small>'+((d.np|0)?(d.np+' jugador'+(d.np===1?'':'es')+' en la sala'):'Aún no ha entrado nadie. ¡Sé el primero!')+((d.np|0)<2?' · 👥 Hacen falta 2 jugadores para empezar (si no, se devuelven los cartones)':'')+'</small>'+
+    (ph0&&ph0.k==="sola"&&(BG.mine[bngId(s,R0)]||[]).length?'<small>↩️ La partida anterior no se jugó (solo estabas tú): se te han devuelto los cartones.</small>':'')+'</div>'}
   else if(ph.k==="sola"){const mine=(BG.mine[id]||[]).length;say="Esta partida no se juega: hacen falta al menos 2 jugadores."+(mine?" ¡Te devuelvo tus cartones!":"");
     stage='<div class="bngball wait">🚫</div><div class="bngst"><b>Partida cancelada: solo había 1 jugador</b><small>'+(mine?'↩️ Se te devuelven tus '+mine+' cart'+(mine>1?'ones':'ón')+' ('+fmt(mine*S2.p)+' 🎟️). ':'')+'La siguiente empieza en <span class="bngcd" data-cd="'+((R+1)*BNG.PER+BNG.LOB)+'">'+bngMS((R+1)*BNG.PER+BNG.LOB-now)+'</span></small></div>'}
   else if(ph.k==="vacia"){say="Esta partida no tiene jugadores… ¡Comprad cartones para la siguiente!";stage='<div class="bngball wait">💤</div><div class="bngst"><b>Partida sin jugadores</b><small>La siguiente empieza en <span class="bngcd" data-cd="'+((R+1)*BNG.PER+BNG.LOB)+'">'+bngMS((R+1)*BNG.PER+BNG.LOB-now)+'</span></small></div>'}
@@ -581,7 +588,7 @@ function bchDraw(){const c=bchBox();if(!c)return;const on=bchOpen(),me=v8Uid(),n
   const w=bchCanWrite();$("bngChF").hidden=!w;$("bngChQ").hidden=!w;$("bngChNo").hidden=w}
 // cambia de partida (o de sala): deja de escuchar la anterior y vacía el chat
 function bchSync(){const F=window.FB;if(!F||!F.bchWatch||!v8Uid()||!nxOpen("bngP")){if(BCH.un){try{BCH.un()}catch(e){}BCH.un=null;BCH.id=""}return}
-  const o=bngSt(),R=Math.floor(bngNow()/BNG.PER),id=bngId(o.s,R);
+  const o=bngSt(),R=bngViewR(o.s,bngNow()),id=bngId(o.s,R);
   if(id!==BCH.id){if(BCH.un){try{BCH.un()}catch(e){}}BCH.id=id;BCH.l=[];BCH.un=F.bchWatch(id,L=>{if(!L||BCH.id!==id)return;BCH.l=L.sort((a,b)=>a.at-b.at);bchDraw()});
     Object.keys(BCH.seen).forEach(k=>{if(k!==id)delete BCH.seen[k]})}
   bchDraw()}

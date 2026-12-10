@@ -608,7 +608,7 @@ document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="bngChI"&&e.k
 setInterval(()=>{try{bchSync()}catch(e){}},1000);
 
 // ================= RACHA DE VICTORIAS DEL BINGO (9.34) =================
-// La lleva el servidor (_server/bingo.js): partidas seguidas en las que cantas la primera línea (o empatas en ella), solo las de
+// La lleva el servidor (_server/bingo.js): partidas seguidas en las que cantas el bingo ganador (o empatas en él), solo las de
 // 2 jugadores o más. Con racha N, el premio da un 20 % más de tickets por cada victoria seguida anterior (hasta +200 %)
 // y regalos extra al llegar a 3, 5 y 10. Si juegas una partida así y no ganas nada, vuelve a 0.
 const BNG_RMAX=10,bngRMul=n=>n>0?1+.2*Math.min(BNG_RMAX,n-1):1;
@@ -620,7 +620,7 @@ function bngRachaSet(rc){if(!rc||typeof rc.n!=="number")return;const o=bngSt(),o
 function bngRachaBox(){const o=bngSt(),rc=o.rc||{n:0,m:0},n=rc.n|0,nx=n+1,pct=Math.round((bngRMul(nx)-1)*100),ex=bngRExtra(nx);
   const hitos=BNG_RHITO.map(h=>'<span class="'+(n>=h[0]?'ok':'')+'"><b>'+h[0]+'</b>'+esc(bngItTxt(h[0]===3?{cand:2}:h[0]===5?{mb:1}:{crys:1}))+'</span>').join("");
   return '<div class="bngracha'+(n>=3?' hot':'')+'"><div class="bngrf">'+(n?'🔥':'🕯️')+'<b>'+n+'</b></div><div class="bngrt"><b>'+(n?'¡Racha de '+n+' victoria'+(n>1?'s':'')+' seguida'+(n>1?'s':'')+'!':'Racha de victorias')+'</b>'+
-    '<small>Si cantas la primera línea en la próxima partida (o empatas en ella): '+(pct?'<b>+'+pct+' % de tickets</b>':'empiezas la racha')+(bngItTxt(ex)?' y <b>'+esc(bngItTxt(ex))+'</b> extra':'')+'. Si juegas y no cantas la primera línea, vuelve a 0 (aunque cantes el bingo).'+(rc.m?' · Tu mejor racha: '+rc.m:'')+'</small>'+
+    '<small>Si cantas el bingo ganador en la próxima partida (o empatas en él): '+(pct?'<b>+'+pct+' % de tickets</b>':'empiezas la racha')+(bngItTxt(ex)?' y <b>'+esc(bngItTxt(ex))+'</b> extra':'')+'. Si juegas y no cantas el bingo, vuelve a 0 (aunque cantes la línea).'+(rc.m?' · Tu mejor racha: '+rc.m:'')+'</small>'+
     '<div class="bngrh">'+hitos+'<span class="mut">Solo cuentan las partidas con 2 jugadores o más</span></div></div></div>'}
 // la racha al abrir la sala y al terminar cada partida en la que has jugado (el servidor la resuelve)
 BG.rv={};

@@ -186,8 +186,8 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
     // (9.40) Puntos del Casino para quien canta bingo (cada ganador los suyos); guardar.js los suma a users/{uid}.cas
     const pts = ok & 2 ? SALAS[k.s].st | 0 : 0;
     // (9.34) racha: esta partida cuenta como victoria (si había 2 jugadores o más) y el premio lleva el bonus.
-    // (9.41.3) solo la gana quien canta la primera línea (o empata en ella); el bingo sin la línea no la sube
-    if ((d.np | 0) >= 2 && cerrado(d.ln) && (d.ln.w || []).includes(uid)) rachaGana(R, k.id);
+    // (9.41.4) solo la gana quien canta el bingo ganador (o empata en él); la línea sola no la sube
+    if ((d.np | 0) >= 2 && cerrado(d.bn) && (d.bn.w || []).includes(uid)) rachaGana(R, k.id);
     const rn = R.g[k.id] | 0, mul = rachaMul(rn);
     let rb = null;
     if (rn) {
@@ -223,8 +223,8 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
 }
 
 // =====================================================================================
-// (9.34) RACHA DE VICTORIAS: partidas seguidas en las que cantas la primera línea (tú solo/a o empatado/a con otros:
-// desde la 9.41.3, cantar solo el bingo no la sube y la corta). Solo cuentan las partidas
+// (9.34) RACHA DE VICTORIAS: partidas seguidas en las que cantas el bingo ganador (tú solo/a o empatado/a con otros:
+// desde la 9.41.4, cantar solo la línea no la sube y la corta). Solo cuentan las partidas
 // con 2 jugadores o más (jugando solo siempre se gana). Si juegas una partida así y no ganas nada, la racha vuelve a 0.
 // Con racha N, los tickets del premio suben un 20 % por cada victoria seguida anterior (hasta +200 % con 11 o más) y,
 // una vez por partida ganada, hay objetos extra: 3+ → 2 Caramelos Raros, 5+ → y una Master Ball, 10+ → y un Cristal Supremo.
@@ -281,7 +281,7 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, prevRacha) {
     if (sola(d, ronda(id), ahora)) { if (!(cur && cur.id === id && ac.op === "devolver")) R.p = R.p.filter((x) => x !== id); return; } // partidas de 1 jugador: no se juegan
     if (!terminada(d, id, ahora)) return;
     const gano = (x) => x && (x.w || []).includes(uid);
-    if (gano(d.ln)) rachaGana(R, id); else rachaPierde(R, id); // (9.41.3) solo la primera línea (o el empate en ella)
+    if (gano(d.bn)) rachaGana(R, id); else rachaPierde(R, id); // (9.41.4) solo el bingo ganador (o el empate en él)
   });
   const k = await bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R);
   if (k.error) return k;

@@ -231,4 +231,4 @@ function bjFin(S, c, h, op, m) {
   return {out: Object.assign({op, m, k, mano: bjVer(h, true), vp, vd, premio}, info(c)), cas: c};
 }
 
-module.exports = {casino, FICHAS, PRECIO, COMPRA, MOSTRADOR, SL_W, SL_3, SL_2, SL_0, slPremio, TRIOS, RU, CR_P, CR_W, CR_2, CR_0, crOrden, BJ, bjValor, bjNatural};
+module.exports = {casino, estado, FICHAS, PRECIO, COMPRA, MOSTRADOR, SL_W, SL_3, SL_2, SL_0, slPremio, TRIOS, RU, CR_P, CR_W, CR_2, CR_0, crOrden, BJ, bjValor, bjNatural};

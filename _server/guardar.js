@@ -138,6 +138,8 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
       Object.assign(extra, {bingo: k.out});
       if (k.dia) extra.bgd = k.dia;
       if (k.racha) extra.bgr = k.racha;
+      // (9.40) Puntos del Casino ⭐ por cantar bingo (con 2 jugadores o más)
+      if (k.out.pts > 0) { const c = casino.estado(cur && cur.cas, diaMadrid(ahora)); c.p += k.out.pts; extra.cas = c; k.out.cp = c.p; }
       dataOut = firmar(next, uid);
     } else if (ac && ac.k === "casino") {
       // casino (9.20): fichas gratis cada día, juegos sin apuestas y Mostrador de premios (casino.js)
@@ -205,7 +207,8 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
   }
   // (9.22) clasificación semanal del Casino: los Puntos del Casino ganados esta semana (casrank/{semana}/u/{uid});
   // solo la escribe el servidor y la cuenta va aparte del saldo de puntos (canjearlos no quita puntuación)
-  const pc = out && out.ok && ac && ac.k === "casino" && out.casino && out.casino.premio ? Math.max(0, Math.floor(Number(out.casino.premio.p) || 0)) : 0;
+  const pc = out && out.ok && ac && ac.k === "casino" && out.casino && out.casino.premio ? Math.max(0, Math.floor(Number(out.casino.premio.p) || 0))
+    : out && out.ok && ac && ac.k === "bingo" && out.bingo && out.bingo.pts > 0 ? Math.floor(out.bingo.pts) : 0; // (9.40) también los del bingo
   if (pc > 0) {
     const wk = semana.semanaISO(ahora), nk = String((leer(data) || {}).nick || "").replace(/[<>]/g, "").slice(0, 20);
     await db.doc("casrank/" + wk + "/u/" + uid).set({sc: FieldValue.increment(pc), nk: nk || "Entrenador", at: FieldValue.serverTimestamp()}, {merge: true}).catch(() => {});

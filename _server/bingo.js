@@ -10,6 +10,9 @@
 // 3 jugadores o más.
 // Los cartones los saca el servidor al azar al comprarlos. El orden de las bolas sale de «x», que cambia con cada
 // cartón vendido: nadie lo puede saber hasta que se cierra la venta.
+// (9.40) Hacen falta 2 jugadores o más: si al cerrarse la venta solo hay uno, la partida no se juega y se le
+// devuelven los cartones (op "devolver", o solo en su siguiente jugada del bingo). El ganador del bingo (no la línea)
+// gana además Puntos del Casino ⭐ (SALAS[s].st, más cuanto más cara es la sala). Salas nuevas: Diamante y Galaxia.
 // Firestore (solo escribe el servidor):
 //   bingo/{sala_ronda}: {s, r, n: cartones, np: jugadores, x, nk: [apodos], ln: {c, w: [uid], wn}, bn: {…}}
 //   bingo/{sala_ronda}/p/{uid}: {c: [cartones en texto], nk, pl: cobrada la línea, pb: cobrado el bingo}
@@ -29,15 +32,21 @@ D.P.forEach((p) => {
 
 const PER = 360000, LOB = 90000, CALL = 3500, POOL = 60, MAXC = 4, DIA = 40, GR = 3;
 // salas: precio del cartón, objetos de premio (línea / bingo / bingo con 3 jugadores o más) y el Pokémon sorpresa del
-// bingo (probabilidad de cada rareza y de que salga variocolor)
+// bingo (probabilidad de cada rareza y de que salga variocolor) · st: Puntos del Casino para quien canta bingo (9.40)
+// (9.40) Pokémon sorpresa mejores en las salas caras: desde la Leyenda siempre es legendario, y en la Galaxia, además, variocolor
 const SALAS = {
-  b: {p: 10000, l: {pb: 5}, b: {sb: 5}, b3: {cand: 1}, pk: {C: 0.55, R: 0.35, E: 0.1}, sh: 0.03},
-  c: {p: 1000000, l: {sb: 5}, b: {ub: 5}, b3: {cand: 3, ppmax: 1}, pk: {C: 0.2, R: 0.45, E: 0.3, L: 0.05}, sh: 0.05},
-  l: {p: 100000000, l: {ub: 5}, b: {cand: 3, tshard: 2}, b3: {mb: 1, crys: 1}, pk: {R: 0.15, E: 0.55, L: 0.3}, sh: 0.1},
+  b: {p: 10000, l: {pb: 5}, b: {sb: 5}, b3: {cand: 1}, pk: {C: 0.4, R: 0.4, E: 0.2}, sh: 0.05, st: 15},
+  c: {p: 1000000, l: {sb: 5}, b: {ub: 5}, b3: {cand: 3, ppmax: 1}, pk: {R: 0.45, E: 0.4, L: 0.15}, sh: 0.08, st: 30},
+  l: {p: 100000000, l: {ub: 5}, b: {cand: 3, tshard: 2}, b3: {mb: 1, crys: 1}, pk: {E: 0.5, L: 0.5}, sh: 0.15, st: 60},
   // 9.32: salas Campeones (500 millones) y Leyenda (1.000 millones)
-  m: {p: 500000000, l: {cand: 3}, b: {mb: 1, tshard: 3}, b3: {crys: 2, cand: 3}, pk: {E: 0.5, L: 0.5}, sh: 0.15},
-  x: {p: 1000000000, l: {cand: 5, tshard: 1}, b: {mb: 2, crys: 1}, b3: {tshard: 3, cand: 5}, pk: {E: 0.3, L: 0.7}, sh: 0.2},
+  m: {p: 500000000, l: {cand: 3}, b: {mb: 1, tshard: 3}, b3: {crys: 2, cand: 3}, pk: {E: 0.25, L: 0.75}, sh: 0.25, st: 100},
+  x: {p: 1000000000, l: {cand: 5, tshard: 1}, b: {mb: 2, crys: 1}, b3: {tshard: 3, cand: 5}, pk: {L: 1}, sh: 0.4, st: 150},
+  // 9.40: salas Diamante (5.000 millones) y Galaxia (10.000 millones)
+  y: {p: 5000000000, l: {cand: 6, tshard: 2}, b: {mb: 3, crys: 2}, b3: {tshard: 5, cand: 8}, pk: {L: 1}, sh: 0.7, st: 250},
+  z: {p: 10000000000, l: {cand: 8, tshard: 3}, b: {mb: 5, crys: 3}, b3: {tshard: 8, crys: 2, cand: 10}, pk: {L: 1}, sh: 1, st: 400},
 };
+// ¿se ha quedado la partida con un solo jugador al cerrarse la venta? (entonces no se juega y se devuelve)
+const sola = (d, r, ahora) => ahora >= r * PER + LOB && (!d || (d.np | 0) < 2);
 function sorpresa(s, rnd) {
   const S = SALAS[s];
   let x = rnd(), r = "E";
@@ -92,7 +101,13 @@ const idOk = (ac) => {
   return SALAS[s] && isFinite(r) && r > 0 ? {s, r, id: s + "_" + r} : null;
 };
 
-// ac: {k:"bingo", op:"comprar"|"cantar"|"cobrar", s: sala, r: ronda, n?: cartones, t?: "l"|"b"}
+// devuelve el precio de los cartones de esa partida (9.40)
+function devuelve(S, s, p) {
+  const t = SALAS[s].p * (Array.isArray(p.c) ? p.c.length : 0);
+  S.t = E.num(S.t) + t;
+  return t;
+}
+// ac: {k:"bingo", op:"comprar"|"cantar"|"cobrar"|"devolver", s: sala, r: ronda, n?: cartones, t?: "l"|"b"}
 // prevDia: {d, n} cartones comprados hoy (del documento del usuario) · hoy: AAAA-MM-DD
 async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
   rnd = rnd || Math.random;
@@ -134,6 +149,7 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
     const t = ac.t === "b" ? "b" : ac.t === "l" ? "l" : "";
     if (!t) return {error: "bingo-op"};
     if (!p || !Array.isArray(p.c) || !p.c.length) return {error: "bingo-sin-carton"};
+    if (sola(d, k.r, ahora)) return {error: "bingo-solo"};
     const cur = cantadas(k.r, ahora);
     if (!cur) return {error: "bingo-pronto"};
     if (ahora >= (k.r + 1) * PER) return {error: "bingo-tarde"};
@@ -166,6 +182,9 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
     if (!pl && cerrado(d.ln) && (d.ln.w || []).includes(uid)) { const w = d.ln.w.length; t += Math.floor(b.l / w); it = sumar(it, w === 1 ? b.il : {}); pl = true; ok |= 1; }
     if (!pb && cerrado(d.bn) && (d.bn.w || []).includes(uid)) { const w = d.bn.w.length; t += Math.floor(b.b / w); it = sumar(it, b.ib); pb = true; ok |= 2; pk = sorpresa(k.s, rnd); }
     if (!ok) return {error: "bingo-nada"};
+    if ((d.np | 0) < 2) return {error: "bingo-solo"};
+    // (9.40) Puntos del Casino para quien canta bingo (cada ganador los suyos); guardar.js los suma a users/{uid}.cas
+    const pts = ok & 2 ? SALAS[k.s].st | 0 : 0;
     // (9.34) racha: esta partida cuenta como victoria (si había 2 jugadores o más) y el premio lleva el bonus
     if ((d.np | 0) >= 2) rachaGana(R, k.id);
     const rn = R.g[k.id] | 0, mul = rachaMul(rn);
@@ -185,7 +204,19 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
       if (pk.sh) { S.shiny = S.shiny && typeof S.shiny === "object" ? S.shiny : {}; S.shiny[pk.mon] = E.num(S.shiny[pk.mon]) + 1; }
     }
     tx.set(pref, Object.assign({}, p, {pl, pb}, pk ? {pk: pk.mon, psh: pk.sh} : {}));
-    return {out: Object.assign({op, s: k.s, r: k.r, t, it, l: !!(ok & 1), b: !!(ok & 2)}, pk ? {mon: pk.mon, sh: pk.sh, rar: pk.rar} : {}, rb ? {rb} : {})};
+    return {out: Object.assign({op, s: k.s, r: k.r, t, it, l: !!(ok & 1), b: !!(ok & 2)}, pk ? {mon: pk.mon, sh: pk.sh, rar: pk.rar} : {}, rb ? {rb} : {}, pts ? {pts} : {})};
+  }
+
+  // (9.40) devolución de los cartones de una partida que se quedó con un solo jugador
+  if (op === "devolver") {
+    if (!p || !Array.isArray(p.c) || !p.c.length) return {error: "bingo-sin-carton"};
+    if (ahora < k.r * PER + LOB) return {error: "bingo-pronto"};
+    if (!sola(d, k.r, ahora)) return {error: "bingo-op"};
+    if (p.rf) return {out: {op, s: k.s, r: k.r, t: 0, ya: 1}};
+    const t = devuelve(S, k.s, p);
+    tx.set(pref, Object.assign({}, p, {rf: 1}));
+    R.p = R.p.filter((x) => x !== k.id);
+    return {out: {op, s: k.s, r: k.r, t, n: p.c.length}};
   }
   return {error: "bingo-op"};
 }
@@ -215,7 +246,7 @@ function rachaLimpia(x) {
   const gk = Object.keys(x.g && typeof x.g === "object" ? x.g : {}).filter(idTxt).sort((a, b) => ronda(a) - ronda(b)).slice(-12);
   gk.forEach((k) => { g[k] = Math.max(0, Math.floor(Number(x.g[k]) || 0)); });
   return {n: Math.max(0, Math.floor(Number(x.n) || 0)), m: Math.max(0, Math.floor(Number(x.m) || 0)),
-    p: (Array.isArray(x.p) ? x.p : []).filter(idTxt).slice(-8), g, b: (Array.isArray(x.b) ? x.b : []).filter(idTxt).slice(-12)};
+    p: (Array.isArray(x.p) ? x.p : []).filter(idTxt).slice(-16), g, b: (Array.isArray(x.b) ? x.b : []).filter(idTxt).slice(-12)};
 }
 function rachaGana(R, id) {
   if (R.g[id]) return;
@@ -234,15 +265,30 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, prevRacha) {
   const R = rachaLimpia(prevRacha);
   const docs = {};
   for (const id of R.p) { const sn = await tx.get(db.doc("bingo/" + id)); docs[id] = sn.exists ? sn.data() : null; }
+  // (9.40) partidas que se quedaron con un solo jugador: se devuelven los cartones (salvo la de esta jugada, si es
+  // justo «devolver»: de esa se encarga bingoOp). Todas las lecturas van antes que cualquier escritura.
+  const cur = idOk(ac), dev = [];
+  for (const id of R.p) {
+    if (!sola(docs[id], ronda(id), ahora) || (cur && cur.id === id && ac.op === "devolver")) continue;
+    const ps = await tx.get(db.doc("bingo/" + id + "/p/" + uid));
+    const p = ps.exists ? ps.data() : null;
+    if (p && Array.isArray(p.c) && p.c.length && !p.rf && SALAS[id[0]]) dev.push({id, p});
+  }
   R.p.slice().sort((a, b) => ronda(a) - ronda(b)).forEach((id) => {
     const d = docs[id];
+    if (sola(d, ronda(id), ahora)) { if (!(cur && cur.id === id && ac.op === "devolver")) R.p = R.p.filter((x) => x !== id); return; } // partidas de 1 jugador: no se juegan
     if (!terminada(d, id, ahora)) return;
-    if (!d || (d.np | 0) < 2) { R.p = R.p.filter((x) => x !== id); return; } // partidas de 1 jugador: no cuentan
     const gano = (x) => x && (x.w || []).includes(uid);
     if (gano(d.ln) || gano(d.bn)) rachaGana(R, id); else rachaPierde(R, id);
   });
   const k = await bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R);
   if (k.error) return k;
+  if (dev.length) {
+    k.out.dev = dev.map(({id, p}) => {
+      tx.set(db.doc("bingo/" + id + "/p/" + uid), Object.assign({}, p, {rf: 1}));
+      return {s: id[0], r: ronda(id), t: devuelve(S, id[0], p), n: p.c.length};
+    });
+  }
   k.out.racha = {n: R.n, m: R.m};
   k.racha = R;
   return k;
@@ -262,4 +308,4 @@ async function limpiarChat(db, s, r) {
   return n;
 }
 
-module.exports = {bingo, limpiarChat, rachaMul, rachaExtra, rachaLimpia, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};
+module.exports = {bingo, limpiarChat, sola, rachaMul, rachaExtra, rachaLimpia, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};

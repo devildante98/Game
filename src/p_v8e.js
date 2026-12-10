@@ -48,7 +48,7 @@ function gsDecor(){const box=document.querySelector("#frP .frl");if(!box)return;
     if(!html){if(s)s.remove();return}if(!s){s=document.createElement("span");s.className="gsb";b.after(s)}if(s.innerHTML!==html)s.innerHTML=html;s.title=tip;s.classList.toggle("risk",st.risk&&!st.sent)});
   const p=box.parentNode;let sum=p.querySelector(".gssum");const L=Object.keys(GSTK.L).filter(u=>isFriend(u)).map(u=>({u,st:gsToday(u)})).filter(x=>x.st.n||x.st.sent).sort((a,b)=>b.st.n-a.st.n);
   if(!L.length){if(sum)sum.remove();return}const risk=L.filter(x=>x.st.risk&&!x.st.sent);
-  const h='<b>🔥 Rachas de regalos</b><small class="mut">Si los dos os enviáis un regalo cada día, la racha sube. Premios a los 3, 7, 14, 30, 60 y 100 días.</small>'+
+  const h='<b>🔥 Rachas de regalos</b><small class="mut">Si los dos os enviáis un regalo cada día, la racha sube: sus regalos traen más premio (+10 % por día, hasta ×3) y hay premios extra a los 3, 7, 14, 30, 60 y 100 días.</small>'+
     (risk.length?'<small class="gsrisk">⚠️ Envía hoy un regalo a '+risk.slice(0,4).map(x=>esc(frName(x.u))).join(", ")+(risk.length>4?" y "+(risk.length-4)+" más":"")+' para no perder la racha.</small>':'')+
     '<div class="gslist">'+L.slice(0,8).map(x=>'<span class="'+(x.st.done?'ok':x.st.risk&&!x.st.sent?'risk':'')+'">'+esc(frName(x.u))+' <b>🔥'+x.st.n+'</b>'+(x.st.done?' ✅':x.st.sent?' ⏳':'')+'</span>').join("")+'</div>';
   if(!sum){sum=document.createElement("div");sum.className="lgnow gssum";p.insertBefore(sum,box)}if(sum._h!==h){sum._h=h;sum.innerHTML=h}}

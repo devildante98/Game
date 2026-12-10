@@ -322,28 +322,50 @@ async function gfSend(u){
   if(!window.FB||!window.FB.gfSend)return;if(gfSentToday(u)){toast("Ya le has enviado un regalo hoy.");return}
   try{await window.FB.gfSend(u,pvNick(),today());S.gfs=S.gfs&&S.gfs.d===today()?S.gfs:{d:today(),u:{}};S.gfs.u[u]=1;save();snd("pop");toast("🎁 ¡Regalo enviado!");_frk="";frUI()}catch(e){toast("No se ha podido enviar el regalo. Inténtalo más tarde.")}
 }
-// lo que hay dentro de cada regalo
-function gfRoll(){const r=Math.random(),rw={t:0,it:{}};
+// (9.38) lo que hay dentro de cada regalo: tickets según la producción del pueblo (4-8 minutos), multiplicados por la
+// racha de regalos con ese amigo (+10 % por día, hasta ×3 con 20 días), y además un objeto, mejor con más racha.
+// Los primeros GF_DIA regalos abiertos cada día traen este premio; los demás, el básico de antes (así nadie se pasa del
+// límite diario de premios que comprueba el servidor al abrir de golpe cientos de regalos acumulados).
+const GF_DIA=25;
+const gfStreak=u=>{try{return u&&typeof gsToday==="function"?(gsToday(u).n|0):0}catch(e){return 0}};
+const gfMul=n=>1+.1*Math.min(20,n|0);
+function gfCount(){const d=today();if(!S.gfo||S.gfo.d!==d)S.gfo={d:d,n:0};return S.gfo}
+let GF_LAST={n:0,m:1,base:0};
+function gfRoll(g){const c=gfCount();c.n++;
+  if(c.n>GF_DIA){GF_LAST={n:0,m:1,base:1};return gfRollBase()}
+  const n=gfStreak(g&&g.from),m=gfMul(n),R=Math.random,rw={t:0,it:{}};GF_LAST={n:n,m:m,base:0};
+  rw.t=Math.round(Math.max(80000,prodH((4+R()*4)/60))*m);
+  const r=R(),x7=n>=7?1:0,x14=n>=14?1:0;
+  if(r<.40)rw.it[R()<.6?"sb":"ub"]=1+Math.floor(R()*3)+x7;
+  else if(r<.60)rw.it[["pot","spot","eter","rev"][Math.floor(R()*4)]]=2+x7;
+  else if(r<.75)rw.it[HOLD[Math.floor(R()*HOLD.length)][0]]=1;
+  else if(r<.90)rw.it.cand=1+x14;
+  else if(r<.97)rw.it.ub=3+2*x7;
+  else{if(x14)rw.it.mb=1;else rw.it.cand=2}
+  return rw}
+// el regalo de antes (desde el regalo n.º GF_DIA+1 del día)
+function gfRollBase(){const r=Math.random(),rw={t:0,it:{}};
   if(r<.55)rw.t=50000+Math.floor(Math.random()*250000);else if(r<.75)rw.it[Math.random()<.7?"sb":"ub"]=Math.random()<.5?2:1;else if(r<.92){const k=["pot","spot","eter","rev"][Math.floor(Math.random()*4)];rw.it[k]=2}else if(r<.98)rw.it[HOLD[Math.floor(Math.random()*HOLD.length)][0]]=1;else rw.it.cand=1;
   return rw}
 // abrir todos los regalos de una vez (de 10 en 10 a la vez, para que vaya rápido aunque haya cientos)
 let _gfAll=false;
 async function gfOpenAll(){if(_gfAll)return;
-  const L=GF.inc.slice();if(!L.length)return;_gfAll=true;const tot={t:0,it:{}},from=[];
+  const L=GF.inc.slice();if(!L.length)return;_gfAll=true;const tot={t:0,it:{}},from=[];let nb=0,ns=0;
   try{for(let i=0;i<L.length;i+=10){const P=L.slice(i,i+10),R=await Promise.allSettled(P.map(g=>window.FB.gfDel(g.id)));
-    P.forEach((g,j)=>{if(R[j].status!=="fulfilled")return;GF.inc=GF.inc.filter(x=>x.id!==g.id);const rw=gfRoll();grant(rw);tot.t+=rw.t||0;Object.keys(rw.it).forEach(k=>tot.it[k]=(tot.it[k]||0)+rw.it[k]);from.push(pvClean(g.fn||"Amigo"))});
+    P.forEach((g,j)=>{if(R[j].status!=="fulfilled")return;GF.inc=GF.inc.filter(x=>x.id!==g.id);const rw=gfRoll(g);grant(rw);if(GF_LAST.base)nb++;else if(GF_LAST.n>0)ns++;tot.t+=rw.t||0;Object.keys(rw.it).forEach(k=>tot.it[k]=(tot.it[k]||0)+rw.it[k]);from.push(pvClean(g.fn||"Amigo"))});
     if(L.length>20)toast("🎁 Abriendo regalos… "+from.length+"/"+L.length)}}finally{_gfAll=false}
   save();render();if(!from.length){toast("No se han podido abrir. Inténtalo más tarde.");return}snd("lvl");
   const nm=[...new Set(from)];
-  nxModal('<div class="gfbox">🎁</div><h3>¡Has abierto '+from.length+' regalo'+(from.length===1?'':'s')+'!</h3><p>En total había <b>'+rwTxt(tot)+'</b>.</p><small class="mut">De: '+esc(nm.slice(0,8).join(", ")+(nm.length>8?" y "+(nm.length-8)+" más":""))+'</small><small class="mut">No olvides devolverles el detalle.</small><button id="gfOk">¡Gracias!</button>');
+  nxModal('<div class="gfbox">🎁</div><h3>¡Has abierto '+from.length+' regalo'+(from.length===1?'':'s')+'!</h3><p>En total había <b>'+rwTxt(tot)+'</b>.</p>'+(ns?'<small>🔥 '+ns+' venían con bonus por vuestra racha de regalos.</small>':'')+(nb?'<small class="mut">Hoy ya has abierto más de '+GF_DIA+' regalos: '+nb+' traían el premio básico.</small>':'')+'<small class="mut">De: '+esc(nm.slice(0,8).join(", ")+(nm.length>8?" y "+(nm.length-8)+" más":""))+'</small><small class="mut">No olvides devolverles el detalle.</small><button id="gfOk">¡Gracias!</button>');
   $("gfOk").onclick=nxModalClose;$("gfOk").focus();_frk="";frUI()}
 async function gfOpen(id){
   const g=GF.inc.find(x=>x.id===id);if(!g)return;
   try{await window.FB.gfDel(id)}catch(e){toast("No se ha podido abrir. Inténtalo más tarde.");return}
   GF.inc=GF.inc.filter(x=>x.id!==id);
-  const rw=gfRoll();
+  const rw=gfRoll(g),gl=GF_LAST;
   grant(rw);save();render();snd("lvl");
-  nxModal('<div class="gfbox">🎁</div><h3>Regalo de '+esc(pvClean(g.fn||"un amigo"))+'</h3><p>¡Dentro había <b>'+rwTxt(rw)+'</b>!</p><small class="mut">No olvides devolverle el detalle.</small><button id="gfOk">¡Gracias!</button>');
+  const bon=gl.base?'<small class="mut">Hoy ya has abierto más de '+GF_DIA+' regalos: este trae el premio básico.</small>':gl.n>0?'<small>🔥 Racha de '+gl.n+(gl.n===1?' día':' días')+' con '+esc(pvClean(g.fn||"tu amigo"))+': premio ×'+String(Math.round(gl.m*10)/10).replace(".",",")+'</small>':'<small class="mut">💡 Si os enviáis regalos cada día, la racha sube y sus regalos traen más premio.</small>';
+  nxModal('<div class="gfbox">🎁</div><h3>Regalo de '+esc(pvClean(g.fn||"un amigo"))+'</h3><p>¡Dentro había <b>'+rwTxt(rw)+'</b>!</p>'+bon+'<small class="mut">No olvides devolverle el detalle.</small><button id="gfOk">¡Gracias!</button>');
   $("gfOk").onclick=nxModalClose;$("gfOk").focus();_frk="";frUI();
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-gfs],[data-gfo],[data-gfall],[data-gfoa]");if(!b)return;

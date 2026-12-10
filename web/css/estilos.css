@@ -387,7 +387,7 @@ h3 { font-size: 1.35rem; color: var(--oro); margin: 1.2em 0 .4em; }
   background: linear-gradient(transparent, rgba(5, 8, 30, .9));
 }
 
-/* ---------- Vídeo, audio y YouTube ---------- */
+/* ---------- Vídeo y audio ---------- */
 .rejilla-media {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -404,7 +404,7 @@ h3 { font-size: 1.35rem; color: var(--oro); margin: 1.2em 0 .4em; }
 .caja-media h3 { margin-top: 0; }
 .caja-media p { color: var(--suave); }
 
-video, iframe {
+video {
   display: block;
   width: 100%;
   height: auto;

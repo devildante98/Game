@@ -585,6 +585,10 @@ match /gifts/{id} {
     // 9.36 · Pokémon de cada día del Pokémon del día: solo lo lee y escribe el servidor (_server/pdd.js)
     match /pddDia/{d} {
       allow read, write: if false;
+      // 9.37 · el Pokémon del día de cada jugador (pddDia/{día}/u/{uid}): tampoco lo puede leer nadie más que el servidor
+      match /u/{uid} {
+        allow read, write: if false;
+      }
     }
     // guardados raros o rechazados que ha apuntado el servidor, para revisarlos en el panel de moderación
     match /flags/{id} {

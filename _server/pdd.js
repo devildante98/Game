@@ -1,7 +1,9 @@
 // =====================================================================================
 // POKÉMON DEL DÍA (9.36): todo lo decide el servidor
-// · El Pokémon de cada día lo elige el servidor al azar (azar criptográfico) y lo guarda en pddDia/{día}, que solo
-//   puede leer el servidor: el juego no puede calcularlo ni verlo hasta terminar.
+// · El Pokémon de cada día lo elige el servidor al azar (azar criptográfico) y lo guarda donde solo puede leerlo el
+//   servidor: el juego no puede calcularlo ni verlo hasta terminar.
+// · (9.37) Desde el 11-12-2026 (INDIV) cada jugador tiene SU Pokémon del día (pddDia/{día}/u/{uid}), así quien lo
+//   adivina no puede chivárselo a otro. Antes era el mismo para todos (pddDia/{día}).
 // · Cada intento se comprueba aquí: el servidor da las pistas, lleva la cuenta de intentos, la racha y el premio.
 // · Estado en users/{uid}.pdd (solo lo escribe el servidor):
 //     {d: día (Madrid), n: número del reto, g: [nombres probados], ok, fin, k: intentos al acertar (0 si no),
@@ -18,6 +20,7 @@ const E = require("./economia");
 const POOL = require("./pdd.json");
 const PM = new Map(POOL.map((p) => [p[0], p]));
 const N = 6, RAR = {C: 1, R: 2, E: 3, M: 4, L: 5}, D0 = Date.UTC(2026, 10, 25);
+const INDIV = "2026-12-11"; // primer día con un Pokémon distinto para cada jugador
 
 const utc = (day) => Date.UTC(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10));
 const numDia = (day) => Math.round((utc(day) - D0) / 864e5) + 1;
@@ -94,8 +97,8 @@ function vista(s, a, op) {
 async function pdd(tx, db, uid, S, ac, ahora, hoy, rnd, prev) {
   const op = ac && ac.op;
   if (!["ver", "probar"].includes(op)) return {error: "pdd-op"};
-  // el Pokémon de hoy: si todavía no existe, lo elige el primero que juega
-  const ref = db.doc("pddDia/" + hoy);
+  // el Pokémon de hoy: si todavía no existe, se elige ahora (desde INDIV, uno para cada jugador)
+  const ref = db.doc(hoy >= INDIV ? "pddDia/" + hoy + "/u/" + uid : "pddDia/" + hoy);
   const ds = await tx.get(ref);
   let a = ds.exists && PM.get(ds.data().a);
   if (!a) {
@@ -129,4 +132,4 @@ async function pdd(tx, db, uid, S, ac, ahora, hoy, rnd, prev) {
   return {out, st: s};
 }
 
-module.exports = {pdd, pista, premio, estado, numDia, POOL};
+module.exports = {pdd, pista, premio, estado, numDia, POOL, INDIV};

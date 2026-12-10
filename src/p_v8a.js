@@ -76,7 +76,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 const PDD_N=6;
 const pddPool=()=>P.filter(p=>v8Base(p)&&window._spr&&window._spr[p[0]]);
 const pddNum=day=>Math.round((Date.UTC(+day.slice(0,4),+day.slice(5,7)-1,+day.slice(8,10))-Date.UTC(2026,10,25))/864e5)+1;
-// (9.36) El Pokémon de cada día lo elige el SERVIDOR (_server/pdd.js) y el juego no lo conoce hasta terminar: cada
+// (9.36) El Pokémon de cada día lo elige el SERVIDOR (_server/pdd.js; desde la 9.37, uno para cada jugador) y el juego no lo conoce hasta terminar: cada
 // intento se manda al servidor, que devuelve las pistas, la racha y el premio. Hace falta tener cuenta.
 const pddKg=p=>{try{const id=window._spr[p[0]];const w=typeof WTH!=="undefined"?WTH[id]:null;return w?w/10:null}catch(e){return null}};
 function pddSt(){const d=v8Day();S.pdd=S.pdd&&typeof S.pdd==="object"?S.pdd:{st:0,best:0,n:0,w:0};if(S.pdd.d!==d){S.pdd.d=d;S.pdd.g=[];S.pdd.ok=0;S.pdd.done=0}return S.pdd}
@@ -96,9 +96,9 @@ async function pddAct(ac){
 function pddCells(n,c){const g=PM[n];if(!g)return[];const tg=tys(g),K={g:"ok",m:"mid",n:"no"},A={u:"⬆️",d:"⬇️"},w=pddKg(g);
   const v=[0,1].map(i=>tg[i]?EM[tg[i]]+" "+TIPO[tg[i]]:"—").concat(["Gen "+(g[3]|0),v8Stars(g[2]),w==null?"?":(w>=100?Math.round(w):w.toFixed(1).replace(".",","))+" kg"]);
   return v.map((x,i)=>({v:x,k:K[(c[i]||[])[0]]||"no",ar:A[(c[i]||[])[1]]||""}))}
-v8Tab("ret","pddP","Pokémon del día","🔎 Pokémon del día","Adivina el Pokémon de hoy en 6 intentos. Cada intento te da pistas: tipos, generación, rareza y peso. Es el mismo para todos los entrenadores, ¡y cambia cada día a medianoche!",()=>pddUI(),0);
+v8Tab("ret","pddP","Pokémon del día","🔎 Pokémon del día","Adivina tu Pokémon de hoy en 6 intentos. Cada intento te da pistas: tipos, generación, rareza y peso. Cada entrenador tiene el suyo, así nadie te puede chivar la respuesta. ¡Cambia cada día a medianoche!",()=>pddUI(),0);
 function pddUI(){const b=$("pddPB");if(!b)return;
-  if(!pddOn()){b.innerHTML='<p class="mut">🔐 Inicia sesión con tu cuenta para jugar al Pokémon del día. Es el mismo para todos los entrenadores y lo comprueba el servidor, así nadie puede hacer trampas.</p>';return}
+  if(!pddOn()){b.innerHTML='<p class="mut">🔐 Inicia sesión con tu cuenta para jugar al Pokémon del día. Cada entrenador tiene el suyo y lo comprueba el servidor, así nadie puede hacer trampas.</p>';return}
   const v=PDD.v;
   if(!v||v.d!==v8Day()){b.innerHTML='<p class="mut">Cargando el Pokémon del día…</p>';if(!PDD.busy&&Date.now()-(PDD.rq||0)>4000){PDD.busy=1;PDD.rq=Date.now();pddAct({op:"ver"}).then(x=>{PDD.busy=0;if(x)pddUI();else b.innerHTML='<p class="mut">No se ha podido cargar. <button class="alt" id="pddRe">Reintentar</button></p>'})}return}
   const fin=!!v.fin,ans=v.a&&PM[v.a]?PM[v.a]:null,sil=v.sil&&PM[v.sil]?PM[v.sil]:null;

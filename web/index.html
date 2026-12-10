@@ -49,6 +49,7 @@
         <a class="boton boton-oro" href="/">▶ ¡Jugar gratis!</a>
         <a class="boton boton-cristal" href="#inicio">Descubre el juego ↓</a>
       </p>
+      <p class="version-actual"><a id="verAct" href="#novedades" hidden></a></p>
       <ul class="cifras">
         <li><strong>1.279</strong> Pokémon</li>
         <li><strong>6</strong> regiones</li>
@@ -227,7 +228,7 @@
             <thead>
               <tr><th scope="col">Versión</th><th scope="col">Fecha</th><th scope="col">Novedad principal</th></tr>
             </thead>
-            <tbody>
+            <tbody id="novTabla">
               <tr><td><span class="version">9.34</span></td><td><time datetime="2026-12-09">9/12/2026</time></td><td>Racha de victorias en el Bingo, con premios cada vez mayores</td></tr>
               <tr><td><span class="version">9.32</span></td><td><time datetime="2026-12-09">9/12/2026</time></td><td>Dos salas nuevas de Bingo: Campeones y Leyenda</td></tr>
               <tr><td><span class="version">9.31</span></td><td><time datetime="2026-12-09">9/12/2026</time></td><td>Chat en las partidas de Bingo</td></tr>
@@ -242,6 +243,16 @@
             </tfoot>
           </table>
         </section>
+      </div>
+
+      <!-- Novedades al detalle: se rellenan solas con novedades.json (lo genera el juego en cada versión) -->
+      <div id="novDetalle" class="nov-detalle" hidden>
+        <h3>🆕 Lo último, al detalle</h3>
+        <div id="novTarjetas" class="nov-tarjetas"></div>
+        <details class="nov-todas">
+          <summary>Ver todas las novedades</summary>
+          <ol id="novTodas"></ol>
+        </details>
       </div>
       <p class="volver"><a href="#arriba">↑ Volver al menú</a></p>
     </section>
@@ -349,5 +360,7 @@
     <p>&copy; 2026 Poke Gacha Online · Juego gratuito de navegador · <a href="/">pokegachaonline.es</a></p>
     <p><small>Proyecto sin ánimo de lucro creado por fans. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company.</small></p>
   </footer>
+  <!-- Novedades del juego, siempre al día -->
+  <script src="js/novedades.js" defer></script>
 </body>
 </html>

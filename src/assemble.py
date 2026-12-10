@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.34";
+const GAME_VER="9.35";
 const NEWS=[
+{v:"2026-12-10-9.35",ver:"9.35",at:"2026-12-10T09:14",t:"🌐 ¡Ya tenemos página web!",tt:"pokegachaonline.es/web",l:["🌐 Estrenamos la web del juego en pokegachaonline.es/web: qué es Poke Gacha Online, capturas, vídeo, música, la ficha del juego y un formulario de contacto.","📰 Las novedades del juego salen también en la web y se actualizan solas con cada versión.","🏘️ Nuevo botón «Web» en el pueblo, debajo de Novedades. También está en el menú Más y en la ventana de inicio de sesión.","🔗 Se abre en otra pestaña, así no pierdes la partida. ¡Compártela con tus amigos!"]},
 {v:"2026-12-09-9.34",ver:"9.34",at:"2026-12-09T12:21",t:"🔥 ¡Racha de victorias en el Bingo!",tt:"Gana partidas seguidas y los premios crecen",l:["🔥 Cada partida seguida en la que cantas la línea o el bingo ganador suma 1 a tu racha. Si juegas una partida y no ganas nada, vuelve a 0.","🎟️ Bonus de racha: los tickets del premio suben un 20 % por cada victoria seguida anterior (×1,2 con 2 seguidas, ×1,4 con 3… hasta ×3 con 11 o más).","🎁 Regalos extra al ganar con racha de 3 o más: 2 Caramelos Raros; con 5 o más, además una Master Ball; con 10 o más, además un Cristal Supremo.","👥 Solo cuentan las partidas con 2 jugadores o más (jugando solo no sube ni se corta).","📊 Arriba en la sala ves tu racha, tu mejor racha y lo que ganarías de más en la próxima. La lleva el servidor, como los premios."]},
 {v:"2026-12-09-9.33",ver:"9.33",at:"2026-12-09T12:09",t:"💬 Más frases rápidas en el Bingo",tt:"17 frases para el chat de la partida",l:["💬 El chat de la partida del Bingo tiene ahora 17 frases rápidas: «¡Hola a todos! 👋», «¡Qué nervios! 😬», «¡No me sale ninguno! 😩», «¡Esta es la mía! 😎», «¡Bea, saca el mío! 🙏», «¡Qué suerte tienes! 😮», «¡Jajaja! 😂», «¡Gracias! 💜», «¡Otra partida! 🔁», «¡Hasta la próxima! 👋»…","➕ Las más usadas se ven siempre; pulsa «➕ Más» para ver el resto."]},
 {v:"2026-12-09-9.32.1",ver:"9.32.1",at:"2026-12-09T11:54",t:"🔧 Arreglos/Mejoras",tt:"Tabla de premios del Casino corregida",l:["🎰 Las tablas de premios del Casino (Tragaperras, Ruleta, Carreras y Veintiuno) ya no cuentan el «Evento ×2» de producción, que no se aplica a los premios. Antes, con el ×2 activo, la tabla prometía el doble de tickets de los que se recibían."]},
@@ -1096,5 +1097,6 @@ H=H.replace('function fok(p){','function genOk(p,g){g=+g;if(!g||p[3]===g)return 
 H=H.replace('p[3]===+$("fg").value','genOk(p,$("fg").value)').replace('p[3]===+g)','genOk(p,g))')
 H=H.replace('__GAMEVER__',re.search(r'const GAME_VER="([^"]+)"',H).group(1))
 open(W + 'index.html', 'w', encoding='utf-8').write(H)
+exec(open(W+'web_news.py',encoding='utf-8').read())
 print('OK', len(H.encode()))
 exec(open(W+'build_i18n.py',encoding='utf-8').read())

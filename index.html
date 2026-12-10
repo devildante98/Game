@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.34"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.35"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796815285">
+<meta name="game-build" content="1796890613">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3287,6 +3287,12 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 .cuwant .cuwi img{filter:brightness(0) invert(.9);width:34px!important;height:34px!important;margin:0!important}
 .mgcard{position:relative}.mgnew{position:absolute;top:8px;right:-6px;padding:2px 10px;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#ff4f7a,#ff9a3c);color:#fff;font-size:.66rem;font-weight:900;letter-spacing:.5px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 
+/* (9.35) enlace a la web del juego en la ventana de inicio de sesión */
+#aweb{display:block;margin-top:2px;padding:9px 12px;border-radius:12px;text-align:center;font-weight:800;font-size:.92rem;text-decoration:none;color:#2b5bd7;background:rgba(43,123,255,.1);border:1px dashed rgba(43,123,255,.45)}
+#aweb:hover{background:rgba(43,123,255,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #aweb{color:#9cc3ff}}
+:root[data-theme="dark"] #aweb{color:#9cc3ff}
+
 /* aspectos de la Poké Ball (generado por src/tools/aspectos/aspectos_bola.py; no editar a mano) */
 .bigball.bs-great{background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E %3Cdefs%3E%3CradialGradient id=%22t%22 cx=%2234%25%22 cy=%2226%25%22 r=%2278%25%22%3E%3Cstop offset=%220%22 stop-color=%22%236fc0ff%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%233a8cf0%22/%3E%3Cstop offset=%22.8%22 stop-color=%22%232a5fc8%22/%3E%3Cstop offset=%221%22 stop-color=%22%231c3d8a%22/%3E%3C/radialGradient%3E %3ClinearGradient id=%22b%22 x1=%220%22 y1=%220%22 x2=%22.35%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23ece4fb%22/%3E%3Cstop offset=%22.8%22 stop-color=%22%23c4bede%22/%3E%3Cstop offset=%221%22 stop-color=%22%239d9abb%22/%3E%3C/linearGradient%3E %3CclipPath id=%22c%22%3E%3Cpath d=%22M6 54 A44 44 0 0 1 94 54 Q50 64 6 54Z%22/%3E%3C/clipPath%3E%3CclipPath id=%22d%22%3E%3Cpath d=%22M6 54 Q50 64 94 54 A44 44 0 0 1 6 54Z%22/%3E%3C/clipPath%3E%3C/defs%3E %3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22url%28%23b%29%22/%3E %3Cg clip-path=%22url%28%23d%29%22%3E%3C/g%3E %3Cg clip-path=%22url%28%23c%29%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22url%28%23t%29%22/%3E%3Cpath d=%22M12 30 Q22 16 34 12 L40 22 Q28 26 20 38Z%22 fill=%22%23e2403a%22/%3E%3Cpath d=%22M88 30 Q78 16 66 12 L60 22 Q72 26 80 38Z%22 fill=%22%23c33434%22/%3E%3C/g%3E %3Cpath d=%22M6 54 Q50 64 94 54 L94 60 Q50 71 6 60Z%22 fill=%22%233c4444%22/%3E %3Cellipse cx=%2233%22 cy=%2222%22 rx=%229%22 ry=%226%22 fill=%22%23ffffff%22 opacity=%22.6%22 transform=%22rotate%28-30 33 22%29%22/%3E %3Cellipse cx=%2229%22 cy=%2219%22 rx=%224%22 ry=%222.6%22 fill=%22%23ffffff%22 opacity=%22.85%22 transform=%22rotate%28-30 29 19%29%22/%3E %3Ccircle cx=%2240%22 cy=%2261%22 r=%2212.5%22 fill=%22%23313131%22/%3E%3Ccircle cx=%2240%22 cy=%2261%22 r=%228.5%22 fill=%22%23decef7%22/%3E%3Ccircle cx=%2239%22 cy=%2260%22 r=%225.5%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2237.5%22 cy=%2258.5%22 r=%221.8%22 fill=%22%23ffffff%22 opacity=%22.9%22/%3E %3Cellipse cx=%2266%22 cy=%2280%22 rx=%2214%22 ry=%225%22 fill=%22%23ffffff%22 opacity=%22.3%22 transform=%22rotate%28-18 66 80%29%22/%3E %3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22none%22 stroke=%22%23313131%22 stroke-width=%225%22/%3E %3C/svg%3E') center/100% 100% no-repeat!important}
 .bigball.bs-ultra{background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E %3Cdefs%3E%3CradialGradient id=%22t%22 cx=%2234%25%22 cy=%2226%25%22 r=%2278%25%22%3E%3Cstop offset=%220%22 stop-color=%22%235a6470%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%233a434c%22/%3E%3Cstop offset=%22.8%22 stop-color=%22%23262d34%22/%3E%3Cstop offset=%221%22 stop-color=%22%2314191e%22/%3E%3C/radialGradient%3E %3ClinearGradient id=%22b%22 x1=%220%22 y1=%220%22 x2=%22.35%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23ece4fb%22/%3E%3Cstop offset=%22.8%22 stop-color=%22%23c4bede%22/%3E%3Cstop offset=%221%22 stop-color=%22%239d9abb%22/%3E%3C/linearGradient%3E %3CclipPath id=%22c%22%3E%3Cpath d=%22M6 54 A44 44 0 0 1 94 54 Q50 64 6 54Z%22/%3E%3C/clipPath%3E%3CclipPath id=%22d%22%3E%3Cpath d=%22M6 54 Q50 64 94 54 A44 44 0 0 1 6 54Z%22/%3E%3C/clipPath%3E%3C/defs%3E %3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22url%28%23b%29%22/%3E %3Cg clip-path=%22url%28%23d%29%22%3E%3C/g%3E %3Cg clip-path=%22url%28%23c%29%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22url%28%23t%29%22/%3E%3Cpath d=%22M30 9 L30 56 L44 59 L44 30 L58 30 L58 59 L70 57 L70 11 Q60 7 58 8 L58 20 L44 20 L44 7 Q36 7 30 9Z%22 fill=%22%23ffd63a%22/%3E%3Cpath d=%22M30 9 L30 56 L34 57 L34 10Z%22 fill=%22%23fff36a%22/%3E%3C/g%3E %3Cpath d=%22M6 54 Q50 64 94 54 L94 60 Q50 71 6 60Z%22 fill=%22%233c4444%22/%3E %3Cellipse cx=%2233%22 cy=%2222%22 rx=%229%22 ry=%226%22 fill=%22%23ffffff%22 opacity=%22.6%22 transform=%22rotate%28-30 33 22%29%22/%3E %3Cellipse cx=%2229%22 cy=%2219%22 rx=%224%22 ry=%222.6%22 fill=%22%23ffffff%22 opacity=%22.85%22 transform=%22rotate%28-30 29 19%29%22/%3E %3Ccircle cx=%2240%22 cy=%2261%22 r=%2212.5%22 fill=%22%23313131%22/%3E%3Ccircle cx=%2240%22 cy=%2261%22 r=%228.5%22 fill=%22%23decef7%22/%3E%3Ccircle cx=%2239%22 cy=%2260%22 r=%225.5%22 fill=%22%23ffffff%22/%3E%3Ccircle cx=%2237.5%22 cy=%2258.5%22 r=%221.8%22 fill=%22%23ffffff%22 opacity=%22.9%22/%3E %3Cellipse cx=%2266%22 cy=%2280%22 rx=%2214%22 ry=%225%22 fill=%22%23ffffff%22 opacity=%22.3%22 transform=%22rotate%28-18 66 80%29%22/%3E %3Ccircle cx=%2250%22 cy=%2250%22 r=%2244%22 fill=%22none%22 stroke=%22%23313131%22 stroke-width=%225%22/%3E %3C/svg%3E') center/100% 100% no-repeat!important}
@@ -4094,7 +4100,8 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
       <button type="button" class="pclink" id="alocal">Jugar sin cuenta (solo en este navegador)</button>
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
-    <small class="pcver">Versión 9.34</small>
+    <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
+    <small class="pcver">Versión 9.35</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8882,8 +8889,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.34";
+const GAME_VER="9.35";
 const NEWS=[
+{v:"2026-12-10-9.35",ver:"9.35",at:"2026-12-10T09:14",t:"🌐 ¡Ya tenemos página web!",tt:"pokegachaonline.es/web",l:["🌐 Estrenamos la web del juego en pokegachaonline.es/web: qué es Poke Gacha Online, capturas, vídeo, música, la ficha del juego y un formulario de contacto.","📰 Las novedades del juego salen también en la web y se actualizan solas con cada versión.","🏘️ Nuevo botón «Web» en el pueblo, debajo de Novedades. También está en el menú Más y en la ventana de inicio de sesión.","🔗 Se abre en otra pestaña, así no pierdes la partida. ¡Compártela con tus amigos!"]},
 {v:"2026-12-09-9.34",ver:"9.34",at:"2026-12-09T12:21",t:"🔥 ¡Racha de victorias en el Bingo!",tt:"Gana partidas seguidas y los premios crecen",l:["🔥 Cada partida seguida en la que cantas la línea o el bingo ganador suma 1 a tu racha. Si juegas una partida y no ganas nada, vuelve a 0.","🎟️ Bonus de racha: los tickets del premio suben un 20 % por cada victoria seguida anterior (×1,2 con 2 seguidas, ×1,4 con 3… hasta ×3 con 11 o más).","🎁 Regalos extra al ganar con racha de 3 o más: 2 Caramelos Raros; con 5 o más, además una Master Ball; con 10 o más, además un Cristal Supremo.","👥 Solo cuentan las partidas con 2 jugadores o más (jugando solo no sube ni se corta).","📊 Arriba en la sala ves tu racha, tu mejor racha y lo que ganarías de más en la próxima. La lleva el servidor, como los premios."]},
 {v:"2026-12-09-9.33",ver:"9.33",at:"2026-12-09T12:09",t:"💬 Más frases rápidas en el Bingo",tt:"17 frases para el chat de la partida",l:["💬 El chat de la partida del Bingo tiene ahora 17 frases rápidas: «¡Hola a todos! 👋», «¡Qué nervios! 😬», «¡No me sale ninguno! 😩», «¡Esta es la mía! 😎», «¡Bea, saca el mío! 🙏», «¡Qué suerte tienes! 😮», «¡Jajaja! 😂», «¡Gracias! 💜», «¡Otra partida! 🔁», «¡Hasta la próxima! 👋»…","➕ Las más usadas se ven siempre; pulsa «➕ Más» para ver el resto."]},
 {v:"2026-12-09-9.32.1",ver:"9.32.1",at:"2026-12-09T11:54",t:"🔧 Arreglos/Mejoras",tt:"Tabla de premios del Casino corregida",l:["🎰 Las tablas de premios del Casino (Tragaperras, Ruleta, Carreras y Veintiuno) ya no cuentan el «Evento ×2» de producción, que no se aplica a los premios. Antes, con el ×2 activo, la tabla prometía el doble de tickets de los que se recibían."]},
@@ -9426,7 +9434,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796815285";
+const GAME_B="1796890613";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -16102,6 +16110,7 @@ const GMI={
   flame:'<path d="M24 4c3 8 13 12 13 25a13 13 0 0 1-26 0c0-7 4-10 6-14 1 4 3 6 5 6-2-6 0-12 2-17z" fill="#ff8a1e" '+GMK+'/><path d="M24 24c2 4 7 6 7 12a7 7 0 0 1-14 0c0-4 3-6 4-9 1 2 2 3 3 3z" fill="#ffd23f"/>',
   back:'<path d="M28 9L13 24l15 15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
   help:'<circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="4"/><path d="M18 19a6 6 0 1 1 9 5c-2 1-3 2-3 5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="35" r="2.8" fill="#fff"/>',
+  web:'<circle cx="24" cy="24" r="19" fill="#5ab8ff" '+GMK+'/><path d="M9 17c5 1 6 5 10 5s3 6 7 7 2 8 0 12M30 6c-2 4 2 7 6 8s5 6 9 5" fill="none" stroke="#1b2340" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13c3 0 5 2 4 5s-5 3-7 1M27 27c3-1 7 0 8 3s-2 6-5 6-5-6-3-9z" fill="#5ad16f" stroke="#1b2340" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="17" cy="15" rx="5" ry="2.5" fill="#fff" opacity=".45" transform="rotate(-30 17 15)"/>',
   home:'<path d="M6 23L24 7l18 16" fill="none" '+GMK+'/><path d="M11 20v22h26V20" fill="#ffe7a8" '+GMK+'/><rect x="20" y="29" width="8" height="13" fill="#e8414f" '+GMK.replace('3"','2.4"')+'/>'
 };
 const gI=(k,s)=>'<svg viewBox="0 0 48 48" width="'+(s||28)+'" height="'+(s||28)+'" aria-hidden="true">'+(GMI[k]||"")+'</svg>';
@@ -16254,7 +16263,7 @@ function gmInit(){
   const sc=gmEl("div","gScr","",'<div class="hubw"><div class="hubh"><button class="gback" id="gBack" aria-label="Volver">'+gI("back",26)+'</button><span class="hubi" id="gScrI"></span><div class="hubtt"><b id="gScrT"></b><small id="gScrD"></small></div><button class="ghq" id="gHelp" aria-label="Ayuda">'+gI("help",24)+'</button><button class="ghq gscx" id="gScrX" aria-label="Cerrar">✕</button></div><div class="hubb" id="gScrB"></div></div>');sc.hidden=true;sc.setAttribute("role","dialog");
   // escenario: botones laterales, entrenador y compañero, y el pueblo
   const farm=$("farm");
-  const SL=[["gift","Premios","earnP","#ff8a1e"],["game","Minijuegos","mg","#8a5cff"],["pass","Pase","pass","#3a8cff"],["party","Evento","hh","#ff4f8a"]],SR=[["quest","Misiones","qP","#14b886"],["bag","Mochila","bagU","#f0a020"],["news","Novedades","news","#e0447a"]];
+  const SL=[["gift","Premios","earnP","#ff8a1e"],["game","Minijuegos","mg","#8a5cff"],["pass","Pase","pass","#3a8cff"],["party","Evento","hh","#ff4f8a"]],SR=[["quest","Misiones","qP","#14b886"],["bag","Mochila","bagU","#f0a020"],["news","Novedades","news","#e0447a"],["web","Web","web","#2b7bff"]];
   gmEl("div","gSideL","gside",SL.map(s=>'<button data-gs="'+s[2]+'" style="--c:'+s[3]+'"><span class="gsi">'+gI(s[0],36)+'</span><b>'+s[1]+'</b><i class="gbd" hidden></i></button>').join(""),farm);
   gmEl("div","gSideR","gside",SR.map(s=>'<button data-gs="'+s[2]+'" style="--c:'+s[3]+'"><span class="gsi">'+gI(s[0],36)+'</span><b>'+s[1]+'</b><i class="gbd" hidden></i></button>').join(""),farm);
   const orb=farm.querySelector(".orb");if(orb){gmEl("div","gRays","",'',orb);gmEl("div","gPed","",'<i></i>',orb);gmEl("div","gTr","",'',orb);gmEl("div","gBud","",'',orb);gmEl("i","gGround","",'',orb)}
@@ -16346,7 +16355,7 @@ function gmClick(e){const t=e.target;if(!t.closest||!gmOn())return;
     setTimeout(gmNav,40);return}
   const sb=t.closest("[data-gs]");if(sb){e.stopPropagation();const k=sb.dataset.gs;snd("ui");gmVib(10);
     if(k==="earnP")gmOpen("earnP");else if(k==="mg")$("mgBan")&&$("mgBan").click();else if(k==="pass")$("passMini")&&$("passMini").click();else if(k==="hh")$("hhBan")&&$("hhBan").click();
-    else if(k==="qP")hubOpen("prg","qP");else if(k==="upg"&&typeof upgOpen==="function")upgOpen();else if(k==="bagU")hubOpen("bag","bagU");else if(k==="news"&&typeof newsShow==="function"){newsShow(true);try{S.newsV=GAME_V;save()}catch(e){}}return}
+    else if(k==="qP")hubOpen("prg","qP");else if(k==="upg"&&typeof upgOpen==="function")upgOpen();else if(k==="bagU")hubOpen("bag","bagU");else if(k==="news"&&typeof newsShow==="function"){newsShow(true);try{S.newsV=GAME_V;save()}catch(e){}}else if(k==="web"&&typeof webOpen==="function")webOpen();return}
   const bd=t.closest("[data-gb]");if(bd){e.stopPropagation();const i=+bd.dataset.gb;snd("ui");gmVib(8);if(typeof upgOpen==="function"){upgOpen(i);return}gmOpen("shopP");
     setTimeout(()=>{const tl=$("bg"+i);if(!tl)return;try{tl._siv({block:"center",behavior:"smooth"})}catch(x){}tl.classList.remove("gflash");void tl.offsetWidth;tl.classList.add("gflash")},90);return}
   if(t.closest("#gMed")){e.stopPropagation();e.preventDefault();snd("ui");hubOpen("adv","gymP");return}
@@ -23295,6 +23304,11 @@ function dcOpen(){try{snd("ui")}catch(e){}window.open(DISCORD_URL,"_blank","noop
 const WA_URL="https://chat.whatsapp.com/KVuYBCb68g30o0gF1s4Ob2";
 const WA_IC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.9a9.1 9.1 0 0 0-7.9 13.6L3 20.9l4.5-1.2A9.1 9.1 0 1 0 12 2.9z"/><path fill="currentColor" d="M8.9 7.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5a6.4 6.4 0 0 0 2.5 2.4c.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.3.3.5 0 .5-.2 1.1-.6 1.5-.5.5-1.4.8-2.2.6-1.3-.3-2.9-1.2-4.2-2.5-1.3-1.3-2-2.7-2.2-3.7-.2-.9 0-1.7.5-2.3z"/></svg>';
 function waOpen(){try{snd("ui")}catch(e){}window.open(WA_URL,"_blank","noopener")}
+// (9.35) WEB DEL JUEGO: pokegachaonline.es/web/ (portada, novedades, galería, contacto). Se abre en otra pestaña para no
+// cerrar la partida. Accesos: botón «Web» del pueblo (debajo de Novedades), menú Más y la ventana de inicio de sesión
+// (ese enlace, #aweb, está escrito en la portada de add_new.py porque la ventana sale antes de que arranque el juego).
+const WEB_URL="/web/";
+function webOpen(){try{snd("ui")}catch(e){}window.open(WEB_URL,"_blank","noopener")}
 (function(){if(document.getElementById("dcb"))return;
   const a=document.createElement("a");a.id="dcb";a.href=DISCORD_URL;a.target="_blank";a.rel="noopener";a.title="Únete al servidor de Discord de Poke Gacha Online";a.setAttribute("aria-label",a.title);
   a.innerHTML=DC_IC+'<span>Discord</span>';a.addEventListener("click",()=>{try{snd("ui")}catch(e){}});document.body.appendChild(a);
@@ -23364,8 +23378,8 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
 {const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}}}
 addEventListener("resize",dcPlace);setInterval(dcPlace,1000);setTimeout(dcPlace,300);
 // acceso en el menú Más
-{const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"]);if(!g.act.some(x=>x[1]==="whatsapp"))g.act.splice(1,0,["🟢 WhatsApp","whatsapp"])}}
-document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest('#hubTabs [data-ha="discord"]');if(b){e.preventDefault();dcOpen()}const w=t.closest('#hubTabs [data-ha="whatsapp"]');if(w){e.preventDefault();waOpen()}});
+{const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"]);if(!g.act.some(x=>x[1]==="whatsapp"))g.act.splice(1,0,["🟢 WhatsApp","whatsapp"]);if(!g.act.some(x=>x[1]==="web"))g.act.splice(2,0,["🌐 Web del juego","web"])}}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest('#hubTabs [data-ha="discord"]');if(b){e.preventDefault();dcOpen()}const w=t.closest('#hubTabs [data-ha="whatsapp"]');if(w){e.preventDefault();waOpen()}const wb=t.closest('#hubTabs [data-ha="web"]');if(wb){e.preventDefault();webOpen()}});
 
 // =====================================================================================
 // MOTOR 3D LIGERO (WebGL, sin librerías) para los minijuegos 3D y la Base secreta
@@ -28350,7 +28364,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.34";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.35";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

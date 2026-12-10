@@ -33,6 +33,7 @@ const GMI={
   flame:'<path d="M24 4c3 8 13 12 13 25a13 13 0 0 1-26 0c0-7 4-10 6-14 1 4 3 6 5 6-2-6 0-12 2-17z" fill="#ff8a1e" '+GMK+'/><path d="M24 24c2 4 7 6 7 12a7 7 0 0 1-14 0c0-4 3-6 4-9 1 2 2 3 3 3z" fill="#ffd23f"/>',
   back:'<path d="M28 9L13 24l15 15" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
   help:'<circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="4"/><path d="M18 19a6 6 0 1 1 9 5c-2 1-3 2-3 5" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="35" r="2.8" fill="#fff"/>',
+  web:'<circle cx="24" cy="24" r="19" fill="#5ab8ff" '+GMK+'/><path d="M9 17c5 1 6 5 10 5s3 6 7 7 2 8 0 12M30 6c-2 4 2 7 6 8s5 6 9 5" fill="none" stroke="#1b2340" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13c3 0 5 2 4 5s-5 3-7 1M27 27c3-1 7 0 8 3s-2 6-5 6-5-6-3-9z" fill="#5ad16f" stroke="#1b2340" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="17" cy="15" rx="5" ry="2.5" fill="#fff" opacity=".45" transform="rotate(-30 17 15)"/>',
   home:'<path d="M6 23L24 7l18 16" fill="none" '+GMK+'/><path d="M11 20v22h26V20" fill="#ffe7a8" '+GMK+'/><rect x="20" y="29" width="8" height="13" fill="#e8414f" '+GMK.replace('3"','2.4"')+'/>'
 };
 const gI=(k,s)=>'<svg viewBox="0 0 48 48" width="'+(s||28)+'" height="'+(s||28)+'" aria-hidden="true">'+(GMI[k]||"")+'</svg>';
@@ -185,7 +186,7 @@ function gmInit(){
   const sc=gmEl("div","gScr","",'<div class="hubw"><div class="hubh"><button class="gback" id="gBack" aria-label="Volver">'+gI("back",26)+'</button><span class="hubi" id="gScrI"></span><div class="hubtt"><b id="gScrT"></b><small id="gScrD"></small></div><button class="ghq" id="gHelp" aria-label="Ayuda">'+gI("help",24)+'</button><button class="ghq gscx" id="gScrX" aria-label="Cerrar">✕</button></div><div class="hubb" id="gScrB"></div></div>');sc.hidden=true;sc.setAttribute("role","dialog");
   // escenario: botones laterales, entrenador y compañero, y el pueblo
   const farm=$("farm");
-  const SL=[["gift","Premios","earnP","#ff8a1e"],["game","Minijuegos","mg","#8a5cff"],["pass","Pase","pass","#3a8cff"],["party","Evento","hh","#ff4f8a"]],SR=[["quest","Misiones","qP","#14b886"],["bag","Mochila","bagU","#f0a020"],["news","Novedades","news","#e0447a"]];
+  const SL=[["gift","Premios","earnP","#ff8a1e"],["game","Minijuegos","mg","#8a5cff"],["pass","Pase","pass","#3a8cff"],["party","Evento","hh","#ff4f8a"]],SR=[["quest","Misiones","qP","#14b886"],["bag","Mochila","bagU","#f0a020"],["news","Novedades","news","#e0447a"],["web","Web","web","#2b7bff"]];
   gmEl("div","gSideL","gside",SL.map(s=>'<button data-gs="'+s[2]+'" style="--c:'+s[3]+'"><span class="gsi">'+gI(s[0],36)+'</span><b>'+s[1]+'</b><i class="gbd" hidden></i></button>').join(""),farm);
   gmEl("div","gSideR","gside",SR.map(s=>'<button data-gs="'+s[2]+'" style="--c:'+s[3]+'"><span class="gsi">'+gI(s[0],36)+'</span><b>'+s[1]+'</b><i class="gbd" hidden></i></button>').join(""),farm);
   const orb=farm.querySelector(".orb");if(orb){gmEl("div","gRays","",'',orb);gmEl("div","gPed","",'<i></i>',orb);gmEl("div","gTr","",'',orb);gmEl("div","gBud","",'',orb);gmEl("i","gGround","",'',orb)}
@@ -277,7 +278,7 @@ function gmClick(e){const t=e.target;if(!t.closest||!gmOn())return;
     setTimeout(gmNav,40);return}
   const sb=t.closest("[data-gs]");if(sb){e.stopPropagation();const k=sb.dataset.gs;snd("ui");gmVib(10);
     if(k==="earnP")gmOpen("earnP");else if(k==="mg")$("mgBan")&&$("mgBan").click();else if(k==="pass")$("passMini")&&$("passMini").click();else if(k==="hh")$("hhBan")&&$("hhBan").click();
-    else if(k==="qP")hubOpen("prg","qP");else if(k==="upg"&&typeof upgOpen==="function")upgOpen();else if(k==="bagU")hubOpen("bag","bagU");else if(k==="news"&&typeof newsShow==="function"){newsShow(true);try{S.newsV=GAME_V;save()}catch(e){}}return}
+    else if(k==="qP")hubOpen("prg","qP");else if(k==="upg"&&typeof upgOpen==="function")upgOpen();else if(k==="bagU")hubOpen("bag","bagU");else if(k==="news"&&typeof newsShow==="function"){newsShow(true);try{S.newsV=GAME_V;save()}catch(e){}}else if(k==="web"&&typeof webOpen==="function")webOpen();return}
   const bd=t.closest("[data-gb]");if(bd){e.stopPropagation();const i=+bd.dataset.gb;snd("ui");gmVib(8);if(typeof upgOpen==="function"){upgOpen(i);return}gmOpen("shopP");
     setTimeout(()=>{const tl=$("bg"+i);if(!tl)return;try{tl._siv({block:"center",behavior:"smooth"})}catch(x){}tl.classList.remove("gflash");void tl.offsetWidth;tl.classList.add("gflash")},90);return}
   if(t.closest("#gMed")){e.stopPropagation();e.preventDefault();snd("ui");hubOpen("adv","gymP");return}

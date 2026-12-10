@@ -11,6 +11,11 @@ function dcOpen(){try{snd("ui")}catch(e){}window.open(DISCORD_URL,"_blank","noop
 const WA_URL="https://chat.whatsapp.com/KVuYBCb68g30o0gF1s4Ob2";
 const WA_IC='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2.9a9.1 9.1 0 0 0-7.9 13.6L3 20.9l4.5-1.2A9.1 9.1 0 1 0 12 2.9z"/><path fill="currentColor" d="M8.9 7.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.1.4 0 .5a6.4 6.4 0 0 0 2.5 2.4c.2.1.4.1.5-.1l.7-.8c.2-.2.4-.2.6-.1l1.8.9c.2.1.3.3.3.5 0 .5-.2 1.1-.6 1.5-.5.5-1.4.8-2.2.6-1.3-.3-2.9-1.2-4.2-2.5-1.3-1.3-2-2.7-2.2-3.7-.2-.9 0-1.7.5-2.3z"/></svg>';
 function waOpen(){try{snd("ui")}catch(e){}window.open(WA_URL,"_blank","noopener")}
+// (9.35) WEB DEL JUEGO: pokegachaonline.es/web/ (portada, novedades, galería, contacto). Se abre en otra pestaña para no
+// cerrar la partida. Accesos: botón «Web» del pueblo (debajo de Novedades), menú Más y la ventana de inicio de sesión
+// (ese enlace, #aweb, está escrito en la portada de add_new.py porque la ventana sale antes de que arranque el juego).
+const WEB_URL="/web/";
+function webOpen(){try{snd("ui")}catch(e){}window.open(WEB_URL,"_blank","noopener")}
 (function(){if(document.getElementById("dcb"))return;
   const a=document.createElement("a");a.id="dcb";a.href=DISCORD_URL;a.target="_blank";a.rel="noopener";a.title="Únete al servidor de Discord de Poke Gacha Online";a.setAttribute("aria-label",a.title);
   a.innerHTML=DC_IC+'<span>Discord</span>';a.addEventListener("click",()=>{try{snd("ui")}catch(e){}});document.body.appendChild(a);
@@ -80,5 +85,5 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
 {const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}}}
 addEventListener("resize",dcPlace);setInterval(dcPlace,1000);setTimeout(dcPlace,300);
 // acceso en el menú Más
-{const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"]);if(!g.act.some(x=>x[1]==="whatsapp"))g.act.splice(1,0,["🟢 WhatsApp","whatsapp"])}}
-document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest('#hubTabs [data-ha="discord"]');if(b){e.preventDefault();dcOpen()}const w=t.closest('#hubTabs [data-ha="whatsapp"]');if(w){e.preventDefault();waOpen()}});
+{const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"]);if(!g.act.some(x=>x[1]==="whatsapp"))g.act.splice(1,0,["🟢 WhatsApp","whatsapp"]);if(!g.act.some(x=>x[1]==="web"))g.act.splice(2,0,["🌐 Web del juego","web"])}}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const b=t.closest('#hubTabs [data-ha="discord"]');if(b){e.preventDefault();dcOpen()}const w=t.closest('#hubTabs [data-ha="whatsapp"]');if(w){e.preventDefault();waOpen()}const wb=t.closest('#hubTabs [data-ha="web"]');if(wb){e.preventDefault();webOpen()}});

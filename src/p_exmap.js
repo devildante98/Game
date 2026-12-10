@@ -6,7 +6,7 @@ try{EXMM.on=localStorage.getItem("exmm")!=="0"}catch(e){}
 function exMiniBase(){const M=EX.M;if(!M||!EX.grid)return null;const S=EXMM.S,H=EX.grid.length,W=EX.grid[0].length;
   const c=document.createElement("canvas");c.width=W*S;c.height=H*S;const g=c.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=exAt(x,y),w=M.w&&M.w[ch];let t=null;
-    try{t=ch==="w"?xCavePuddle(0,0):w&&w.look==="ladder"?xLadder():w&&w.look==="cave"?xCaveMouth():xGround(x,y,0)}catch(e){}
+    try{t=ch==="w"?xCavePuddle(0,0):w&&w.look==="ladder"?xLadder():w&&w.look==="hole"?xCaveHole():w&&w.look==="cave"?xCaveMouth():xGround(x,y,0)}catch(e){}
     if(t)g.drawImage(t,0,Math.max(0,t.height-32),32,32,x*S,y*S,S,S)}
   // edificios: la misma pieza que en el mapa, reducida
   (M.bld||[]).forEach(b=>{try{const im=xBld(b),k=S/32;g.drawImage(im,b.x*S,(b.y+b.h)*S-im.height*k,im.width*k,im.height*k)}catch(e){}});

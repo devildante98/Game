@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.41.4"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.41.5"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796905636">
+<meta name="game-build" content="1796908527">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4133,7 +4133,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.41.4</small>
+    <small class="pcver">Versión 9.41.5</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8921,8 +8921,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.41.4";
+const GAME_VER="9.41.5";
 const NEWS=[
+{v:"2026-12-10-9415",ver:"9.41.5",at:"2026-12-10T14:15",t:"🔧 Arreglos: tesoro semanal y salidas de las cuevas",tt:"Pistas que cuadran con el mapa y un agujero en vez de escalera",l:["🗺️ La pista «Cerca del tesoro hay…» ya describe bien lo que hay alrededor: casas y edificios de verdad, agua, charcos, árboles, palmeras, carteles, rocas, paredes de roca, caminos, flores o arena. Antes confundía un cartel con una casa. La pista de esta semana pasa a ser «un charco y un cartel».","🕳️ Dentro de Cueva Roca, la Caverna Glaciar, el Cráter, la Calle Victoria y el Templo del Eclipse, la salida al exterior ya no es una escalera: es un agujero en la roca, igual que la boca por la que entras."]},
 {v:"2026-12-10-9414",ver:"9.41.4",at:"2026-12-10T13:27",t:"🔥 Bingo: la racha es para quien canta bingo",tt:"Solo suma racha quien canta el bingo ganador (o empata en él)",l:["🔥 Cambio respecto a la 9.41.3: la racha de victorias del Bingo solo sube si cantas el bingo ganador. Si otros lo cantan con la misma bola, empatáis y la racha sube para todos.","🎱 Cantar la primera línea sigue dando su parte del bote y su premio, pero ya no suma racha: si no cantas el bingo, la racha vuelve a 0.","🎟️ El bonus de racha y sus regalos extra van en el premio del bingo."]},
 {v:"2026-12-10-9413",ver:"9.41.3",at:"2026-12-10T13:20",t:"🔥 Bingo: la racha es para la primera línea",tt:"Solo suma racha quien canta la primera línea (o empata en ella)",l:["🔥 La racha de victorias del Bingo solo sube si cantas la primera línea de la partida. Si otros la cantan con la misma bola, empatáis y la racha sube para todos.","🎱 Cantar solo el bingo sigue dando su premio, sus estrellas del Casino y su Pokémon sorpresa, pero ya no suma racha: si no cantas la primera línea, la racha vuelve a 0.","🎟️ El bonus de racha se aplica a los premios de la partida en la que cantas la línea (también al del bingo si cantas los dos)."]},
 {v:"2026-12-10-9412",ver:"9.41.2",at:"2026-12-10T13:15",t:"🎱 Bingo: pasa sola a la siguiente partida",tt:"Ya no hay que esperar al minuto 1:30 para ver la nueva sala",l:["Si una partida se cancela por estar solo/a (o nadie jugó), la sala muestra al momento la sala de espera de la siguiente partida, con la cuenta atrás y los jugadores que van entrando.","Si se jugó, los resultados se quedan 25 segundos tras cantar bingo y luego pasa sola a la siguiente sala de espera.","Te avisa de que la partida anterior no se jugó y de que se te devolvieron los cartones.","El chat sigue a la partida que estás viendo."]},
@@ -9477,7 +9478,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796905636";
+const GAME_B="1796908527";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -13740,7 +13741,7 @@ async function exTrainer(code,face){const k=code+face;if(EXSP[k])return EXSP[k];
   // vista de lado: el de frente un poco estrecho e inclinado hacia donde camina
   return EXSP[k]={fr:fr,side:face==="l"||face==="r"}}
 // ---------- estado del mapa ----------
-function exLoad(m,x,y,f){const M=EXM[m];EX.map=m;EX.M=M;EX.x=x;EX.y=y;EX.f=f||EX.f;EX.mv=null;EX.px=x;EX.py=y;EX.trail=[{x:x,y:y}];
+function exLoad(m,x,y,f){exHoleFix();const M=EXM[m];EX.map=m;EX.M=M;EX.x=x;EX.y=y;EX.f=f||EX.f;EX.mv=null;EX.px=x;EX.py=y;EX.trail=[{x:x,y:y}];
   const st=exSt();st.m=m;st.x=x;st.y=y;st.f=EX.f;
   EX.grid=M.g.map(r=>r.split(""));for(const k in st.d.it)if(k.startsWith(m+":")){const[,xy]=k.split(":"),[ix,iy]=xy.split(",").map(Number);if(EX.grid[iy]&&EX.grid[iy][ix]==="I")EX.grid[iy][ix]=M.base}
   EX.npcs=(M.npc||[]).map((n,i)=>Object.assign({},n,{id:m+":"+i,beat:!!st.npc[m+":"+i],px:n.x,py:n.y,f0:n.f,look:exNpcLook(m+":"+i)}));
@@ -13834,7 +13835,7 @@ function exDraw(ts){const cv=EX.cv,g=cv.getContext("2d"),W=cv.width/EXS,H=cv.hei
   const x0=Math.floor(cx/EXTL),y0=Math.floor(cy/EXTL),x1=Math.ceil((cx+W)/EXTL),y1=Math.ceil((cy+H)/EXTL);
   const fr4=Math.floor(ts/350)%4;
   for(let y=y0;y<=y1+1;y++)for(let x=x0;x<=x1;x++){const c=exAt(x,y),w=EX.M.w&&EX.M.w[c];let t;
-    if(w&&w.look==="ladder")t=xLadder();else if(w&&w.look==="cave")t=xCaveMouth();else t=xGround(x,y,c==="~"||c==="w"?fr4:fr);
+    if(w&&w.look==="ladder")t=xLadder();else if(w&&w.look==="hole")t=xCaveHole();else if(w&&w.look==="cave")t=xCaveMouth();else t=xGround(x,y,c==="~"||c==="w"?fr4:fr);
     g.drawImage(t,x*EXTL-cx,y*EXTL-cy)}
   // personajes ordenados por profundidad
   const ents=[];for(let y=y0;y<=y1+2;y++)for(let x=x0;x<=x1;x++){const c=exAt(x,y),o=xObj(c,x,y);if(o){const X=x*EXTL-cx,Y=y*EXTL-cy-16;
@@ -14007,7 +14008,7 @@ function xGround(x,y,fr){const c=exAt(x,y),M=EX.M,v=Math.floor(exRnd(x,y,7)*4),w
   if(c==="X")return xCliff(exAt(x,y+1)!=="X",xMask(x,y,q=>q==="X"),v,true);
   if(c==="T"||c==="d"||c==="g")return xTall(c,v,fr,M.base);
   if(c===",")return xFlowers(v,fr);
-  const base=(c==="s"||c==="p"||c==="g")?"s":(c==="c"||c==="k"||c==="w"||(w&&w.look==="ladder"))?"c":/[HIob]/.test(c)?M.base:".";
+  const base=(c==="s"||c==="p"||c==="g")?"s":(c==="c"||c==="k"||c==="w"||(w&&(w.look==="ladder"||w.look==="hole")))?"c":/[HIob]/.test(c)?M.base:".";
   if(base==="s")return xSand(xMask(x,y,xIsWater),v);
   if(base==="c")return xCave(v);
   const k="G"+v;return XG[k]||(XG[k]=(()=>{const cv=xc(32,32);xGrassBase(cv.getContext("2d"),v);return cv})())}
@@ -14048,6 +14049,11 @@ function xPillar(v){const k="PL"+v;if(XG[k])return XG[k];const c=xc(32,48),g=c.g
   g.fillStyle="#9a7e68";g.beginPath();g.moveTo(8,44);g.lineTo(12,16);g.lineTo(15,10);g.lineTo(15,44);g.fill();xr(g,19,20,1,18,"#5c4638");xr(g,22,30,1,10,"#5c4638");xr(g,12,24,2,1,"#b8a088");return XG[k]=c}
 function xCavePuddle(v,fr){const k="PD"+v+fr;if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCave(v),0,0);xdisc(g,16,16,15,12,"#6a5440");xdisc(g,16,16,13,10,"#3a6aa8");xr(g,9+fr*2,13,7,1,"#88b8f0");xr(g,16-fr,19,5,1,"#88b8f0");return XG[k]=c}
 function xLadder(){const k="LD";if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCave(1),0,0);xr(g,6,2,20,28,"#1a120c");xr(g,8,2,3,28,"#c8955a");xr(g,21,2,3,28,"#c8955a");for(let y=5;y<30;y+=6)xr(g,8,y,16,2,"#e0b070");return XG[k]=c}
+// (9.41.5) salida de una cueva hacia fuera: un agujero oscuro en la roca, como la boca de la entrada (no una escalera)
+function xCaveHole(){const k="CH";if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCave(1),0,0);xdisc(g,16,20,15,14,"#5a3a20");xdisc(g,16,21,13,12,"#120a06");xr(g,1,21,30,11,"#5a3a20");xr(g,3,21,26,11,"#120a06");xr(g,10,29,12,3,"#2a1c12");return XG[k]=c}
+// las salidas «escalera» de las cuevas cuya otra puerta es una boca de cueva pasan a ser un agujero (una vez, con todos los mapas ya cargados)
+let exHoleOk=0;function exHoleFix(){if(exHoleOk)return;exHoleOk=1;try{for(const m in EXM){const M=EXM[m];if(!M||M.base!=="c"||!M.w)continue;
+  for(const k in M.w){const w=M.w[k],D=w&&EXM[w.to];if(w&&w.look==="ladder"&&D&&D.w&&Object.values(D.w).some(v=>v&&v.to===m&&v.look==="cave"))w.look="hole"}}}catch(e){}}
 function xCaveMouth(){const k="CM";if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCliff(true,10,1,false),0,0);xdisc(g,16,26,13,16,"#5a3a20");xdisc(g,16,27,11,14,"#120a06");xr(g,3,27,26,5,"#120a06");return XG[k]=c}
 // luz según la hora real (atardecer y noche) y oscuridad en las cuevas
 function xLight(g,W,H,cx,cy){const h=new Date().getHours();
@@ -14962,7 +14968,7 @@ try{EXMM.on=localStorage.getItem("exmm")!=="0"}catch(e){}
 function exMiniBase(){const M=EX.M;if(!M||!EX.grid)return null;const S=EXMM.S,H=EX.grid.length,W=EX.grid[0].length;
   const c=document.createElement("canvas");c.width=W*S;c.height=H*S;const g=c.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=exAt(x,y),w=M.w&&M.w[ch];let t=null;
-    try{t=ch==="w"?xCavePuddle(0,0):w&&w.look==="ladder"?xLadder():w&&w.look==="cave"?xCaveMouth():xGround(x,y,0)}catch(e){}
+    try{t=ch==="w"?xCavePuddle(0,0):w&&w.look==="ladder"?xLadder():w&&w.look==="hole"?xCaveHole():w&&w.look==="cave"?xCaveMouth():xGround(x,y,0)}catch(e){}
     if(t)g.drawImage(t,0,Math.max(0,t.height-32),32,32,x*S,y*S,S,S)}
   // edificios: la misma pieza que en el mapa, reducida
   (M.bld||[]).forEach(b=>{try{const im=xBld(b),k=S/32;g.drawImage(im,b.x*S,(b.y+b.h)*S-im.height*k,im.width*k,im.height*k)}catch(e){}});
@@ -24671,8 +24677,15 @@ function treSpot(w){const r=v8Rng("tre|"+w),maps=TRE_MAPS.filter(m=>EXM[m]);if(!
     for(let t=0;t<300;t++){const x=1+Math.floor(r()*(g[0].length-2)),y=2+Math.floor(r()*(g.length-3)),c=g[y][x];if(!(c==="."||c===","||c==="c"||c==="s"))continue;if(hid.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<3))continue;
       return{m,x,y,W:g[0].length,H:g.length}}}
   return null}
-function treNear(sp){const g=EXM[sp.m].g,cnt={};for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const c=(g[sp.y+dy]||"")[sp.x+dx];if(c)cnt[c]=(cnt[c]||0)+1}
-  const L=[];if(cnt["~"])L.push("agua");if((cnt.T|0)+(cnt.t|0))L.push("árboles");if(cnt.H||cnt.h)L.push("una casa");if(cnt["="]||cnt[","])L.push("un camino");if(cnt.m||cnt["#"])L.push("rocas o un acantilado");return L.length?L.slice(0,2).join(" y "):"campo abierto"}
+// (9.41.5) lo que hay alrededor (3 casillas): los edificios salen de M.bld y cada casilla según lo que se dibuja
+// (# árbol, ~ agua, w charco, X pared de roca o acantilado, k/o rocas, H cartel, = camino, , flores, s arena, p palmera)
+function treNear(sp){const M=EXM[sp.m],g=M.g,cnt={},R=3;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const c=(g[sp.y+dy]||"")[sp.x+dx];if(c)cnt[c]=(cnt[c]||0)+1}
+  const BN={house:"una casa",center:"el Centro Pokémon",mart:"la tienda",gym:"el gimnasio",lab:"el laboratorio",faro:"el faro",fountain:"una fuente",stall:"un puesto del mercado",statue:"una estatua"};
+  const L=[];(M.bld||[]).forEach(b=>{const ddx=Math.max(b.x-sp.x,0,sp.x-(b.x+b.w-1)),ddy=Math.max(b.y-sp.y,0,sp.y-(b.y+b.h-1));const t=BN[b.k];if(t&&ddx<=R&&ddy<=R&&!L.includes(t))L.push(t)});
+  const cueva=/cueva|crater/.test(sp.m);
+  if(cnt["~"])L.push("agua");if(cnt.w)L.push(cueva?"un charco":"agua");if(cnt["#"])L.push("árboles");if(cnt.p)L.push("palmeras");if(cnt.H)L.push("un cartel");
+  if(cnt.X)L.push(cueva?"una pared de roca":"un acantilado");if(cnt.k||cnt.o)L.push("rocas");if(cnt["="])L.push("un camino");if(cnt[","])L.push("flores");if(cnt.s&&sp.m!=="playa")L.push("arena");
+  const U=L.filter((x,i)=>L.indexOf(x)===i);return U.length?U.slice(0,2).join(" y "):(cueva?"solo suelo de roca":"campo abierto")}
 // pistas: lunes a domingo (0 a 6)
 function treClues(w){const sp=treSpot(w);if(!sp)return[];const M=EXM[sp.m],ns=sp.y<sp.H/2?"norte":"sur",eo=sp.x<sp.W/2?"oeste":"este";
   return["El tesoro de esta semana está en "+TRE_PLACE[sp.m]+" de la primera región.","Cerca del tesoro hay "+treNear(sp)+".","El tesoro está en «"+M.n+"».","Busca en la mitad "+ns+" del mapa.","Está en la parte "+ns+(eo==="este"?"este":"oeste")+" de «"+M.n+"».",
@@ -28652,7 +28665,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.41.4";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.41.5";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

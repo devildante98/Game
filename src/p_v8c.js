@@ -69,8 +69,15 @@ function treSpot(w){const r=v8Rng("tre|"+w),maps=TRE_MAPS.filter(m=>EXM[m]);if(!
     for(let t=0;t<300;t++){const x=1+Math.floor(r()*(g[0].length-2)),y=2+Math.floor(r()*(g.length-3)),c=g[y][x];if(!(c==="."||c===","||c==="c"||c==="s"))continue;if(hid.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<3))continue;
       return{m,x,y,W:g[0].length,H:g.length}}}
   return null}
-function treNear(sp){const g=EXM[sp.m].g,cnt={};for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const c=(g[sp.y+dy]||"")[sp.x+dx];if(c)cnt[c]=(cnt[c]||0)+1}
-  const L=[];if(cnt["~"])L.push("agua");if((cnt.T|0)+(cnt.t|0))L.push("árboles");if(cnt.H||cnt.h)L.push("una casa");if(cnt["="]||cnt[","])L.push("un camino");if(cnt.m||cnt["#"])L.push("rocas o un acantilado");return L.length?L.slice(0,2).join(" y "):"campo abierto"}
+// (9.41.5) lo que hay alrededor (3 casillas): los edificios salen de M.bld y cada casilla según lo que se dibuja
+// (# árbol, ~ agua, w charco, X pared de roca o acantilado, k/o rocas, H cartel, = camino, , flores, s arena, p palmera)
+function treNear(sp){const M=EXM[sp.m],g=M.g,cnt={},R=3;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const c=(g[sp.y+dy]||"")[sp.x+dx];if(c)cnt[c]=(cnt[c]||0)+1}
+  const BN={house:"una casa",center:"el Centro Pokémon",mart:"la tienda",gym:"el gimnasio",lab:"el laboratorio",faro:"el faro",fountain:"una fuente",stall:"un puesto del mercado",statue:"una estatua"};
+  const L=[];(M.bld||[]).forEach(b=>{const ddx=Math.max(b.x-sp.x,0,sp.x-(b.x+b.w-1)),ddy=Math.max(b.y-sp.y,0,sp.y-(b.y+b.h-1));const t=BN[b.k];if(t&&ddx<=R&&ddy<=R&&!L.includes(t))L.push(t)});
+  const cueva=/cueva|crater/.test(sp.m);
+  if(cnt["~"])L.push("agua");if(cnt.w)L.push(cueva?"un charco":"agua");if(cnt["#"])L.push("árboles");if(cnt.p)L.push("palmeras");if(cnt.H)L.push("un cartel");
+  if(cnt.X)L.push(cueva?"una pared de roca":"un acantilado");if(cnt.k||cnt.o)L.push("rocas");if(cnt["="])L.push("un camino");if(cnt[","])L.push("flores");if(cnt.s&&sp.m!=="playa")L.push("arena");
+  const U=L.filter((x,i)=>L.indexOf(x)===i);return U.length?U.slice(0,2).join(" y "):(cueva?"solo suelo de roca":"campo abierto")}
 // pistas: lunes a domingo (0 a 6)
 function treClues(w){const sp=treSpot(w);if(!sp)return[];const M=EXM[sp.m],ns=sp.y<sp.H/2?"norte":"sur",eo=sp.x<sp.W/2?"oeste":"este";
   return["El tesoro de esta semana está en "+TRE_PLACE[sp.m]+" de la primera región.","Cerca del tesoro hay "+treNear(sp)+".","El tesoro está en «"+M.n+"».","Busca en la mitad "+ns+" del mapa.","Está en la parte "+ns+(eo==="este"?"este":"oeste")+" de «"+M.n+"».",

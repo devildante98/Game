@@ -54,7 +54,7 @@ async function exTrainer(code,face){const k=code+face;if(EXSP[k])return EXSP[k];
   // vista de lado: el de frente un poco estrecho e inclinado hacia donde camina
   return EXSP[k]={fr:fr,side:face==="l"||face==="r"}}
 // ---------- estado del mapa ----------
-function exLoad(m,x,y,f){const M=EXM[m];EX.map=m;EX.M=M;EX.x=x;EX.y=y;EX.f=f||EX.f;EX.mv=null;EX.px=x;EX.py=y;EX.trail=[{x:x,y:y}];
+function exLoad(m,x,y,f){exHoleFix();const M=EXM[m];EX.map=m;EX.M=M;EX.x=x;EX.y=y;EX.f=f||EX.f;EX.mv=null;EX.px=x;EX.py=y;EX.trail=[{x:x,y:y}];
   const st=exSt();st.m=m;st.x=x;st.y=y;st.f=EX.f;
   EX.grid=M.g.map(r=>r.split(""));for(const k in st.d.it)if(k.startsWith(m+":")){const[,xy]=k.split(":"),[ix,iy]=xy.split(",").map(Number);if(EX.grid[iy]&&EX.grid[iy][ix]==="I")EX.grid[iy][ix]=M.base}
   EX.npcs=(M.npc||[]).map((n,i)=>Object.assign({},n,{id:m+":"+i,beat:!!st.npc[m+":"+i],px:n.x,py:n.y,f0:n.f,look:exNpcLook(m+":"+i)}));
@@ -148,7 +148,7 @@ function exDraw(ts){const cv=EX.cv,g=cv.getContext("2d"),W=cv.width/EXS,H=cv.hei
   const x0=Math.floor(cx/EXTL),y0=Math.floor(cy/EXTL),x1=Math.ceil((cx+W)/EXTL),y1=Math.ceil((cy+H)/EXTL);
   const fr4=Math.floor(ts/350)%4;
   for(let y=y0;y<=y1+1;y++)for(let x=x0;x<=x1;x++){const c=exAt(x,y),w=EX.M.w&&EX.M.w[c];let t;
-    if(w&&w.look==="ladder")t=xLadder();else if(w&&w.look==="cave")t=xCaveMouth();else t=xGround(x,y,c==="~"||c==="w"?fr4:fr);
+    if(w&&w.look==="ladder")t=xLadder();else if(w&&w.look==="hole")t=xCaveHole();else if(w&&w.look==="cave")t=xCaveMouth();else t=xGround(x,y,c==="~"||c==="w"?fr4:fr);
     g.drawImage(t,x*EXTL-cx,y*EXTL-cy)}
   // personajes ordenados por profundidad
   const ents=[];for(let y=y0;y<=y1+2;y++)for(let x=x0;x<=x1;x++){const c=exAt(x,y),o=xObj(c,x,y);if(o){const X=x*EXTL-cx,Y=y*EXTL-cy-16;
@@ -321,7 +321,7 @@ function xGround(x,y,fr){const c=exAt(x,y),M=EX.M,v=Math.floor(exRnd(x,y,7)*4),w
   if(c==="X")return xCliff(exAt(x,y+1)!=="X",xMask(x,y,q=>q==="X"),v,true);
   if(c==="T"||c==="d"||c==="g")return xTall(c,v,fr,M.base);
   if(c===",")return xFlowers(v,fr);
-  const base=(c==="s"||c==="p"||c==="g")?"s":(c==="c"||c==="k"||c==="w"||(w&&w.look==="ladder"))?"c":/[HIob]/.test(c)?M.base:".";
+  const base=(c==="s"||c==="p"||c==="g")?"s":(c==="c"||c==="k"||c==="w"||(w&&(w.look==="ladder"||w.look==="hole")))?"c":/[HIob]/.test(c)?M.base:".";
   if(base==="s")return xSand(xMask(x,y,xIsWater),v);
   if(base==="c")return xCave(v);
   const k="G"+v;return XG[k]||(XG[k]=(()=>{const cv=xc(32,32);xGrassBase(cv.getContext("2d"),v);return cv})())}
@@ -362,6 +362,11 @@ function xPillar(v){const k="PL"+v;if(XG[k])return XG[k];const c=xc(32,48),g=c.g
   g.fillStyle="#9a7e68";g.beginPath();g.moveTo(8,44);g.lineTo(12,16);g.lineTo(15,10);g.lineTo(15,44);g.fill();xr(g,19,20,1,18,"#5c4638");xr(g,22,30,1,10,"#5c4638");xr(g,12,24,2,1,"#b8a088");return XG[k]=c}
 function xCavePuddle(v,fr){const k="PD"+v+fr;if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCave(v),0,0);xdisc(g,16,16,15,12,"#6a5440");xdisc(g,16,16,13,10,"#3a6aa8");xr(g,9+fr*2,13,7,1,"#88b8f0");xr(g,16-fr,19,5,1,"#88b8f0");return XG[k]=c}
 function xLadder(){const k="LD";if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCave(1),0,0);xr(g,6,2,20,28,"#1a120c");xr(g,8,2,3,28,"#c8955a");xr(g,21,2,3,28,"#c8955a");for(let y=5;y<30;y+=6)xr(g,8,y,16,2,"#e0b070");return XG[k]=c}
+// (9.41.5) salida de una cueva hacia fuera: un agujero oscuro en la roca, como la boca de la entrada (no una escalera)
+function xCaveHole(){const k="CH";if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCave(1),0,0);xdisc(g,16,20,15,14,"#5a3a20");xdisc(g,16,21,13,12,"#120a06");xr(g,1,21,30,11,"#5a3a20");xr(g,3,21,26,11,"#120a06");xr(g,10,29,12,3,"#2a1c12");return XG[k]=c}
+// las salidas «escalera» de las cuevas cuya otra puerta es una boca de cueva pasan a ser un agujero (una vez, con todos los mapas ya cargados)
+let exHoleOk=0;function exHoleFix(){if(exHoleOk)return;exHoleOk=1;try{for(const m in EXM){const M=EXM[m];if(!M||M.base!=="c"||!M.w)continue;
+  for(const k in M.w){const w=M.w[k],D=w&&EXM[w.to];if(w&&w.look==="ladder"&&D&&D.w&&Object.values(D.w).some(v=>v&&v.to===m&&v.look==="cave"))w.look="hole"}}}catch(e){}}
 function xCaveMouth(){const k="CM";if(XG[k])return XG[k];const c=xc(32,32),g=c.getContext("2d");g.drawImage(xCliff(true,10,1,false),0,0);xdisc(g,16,26,13,16,"#5a3a20");xdisc(g,16,27,11,14,"#120a06");xr(g,3,27,26,5,"#120a06");return XG[k]=c}
 // luz según la hora real (atardecer y noche) y oscuridad en las cuevas
 function xLight(g,W,H,cx,cy){const h=new Date().getHours();

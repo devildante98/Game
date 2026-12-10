@@ -117,9 +117,25 @@ function pddShare(){const s=pddSt(),a=pddAns(s.d);const em={ok:"🟩",mid:"🟨"
 async function pddChat(){
   const me=typeof chMe==="function"?chMe():null;if(!window.FB||!window.FB.chSend||!me){toast("Inicia sesión para compartirlo en el chat.");return}
   if(Date.now()-CH.last<CH_WAIT){toast("Espera un momento antes de enviar otro mensaje.");return}CH.last=Date.now();
+  const s0=pddSt();if(!s0.ok&&s0.g.length<PDD_N){toast("Termina antes el Pokémon del día de hoy.");return}
   const t=pddShare().split("\n").filter(l=>!/^https?:/.test(l)).join(" ").slice(0,CH_MAX);
   const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,at:Date.now()};
+  // (9.35.1) el resultado va también como datos (pd): el chat dibuja la tarjeta con ellos y no con el texto, y las reglas
+  // de Firestore solo aceptan el número del Pokémon del día de hoy. Así no se puede copiar el de otro día y cambiarle el número.
+  d.pd={n:pddNum(s0.d),k:s0.ok?s0.g.length:0,st:s0.st|0,q:pddGrid(s0)};
   try{await window.FB.chSend("global","global",d);snd("click");toast("💬 ¡Compartido en el chat global!")}catch(e){toast("No se ha podido compartir en el chat.")}}
+// (9.35.1) cuadrícula en letras: g = verde, m = amarillo, n = gris (5 casillas por intento)
+function pddGrid(s){const a=pddAns(s.d),K={ok:"g",mid:"m",no:"n"};return s.g.map(n=>pddClue(PM[n],a).map(c=>K[c.k]||"n").join("")).join("")}
+// tarjeta a partir de los datos del botón; solo vale si el número es el del día en que se envió el mensaje
+function pddCardPd(m){const p=m&&m.pd;if(!p||typeof p!=="object")return null;
+  const n=p.n|0,k=p.k|0,st=p.st|0,q=String(p.q||"");if(!n||k<0||k>PDD_N||!/^[gmn]*$/.test(q))return null;
+  const at=typeof m.at==="number"?m.at:Date.now();if(n!==pddNum(v8Day(at)))return null;
+  const rowsN=k||PDD_N;if(q.length!==rowsN*5)return null;if(k&&q.slice(-5)!=="ggggg")return null;
+  const E={g:"🟩",m:"🟨",n:"⬛"},C={g:"ok",m:"mid",n:"no"},rows=[];
+  for(let i=0;i<q.length;i+=5)rows.push('<span>'+[...q.slice(i,i+5)].map(c=>'<i class="'+C[c]+'">'+E[c]+'</i>').join("")+'</span>');
+  return '<span class="chpdd noi18n"><b>🔎 Pokémon del día n.º '+n+' — '+(k||"X")+'/'+PDD_N+(st>1?' · 🔥'+st:'')+'</b><span class="chpddg">'+rows.join("")+'</span><small class="chpddv">✔️ Compartido desde el juego</small></span>'}
+// ¿parece un resultado del Pokémon del día escrito o pegado a mano? (cabecera o una fila de 5 casillas de colores)
+function pddFake(t){t=String(t||"");return /Pok[eé]mon del d[ií]a\s*n\.?\s*º?\s*\d/i.test(t)||/(?:[🟩🟨⬛]\uFE0F?\s*){5}/u.test(t)}
 // un mensaje con el resultado (enviado con el botón o pegado a mano, aunque se hayan perdido los saltos de línea)
 // se ve como una tarjeta: cabecera y la cuadrícula de 5 casillas por intento, igual que en Discord
 function pddChatCard(t){
@@ -128,7 +144,11 @@ function pddChatCard(t){
   const rows=[];for(let i=0;i<sq.length;i+=5)rows.push('<span>'+sq.slice(i,i+5).map(c=>'<i class="'+(c==="🟩"?"ok":c==="🟨"?"mid":"no")+'">'+c+'</i>').join("")+'</span>');
   const rest=m[6].replace(/https?:\/\/(www\.)?pokegachaonline\.es\/?/g,"").trim();
   return '<span class="chpdd noi18n"><b>🔎 Pokémon del día n.º '+esc(m[1])+' — '+esc(m[2])+'/'+esc(m[3])+(m[4]?' · 🔥'+esc(m[4]):'')+'</b><span class="chpddg">'+rows.join("")+'</span></span>'+(rest?_chTxtPdd(rest):'')}
-const _chTxtPdd=chTxt;chTxt=function(t){try{const c=pddChatCard(t);if(c)return c}catch(e){}return _chTxtPdd(t)};
+const _chTxtPdd=chTxt;chTxt=function(t,m){
+  try{if(m&&m.pd){const c=pddCardPd(m);if(c)return c}}catch(e){}
+  // (9.35.1) el texto solo ya no se dibuja como tarjeta: se podía copiar el resultado de otro día y cambiarle el número
+  try{if(pddFake(t))return '<span class="chpddx">⚠️ Resultado copiado a mano (no verificado)</span>'+_chTxtPdd(t)}catch(e){}
+  return _chTxtPdd(t)};
 {const _hb=hubBadges;hubBadges=function(){const o=_hb();try{const s=pddSt();if(!s.ok&&s.g.length<PDD_N)o.ret=(o.ret|0)+1}catch(e){}return o}}
 
 // ================= ASPECTOS PARA LA POKÉ BALL =================

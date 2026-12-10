@@ -301,6 +301,8 @@ body.exfsOn #toast{z-index:2147482000}
 .chpddg{display:flex;flex-direction:column;gap:2px}
 .chpddg>span{display:flex;gap:2px}
 .chpddg i{font-style:normal;font-size:1.15rem;line-height:1.15;width:1.3em;text-align:center}
+.chpddv{display:block;margin-top:4px;font-size:.72rem;opacity:.75}
+.chpddx{display:block;margin-bottom:2px;font-size:.74rem;font-weight:700;color:#d97706}
 
 /* sorteos: cambiar el premio */
 #rfEdM{position:fixed;inset:0;z-index:150;background:rgba(10,12,30,.72);display:grid;place-items:center;padding:16px}

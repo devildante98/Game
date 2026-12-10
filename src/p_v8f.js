@@ -562,7 +562,7 @@ function bchSync(){const F=window.FB;if(!F||!F.bchWatch||!v8Uid()||!nxOpen("bngP
   if(id!==BCH.id){if(BCH.un){try{BCH.un()}catch(e){}}BCH.id=id;BCH.l=[];BCH.un=F.bchWatch(id,L=>{if(!L||BCH.id!==id)return;BCH.l=L.sort((a,b)=>a.at-b.at);bchDraw()});
     Object.keys(BCH.seen).forEach(k=>{if(k!==id)delete BCH.seen[k]})}
   bchDraw()}
-async function bchSend(t){const F=window.FB;t=typeof chClean==="function"?chClean(t):String(t||"").trim();t=t.slice(0,80);if(!t||!F||!F.bchSend)return false;
+async function bchSend(t){const F=window.FB;t=typeof chClean==="function"?chClean(t):String(t||"").trim();t=t.slice(0,80);if(!t||!F||!F.bchSend)return false;if(typeof pddFake==="function"&&pddFake(t)){toast("Para compartir tu resultado del Pokémon del día, usa el botón «💬 Compartir en el chat» del propio juego.");return false}
   if(typeof MOD!=="undefined"&&typeof banActive==="function"&&banActive(MOD.ban)){toast("🔇 Estás silenciado en el chat.");return false}
   if(!bchCanWrite()){toast("Inicia sesión con tu cuenta para escribir en el chat.");return false}
   const now=Date.now();if(now-BCH.last<2500){toast("⏳ Espera un momento antes de escribir otra vez.");return false}

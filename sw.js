@@ -7,6 +7,7 @@ self.addEventListener("fetch",e=>{
   const r=e.request,u=new URL(r.url);
   if(r.method!=="GET"||u.origin!==location.origin)return;            // Firebase, sprites, etc.: directo a internet
   if(u.searchParams.has("_v"))return;                                   // comprobación de versión nueva
+  if(/^\/web(\/|$)/.test(u.pathname))return;                            // la página web del juego (/web/) va aparte: no se guarda como copia del juego
   if(r.mode==="navigate"||/\.html?$/.test(u.pathname)||u.pathname.endsWith("/")){
     e.respondWith(fetch(r,{cache:"no-store"}).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put("./",cp)).catch(()=>{});return res}).catch(()=>caches.match("./")));
     return;

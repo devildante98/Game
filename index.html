@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.40"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.41"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796896033">
+<meta name="game-build" content="1796897308">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -1376,7 +1376,11 @@ label:has(input[data-o="pColl"]),label:has(input[data-o="pBag"]),label:has(input
 @media (max-width:480px){.fstatr{grid-template-columns:1fr!important}.fstatr>span{font-weight:700}.fstat>div{grid-template-columns:88px 70px 1fr}}
 .roadl{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
 .roadc{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
-.roadi{font-size:1.8rem;line-height:1}
+.roadi{font-size:1.8rem;line-height:1}.roadb{flex:1;min-width:0}.roadc.on{border-color:#e2573b;box-shadow:0 0 0 2px rgba(226,87,59,.18)}
+.roadvh{display:flex;flex-direction:column;gap:3px;padding:12px 14px;margin-bottom:10px;border-radius:14px;background:linear-gradient(135deg,rgba(122,74,224,.13),rgba(196,42,94,.13))}
+.roadv{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}.roadv button{padding:8px 16px;font-size:.92rem;font-weight:800;border-radius:99px}.roadv small{white-space:nowrap}
+.roadbar{flex:1;min-width:90px;height:10px;border-radius:99px;background:rgba(127,127,127,.18);overflow:hidden}.roadbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7a4ae0,#c42a5e);transition:width .4s}
+.roadtop{display:inline-block;margin-left:6px;font-size:.7rem;font-weight:800;color:#5a3a00;background:linear-gradient(135deg,#ffe27a,#ffb84a);border-radius:99px;padding:2px 9px;vertical-align:2px}
 .roadc b{font-size:1rem}
 .roadc p{margin:4px 0 0;font-size:.88rem;line-height:1.45;color:var(--mute)}
 .roadt{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#7a4ae0,#c42a5e);border-radius:99px;padding:2px 9px;vertical-align:2px}
@@ -4119,7 +4123,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.40</small>
+    <small class="pcver">Versión 9.41</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8907,8 +8911,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.40";
+const GAME_VER="9.41";
 const NEWS=[
+{v:"2026-12-10-941",ver:"9.41",at:"2026-12-10T11:08",t:"🗳️ Próximamente: ¡vota las ideas que más te gustan!",tt:"Hay 8 proyectos nuevos en Más › Próximamente y puedes votar todos los que te interesen. Así sabremos qué preparar primero.",l:["🐉 Jefe Mundial: un legendario gigante contra todos los jugadores a la vez.","⚔️ Guerra de Gremios: conquista territorios de la región con tu gremio.","🕳️ El Abismo Infinito: una mazmorra que cambia en cada partida, con un legendario en el piso 50.","🌑 Pokémon Eclipsados: Pokémon oscuros de la Isla Eclipse que hay que purificar.","🦅 Vuelo libre: sobrevuela la región en 3D y compite en carreras aéreas.","🗳️ El final de la historia lo decides tú: un Acto IX con varios finales votados por la comunidad.","🇪🇸 Liga de Comunidades Autónomas: suma puntos para tu comunidad cada mes.","👑 Supervivencia de 50 entrenadores: el último en pie gana.","Pulsa «👍 Me interesa» en todas las que quieras (puedes quitar el voto cuando quieras) y mira en directo cuáles van ganando."]},
 {v:"2026-12-10-940",ver:"9.40",at:"2026-12-10T10:47",t:"🎱 Bingo: mínimo 2 jugadores, estrellas y salas nuevas",tt:"El Bingo ahora se juega siempre entre 2 jugadores o más, el ganador gana estrellas del Casino y hay dos salas nuevas para los más ambiciosos.",l:["👥 Hacen falta al menos 2 jugadores. Si se cierra la venta y no ha entrado nadie más, la partida no se juega y se te devuelve todo lo que pagaste por tus cartones.","⭐ Quien canta BINGO gana Puntos del Casino (la línea no): 15 en la Sala Bosque, 30 en Ciudad, 60 en Liga, 100 en Campeones, 150 en Leyenda, 250 en Diamante y 400 en Galaxia. También cuentan para la clasificación semanal del Casino.","💎 Nueva Sala Diamante: 5.000 millones el cartón.","🌠 Nueva Sala Galaxia: 10.000 millones el cartón.","🎁 Mejores Pokémon sorpresa en todas las salas. Desde la Sala Leyenda, siempre legendario; variocolor: 40 % en Leyenda, 70 % en Diamante y asegurado en Galaxia.","Arreglado: ya no pone «cartónes»."]},
 {v:"2026-12-10-939",ver:"9.39",at:"2026-12-10T10:20",t:"🌋 Zona Safari: elige la zona",tt:"Antes de entrar en la Zona Safari puedes elegir entre 7 zonas, cada una con su paisaje en 3D y sus tipos de Pokémon.",l:["🌾 Sabana: la de siempre, con Pokémon de todos los tipos.","🌋 Volcán: ceniza, lava y un volcán humeante. Más Pokémon de tipo Fuego, Roca y Tierra.","❄️ Glaciar: nieve que cae, pinos nevados y un lago helado. Más Pokémon de tipo Hielo y Acero.","🌳 Bosque: árboles, flores y hojas que caen. Más Pokémon de tipo Planta, Bicho y Hada.","🏖️ Playa: arena, palmeras, gaviotas y el mar. Más Pokémon de tipo Agua y Volador.","⛈️ Cumbre tormentosa: lluvia, relámpagos y picos de roca. Más Pokémon de tipo Eléctrico, Dragón y Lucha.","🏚️ Ruinas encantadas: tumbas y fuegos fatuos, siempre de noche. Más Pokémon de tipo Fantasma, Siniestro, Psíquico y Veneno.","En cada zona temática, el 85 % de los Pokémon son de sus tipos. La rareza (Común, Raro, Épico, Legendario) sale igual que siempre.","Antes de entrar ves el paisaje de la zona en directo. La salida gratis de cada día sirve para cualquier zona."]},
 {v:"2026-12-10-9.38",ver:"9.38",at:"2026-12-10T10:03",t:"🎁 Regalos entre amigos mucho mejores",tt:"Según tu pueblo y vuestra racha de regalos",l:["🏘️ Los tickets de cada regalo van ahora según la producción de tu pueblo (de 4 a 8 minutos), con un mínimo de 80.000: cuanto más crezca tu pueblo, más valen.","🔥 Cuanto más larga sea la racha de regalos con ese amigo, mejor: +10 % de tickets por cada día de racha, hasta ×3 con 20 días.","🎒 Además, cada regalo trae siempre un objeto: Super o Ultra Balls, pociones, objetos equipables, Caramelos Raros… Con 7 días de racha salen más, y con 14, hasta Master Balls.","📦 Los primeros 25 regalos que abres cada día traen este premio nuevo; los demás, el de siempre.","💬 Al abrir un regalo verás el bonus de vuestra racha."]},
@@ -9458,7 +9463,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796896033";
+const GAME_B="1796897308";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -12861,13 +12866,42 @@ function fstatHTML(n){const p=PM[n];if(!p)return "";const l=lvd(n).l,N=NAT[natOf
 {const _pv=pkView;pkView=function(n,sh){_pv(n,sh);try{if(!(S.owned[n]>0)||isSup(n))return;const w=document.querySelector("#pkv .fich");if(!w)return;
   const d=document.createElement("div");d.className="fichr fstatr";d.innerHTML=fstatHTML(n);const mv=w.querySelector(".fmovr");if(mv)mv.before(d);else w.appendChild(d)}catch(e){console.error(e)}}}
 // ================= Más → Próximamente: proyectos que vienen =================
-// Para añadir un proyecto: una línea nueva en ROADMAP [icono, título, descripción]
+// Para añadir un proyecto: una línea nueva en ROADMAP [id, icono, título, descripción]
+// (9.41) los jugadores votan las ideas que más les gustan (todas las que quieran): roadv/{uid} = {v: [ids], at}.
+// El recuento lo hace Firestore (cuántos documentos tienen cada id). Si se cambian los id, hay que cambiarlos también
+// en firestore.rules (roadOk).
 const ROADMAP=[
- // (8.0) ¡todo lo anunciado ya está en el juego! Añade aquí los próximos proyectos.
+ ["jefe","🐉","Jefe Mundial","Un legendario gigante en 3D aparece sobre el pueblo de todos los jugadores a la vez. Tiene una sola barra de vida, compartida y en directo, y todos lo atacan durante un fin de semana. Ganas premios según el daño que hagas, y si cae en menos de 24 horas, ¡todos reciben su versión variocolor!"],
+ ["gremios","⚔️","Guerra de Gremios","Un mapa de la región dividido en territorios. Cada semana los gremios combaten para conquistarlos. El gremio que domina una zona gana producción extra y su emblema aparece en el mapa que ven todos."],
+ ["abismo","🕳️","El Abismo Infinito","Una mazmorra en 3D con pisos que cambian en cada partida. Bajas con un equipo de 3 Pokémon y sin curarte salvo con lo que encuentres. Cuanto más bajas, más raros son los Pokémon, y en el piso 50 espera un legendario. Con clasificación semanal de quién llega más hondo."],
+ ["eclipse","🌑","Pokémon Eclipsados","Pokémon con aura oscura, más fuertes y con ataques especiales, que siguen la historia de la Isla Eclipse. Al capturarlos hay que purificarlos poco a poco, y al final quedan con un color único que no se consigue de otra forma."],
+ ["vuelo","🦅","Vuelo libre","Monta en un Pokémon volador y sobrevuela toda la región en 3D, con nubes, atardeceres y lugares secretos a los que solo se llega por el aire. Y carreras aéreas contra otros jugadores."],
+ ["final","🗳️","El final de la historia lo decides tú","Un Acto IX con varios finales posibles: todos los jugadores votan en los momentos clave y la historia sigue el camino más votado."],
+ ["ccaa","🇪🇸","Liga de Comunidades Autónomas","Elige tu comunidad (Andalucía, Madrid, Cataluña…) y tus combates, capturas y tiradas suman puntos para ella. Cada mes gana una comunidad y todos sus jugadores reciben premio."],
+ ["super","👑","Supervivencia de 50 entrenadores","Una partida en directo en la que todos empezáis con un Pokémon al azar en un mapa que se va cerrando. Captura, combate y aguanta: el último en pie gana un gran premio y una corona en el chat."],
 ];
 nxPanel("roadP","🚀 Próximas actualizaciones","Lo que estamos preparando para el juego. ¡Atento a las Novedades!");
-{const g=HUB.find(x=>x.k==="mas");if(g&&!g.tabs.some(t=>t[0]==="roadP"))g.tabs.splice(1,0,["roadP","Próximamente"]);HUBP.roadP="mas";HUBR.roadP=()=>roadUI()}
-function roadUI(){const b=$("roadPB");if(!b)return;b.innerHTML=(ROADMAP.length?'':'<p class="rates">¡Ya está todo lo que teníamos anunciado! Muy pronto habrá nuevos proyectos.</p>')+'<div class="roadl">'+ROADMAP.map(r=>'<div class="roadc"><span class="roadi">'+r[0]+'</span><div><b>'+esc(r[1])+'</b><span class="roadt">⏳ Próximamente</span><p>'+esc(r[2])+'</p></div></div>').join("")+'</div><small class="mut">¿Tienes alguna idea? Envíala desde Más → Sugerencias.</small>'}
+{const g=HUB.find(x=>x.k==="mas");if(g&&!g.tabs.some(t=>t[0]==="roadP"))g.tabs.splice(1,0,["roadP","Próximamente"]);HUBP.roadP="mas";HUBR.roadP=()=>{roadUI();roadLoad(true)}}
+// votos: RV.my = lo que has votado tú · RV.c = votos de cada idea · RV.n = entrenadores que han votado
+const RV={my:null,c:null,n:0,at:0,busy:0,save:0,err:0};
+const rvUid=()=>{try{return(window.FB&&window.FB.uid&&window.FB.uid())||""}catch(e){return ""}};
+async function roadLoad(force){const F=window.FB;if(!F||typeof F.roadCounts!=="function"||RV.busy)return;if(!force&&Date.now()-RV.at<60000&&RV.c)return;RV.busy=1;
+  try{const[c,my]=await Promise.all([F.roadCounts(ROADMAP.map(r=>r[0])),rvUid()&&RV.my==null?F.roadGet().catch(()=>null):Promise.resolve(null)]);RV.c=c.c;RV.n=c.n;if(my)RV.my=my.filter(k=>ROADMAP.some(r=>r[0]===k));else if(RV.my==null&&rvUid())RV.my=[];RV.at=Date.now();RV.err=0}catch(e){RV.err=1}
+  RV.busy=0;roadUI()}
+async function roadVote(k){if(!rvUid()){toast("Inicia sesión con tu cuenta para votar.");return}if(RV.my==null){toast("Cargando tus votos… inténtalo en un momento.");roadLoad(true);return}
+  const on=!RV.my.includes(k),prev=RV.my.slice(),pc=RV.c?Object.assign({},RV.c):null,pn=RV.n;RV.my=on?RV.my.concat([k]):RV.my.filter(x=>x!==k);
+  if(RV.c){RV.c[k]=Math.max(0,(RV.c[k]|0)+(on?1:-1));if(!prev.length&&RV.my.length)RV.n++;else if(prev.length&&!RV.my.length)RV.n=Math.max(0,RV.n-1)}snd(on?"pop":"ui");roadUI();
+  const me=++RV.save;try{await window.FB.roadSet(RV.my)}catch(e){if(me===RV.save){RV.my=prev;RV.c=pc;RV.n=pn;roadUI();toast("⚠️ No se ha podido guardar tu voto. Inténtalo en un momento.")}}}
+function roadUI(){const b=$("roadPB");if(!b)return;if(!RV.c&&!RV.busy&&!RV.err)setTimeout(()=>roadLoad(),0);
+  const my=RV.my||[],c=RV.c,n=RV.n|0,mx=c?Math.max(0,...ROADMAP.map(r=>c[r[0]]|0)):0,logged=!!rvUid();
+  b.innerHTML=(ROADMAP.length?'':'<p class="rates">¡Ya está todo lo que teníamos anunciado! Muy pronto habrá nuevos proyectos.</p>')+
+    (ROADMAP.length?'<div class="roadvh"><b>🗳️ ¡Vota las ideas que más te gustan!</b><small>Puedes votar todas las que quieras, y quitar tu voto cuando quieras. Así sabremos qué preparar primero.</small><small class="mut">'+(c?'👥 '+fmt(n)+' entrenador'+(n===1?'':'es')+' ha'+(n===1?'':'n')+' votado'+(logged?' · Has votado '+my.length+' de '+ROADMAP.length:''):RV.err?'No se han podido cargar los votos.':'Cargando los votos…')+(logged?'':' · Inicia sesión con tu cuenta para votar')+'</small></div>':'')+
+    '<div class="roadl">'+ROADMAP.map(r=>{const k=r[0],v=c?c[k]|0:0,on=my.includes(k),pct=n?Math.round(v/n*100):0,top=c&&mx>0&&v===mx;
+      return '<div class="roadc'+(on?' on':'')+'"><span class="roadi">'+r[1]+'</span><div class="roadb"><b>'+esc(r[2])+'</b><span class="roadt">⏳ Próximamente</span>'+(top?'<span class="roadtop">🏆 La más votada</span>':'')+'<p>'+esc(r[3])+'</p>'+
+        '<div class="roadv"><button type="button" class="'+(on?'red':'alt')+'" data-roadv="'+k+'" aria-pressed="'+on+'">'+(on?'✅ ¡Me interesa!':'👍 Me interesa')+'</button>'+
+        (c?'<div class="roadbar" title="'+v+' voto'+(v===1?'':'s')+'"><i style="width:'+pct+'%"></i></div><small><b>'+fmt(v)+'</b> voto'+(v===1?'':'s')+' · '+pct+' %</small>':'')+'</div></div></div>'}).join("")+'</div><small class="mut">¿Tienes alguna idea? Envíala desde Más → Sugerencias.</small>'}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-roadv]");if(t)roadVote(t.dataset.roadv)});
+setInterval(()=>{try{if(nxOpen("roadP"))roadLoad()}catch(e){}},60000);
 
 // ================= megaevoluciones: solo en combate, nunca directamente en el equipo =================
 const isMegaF=n=>/^Mega-| Gigamax$/.test(String(n||""))&&!(typeof isSup==="function"&&isSup(n));
@@ -28383,6 +28417,11 @@ async function main(){
     async cmTop(w){const sn=await S.getDocs(S.query(S.collection(db,"comunidad",w,"u"),S.orderBy("n","desc"),S.limit(10)));return sn.docs.map(d=>Object.assign({u:d.id},d.data()))},
     // 9.22: clasificación semanal del Casino (casrank/{semana}/u/{uid}: sc = Puntos del Casino ganados; la escribe el servidor)
     async casTop(w,n){const sn=await S.getDocs(S.query(S.collection(db,"casrank",w,"u"),S.orderBy("sc","desc"),S.limit(n||25)));return sn.docs.map(d=>{const v=d.data();return {u:d.id,sc:+v.sc||0,nk:String(v.nk||"Entrenador"),at:v.at&&v.at.toMillis?v.at.toMillis():9e15}})},
+    // 9.41: votos de Próximamente (roadv/{uid} = {v: [ideas], at}); el recuento, con consultas de recuento de Firestore
+    async roadGet(){const s=await S.getDoc(S.doc(db,"roadv",uid));return s.exists()&&Array.isArray(s.data().v)?s.data().v:[]},
+    async roadSet(v){if(!v.length)return S.deleteDoc(S.doc(db,"roadv",uid));return S.setDoc(S.doc(db,"roadv",uid),{v:v.slice(0,8),at:S.serverTimestamp()})},
+    async roadCounts(ids){const C=S.collection(db,"roadv"),L=await Promise.all([S.getCountFromServer(C)].concat(ids.map(k=>S.getCountFromServer(S.query(C,S.where("v","array-contains",k))))));
+      const c={};ids.forEach((k,i)=>{c[k]=L[i+1].data().count|0});return {n:L[0].data().count|0,c}},
     async casMe(w){const s=await S.getDoc(S.doc(db,"casrank",w,"u",uid));return s.exists()?{sc:+s.data().sc||0}:null},
     async casPos(w,n){const c=await S.getCountFromServer(S.query(S.collection(db,"casrank",w,"u"),S.where("sc",">",n)));return c.data().count+1},
     // título «💖 Pareja del Creador»: el creador elige a qué cuenta (por su nombre de jugador)
@@ -28585,7 +28624,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.40";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.41";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

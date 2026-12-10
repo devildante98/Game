@@ -520,6 +520,18 @@ match /pareja/{u} {
     && optStr('pn', 30) && request.resource.data.at == request.time;
   allow delete: if request.auth != null && request.auth.uid == u;
 }
+// 9.41 · votos de Próximamente: cada entrenador vota (o quita su voto a) las ideas que quiera; todos ven el recuento
+function roadOk(v) {
+  return v is list && v.size() >= 1 && v.size() <= 8
+    && v.hasOnly(['jefe', 'gremios', 'abismo', 'eclipse', 'vuelo', 'final', 'ccaa', 'super']);
+}
+match /roadv/{u} {
+  allow read: if request.auth != null;
+  allow create, update: if request.auth != null && request.auth.uid == u && !banned()
+    && request.resource.data.keys().hasOnly(['v', 'at']) && roadOk(request.resource.data.v)
+    && request.resource.data.at == request.time;
+  allow delete: if request.auth != null && (request.auth.uid == u || isAdmin());
+}
 // 8.3 · Bingo Pokémon: partidas y cartones, solo los escribe el servidor (_server/bingo.js)
 match /bingo/{id} {
   allow read: if request.auth != null;

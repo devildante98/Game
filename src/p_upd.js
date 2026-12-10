@@ -472,13 +472,42 @@ function fstatHTML(n){const p=PM[n];if(!p)return "";const l=lvd(n).l,N=NAT[natOf
 {const _pv=pkView;pkView=function(n,sh){_pv(n,sh);try{if(!(S.owned[n]>0)||isSup(n))return;const w=document.querySelector("#pkv .fich");if(!w)return;
   const d=document.createElement("div");d.className="fichr fstatr";d.innerHTML=fstatHTML(n);const mv=w.querySelector(".fmovr");if(mv)mv.before(d);else w.appendChild(d)}catch(e){console.error(e)}}}
 // ================= Más → Próximamente: proyectos que vienen =================
-// Para añadir un proyecto: una línea nueva en ROADMAP [icono, título, descripción]
+// Para añadir un proyecto: una línea nueva en ROADMAP [id, icono, título, descripción]
+// (9.41) los jugadores votan las ideas que más les gustan (todas las que quieran): roadv/{uid} = {v: [ids], at}.
+// El recuento lo hace Firestore (cuántos documentos tienen cada id). Si se cambian los id, hay que cambiarlos también
+// en firestore.rules (roadOk).
 const ROADMAP=[
- // (8.0) ¡todo lo anunciado ya está en el juego! Añade aquí los próximos proyectos.
+ ["jefe","🐉","Jefe Mundial","Un legendario gigante en 3D aparece sobre el pueblo de todos los jugadores a la vez. Tiene una sola barra de vida, compartida y en directo, y todos lo atacan durante un fin de semana. Ganas premios según el daño que hagas, y si cae en menos de 24 horas, ¡todos reciben su versión variocolor!"],
+ ["gremios","⚔️","Guerra de Gremios","Un mapa de la región dividido en territorios. Cada semana los gremios combaten para conquistarlos. El gremio que domina una zona gana producción extra y su emblema aparece en el mapa que ven todos."],
+ ["abismo","🕳️","El Abismo Infinito","Una mazmorra en 3D con pisos que cambian en cada partida. Bajas con un equipo de 3 Pokémon y sin curarte salvo con lo que encuentres. Cuanto más bajas, más raros son los Pokémon, y en el piso 50 espera un legendario. Con clasificación semanal de quién llega más hondo."],
+ ["eclipse","🌑","Pokémon Eclipsados","Pokémon con aura oscura, más fuertes y con ataques especiales, que siguen la historia de la Isla Eclipse. Al capturarlos hay que purificarlos poco a poco, y al final quedan con un color único que no se consigue de otra forma."],
+ ["vuelo","🦅","Vuelo libre","Monta en un Pokémon volador y sobrevuela toda la región en 3D, con nubes, atardeceres y lugares secretos a los que solo se llega por el aire. Y carreras aéreas contra otros jugadores."],
+ ["final","🗳️","El final de la historia lo decides tú","Un Acto IX con varios finales posibles: todos los jugadores votan en los momentos clave y la historia sigue el camino más votado."],
+ ["ccaa","🇪🇸","Liga de Comunidades Autónomas","Elige tu comunidad (Andalucía, Madrid, Cataluña…) y tus combates, capturas y tiradas suman puntos para ella. Cada mes gana una comunidad y todos sus jugadores reciben premio."],
+ ["super","👑","Supervivencia de 50 entrenadores","Una partida en directo en la que todos empezáis con un Pokémon al azar en un mapa que se va cerrando. Captura, combate y aguanta: el último en pie gana un gran premio y una corona en el chat."],
 ];
 nxPanel("roadP","🚀 Próximas actualizaciones","Lo que estamos preparando para el juego. ¡Atento a las Novedades!");
-{const g=HUB.find(x=>x.k==="mas");if(g&&!g.tabs.some(t=>t[0]==="roadP"))g.tabs.splice(1,0,["roadP","Próximamente"]);HUBP.roadP="mas";HUBR.roadP=()=>roadUI()}
-function roadUI(){const b=$("roadPB");if(!b)return;b.innerHTML=(ROADMAP.length?'':'<p class="rates">¡Ya está todo lo que teníamos anunciado! Muy pronto habrá nuevos proyectos.</p>')+'<div class="roadl">'+ROADMAP.map(r=>'<div class="roadc"><span class="roadi">'+r[0]+'</span><div><b>'+esc(r[1])+'</b><span class="roadt">⏳ Próximamente</span><p>'+esc(r[2])+'</p></div></div>').join("")+'</div><small class="mut">¿Tienes alguna idea? Envíala desde Más → Sugerencias.</small>'}
+{const g=HUB.find(x=>x.k==="mas");if(g&&!g.tabs.some(t=>t[0]==="roadP"))g.tabs.splice(1,0,["roadP","Próximamente"]);HUBP.roadP="mas";HUBR.roadP=()=>{roadUI();roadLoad(true)}}
+// votos: RV.my = lo que has votado tú · RV.c = votos de cada idea · RV.n = entrenadores que han votado
+const RV={my:null,c:null,n:0,at:0,busy:0,save:0,err:0};
+const rvUid=()=>{try{return(window.FB&&window.FB.uid&&window.FB.uid())||""}catch(e){return ""}};
+async function roadLoad(force){const F=window.FB;if(!F||typeof F.roadCounts!=="function"||RV.busy)return;if(!force&&Date.now()-RV.at<60000&&RV.c)return;RV.busy=1;
+  try{const[c,my]=await Promise.all([F.roadCounts(ROADMAP.map(r=>r[0])),rvUid()&&RV.my==null?F.roadGet().catch(()=>null):Promise.resolve(null)]);RV.c=c.c;RV.n=c.n;if(my)RV.my=my.filter(k=>ROADMAP.some(r=>r[0]===k));else if(RV.my==null&&rvUid())RV.my=[];RV.at=Date.now();RV.err=0}catch(e){RV.err=1}
+  RV.busy=0;roadUI()}
+async function roadVote(k){if(!rvUid()){toast("Inicia sesión con tu cuenta para votar.");return}if(RV.my==null){toast("Cargando tus votos… inténtalo en un momento.");roadLoad(true);return}
+  const on=!RV.my.includes(k),prev=RV.my.slice(),pc=RV.c?Object.assign({},RV.c):null,pn=RV.n;RV.my=on?RV.my.concat([k]):RV.my.filter(x=>x!==k);
+  if(RV.c){RV.c[k]=Math.max(0,(RV.c[k]|0)+(on?1:-1));if(!prev.length&&RV.my.length)RV.n++;else if(prev.length&&!RV.my.length)RV.n=Math.max(0,RV.n-1)}snd(on?"pop":"ui");roadUI();
+  const me=++RV.save;try{await window.FB.roadSet(RV.my)}catch(e){if(me===RV.save){RV.my=prev;RV.c=pc;RV.n=pn;roadUI();toast("⚠️ No se ha podido guardar tu voto. Inténtalo en un momento.")}}}
+function roadUI(){const b=$("roadPB");if(!b)return;if(!RV.c&&!RV.busy&&!RV.err)setTimeout(()=>roadLoad(),0);
+  const my=RV.my||[],c=RV.c,n=RV.n|0,mx=c?Math.max(0,...ROADMAP.map(r=>c[r[0]]|0)):0,logged=!!rvUid();
+  b.innerHTML=(ROADMAP.length?'':'<p class="rates">¡Ya está todo lo que teníamos anunciado! Muy pronto habrá nuevos proyectos.</p>')+
+    (ROADMAP.length?'<div class="roadvh"><b>🗳️ ¡Vota las ideas que más te gustan!</b><small>Puedes votar todas las que quieras, y quitar tu voto cuando quieras. Así sabremos qué preparar primero.</small><small class="mut">'+(c?'👥 '+fmt(n)+' entrenador'+(n===1?'':'es')+' ha'+(n===1?'':'n')+' votado'+(logged?' · Has votado '+my.length+' de '+ROADMAP.length:''):RV.err?'No se han podido cargar los votos.':'Cargando los votos…')+(logged?'':' · Inicia sesión con tu cuenta para votar')+'</small></div>':'')+
+    '<div class="roadl">'+ROADMAP.map(r=>{const k=r[0],v=c?c[k]|0:0,on=my.includes(k),pct=n?Math.round(v/n*100):0,top=c&&mx>0&&v===mx;
+      return '<div class="roadc'+(on?' on':'')+'"><span class="roadi">'+r[1]+'</span><div class="roadb"><b>'+esc(r[2])+'</b><span class="roadt">⏳ Próximamente</span>'+(top?'<span class="roadtop">🏆 La más votada</span>':'')+'<p>'+esc(r[3])+'</p>'+
+        '<div class="roadv"><button type="button" class="'+(on?'red':'alt')+'" data-roadv="'+k+'" aria-pressed="'+on+'">'+(on?'✅ ¡Me interesa!':'👍 Me interesa')+'</button>'+
+        (c?'<div class="roadbar" title="'+v+' voto'+(v===1?'':'s')+'"><i style="width:'+pct+'%"></i></div><small><b>'+fmt(v)+'</b> voto'+(v===1?'':'s')+' · '+pct+' %</small>':'')+'</div></div></div>'}).join("")+'</div><small class="mut">¿Tienes alguna idea? Envíala desde Más → Sugerencias.</small>'}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-roadv]");if(t)roadVote(t.dataset.roadv)});
+setInterval(()=>{try{if(nxOpen("roadP"))roadLoad()}catch(e){}},60000);
 
 // ================= megaevoluciones: solo en combate, nunca directamente en el equipo =================
 const isMegaF=n=>/^Mega-| Gigamax$/.test(String(n||""))&&!(typeof isSup==="function"&&isSup(n));

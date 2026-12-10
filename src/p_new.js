@@ -151,13 +151,30 @@ function nxModalClose(){const m=$("nxM");if(m)m.hidden=true}
 
 // ================= ZONA SAFARI =================
 const SAF_EXTRA=750000;
-function safPick(){const x=Math.random()*100,r=x<3?"L":x<23?"E":x<60?"R":"C",pool=P.filter(p=>p[2]===r);return pool[Math.floor(Math.random()*pool.length)]}
+// zonas: se elige antes de entrar; en cada una, SAF_ZP de los Pokémon son de sus tipos (la rareza sigue igual) y el paisaje 3D cambia (p_saf3d.js)
+const SAFZ=[
+  {k:"sab",n:"Sabana",ic:"🌾",t:null,d:"Hierba alta, acacias y una charca. Pokémon de todos los tipos."},
+  {k:"vol",n:"Volcán",ic:"🌋",t:["fire","rock","ground"],d:"Ceniza, ríos de lava y un volcán humeante al fondo."},
+  {k:"gla",n:"Glaciar",ic:"❄️",t:["ice","steel"],d:"Nieve que cae, pinos nevados y un lago helado."},
+  {k:"bos",n:"Bosque",ic:"🌳",t:["grass","bug","fairy"],d:"Árboles frondosos, flores y hojas que caen."},
+  {k:"pla",n:"Playa",ic:"🏖️",t:["water","flying"],d:"Arena, palmeras, gaviotas y el mar."},
+  {k:"tor",n:"Cumbre tormentosa",ic:"⛈️",t:["electric","dragon","fighting"],d:"Lluvia, relámpagos y picos de roca."},
+  {k:"rui",n:"Ruinas encantadas",ic:"🏚️",t:["ghost","dark","psychic","poison"],d:"Tumbas, columnas rotas y fuegos fatuos. Aquí siempre es de noche."}];
+const SAF_ZP=.85;
+function safZ(k){return SAFZ.find(z=>z.k===k)||SAFZ[0]}
+// la zona de la salida en curso o, si no hay, la elegida en la entrada
+function safZK(){const g=S.saf||{};return safZ(g.s?g.s.z:g.z).k}
+function safTys(p){try{if(typeof tys==="function")return tys(p)}catch(e){}return typeof T2!=="undefined"&&T2[p[0]]?[p[1],T2[p[0]]]:[p[1]]}
+function safTN(t){return(typeof TYN!=="undefined"&&TYN[t])||(typeof TIPO!=="undefined"&&TIPO[t])||t}
+function safPick(){const x=Math.random()*100,r=x<3?"L":x<23?"E":x<60?"R":"C",z=safZ(S.saf&&S.saf.s&&S.saf.s.z);let pool=P.filter(p=>p[2]===r);
+  if(z.t&&Math.random()<SAF_ZP){const q=pool.filter(p=>!(typeof isSup==="function"&&isSup(p[0]))&&safTys(p).some(t=>z.t.includes(t)));if(q.length)pool=q}
+  return pool[Math.floor(Math.random()*pool.length)]}
 function safNew(){const p=safPick(),s=S.saf.s;s.enc={n:p[0],sh:Math.random()<SHINY_W*2?1:0,eat:0,ang:0,turns:0};s.msg="¡Ha aparecido "+p[0]+" salvaje!";snd("wild")}
 function safStart(paid){
   if(fcd){toast("Termina el combate primero.");return}S.saf=S.saf||{};
   if(S.saf.s){safUI();return}
   if(paid){if(S.t<SAF_EXTRA){toast("Te faltan tickets.");return}S.t-=SAF_EXTRA}else{if(S.saf.d===today())return;S.saf.d=today()}
-  S.saf.s={balls:20,caught:[],seen:0,msg:""};safNew();S.saf.s.seen=1;save();render();safUI();
+  S.saf.s={balls:20,caught:[],seen:0,msg:"",z:safZ(S.saf.z).k};safNew();S.saf.s.seen=1;save();render();safUI();
 }
 const SAF_C={C:.45,R:.32,E:.2,L:.08},SAF_F={C:.08,R:.12,E:.18,L:.28};
 async function safAct(a){
@@ -190,20 +207,25 @@ async function safNext(s,caught){
   await sleep(hubCalm()?0:350);const m=s.msg;safNew();s.seen++;s.msg=m+" · "+s.msg;save();safUI();
 }
 function safEnd(){const s=S.saf&&S.saf.s;if(!s)return;S.saf.s=null;save();safUI();toast("🌾 Salida terminada: "+s.caught.length+" capturado"+(s.caught.length===1?"":"s"))}
+function safZPick(){const zk=safZK(),z=safZ(zk);
+  return '<h3 class="shh">Elige la zona</h3><div class="safzs">'+SAFZ.map(o=>'<button class="safzc z-'+o.k+(o.k===zk?' on':'')+'" data-safz="'+o.k+'" aria-pressed="'+(o.k===zk)+'"><span class="safzi">'+o.ic+'</span><b>'+esc(o.n)+'</b><small>'+(o.t?o.t.map(t=>EM[t]||"").join(""):"Todos")+'</small></button>').join("")+'</div>'+
+  '<div class="safmon safprev z-'+zk+'"><div class="safgr"></div><div class="safname">'+z.ic+' '+esc(z.n)+'</div></div>'+
+  '<p class="safzd">'+esc(z.d)+(z.t?' <b>'+Math.round(SAF_ZP*100)+' % de los Pokémon serán de tipo '+z.t.map(t=>(EM[t]||"")+" "+safTN(t)).join(", ").replace(/, ([^,]*)$/," o $1")+'.</b>':'')+'</p>'}
 function safUI(){
   const box=$("safPB");if(!box)return;S.saf=S.saf||{};const s=S.saf.s,free=S.saf.d!==today();let h="";
-  if(!s){h='<div class="safin"><div class="safgate">🌾</div><div><b>'+(free?'¡Tu salida de hoy está disponible!':'Ya has hecho tu salida gratis de hoy')+'</b><small class="mut">'+(free?'Entra gratis una vez al día.':'Vuelve mañana o paga una entrada extra.')+'</small></div>'+(free?'<button class="red" data-saf="go">Entrar gratis</button>':'<button data-saf="pay"'+(S.t<SAF_EXTRA?' disabled':'')+'>Entrada extra · '+fmt(SAF_EXTRA)+' 🎟️</button>')+'</div>'+
-    '<small class="mut">Probabilidades: Común 40% · Raro 37% · Épico 20% · Legendario 3%. Los Pokémon que atrapes llegan a nivel 1 (si ya lo tenías, se queda con su nivel).</small>'}
+  if(!s){h=safZPick()+'<div class="safin"><div class="safgate">'+safZ(S.saf.z).ic+'</div><div><b>'+(free?'¡Tu salida de hoy está disponible!':'Ya has hecho tu salida gratis de hoy')+'</b><small class="mut">'+(free?'Entra gratis una vez al día, en la zona que quieras.':'Vuelve mañana o paga una entrada extra.')+'</small></div>'+(free?'<button class="red" data-saf="go">Entrar gratis</button>':'<button data-saf="pay"'+(S.t<SAF_EXTRA?' disabled':'')+'>Entrada extra · '+fmt(SAF_EXTRA)+' 🎟️</button>')+'</div>'+
+    '<small class="mut">Probabilidades de rareza (en todas las zonas): Común 40% · Raro 37% · Épico 20% · Legendario 3%. Los Pokémon que atrapes llegan a nivel 1 (si ya lo tenías, se queda con su nivel).</small>'}
   else if(s.end||!s.enc){h='<div class="safsum"><b>📢 «¡Ding-dong! Se han acabado tus Safari Balls.»</b><p>Has visto '+s.seen+' Pokémon y has atrapado '+s.caught.length+'.</p>'+(s.caught.length?'<div class="safcl">'+s.caught.map(c=>'<span title="'+esc(c.n)+'">'+ico(PM[c.n],46,false,!!c.sh)+(c.nw?'<i>NUEVO</i>':'')+'</span>').join("")+'</div>':'')+'<button class="red" data-saf="end">Salir de la Zona Safari</button></div>'}
   else{const e=s.enc,p=PM[e.n];
-    h='<div class="safbar"><span>🔴 Safari Balls: <b>'+s.balls+'</b></span><span>👀 Vistos: <b>'+s.seen+'</b></span><span>🎒 Atrapados: <b>'+s.caught.length+'</b></span></div>'+
-    '<div class="safmon"><div class="safgr"></div><div class="safspr">'+ico(p,128,false,!!e.sh)+'</div><div class="safname">'+(e.sh?"✨ ":"")+esc(e.n)+' <small>'+STAR[p[2]]+' · '+EM[p[1]]+'</small>'+(e.eat?' <span class="safst eat">🍓 Comiendo</span>':'')+(e.ang?' <span class="safst ang">💢 Enfadado</span>':'')+'</div></div>'+
+    h='<div class="safbar"><span>'+safZ(s.z).ic+' <b>'+esc(safZ(s.z).n)+'</b></span><span>🔴 Safari Balls: <b>'+s.balls+'</b></span><span>👀 Vistos: <b>'+s.seen+'</b></span><span>🎒 Atrapados: <b>'+s.caught.length+'</b></span></div>'+
+    '<div class="safmon z-'+safZ(s.z).k+'"><div class="safgr"></div><div class="safspr">'+ico(p,128,false,!!e.sh)+'</div><div class="safname">'+(e.sh?"✨ ":"")+esc(e.n)+' <small>'+STAR[p[2]]+' · '+EM[p[1]]+'</small>'+(e.eat?' <span class="safst eat">🍓 Comiendo</span>':'')+(e.ang?' <span class="safst ang">💢 Enfadado</span>':'')+'</div></div>'+
     '<p class="safmsg">'+esc(s.msg||"")+'</p>'+
     '<div class="safbtn"><button class="red" data-saf="ball">🔴 Safari Ball</button><button data-saf="bait">🍓 Cebo</button><button data-saf="rock">🪨 Roca</button><button class="alt" data-saf="run">🏃 Huir</button></div>'+
     '<small class="mut">🍓 El cebo hace que huya menos (pero cuesta un poco más atraparlo). 🪨 La roca lo hace más fácil de atrapar, pero huye antes.</small>'+(s.caught.length?'<div class="safcl">'+s.caught.map(c=>'<span>'+ico(PM[c.n],36,false,!!c.sh)+'</span>').join("")+'</div>':'')}
   box.innerHTML=h;try{saf3Mount(box)}catch(e){}
 }
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#safPB [data-saf]");if(!b)return;const a=b.dataset.saf;if(a==="go")safStart(false);else if(a==="pay")safStart(true);else if(a==="end")safEnd();else safAct(a)});
+document.addEventListener("click",e=>{const z=e.target.closest&&e.target.closest("#safPB [data-safz]");if(z){S.saf=S.saf||{};if(S.saf.s)return;S.saf.z=safZ(z.dataset.safz).k;save();safUI();snd("ui");return}
+  const b=e.target.closest&&e.target.closest("#safPB [data-saf]");if(!b)return;const a=b.dataset.saf;if(a==="go")safStart(false);else if(a==="pay")safStart(true);else if(a==="end")safEnd();else safAct(a)});
 
 // ================= TORRE BATALLA =================
 const TW_SHOP=[["left",8],["lorb",12],["sash",10],["sitrus",4],["lum",5],["qclaw",7],["scope",7],["shell",8],["lucky",9],["cand",15],["ppmax",10],["mb",60]];

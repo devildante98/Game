@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.42"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.42.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796993306">
+<meta name="game-build" content="1796993477">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3851,8 +3851,8 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #gacM .gsnotes:empty{display:none}
 #gacM .gsbox .jrow{position:static;margin:0;padding:0;background:none;box-shadow:none}
 #gacM .gsbox .jrow+.jrow{margin-top:8px}
-#gacM .gagain{background:linear-gradient(180deg,#ffcf3a,#f0a400);color:#3a2400;border-color:#c98400;display:inline-flex;align-items:center;gap:8px}
-#gacM .gagain small{font-size:.78em;opacity:.85;font-weight:700}
+#gacM .gagain{background:linear-gradient(180deg,#ffcf3a,#f0a400);color:#3a2400;border-color:#c98400;display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;max-width:100%}
+#gacM .gagain small{display:block;font-size:.74em;opacity:.85;font-weight:700;max-width:100%;overflow-wrap:anywhere}
 #gacM .gagain:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
 @keyframes gspop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 /* (9.16) ficha: anterior / siguiente */
@@ -4137,7 +4137,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.42</small>
+    <small class="pcver">Versión 9.42.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8925,8 +8925,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.42";
+const GAME_VER="9.42.1";
 const NEWS=[
+{v:"2026-12-11-9.42.1",ver:"9.42.1",at:"2026-12-11T13:51",t:"🔧 Arreglos: botón «Tirar otra vez»",tt:"El precio sale debajo del texto",l:["🔁 En el botón «Tirar otra vez», el precio de la tirada sale ahora debajo del texto. Así la ventana no se ensancha aunque la cantidad sea muy alta."]},
 {v:"2026-12-11-9.42",ver:"9.42",at:"2026-12-11T13:48",t:"🔁 Gacha: «Tirar otra vez»",tt:"Repite la misma tirada sin salir de la ventana de resultados",l:["🔁 Al terminar una tirada aparece el botón «Tirar otra vez», que hace otra tirada igual: ×1, ×10 o ×100, normal o Súper tirada.","🎟️ El botón enseña lo que cuesta la siguiente tirada. Si no te llegan los tickets, sale en gris.","🪟 Está en el resumen de las tiradas ×10 y ×100 y abajo, junto a «¡Genial!», en todas las tiradas."]},
 {v:"2026-12-10-9415",ver:"9.41.5",at:"2026-12-10T14:15",t:"🔧 Arreglos: tesoro semanal y salidas de las cuevas",tt:"Pistas que cuadran con el mapa y un agujero en vez de escalera",l:["🗺️ La pista «Cerca del tesoro hay…» ya describe bien lo que hay alrededor: casas y edificios de verdad, agua, charcos, árboles, palmeras, carteles, rocas, paredes de roca, caminos, flores o arena. Antes confundía un cartel con una casa. La pista de esta semana pasa a ser «un charco y un cartel».","🕳️ Dentro de Cueva Roca, la Caverna Glaciar, el Cráter, la Calle Victoria y el Templo del Eclipse, la salida al exterior ya no es una escalera: es un agujero en la roca, igual que la boca por la que entras."]},
 {v:"2026-12-10-9414",ver:"9.41.4",at:"2026-12-10T13:27",t:"🔥 Bingo: la racha es para quien canta bingo",tt:"Solo suma racha quien canta el bingo ganador (o empata en él)",l:["🔥 Cambio respecto a la 9.41.3: la racha de victorias del Bingo solo sube si cantas el bingo ganador. Si otros lo cantan con la misma bola, empatáis y la racha sube para todos.","🎱 Cantar la primera línea sigue dando su parte del bote y su premio, pero ya no suma racha: si no cantas el bingo, la racha vuelve a 0.","🎟️ El bonus de racha y sus regalos extra van en el premio del bingo."]},
@@ -9483,7 +9484,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796993306";
+const GAME_B="1796993477";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -28677,7 +28678,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.42";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.42.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

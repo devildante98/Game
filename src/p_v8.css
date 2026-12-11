@@ -498,8 +498,8 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #gacM .gsnotes:empty{display:none}
 #gacM .gsbox .jrow{position:static;margin:0;padding:0;background:none;box-shadow:none}
 #gacM .gsbox .jrow+.jrow{margin-top:8px}
-#gacM .gagain{background:linear-gradient(180deg,#ffcf3a,#f0a400);color:#3a2400;border-color:#c98400;display:inline-flex;align-items:center;gap:8px}
-#gacM .gagain small{font-size:.78em;opacity:.85;font-weight:700}
+#gacM .gagain{background:linear-gradient(180deg,#ffcf3a,#f0a400);color:#3a2400;border-color:#c98400;display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15;max-width:100%}
+#gacM .gagain small{display:block;font-size:.74em;opacity:.85;font-weight:700;max-width:100%;overflow-wrap:anywhere}
 #gacM .gagain:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
 @keyframes gspop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 /* (9.16) ficha: anterior / siguiente */

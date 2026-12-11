@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.41.5"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.42"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796908527">
+<meta name="game-build" content="1796993306">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3850,6 +3850,10 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #gacM .gsnotes li{background:rgba(127,127,127,.12);border-radius:10px;padding:7px 10px}
 #gacM .gsnotes:empty{display:none}
 #gacM .gsbox .jrow{position:static;margin:0;padding:0;background:none;box-shadow:none}
+#gacM .gsbox .jrow+.jrow{margin-top:8px}
+#gacM .gagain{background:linear-gradient(180deg,#ffcf3a,#f0a400);color:#3a2400;border-color:#c98400;display:inline-flex;align-items:center;gap:8px}
+#gacM .gagain small{font-size:.78em;opacity:.85;font-weight:700}
+#gacM .gagain:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
 @keyframes gspop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 /* (9.16) ficha: anterior / siguiente */
 #pkv .pknb{position:fixed;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:64px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(20,24,60,.72);color:#fff;font-size:2.2rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .15s,transform .15s}
@@ -4133,7 +4137,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.41.5</small>
+    <small class="pcver">Versión 9.42</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8921,8 +8925,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.41.5";
+const GAME_VER="9.42";
 const NEWS=[
+{v:"2026-12-11-9.42",ver:"9.42",at:"2026-12-11T13:48",t:"🔁 Gacha: «Tirar otra vez»",tt:"Repite la misma tirada sin salir de la ventana de resultados",l:["🔁 Al terminar una tirada aparece el botón «Tirar otra vez», que hace otra tirada igual: ×1, ×10 o ×100, normal o Súper tirada.","🎟️ El botón enseña lo que cuesta la siguiente tirada. Si no te llegan los tickets, sale en gris.","🪟 Está en el resumen de las tiradas ×10 y ×100 y abajo, junto a «¡Genial!», en todas las tiradas."]},
 {v:"2026-12-10-9415",ver:"9.41.5",at:"2026-12-10T14:15",t:"🔧 Arreglos: tesoro semanal y salidas de las cuevas",tt:"Pistas que cuadran con el mapa y un agujero en vez de escalera",l:["🗺️ La pista «Cerca del tesoro hay…» ya describe bien lo que hay alrededor: casas y edificios de verdad, agua, charcos, árboles, palmeras, carteles, rocas, paredes de roca, caminos, flores o arena. Antes confundía un cartel con una casa. La pista de esta semana pasa a ser «un charco y un cartel».","🕳️ Dentro de Cueva Roca, la Caverna Glaciar, el Cráter, la Calle Victoria y el Templo del Eclipse, la salida al exterior ya no es una escalera: es un agujero en la roca, igual que la boca por la que entras."]},
 {v:"2026-12-10-9414",ver:"9.41.4",at:"2026-12-10T13:27",t:"🔥 Bingo: la racha es para quien canta bingo",tt:"Solo suma racha quien canta el bingo ganador (o empata en él)",l:["🔥 Cambio respecto a la 9.41.3: la racha de victorias del Bingo solo sube si cantas el bingo ganador. Si otros lo cantan con la misma bola, empatáis y la racha sube para todos.","🎱 Cantar la primera línea sigue dando su parte del bote y su premio, pero ya no suma racha: si no cantas el bingo, la racha vuelve a 0.","🎟️ El bonus de racha y sus regalos extra van en el premio del bingo."]},
 {v:"2026-12-10-9413",ver:"9.41.3",at:"2026-12-10T13:20",t:"🔥 Bingo: la racha es para la primera línea",tt:"Solo suma racha quien canta la primera línea (o empata en ella)",l:["🔥 La racha de victorias del Bingo solo sube si cantas la primera línea de la partida. Si otros la cantan con la misma bola, empatáis y la racha sube para todos.","🎱 Cantar solo el bingo sigue dando su premio, sus estrellas del Casino y su Pokémon sorpresa, pero ya no suma racha: si no cantas la primera línea, la racha vuelve a 0.","🎟️ El bonus de racha se aplica a los premios de la partida en la que cantas la línea (también al del bingo si cantas los dos)."]},
@@ -9478,7 +9483,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796908527";
+const GAME_B="1796993306";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -13341,6 +13346,12 @@ setTimeout(gmFill,300);
 // (9.15) en tiradas ×10 y ×100 el resumen sale en una ventana emergente cuando ya están todas abiertas
 let GACS=null;
 function gacNote(m){if(GACS&&!GACS.closed){if(GACS.el){const u=GACS.el.querySelector(".gsnotes");if(u){const li=document.createElement("li");li.textContent=m;u.appendChild(li)}}else GACS.notes.push(m);return}setTimeout(()=>toast(m),1800)}
+// (9.42) «Tirar otra vez»: repite la misma tirada (×1, ×10, ×100, normal o súper) desde la ventana de resultados
+function gacAgainBtn(n,sup,attr){let c=0;try{c=cost(n,sup)}catch(e){}const ok=(S.t||0)>=c;
+  return '<button type="button" class="gagain" '+attr+(ok?'':' disabled title="No tienes tickets suficientes"')+'>🔁 Tirar otra vez ×'+n+'<small>'+fmt(c)+' 🎟️</small></button>'}
+function gacAgain(GM,n,sup){GM.querySelectorAll(".gacsum").forEach(x=>x.remove());if(GACS)GACS.closed=true;GM.hidden=true;
+  let c=0;try{c=cost(n,sup)}catch(e){}if((S.t||0)<c){toast("⚠️ No tienes tickets suficientes para otra tirada ×"+n+".");return}
+  setTimeout(()=>{try{pull(n,sup)}catch(e){console.error(e)}},60)}
 function gacSumShow(GM,res,n,best,back,sup,RC){
   const RN={C:"Común",R:"Raro",E:"Épico",M:"Forma especial",L:"Legendario"},cnt={};res.forEach(x=>{const r=x[0][2];cnt[r]=(cnt[r]||0)+1});
   const nn=res.filter(x=>x[1]).length,sh=res.filter(x=>x[3]).length;
@@ -13352,27 +13363,28 @@ function gacSumShow(GM,res,n,best,back,sup,RC){
   el.innerHTML='<div class="gsbox" role="dialog" aria-modal="true" aria-label="Resumen de la tirada"><small class="gst">'+(sup?"✨ Súper tirada":"🎰 Tirada")+' ×'+n+'</small><h3>'+head+'</h3>'+
     '<div class="gschips">'+["L","M","E","R","C"].filter(r=>cnt[r]).map(r=>'<span style="--c:'+(r==="C"?"#9aa3b5":RC&&RC[r]||"#fff")+'"><b>'+cnt[r]+'</b>'+RN[r]+'</span>').join("")+'</div>'+
     '<ul class="gsnotes">'+li.concat(GACS?GACS.notes:[]).map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'+
-    '<div class="jrow"><button type="button" class="alt" data-gacs="see">👀 Ver Pokémon</button><button type="button" class="red" data-gacs="ok">¡Genial!</button></div></div>';
-  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;snd("ui");el.remove();if(GACS)GACS.closed=true;if(b.dataset.gacs==="ok")GM.hidden=true;else{const ok=GM.querySelector('[data-gk="ok"]');if(ok)ok.focus()}});
+    '<div class="jrow"><button type="button" class="alt" data-gacs="see">👀 Ver Pokémon</button><button type="button" class="red" data-gacs="ok">¡Genial!</button></div>'+
+    '<div class="jrow">'+gacAgainBtn(n,sup,'data-gacs="again"')+'</div></div>';
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;snd("ui");if(b.dataset.gacs==="again"){gacAgain(GM,n,sup);return}el.remove();if(GACS)GACS.closed=true;if(b.dataset.gacs==="ok")GM.hidden=true;else{const ok=GM.querySelector('[data-gk="ok"]');if(ok)ok.focus()}});
   GM.querySelectorAll(".gacsum").forEach(x=>x.remove());GM.appendChild(el);if(GACS)GACS.el=el;
   const ok=el.querySelector('[data-gacs="ok"]');if(ok)ok.focus();
 }
 function gachaShow(res,n,best,back,sup,RC){
   if(GACS&&GACS.el)try{GACS.el.remove()}catch(e){}
-  GACS={n:n,notes:[],el:null,closed:n<10};
+  GACS={n:n,sup:!!sup,notes:[],el:null,closed:n<10};
   // los Pokémon nuevos (que no tenías) salen los primeros; el resto mantiene el orden de la tirada
   res=res.filter(x=>x[1]).concat(res.filter(x=>!x[1]));
   gmFill();const M=$("gmach"),calm=typeof hubCalm==="function"&&hubCalm();$("out").innerHTML="";
   let GM=$("gacM");if(!GM){GM=document.createElement("div");GM.id="gacM";GM.setAttribute("role","dialog");GM.setAttribute("aria-modal","true");GM.setAttribute("aria-label","Resultados de la tirada");document.body.appendChild(GM);
-    GM.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.gk==="skip"){if(SK)SK();return}if((b&&b.dataset.gk==="ok")||(e.target===GM&&!busy)){GM.hidden=true;snd("ui")}})}
-  GM.innerHTML='<div class="gacbox'+(sup?' sup':'')+(n>=100?' gx100':'')+'"><h2>'+(sup?'✨ Súper tirada':'🎰 Tirada')+' ×'+n+'</h2><div id="gacOut" class="results"></div><p class="gacmsg" id="gacMsg"></p><div class="jrow"><button class="alt" data-gk="skip">Saltar animación ⏭</button><button class="red" data-gk="ok" hidden>¡Genial!</button></div></div>';
+    GM.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.gk==="skip"){if(SK)SK();return}if(b&&b.dataset.gk==="again"){snd("ui");gacAgain(GM,GACS?GACS.n:1,GACS&&GACS.sup);return}if((b&&b.dataset.gk==="ok")||(e.target===GM&&!busy)){GM.hidden=true;snd("ui")}})}
+  GM.innerHTML='<div class="gacbox'+(sup?' sup':'')+(n>=100?' gx100':'')+'"><h2>'+(sup?'✨ Súper tirada':'🎰 Tirada')+' ×'+n+'</h2><div id="gacOut" class="results"></div><p class="gacmsg" id="gacMsg"></p><div class="jrow"><button class="alt" data-gk="skip">Saltar animación ⏭</button><span class="gagw" hidden></span><button class="red" data-gk="ok" hidden>¡Genial!</button></div></div>';
   GM.hidden=true;const out=$("gacOut"),stage=GM.querySelector(".gacbox");
   const cards=res.map(x=>cardHTML(x[0],x[1],x[2],n===1,x[3])),anySh=res.some(x=>x[3]);
   const cnt={};res.forEach(x=>{const r=x[0][2];cnt[r]=(cnt[r]||0)+1});const nn=res.filter(x=>x[1]).length;
   const sum=n>=100?["C","R","E","M","L"].filter(r=>cnt[r]).map(r=>({C:"Común",R:"Raro",E:"Épico",M:"Forma especial",L:"Legendario"}[r])+" ×"+cnt[r]).join(" · ")+(nn?" · ¡"+nn+" nuevos!":"")+(anySh?" · ✨ "+res.filter(x=>x[3]).length+" variocolor":""):"";
   out.className="results"+(n>=100?" x100":n===1?" one":"");
   const flash=c=>{const f=$("flash");f.style.background="radial-gradient(circle,"+c+",transparent 70%)";f.classList.remove("go");void f.offsetWidth;f.classList.add("go")};
-  const end=()=>{PT.forEach(clearTimeout);PT=[];SK=null;$("skip").hidden=true;GM.hidden=false;const ok=GM.querySelector('[data-gk="ok"]'),sk=GM.querySelector('[data-gk="skip"]');if(ok){ok.hidden=false;ok.focus()}if(sk)sk.hidden=true;if(M)M.classList.remove("spin","pull","chute");
+  const end=()=>{PT.forEach(clearTimeout);PT=[];SK=null;$("skip").hidden=true;GM.hidden=false;const ok=GM.querySelector('[data-gk="ok"]'),sk=GM.querySelector('[data-gk="skip"]');if(ok){ok.hidden=false;ok.focus()}if(sk)sk.hidden=true;const gw=GM.querySelector(".gagw");if(gw){gw.outerHTML=gacAgainBtn(n,sup,'data-gk="again"')}if(M)M.classList.remove("spin","pull","chute");
     if(n<10&&sum&&!out.querySelector(".gsum"))out.insertAdjacentHTML("afterbegin",'<div class="gsum">'+esc(sum)+'</div>');
     const mt=(anySh?"✨ ¡VARIOCOLOR! ":"")+(best==="L"?"¡LEGENDARIO! ":best==="M"?"¡FORMA ESPECIAL! ":best==="E"?"¡Épico! ":"")+(back?"Repetidos devueltos: +"+fmt(back)+" 🎟️":"");$("msg").textContent=mt;const gm=$("gacMsg");if(gm)gm.textContent=n>=10?"":mt;busy=false;render();if(n>=10)gacSumShow(GM,res,n,best,back,sup,RC)};
   SK=()=>{out.innerHTML=res.map((x,i)=>'<div class="slot">'+cards[i]+'</div>').join("");snd("rev",anySh&&best!=="L"?"S":best);end()};
@@ -28665,7 +28677,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.41.5";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.42";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

@@ -932,6 +932,12 @@ setTimeout(gmFill,300);
 // (9.15) en tiradas ×10 y ×100 el resumen sale en una ventana emergente cuando ya están todas abiertas
 let GACS=null;
 function gacNote(m){if(GACS&&!GACS.closed){if(GACS.el){const u=GACS.el.querySelector(".gsnotes");if(u){const li=document.createElement("li");li.textContent=m;u.appendChild(li)}}else GACS.notes.push(m);return}setTimeout(()=>toast(m),1800)}
+// (9.42) «Tirar otra vez»: repite la misma tirada (×1, ×10, ×100, normal o súper) desde la ventana de resultados
+function gacAgainBtn(n,sup,attr){let c=0;try{c=cost(n,sup)}catch(e){}const ok=(S.t||0)>=c;
+  return '<button type="button" class="gagain" '+attr+(ok?'':' disabled title="No tienes tickets suficientes"')+'>🔁 Tirar otra vez ×'+n+'<small>'+fmt(c)+' 🎟️</small></button>'}
+function gacAgain(GM,n,sup){GM.querySelectorAll(".gacsum").forEach(x=>x.remove());if(GACS)GACS.closed=true;GM.hidden=true;
+  let c=0;try{c=cost(n,sup)}catch(e){}if((S.t||0)<c){toast("⚠️ No tienes tickets suficientes para otra tirada ×"+n+".");return}
+  setTimeout(()=>{try{pull(n,sup)}catch(e){console.error(e)}},60)}
 function gacSumShow(GM,res,n,best,back,sup,RC){
   const RN={C:"Común",R:"Raro",E:"Épico",M:"Forma especial",L:"Legendario"},cnt={};res.forEach(x=>{const r=x[0][2];cnt[r]=(cnt[r]||0)+1});
   const nn=res.filter(x=>x[1]).length,sh=res.filter(x=>x[3]).length;
@@ -943,27 +949,28 @@ function gacSumShow(GM,res,n,best,back,sup,RC){
   el.innerHTML='<div class="gsbox" role="dialog" aria-modal="true" aria-label="Resumen de la tirada"><small class="gst">'+(sup?"✨ Súper tirada":"🎰 Tirada")+' ×'+n+'</small><h3>'+head+'</h3>'+
     '<div class="gschips">'+["L","M","E","R","C"].filter(r=>cnt[r]).map(r=>'<span style="--c:'+(r==="C"?"#9aa3b5":RC&&RC[r]||"#fff")+'"><b>'+cnt[r]+'</b>'+RN[r]+'</span>').join("")+'</div>'+
     '<ul class="gsnotes">'+li.concat(GACS?GACS.notes:[]).map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul>'+
-    '<div class="jrow"><button type="button" class="alt" data-gacs="see">👀 Ver Pokémon</button><button type="button" class="red" data-gacs="ok">¡Genial!</button></div></div>';
-  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;snd("ui");el.remove();if(GACS)GACS.closed=true;if(b.dataset.gacs==="ok")GM.hidden=true;else{const ok=GM.querySelector('[data-gk="ok"]');if(ok)ok.focus()}});
+    '<div class="jrow"><button type="button" class="alt" data-gacs="see">👀 Ver Pokémon</button><button type="button" class="red" data-gacs="ok">¡Genial!</button></div>'+
+    '<div class="jrow">'+gacAgainBtn(n,sup,'data-gacs="again"')+'</div></div>';
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;snd("ui");if(b.dataset.gacs==="again"){gacAgain(GM,n,sup);return}el.remove();if(GACS)GACS.closed=true;if(b.dataset.gacs==="ok")GM.hidden=true;else{const ok=GM.querySelector('[data-gk="ok"]');if(ok)ok.focus()}});
   GM.querySelectorAll(".gacsum").forEach(x=>x.remove());GM.appendChild(el);if(GACS)GACS.el=el;
   const ok=el.querySelector('[data-gacs="ok"]');if(ok)ok.focus();
 }
 function gachaShow(res,n,best,back,sup,RC){
   if(GACS&&GACS.el)try{GACS.el.remove()}catch(e){}
-  GACS={n:n,notes:[],el:null,closed:n<10};
+  GACS={n:n,sup:!!sup,notes:[],el:null,closed:n<10};
   // los Pokémon nuevos (que no tenías) salen los primeros; el resto mantiene el orden de la tirada
   res=res.filter(x=>x[1]).concat(res.filter(x=>!x[1]));
   gmFill();const M=$("gmach"),calm=typeof hubCalm==="function"&&hubCalm();$("out").innerHTML="";
   let GM=$("gacM");if(!GM){GM=document.createElement("div");GM.id="gacM";GM.setAttribute("role","dialog");GM.setAttribute("aria-modal","true");GM.setAttribute("aria-label","Resultados de la tirada");document.body.appendChild(GM);
-    GM.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.gk==="skip"){if(SK)SK();return}if((b&&b.dataset.gk==="ok")||(e.target===GM&&!busy)){GM.hidden=true;snd("ui")}})}
-  GM.innerHTML='<div class="gacbox'+(sup?' sup':'')+(n>=100?' gx100':'')+'"><h2>'+(sup?'✨ Súper tirada':'🎰 Tirada')+' ×'+n+'</h2><div id="gacOut" class="results"></div><p class="gacmsg" id="gacMsg"></p><div class="jrow"><button class="alt" data-gk="skip">Saltar animación ⏭</button><button class="red" data-gk="ok" hidden>¡Genial!</button></div></div>';
+    GM.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.gk==="skip"){if(SK)SK();return}if(b&&b.dataset.gk==="again"){snd("ui");gacAgain(GM,GACS?GACS.n:1,GACS&&GACS.sup);return}if((b&&b.dataset.gk==="ok")||(e.target===GM&&!busy)){GM.hidden=true;snd("ui")}})}
+  GM.innerHTML='<div class="gacbox'+(sup?' sup':'')+(n>=100?' gx100':'')+'"><h2>'+(sup?'✨ Súper tirada':'🎰 Tirada')+' ×'+n+'</h2><div id="gacOut" class="results"></div><p class="gacmsg" id="gacMsg"></p><div class="jrow"><button class="alt" data-gk="skip">Saltar animación ⏭</button><span class="gagw" hidden></span><button class="red" data-gk="ok" hidden>¡Genial!</button></div></div>';
   GM.hidden=true;const out=$("gacOut"),stage=GM.querySelector(".gacbox");
   const cards=res.map(x=>cardHTML(x[0],x[1],x[2],n===1,x[3])),anySh=res.some(x=>x[3]);
   const cnt={};res.forEach(x=>{const r=x[0][2];cnt[r]=(cnt[r]||0)+1});const nn=res.filter(x=>x[1]).length;
   const sum=n>=100?["C","R","E","M","L"].filter(r=>cnt[r]).map(r=>({C:"Común",R:"Raro",E:"Épico",M:"Forma especial",L:"Legendario"}[r])+" ×"+cnt[r]).join(" · ")+(nn?" · ¡"+nn+" nuevos!":"")+(anySh?" · ✨ "+res.filter(x=>x[3]).length+" variocolor":""):"";
   out.className="results"+(n>=100?" x100":n===1?" one":"");
   const flash=c=>{const f=$("flash");f.style.background="radial-gradient(circle,"+c+",transparent 70%)";f.classList.remove("go");void f.offsetWidth;f.classList.add("go")};
-  const end=()=>{PT.forEach(clearTimeout);PT=[];SK=null;$("skip").hidden=true;GM.hidden=false;const ok=GM.querySelector('[data-gk="ok"]'),sk=GM.querySelector('[data-gk="skip"]');if(ok){ok.hidden=false;ok.focus()}if(sk)sk.hidden=true;if(M)M.classList.remove("spin","pull","chute");
+  const end=()=>{PT.forEach(clearTimeout);PT=[];SK=null;$("skip").hidden=true;GM.hidden=false;const ok=GM.querySelector('[data-gk="ok"]'),sk=GM.querySelector('[data-gk="skip"]');if(ok){ok.hidden=false;ok.focus()}if(sk)sk.hidden=true;const gw=GM.querySelector(".gagw");if(gw){gw.outerHTML=gacAgainBtn(n,sup,'data-gk="again"')}if(M)M.classList.remove("spin","pull","chute");
     if(n<10&&sum&&!out.querySelector(".gsum"))out.insertAdjacentHTML("afterbegin",'<div class="gsum">'+esc(sum)+'</div>');
     const mt=(anySh?"✨ ¡VARIOCOLOR! ":"")+(best==="L"?"¡LEGENDARIO! ":best==="M"?"¡FORMA ESPECIAL! ":best==="E"?"¡Épico! ":"")+(back?"Repetidos devueltos: +"+fmt(back)+" 🎟️":"");$("msg").textContent=mt;const gm=$("gacMsg");if(gm)gm.textContent=n>=10?"":mt;busy=false;render();if(n>=10)gacSumShow(GM,res,n,best,back,sup,RC)};
   SK=()=>{out.innerHTML=res.map((x,i)=>'<div class="slot">'+cards[i]+'</div>').join("");snd("rev",anySh&&best!=="L"?"S":best);end()};

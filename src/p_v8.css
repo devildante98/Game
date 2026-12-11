@@ -497,6 +497,10 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 #gacM .gsnotes li{background:rgba(127,127,127,.12);border-radius:10px;padding:7px 10px}
 #gacM .gsnotes:empty{display:none}
 #gacM .gsbox .jrow{position:static;margin:0;padding:0;background:none;box-shadow:none}
+#gacM .gsbox .jrow+.jrow{margin-top:8px}
+#gacM .gagain{background:linear-gradient(180deg,#ffcf3a,#f0a400);color:#3a2400;border-color:#c98400;display:inline-flex;align-items:center;gap:8px}
+#gacM .gagain small{font-size:.78em;opacity:.85;font-weight:700}
+#gacM .gagain:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
 @keyframes gspop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 /* (9.16) ficha: anterior / siguiente */
 #pkv .pknb{position:fixed;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:64px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(20,24,60,.72);color:#fff;font-size:2.2rem;font-weight:800;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:background .15s,transform .15s}

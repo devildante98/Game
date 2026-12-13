@@ -105,6 +105,12 @@ async function qTalk(n){const me={m:EX.map,n:n.n};
     return true}
   // 3) misión ya hecha: frase de después
   for(const id in QD){const q=QD[id];if(qDone(id)&&qSame(q.g,me)&&q.after){await qSay(n.n,qTxt([exPick(q.after)]));return true}}
+  // 4) (9.44.1) sin nada nuevo que hacer, siempre contesta: te recuerda lo que falta de su misión, te da las gracias o te
+  // saluda (antes, a quien solo está por una misión no se le podía volver a hablar mientras estaba en curso)
+  for(const id in QD){const q=QD[id],o=qOf(id);if(!o||o.r||!qSame(q.g,me))continue;const st=q.st[o.s],ob=st&&st.o?st.o.charAt(0).toLowerCase()+st.o.slice(1):"";
+    await qSay(n.n,qTxt(["¿Qué tal va lo de «"+q.n+"»?",ob?"Recuerda: "+ob+".":"¡Cuento contigo!"],o));return true}
+  if(n.qst){if(Object.keys(QD).some(id=>qDone(id)&&qSame(QD[id].g,me))){await qSay(n.n,[exPick(["¡Gracias otra vez por tu ayuda!","Todavía me acuerdo de lo que hiciste por mí. ¡Gracias!","¡Hola de nuevo! Me alegra verte."])]);return true}
+    await qSay(n.n,[exPick(["¡Hola! Ahora tengo mucho que hacer… Vuelve más adelante.","¿Qué tal tu viaje? Quizá más adelante te pida un favor.","¡Hola! Hace un día estupendo, ¿verdad?"])]);return true}
   return false}
 // ---------- buscar objetos: se examinan mirando hacia ellos (o pisándolos) ----------
 async function qFind(x,y){for(const id in QD){const st=qStage(id),fp=qFP(id);if(!fp||fp[1]!==x||fp[2]!==y)continue;

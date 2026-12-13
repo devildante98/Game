@@ -53,7 +53,7 @@ function hmWaterMon(){try{const R=typeof rnD==="function"?rnD():null;if(R&&R.w&&
 {const _l=exLoad;exLoad=function(m){const r=_l.apply(this,arguments);try{EX.surf=0;EX.strength=null;EX.lit=null;if(HM_DARK[m]){let n=0;const tk=()=>{if(EX.map!==m||EX.lit)return;if(EX.title||EX.cut||EX.dlg||EX.trans){if(++n<60)setTimeout(tk,250);return}hmDark()};setTimeout(tk,900)}}catch(e){}return r}}
 function hmDark(){stRun(async()=>{if(!hmHas("flash")){await sSay(["Está muy oscuro… Casi no ves nada.","(Con la "+HM.flash.mo+" "+HM.flash.n+" podrías iluminar la cueva."+hmGymTxt("flash")+")"]);return}
   await sSay(["Está oscurísimo aquí dentro…"]);const c=await sChoice("¿Quieres usar Destello?",[{t:"Sí"},{t:"No"}]);if(c!==0)return;
-  const u=hmUser("flash");snd("lvl");EX.flashT=performance.now();await sSay(["¡"+hmName(u)+" ha usado Destello!","¡La cueva se ha iluminado!"]);EX.lit=EX.map})}
+  const u=hmUser("flash");snd("lvl");EX.flashT=performance.now();EX.lit=EX.map;await sSay(["¡"+hmName(u)+" ha usado Destello!","¡La cueva se ha iluminado!"])})}
 // ---------- avisos: el Líder te entrega su MO ----------
 setInterval(()=>{try{if(!EX.on||EX.title||EX.cut||EX.dlg||EX.trans||EX.battle||(typeof fcd!=="undefined"&&fcd))return;const f=stSt().f;
   const nw=Object.keys(HM).filter(k=>hmHas(k)&&!f["mo_"+k]);if(!nw.length)return;nw.forEach(k=>f["mo_"+k]=1);save();
@@ -91,5 +91,8 @@ function hmMount(g,face,x,y){const t=performance.now(),bob=Math.round(Math.sin(t
 // cuevas oscuras (hasta usar Destello) y nube de polvo al cortar o romper
 {const _d=exDraw;exDraw=function(ts){const r=_d.apply(this,arguments);try{if(!EX.on&&!EX.cv)return r;const cv=EX.cv,g=cv.getContext("2d"),W=cv.width/EXS,H=cv.height/EXS,cam=EX.cam||[0,0];g.setTransform(EXS,0,0,EXS,0,0);
   if(EX.poof){const p=EX.poof,e=(performance.now()-p.t0)/380,X=p.x*EXTL-cam[0]+16,Y=p.y*EXTL-cam[1]+12;g.fillStyle="rgba(240,236,228,"+(1-e)+")";for(let i=0;i<6;i++){const a=i*1.05+e*2,rr=6+e*14;g.fillRect(Math.round(X+Math.cos(a)*rr)-3,Math.round(Y+Math.sin(a)*rr*.7)-3,6,6)}}
-  if(HM_DARK[EX.map]&&EX.lit!==EX.map&&!EX.title){const px=EX.px*EXTL-cam[0]+16,py=EX.py*EXTL-cam[1]+12,rad=EX.flashT&&performance.now()-EX.flashT<900?40+(performance.now()-EX.flashT)/2:44;
+  // (9.43.1) al usar Destello la cueva se queda iluminada en ese momento: la oscuridad se abre en círculo (0,9 s) y ya no
+  // vuelve mientras sigue el mensaje
+  const fl=EX.flashT&&EX.lit===EX.map?performance.now()-EX.flashT:-1;
+  if(HM_DARK[EX.map]&&(EX.lit!==EX.map||(fl>=0&&fl<900))&&!EX.title){const px=EX.px*EXTL-cam[0]+16,py=EX.py*EXTL-cam[1]+12,rad=fl>=0?44+Math.pow(fl/900,2)*Math.max(W,H)*1.1:44;
     n6Dark(g,W,H,px,py,rad*.6,rad*1.3,[0,0,8],.95,5)}}catch(e){}return r}}

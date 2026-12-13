@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.43"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.43.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797152612">
+<meta name="game-build" content="1797153029">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4144,7 +4144,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.43</small>
+    <small class="pcver">Versión 9.43.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8937,8 +8937,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.43";
+const GAME_VER="9.43.1";
 const NEWS=[
+{v:"2026-12-13-9.43.1",ver:"9.43.1",at:"2026-12-13T10:10",t:"🔧 Arreglos: cuevas",tt:"Destello y suelo de las cuevas",l:["🔦 Al usar Destello, la cueva se ilumina en ese momento (la oscuridad se abre en círculo) y ya no vuelve a oscurecerse mientras sigue el mensaje.","🪨 Dentro de las cuevas, los carteles, las Poké Balls, las rocas de Fuerza, los charcos y el agujero de salida ya tienen debajo el mismo suelo que el resto de la cueva, en vez de un recuadro más claro."]},
 {v:"2026-12-13-9.43",ver:"9.43",at:"2026-12-13T10:03",t:"🧭 Zoom en el minimapa",tt:"Acerca y mueve el minimapa ampliado de la Exploración",l:["🔍 Con el minimapa ampliado, usa la rueda del ratón para acercar o alejar hacia donde apuntas (hasta ×6). En el móvil, pellizca con dos dedos.","✋ Con zoom, arrastra para moverte por el mapa. Con ◎ vuelve a centrarse en ti y te sigue al caminar.","➕ También hay botones ＋ y － arriba a la derecha. Al acercar, el mapa se ve nítido, no pixelado.","👆 Un toque sin arrastrar cierra el minimapa como siempre."]},
 {v:"2026-12-13-9.42.2",ver:"9.42.2",at:"2026-12-13T09:50",t:"🔧 Arreglos: imágenes de los Pokémon",tt:"Cargan mejor, también en los minijuegos",l:["🖼️ Si una imagen de un Pokémon no carga, ahora se prueba en los dos servidores de imágenes, del animado al fijo, y otra vez pasado un momento. Antes, si fallaba una vez, el juego se quedaba para siempre con el otro servidor aunque también fallara.","🃏 Memoria Pokémon: las imágenes de las 8 parejas se descargan antes de empezar (sale «Cargando…» y el reloj espera), así al dar la vuelta a una carta siempre se ve el Pokémon.","❓ ¿Quién es ese Pokémon?: el tiempo no empieza hasta que la silueta se ve de verdad. Si no hay manera de descargarla, sale el dibujo del Pokémon en silueta en vez de un hueco vacío."]},
 {v:"2026-12-11-9.42.1",ver:"9.42.1",at:"2026-12-11T13:51",t:"🔧 Arreglos: botón «Tirar otra vez»",tt:"El precio sale debajo del texto",l:["🔁 En el botón «Tirar otra vez», el precio de la tirada sale ahora debajo del texto. Así la ventana no se ensancha aunque la cantidad sea muy alta."]},
@@ -9498,7 +9499,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797152612";
+const GAME_B="1797153029";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -19409,7 +19410,7 @@ function hmWaterMon(){try{const R=typeof rnD==="function"?rnD():null;if(R&&R.w&&
 {const _l=exLoad;exLoad=function(m){const r=_l.apply(this,arguments);try{EX.surf=0;EX.strength=null;EX.lit=null;if(HM_DARK[m]){let n=0;const tk=()=>{if(EX.map!==m||EX.lit)return;if(EX.title||EX.cut||EX.dlg||EX.trans){if(++n<60)setTimeout(tk,250);return}hmDark()};setTimeout(tk,900)}}catch(e){}return r}}
 function hmDark(){stRun(async()=>{if(!hmHas("flash")){await sSay(["Está muy oscuro… Casi no ves nada.","(Con la "+HM.flash.mo+" "+HM.flash.n+" podrías iluminar la cueva."+hmGymTxt("flash")+")"]);return}
   await sSay(["Está oscurísimo aquí dentro…"]);const c=await sChoice("¿Quieres usar Destello?",[{t:"Sí"},{t:"No"}]);if(c!==0)return;
-  const u=hmUser("flash");snd("lvl");EX.flashT=performance.now();await sSay(["¡"+hmName(u)+" ha usado Destello!","¡La cueva se ha iluminado!"]);EX.lit=EX.map})}
+  const u=hmUser("flash");snd("lvl");EX.flashT=performance.now();EX.lit=EX.map;await sSay(["¡"+hmName(u)+" ha usado Destello!","¡La cueva se ha iluminado!"])})}
 // ---------- avisos: el Líder te entrega su MO ----------
 setInterval(()=>{try{if(!EX.on||EX.title||EX.cut||EX.dlg||EX.trans||EX.battle||(typeof fcd!=="undefined"&&fcd))return;const f=stSt().f;
   const nw=Object.keys(HM).filter(k=>hmHas(k)&&!f["mo_"+k]);if(!nw.length)return;nw.forEach(k=>f["mo_"+k]=1);save();
@@ -19447,7 +19448,10 @@ function hmMount(g,face,x,y){const t=performance.now(),bob=Math.round(Math.sin(t
 // cuevas oscuras (hasta usar Destello) y nube de polvo al cortar o romper
 {const _d=exDraw;exDraw=function(ts){const r=_d.apply(this,arguments);try{if(!EX.on&&!EX.cv)return r;const cv=EX.cv,g=cv.getContext("2d"),W=cv.width/EXS,H=cv.height/EXS,cam=EX.cam||[0,0];g.setTransform(EXS,0,0,EXS,0,0);
   if(EX.poof){const p=EX.poof,e=(performance.now()-p.t0)/380,X=p.x*EXTL-cam[0]+16,Y=p.y*EXTL-cam[1]+12;g.fillStyle="rgba(240,236,228,"+(1-e)+")";for(let i=0;i<6;i++){const a=i*1.05+e*2,rr=6+e*14;g.fillRect(Math.round(X+Math.cos(a)*rr)-3,Math.round(Y+Math.sin(a)*rr*.7)-3,6,6)}}
-  if(HM_DARK[EX.map]&&EX.lit!==EX.map&&!EX.title){const px=EX.px*EXTL-cam[0]+16,py=EX.py*EXTL-cam[1]+12,rad=EX.flashT&&performance.now()-EX.flashT<900?40+(performance.now()-EX.flashT)/2:44;
+  // (9.43.1) al usar Destello la cueva se queda iluminada en ese momento: la oscuridad se abre en círculo (0,9 s) y ya no
+  // vuelve mientras sigue el mensaje
+  const fl=EX.flashT&&EX.lit===EX.map?performance.now()-EX.flashT:-1;
+  if(HM_DARK[EX.map]&&(EX.lit!==EX.map||(fl>=0&&fl<900))&&!EX.title){const px=EX.px*EXTL-cam[0]+16,py=EX.py*EXTL-cam[1]+12,rad=fl>=0?44+Math.pow(fl/900,2)*Math.max(W,H)*1.1:44;
     n6Dark(g,W,H,px,py,rad*.6,rad*1.3,[0,0,8],.95,5)}}catch(e){}return r}}
 
 // =====================================================================================
@@ -26130,6 +26134,9 @@ function txAutoI(img,g,m,S){const N=!!(m&1),E=!!(m&2),Sd=!!(m&4),W=!!(m&8),[ox,o
   for(let qy=0;qy<2;qy++)for(let qx=0;qx<2;qx++){const[cx,sx]=ax(W,E,qx),[cy,sy]=ax(N,Sd,qy);g.drawImage(img,(ox+cx)*16+sx*8,(oy+cy)*16+sy*8,8,8,qx*16,qy*16,16,16)}}
 const txzSnow=()=>TXZ.ok&&TX.on&&EX.M&&EX.M.pal==="snow"&&EX.M.base!=="F"&&EX.M.base!=="c";
 const txzCave=()=>TXZ.ok&&TX.on&&EX.M&&EX.M.base==="c"&&!EX.M.pal;
+// (9.43.1) con la textura de cueva, todo lo que lleva suelo de cueva debajo (carteles, Poké Balls, rocas de Fuerza, charcos,
+// la salida…) usa el mismo suelo que el resto de la cueva, en vez del suelo claro antiguo
+{const _c=xCave;xCave=function(v){try{if(txzCave()){const q=(v|0)&1,k="TZC"+q;return XG[k]||(XG[k]=(()=>{const o=xc(32,32);txzT(o.getContext("2d"),3+q,1,0,0);return o})())}}catch(e){}return _c.apply(this,arguments)}}
 {const _g=xGround;xGround=function(x,y,fr){try{const c=exAt(x,y),v=Math.floor(exRnd(x,y,7)*4);
   if(txzSnow()){
     if(c==="."){const k="TZS"+v;return XG[k]||(XG[k]=(()=>{const o=xc(32,32);txzT(o.getContext("2d"),v,0,0,0);return o})())}
@@ -28740,7 +28747,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.43";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.43.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

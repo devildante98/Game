@@ -16,6 +16,9 @@ function txAutoI(img,g,m,S){const N=!!(m&1),E=!!(m&2),Sd=!!(m&4),W=!!(m&8),[ox,o
   for(let qy=0;qy<2;qy++)for(let qx=0;qx<2;qx++){const[cx,sx]=ax(W,E,qx),[cy,sy]=ax(N,Sd,qy);g.drawImage(img,(ox+cx)*16+sx*8,(oy+cy)*16+sy*8,8,8,qx*16,qy*16,16,16)}}
 const txzSnow=()=>TXZ.ok&&TX.on&&EX.M&&EX.M.pal==="snow"&&EX.M.base!=="F"&&EX.M.base!=="c";
 const txzCave=()=>TXZ.ok&&TX.on&&EX.M&&EX.M.base==="c"&&!EX.M.pal;
+// (9.43.1) con la textura de cueva, todo lo que lleva suelo de cueva debajo (carteles, Poké Balls, rocas de Fuerza, charcos,
+// la salida…) usa el mismo suelo que el resto de la cueva, en vez del suelo claro antiguo
+{const _c=xCave;xCave=function(v){try{if(txzCave()){const q=(v|0)&1,k="TZC"+q;return XG[k]||(XG[k]=(()=>{const o=xc(32,32);txzT(o.getContext("2d"),3+q,1,0,0);return o})())}}catch(e){}return _c.apply(this,arguments)}}
 {const _g=xGround;xGround=function(x,y,fr){try{const c=exAt(x,y),v=Math.floor(exRnd(x,y,7)*4);
   if(txzSnow()){
     if(c==="."){const k="TZS"+v;return XG[k]||(XG[k]=(()=>{const o=xc(32,32);txzT(o.getContext("2d"),v,0,0,0);return o})())}

@@ -19,9 +19,22 @@ const mgR=()=>MG.rng?MG.rng():Math.random();
 // ---- imágenes listas antes de que corra el tiempo ----
 // Los botones de la ronda se desactivan hasta que sus imágenes se han descargado (como mucho 4 s, por si alguna falla)
 // y solo entonces empieza el reloj: una conexión lenta ya no hace perder tiempo.
-function mgImgsReady(root,max){const L=[...root.querySelectorAll("img")].filter(i=>!(i.complete&&i.naturalWidth));if(!L.length)return Promise.resolve();
-  L.forEach(i=>{try{i.loading="eager"}catch(e){}});
-  return Promise.race([Promise.all(L.map(i=>new Promise(r=>{i.addEventListener("load",r,{once:true});i.addEventListener("error",r,{once:true})}))),new Promise(r=>setTimeout(r,max||4000))])}
+// (9.42.2) se espera a que cada imagen se vea de verdad (también mientras se reintenta en el otro servidor o se cambia por
+// la imagen sencilla). Si a los 12 s alguna sigue sin cargar, se pone el dibujo propio del Pokémon, que sale al instante.
+function mgImgFallback(i){try{const p=PM[i.dataset.n];if(!p||typeof icoSVG!=="function")return;i.onerror=null;i.removeAttribute("onerror");
+  i.src="data:image/svg+xml,"+encodeURIComponent(icoSVG(p,+i.dataset.s||64).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))}catch(e){}}
+function mgImgsReady(root,max){max=max||12000;const t0=performance.now(),pend=()=>[...root.querySelectorAll("img")].filter(i=>!(i.complete&&i.naturalWidth));
+  if(!pend().length)return Promise.resolve();
+  return new Promise(r=>{const chk=()=>{const L=pend();L.forEach(i=>{try{if(i.loading!=="eager")i.loading="eager"}catch(e){}});if(!L.length){r();return}
+    if(performance.now()-t0>max){L.forEach(mgImgFallback);setTimeout(r,60);return}setTimeout(chk,120)};chk()})}
+// descarga fiable de una imagen: prueba los servidores de imágenes uno tras otro (y una vez más sin caché); da la URL que ha
+// funcionado o null
+function mgFetchImg(src,ms){const H=[typeof sprHost==="function"?sprHost():SPRU,SPRU,typeof SPRU2!=="undefined"?SPRU2:SPRU].filter((x,i,a)=>a.indexOf(x)===i);
+  const h0=H.find(h=>src.indexOf(h)===0);let L=[src];
+  if(h0){const rest=src.slice(h0.length).split("?")[0],R=[rest];if(rest.indexOf("other/showdown/")===0)R.push(rest.replace(/^other\/showdown\//,"").replace(/\.gif$/,".png"));
+    L=[];R.forEach(x=>H.forEach(h=>L.push(h+x)));L=L.concat(L.map(u=>u+"?r=1"))}
+  const one=u=>new Promise(r=>{const im=new Image();const t=setTimeout(()=>{im.src="";r(null)},ms||6000);im.onload=()=>{clearTimeout(t);r(im.naturalWidth?u:null)};im.onerror=()=>{clearTimeout(t);r(null)};im.src=u});
+  return L.reduce((pr,u)=>pr.then(x=>x||one(u)),Promise.resolve(null))}
 function mgGo(B,sel,go){const bs=[...B.querySelectorAll(sel)],first=bs[0];bs.forEach(b=>b.disabled=true);B.classList.add("mgload");
   mgImgsReady(B).then(()=>{if(first&&!first.isConnected)return;B.classList.remove("mgload");bs.forEach(b=>b.disabled=false);go()})}
 // descarga por adelantado las imágenes de un trozo de HTML (la siguiente ronda), sin enseñarlas
@@ -66,13 +79,20 @@ const G_WHO={id:"who",n:"¿Quién es ese Pokémon?",ic:"❓",c:"#2f6fd8",d:"Adiv
 const G_MEM={id:"mem",n:"Memoria Pokémon",ic:"🃏",c:"#7a4ae0",d:"Encuentra las 8 parejas con el menor número de intentos y lo más rápido posible.",
   rw:s=>s*90,
   start(B,end){
-    const pk=mgPickR(P.filter(p=>p[2]!=="M"),8),cards=mgShuf(pk.concat(pk));let open=[],moves=0,pairs=0,lock=false;const t0=Date.now();
+    const pk=mgPickR(P.filter(p=>p[2]!=="M"),8),cards=mgShuf(pk.concat(pk));let open=[],moves=0,pairs=0,lock=true,t0=0;
+    // (9.42.2) las 8 imágenes se descargan antes de empezar (en memoria, no en las cartas) y el reloj arranca cuando están;
+    // al dar la vuelta se usa la que ha funcionado o, si ninguna, el dibujo propio del Pokémon
+    const GOOD=new Map(),srcOf=p=>{const m=/src="([^"]+)"/.exec(ico(p,64));return m?m[1]:null};
+    const face=p=>{const h=ico(p,64),u=GOOD.get(p);if(u===undefined)return h;if(u)return h.replace(/src="[^"]+"/,'src="'+u+'"').replace('loading="lazy"','loading="eager"');
+      return '<img class="pk" alt="" width="90" height="90" src="data:image/svg+xml,'+encodeURIComponent(icoSVG(p,64).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))+'">'};
     B.innerHTML='<div class="whohd"><span>Intentos: <b id="memM">0</b></span><span>Parejas: <b id="memP">0</b>/8</span><span>⏱️ <b id="memT">0</b> s</span></div><div class="memg">'+cards.map((p,i)=>'<button class="memc" data-mi="'+i+'" aria-label="Carta"><span class="memf memb"></span><span class="memf memp '+p[2]+'"></span></button>').join("")+'</div>';
-    mgI(()=>{const e=$("memT");if(e)e.textContent=Math.floor((Date.now()-t0)/1000)},250);mgSet(0);
+    mgSet(0);B.classList.add("mgload");const grid=B.querySelector(".memg");
+    Promise.race([Promise.all(pk.map(p=>{const s=srcOf(p);return s?mgFetchImg(s,6000).then(u=>{GOOD.set(p,u)}):Promise.resolve()})),new Promise(r=>setTimeout(r,20000))]).then(()=>{
+      if(!grid.isConnected)return;B.classList.remove("mgload");lock=false;t0=Date.now();mgI(()=>{const e=$("memT");if(e)e.textContent=Math.floor((Date.now()-t0)/1000)},250)});
     B.querySelectorAll(".memc").forEach(c=>c.onclick=()=>{
       if(lock||c.classList.contains("up"))return;
       // la imagen solo se pone al dar la vuelta a la carta (así no se puede ver antes arrastrando o seleccionando)
-      {const f=c.querySelector(".memp");if(f)f.innerHTML=ico(cards[+c.dataset.mi],64);clearTimeout(c._clr)}c.classList.add("up");snd("click");open.push(c);
+      {const f=c.querySelector(".memp");if(f)f.innerHTML=face(cards[+c.dataset.mi]);clearTimeout(c._clr)}c.classList.add("up");snd("click");open.push(c);
       if(open.length<2)return;moves++;$("memM").textContent=moves;const [a,b]=open;open=[];
       if(cards[+a.dataset.mi]===cards[+b.dataset.mi]){pairs++;$("memP").textContent=pairs;snd("buff");mgT(()=>{a.classList.add("done");b.classList.add("done")},250);const r=b.getBoundingClientRect();mgPop(r.left+r.width/2,r.top,"¡Pareja!","#3ecf8e");
         if(pairs===8){const sec=(Date.now()-t0)/1000;mgSet(Math.max(100,1600-moves*40-sec*8));mgT(()=>end(MG.score),900)}}

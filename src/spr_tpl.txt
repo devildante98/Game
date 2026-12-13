@@ -20,15 +20,20 @@ function icoLoad(el){
   if(s>=70){const k=Math.min(1.6*s/92,s*1.55/Math.max(nw,nh));el.style.width=Math.round(nw*k)+"px";el.style.height=Math.round(nh*k)+"px"}
 }
 function icoPng(el,host){const s=+el.dataset.s||48,w=Math.round(s*1.4),mm=Math.round(s*.2);el.classList.remove("gif");el.removeAttribute("onload");el.style.width=w+"px";el.style.height=w+"px";el.style.margin="-"+mm+"px";el.src=host+(el.dataset.b?"back/":"")+(el.dataset.sh?"shiny/":"")+el.dataset.i+".png"}
+// (9.42.2) si una imagen falla se prueba el mismo archivo en el otro servidor (y el servidor preferido pasa a ser ese);
+// si falla en los dos: el animado pasa al fijo, el variocolor al normal, el de espaldas al de frente. Antes del dibujo de
+// reserva se reintenta todo una vez más pasado un momento (a veces el servidor de imágenes falla solo unos segundos).
 function icoErr(el){
-  const src=el.src;
-  if(src.indexOf("/other/showdown/")>=0){
-    if(src.indexOf(SPRU)===0){SPRB=true;try{localStorage.setItem("gacha-spr","2")}catch(e){}el.src=SPRU2+src.slice(SPRU.length);return}
-    icoPng(el,SPRU2);return;
+  const src=el.src,k=+el.dataset.t||0;el.dataset.t=k+1;
+  const onA=src.indexOf(SPRU)===0,onB=src.indexOf(SPRU2)===0,rest=onA?src.slice(SPRU.length).split("?")[0]:onB?src.slice(SPRU2.length).split("?")[0]:null;
+  if(k<14&&rest!==null){
+    const H=(el.dataset.h?el.dataset.h.split("|"):[]).concat([(onA?"A":"B")+rest]);el.dataset.h=H.join("|");
+    if(!H.includes((onA?"B":"A")+rest)){SPRB=onA;try{localStorage.setItem("gacha-spr",onA?"2":"1")}catch(e){}el.src=(onA?SPRU2:SPRU)+rest;return}
+    if(rest.indexOf("other/showdown/")===0){icoPng(el,sprHost());return}
+    if(rest.indexOf("shiny/")>=0){el.src=sprHost()+rest.replace("shiny/","");return}
+    if(rest.indexOf("back/")===0){el.src=sprHost()+rest.slice(5);return}
+    if(!el.dataset.w){el.dataset.w=1;el.dataset.h="";setTimeout(()=>{if(el.isConnected)el.src=(onA?SPRU2:SPRU)+rest+"?r="+Date.now()%1e5},1500);return}
   }
-  if(src.indexOf(SPRU)===0){if(!SPRB){SPRB=true;try{localStorage.setItem("gacha-spr","2")}catch(e){}}el.src=SPRU2+src.slice(SPRU.length);return}
-  if(src.indexOf("/shiny/")>=0){el.src=src.replace("shiny/","");return}
-  if(src.indexOf("/back/")>=0){el.src=src.replace("/back/","/");return}
   el.onerror=null;const p=PM[el.dataset.n];if(p)el.src="data:image/svg+xml,"+encodeURIComponent(icoSVG(p,+el.dataset.s||48).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '));
 }
 """+H[_b:]

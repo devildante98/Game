@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.42.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.42.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1796993477">
+<meta name="game-build" content="1797151825">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3216,6 +3216,8 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 @media (hover:none),(pointer:coarse){.digk{display:none}}
 /* minijuegos: mientras carga la imagen de la ronda, el reloj espera y se avisa */
 #mgB.mgload .whosil,#mgB.mgload .hlspr,#mgB.mgload .wgimg{position:relative}
+.mgload .memg{position:relative}.mgload .memg .memc{opacity:.55}
+.mgload .memg::after{content:"Cargando…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 14px system-ui,sans-serif;color:#fff;background:rgba(20,10,40,.7);padding:6px 14px;border-radius:999px;z-index:3}
 #mgB.mgload .whosil::after,#mgB.mgload .hlc:last-of-type .hlspr::after{content:"Cargando…";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 13px system-ui,sans-serif;color:#fff;background:rgba(20,10,40,.6);padding:4px 10px;border-radius:999px}
 /* ciudad del clima (Ajustes → Gráficos) */
 #wxCity{margin:4px 0 10px 28px;display:flex;flex-direction:column;gap:6px;font-size:13px}
@@ -4137,7 +4139,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.42.1</small>
+    <small class="pcver">Versión 9.42.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -4667,15 +4669,20 @@ function icoLoad(el){
   if(s>=70){const k=Math.min(1.6*s/92,s*1.55/Math.max(nw,nh));el.style.width=Math.round(nw*k)+"px";el.style.height=Math.round(nh*k)+"px"}
 }
 function icoPng(el,host){const s=+el.dataset.s||48,w=Math.round(s*1.4),mm=Math.round(s*.2);el.classList.remove("gif");el.removeAttribute("onload");el.style.width=w+"px";el.style.height=w+"px";el.style.margin="-"+mm+"px";el.src=host+(el.dataset.b?"back/":"")+(el.dataset.sh?"shiny/":"")+el.dataset.i+".png"}
+// (9.42.2) si una imagen falla se prueba el mismo archivo en el otro servidor (y el servidor preferido pasa a ser ese);
+// si falla en los dos: el animado pasa al fijo, el variocolor al normal, el de espaldas al de frente. Antes del dibujo de
+// reserva se reintenta todo una vez más pasado un momento (a veces el servidor de imágenes falla solo unos segundos).
 function icoErr(el){
-  const src=el.src;
-  if(src.indexOf("/other/showdown/")>=0){
-    if(src.indexOf(SPRU)===0){SPRB=true;try{localStorage.setItem("gacha-spr","2")}catch(e){}el.src=SPRU2+src.slice(SPRU.length);return}
-    icoPng(el,SPRU2);return;
+  const src=el.src,k=+el.dataset.t||0;el.dataset.t=k+1;
+  const onA=src.indexOf(SPRU)===0,onB=src.indexOf(SPRU2)===0,rest=onA?src.slice(SPRU.length).split("?")[0]:onB?src.slice(SPRU2.length).split("?")[0]:null;
+  if(k<14&&rest!==null){
+    const H=(el.dataset.h?el.dataset.h.split("|"):[]).concat([(onA?"A":"B")+rest]);el.dataset.h=H.join("|");
+    if(!H.includes((onA?"B":"A")+rest)){SPRB=onA;try{localStorage.setItem("gacha-spr",onA?"2":"1")}catch(e){}el.src=(onA?SPRU2:SPRU)+rest;return}
+    if(rest.indexOf("other/showdown/")===0){icoPng(el,sprHost());return}
+    if(rest.indexOf("shiny/")>=0){el.src=sprHost()+rest.replace("shiny/","");return}
+    if(rest.indexOf("back/")===0){el.src=sprHost()+rest.slice(5);return}
+    if(!el.dataset.w){el.dataset.w=1;el.dataset.h="";setTimeout(()=>{if(el.isConnected)el.src=(onA?SPRU2:SPRU)+rest+"?r="+Date.now()%1e5},1500);return}
   }
-  if(src.indexOf(SPRU)===0){if(!SPRB){SPRB=true;try{localStorage.setItem("gacha-spr","2")}catch(e){}}el.src=SPRU2+src.slice(SPRU.length);return}
-  if(src.indexOf("/shiny/")>=0){el.src=src.replace("shiny/","");return}
-  if(src.indexOf("/back/")>=0){el.src=src.replace("/back/","/");return}
   el.onerror=null;const p=PM[el.dataset.n];if(p)el.src="data:image/svg+xml,"+encodeURIComponent(icoSVG(p,+el.dataset.s||48).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '));
 }
 function icoSVG(p,s){
@@ -8925,8 +8932,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.42.1";
+const GAME_VER="9.42.2";
 const NEWS=[
+{v:"2026-12-13-9.42.2",ver:"9.42.2",at:"2026-12-13T09:50",t:"🔧 Arreglos: imágenes de los Pokémon",tt:"Cargan mejor, también en los minijuegos",l:["🖼️ Si una imagen de un Pokémon no carga, ahora se prueba en los dos servidores de imágenes, del animado al fijo, y otra vez pasado un momento. Antes, si fallaba una vez, el juego se quedaba para siempre con el otro servidor aunque también fallara.","🃏 Memoria Pokémon: las imágenes de las 8 parejas se descargan antes de empezar (sale «Cargando…» y el reloj espera), así al dar la vuelta a una carta siempre se ve el Pokémon.","❓ ¿Quién es ese Pokémon?: el tiempo no empieza hasta que la silueta se ve de verdad. Si no hay manera de descargarla, sale el dibujo del Pokémon en silueta en vez de un hueco vacío."]},
 {v:"2026-12-11-9.42.1",ver:"9.42.1",at:"2026-12-11T13:51",t:"🔧 Arreglos: botón «Tirar otra vez»",tt:"El precio sale debajo del texto",l:["🔁 En el botón «Tirar otra vez», el precio de la tirada sale ahora debajo del texto. Así la ventana no se ensancha aunque la cantidad sea muy alta."]},
 {v:"2026-12-11-9.42",ver:"9.42",at:"2026-12-11T13:48",t:"🔁 Gacha: «Tirar otra vez»",tt:"Repite la misma tirada sin salir de la ventana de resultados",l:["🔁 Al terminar una tirada aparece el botón «Tirar otra vez», que hace otra tirada igual: ×1, ×10 o ×100, normal o Súper tirada.","🎟️ El botón enseña lo que cuesta la siguiente tirada. Si no te llegan los tickets, sale en gris.","🪟 Está en el resumen de las tiradas ×10 y ×100 y abajo, junto a «¡Genial!», en todas las tiradas."]},
 {v:"2026-12-10-9415",ver:"9.41.5",at:"2026-12-10T14:15",t:"🔧 Arreglos: tesoro semanal y salidas de las cuevas",tt:"Pistas que cuadran con el mapa y un agujero en vez de escalera",l:["🗺️ La pista «Cerca del tesoro hay…» ya describe bien lo que hay alrededor: casas y edificios de verdad, agua, charcos, árboles, palmeras, carteles, rocas, paredes de roca, caminos, flores o arena. Antes confundía un cartel con una casa. La pista de esta semana pasa a ser «un charco y un cartel».","🕳️ Dentro de Cueva Roca, la Caverna Glaciar, el Cráter, la Calle Victoria y el Templo del Eclipse, la salida al exterior ya no es una escalera: es un agujero en la roca, igual que la boca por la que entras."]},
@@ -9484,7 +9492,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1796993477";
+const GAME_B="1797151825";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -11004,9 +11012,22 @@ const mgR=()=>MG.rng?MG.rng():Math.random();
 // ---- imágenes listas antes de que corra el tiempo ----
 // Los botones de la ronda se desactivan hasta que sus imágenes se han descargado (como mucho 4 s, por si alguna falla)
 // y solo entonces empieza el reloj: una conexión lenta ya no hace perder tiempo.
-function mgImgsReady(root,max){const L=[...root.querySelectorAll("img")].filter(i=>!(i.complete&&i.naturalWidth));if(!L.length)return Promise.resolve();
-  L.forEach(i=>{try{i.loading="eager"}catch(e){}});
-  return Promise.race([Promise.all(L.map(i=>new Promise(r=>{i.addEventListener("load",r,{once:true});i.addEventListener("error",r,{once:true})}))),new Promise(r=>setTimeout(r,max||4000))])}
+// (9.42.2) se espera a que cada imagen se vea de verdad (también mientras se reintenta en el otro servidor o se cambia por
+// la imagen sencilla). Si a los 12 s alguna sigue sin cargar, se pone el dibujo propio del Pokémon, que sale al instante.
+function mgImgFallback(i){try{const p=PM[i.dataset.n];if(!p||typeof icoSVG!=="function")return;i.onerror=null;i.removeAttribute("onerror");
+  i.src="data:image/svg+xml,"+encodeURIComponent(icoSVG(p,+i.dataset.s||64).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))}catch(e){}}
+function mgImgsReady(root,max){max=max||12000;const t0=performance.now(),pend=()=>[...root.querySelectorAll("img")].filter(i=>!(i.complete&&i.naturalWidth));
+  if(!pend().length)return Promise.resolve();
+  return new Promise(r=>{const chk=()=>{const L=pend();L.forEach(i=>{try{if(i.loading!=="eager")i.loading="eager"}catch(e){}});if(!L.length){r();return}
+    if(performance.now()-t0>max){L.forEach(mgImgFallback);setTimeout(r,60);return}setTimeout(chk,120)};chk()})}
+// descarga fiable de una imagen: prueba los servidores de imágenes uno tras otro (y una vez más sin caché); da la URL que ha
+// funcionado o null
+function mgFetchImg(src,ms){const H=[typeof sprHost==="function"?sprHost():SPRU,SPRU,typeof SPRU2!=="undefined"?SPRU2:SPRU].filter((x,i,a)=>a.indexOf(x)===i);
+  const h0=H.find(h=>src.indexOf(h)===0);let L=[src];
+  if(h0){const rest=src.slice(h0.length).split("?")[0],R=[rest];if(rest.indexOf("other/showdown/")===0)R.push(rest.replace(/^other\/showdown\//,"").replace(/\.gif$/,".png"));
+    L=[];R.forEach(x=>H.forEach(h=>L.push(h+x)));L=L.concat(L.map(u=>u+"?r=1"))}
+  const one=u=>new Promise(r=>{const im=new Image();const t=setTimeout(()=>{im.src="";r(null)},ms||6000);im.onload=()=>{clearTimeout(t);r(im.naturalWidth?u:null)};im.onerror=()=>{clearTimeout(t);r(null)};im.src=u});
+  return L.reduce((pr,u)=>pr.then(x=>x||one(u)),Promise.resolve(null))}
 function mgGo(B,sel,go){const bs=[...B.querySelectorAll(sel)],first=bs[0];bs.forEach(b=>b.disabled=true);B.classList.add("mgload");
   mgImgsReady(B).then(()=>{if(first&&!first.isConnected)return;B.classList.remove("mgload");bs.forEach(b=>b.disabled=false);go()})}
 // descarga por adelantado las imágenes de un trozo de HTML (la siguiente ronda), sin enseñarlas
@@ -11051,13 +11072,20 @@ const G_WHO={id:"who",n:"¿Quién es ese Pokémon?",ic:"❓",c:"#2f6fd8",d:"Adiv
 const G_MEM={id:"mem",n:"Memoria Pokémon",ic:"🃏",c:"#7a4ae0",d:"Encuentra las 8 parejas con el menor número de intentos y lo más rápido posible.",
   rw:s=>s*90,
   start(B,end){
-    const pk=mgPickR(P.filter(p=>p[2]!=="M"),8),cards=mgShuf(pk.concat(pk));let open=[],moves=0,pairs=0,lock=false;const t0=Date.now();
+    const pk=mgPickR(P.filter(p=>p[2]!=="M"),8),cards=mgShuf(pk.concat(pk));let open=[],moves=0,pairs=0,lock=true,t0=0;
+    // (9.42.2) las 8 imágenes se descargan antes de empezar (en memoria, no en las cartas) y el reloj arranca cuando están;
+    // al dar la vuelta se usa la que ha funcionado o, si ninguna, el dibujo propio del Pokémon
+    const GOOD=new Map(),srcOf=p=>{const m=/src="([^"]+)"/.exec(ico(p,64));return m?m[1]:null};
+    const face=p=>{const h=ico(p,64),u=GOOD.get(p);if(u===undefined)return h;if(u)return h.replace(/src="[^"]+"/,'src="'+u+'"').replace('loading="lazy"','loading="eager"');
+      return '<img class="pk" alt="" width="90" height="90" src="data:image/svg+xml,'+encodeURIComponent(icoSVG(p,64).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))+'">'};
     B.innerHTML='<div class="whohd"><span>Intentos: <b id="memM">0</b></span><span>Parejas: <b id="memP">0</b>/8</span><span>⏱️ <b id="memT">0</b> s</span></div><div class="memg">'+cards.map((p,i)=>'<button class="memc" data-mi="'+i+'" aria-label="Carta"><span class="memf memb"></span><span class="memf memp '+p[2]+'"></span></button>').join("")+'</div>';
-    mgI(()=>{const e=$("memT");if(e)e.textContent=Math.floor((Date.now()-t0)/1000)},250);mgSet(0);
+    mgSet(0);B.classList.add("mgload");const grid=B.querySelector(".memg");
+    Promise.race([Promise.all(pk.map(p=>{const s=srcOf(p);return s?mgFetchImg(s,6000).then(u=>{GOOD.set(p,u)}):Promise.resolve()})),new Promise(r=>setTimeout(r,20000))]).then(()=>{
+      if(!grid.isConnected)return;B.classList.remove("mgload");lock=false;t0=Date.now();mgI(()=>{const e=$("memT");if(e)e.textContent=Math.floor((Date.now()-t0)/1000)},250)});
     B.querySelectorAll(".memc").forEach(c=>c.onclick=()=>{
       if(lock||c.classList.contains("up"))return;
       // la imagen solo se pone al dar la vuelta a la carta (así no se puede ver antes arrastrando o seleccionando)
-      {const f=c.querySelector(".memp");if(f)f.innerHTML=ico(cards[+c.dataset.mi],64);clearTimeout(c._clr)}c.classList.add("up");snd("click");open.push(c);
+      {const f=c.querySelector(".memp");if(f)f.innerHTML=face(cards[+c.dataset.mi]);clearTimeout(c._clr)}c.classList.add("up");snd("click");open.push(c);
       if(open.length<2)return;moves++;$("memM").textContent=moves;const [a,b]=open;open=[];
       if(cards[+a.dataset.mi]===cards[+b.dataset.mi]){pairs++;$("memP").textContent=pairs;snd("buff");mgT(()=>{a.classList.add("done");b.classList.add("done")},250);const r=b.getBoundingClientRect();mgPop(r.left+r.width/2,r.top,"¡Pareja!","#3ecf8e");
         if(pairs===8){const sec=(Date.now()-t0)/1000;mgSet(Math.max(100,1600-moves*40-sec*8));mgT(()=>end(MG.score),900)}}
@@ -28678,7 +28706,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.42.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.42.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

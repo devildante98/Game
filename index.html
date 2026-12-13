@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.44.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.45"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797154097">
+<meta name="game-build" content="1797156761">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3205,6 +3205,21 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 /* 9.23 · reloj del juego en la barra de arriba */
 #gclk{position:fixed;z-index:61;display:flex;align-items:center;gap:7px;padding:0 12px 0 9px;border-radius:13px;background:linear-gradient(#2c3770,#161d45);color:#fff;font:inherit;border:2px solid #0a0f30;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 #0a0f30;box-sizing:border-box;cursor:pointer;white-space:nowrap;line-height:1;transition:filter .12s}
 #gclk:hover{filter:brightness(1.12)}
+#gonl{position:fixed;z-index:61;display:flex;align-items:center;gap:7px;padding:0 12px 0 10px;border-radius:13px;background:linear-gradient(#2c3770,#161d45);color:#fff;font:inherit;border:2px solid #0a0f30;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 #0a0f30;box-sizing:border-box;cursor:pointer;white-space:nowrap;line-height:1;transition:filter .12s}
+#gonl:hover{filter:brightness(1.12)}
+#gonl[hidden]{display:none!important}
+#gonl .onldot{width:10px;height:10px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 2px rgba(62,224,122,.25),0 0 8px #3ee07a;flex:none;animation:onlP 2s ease-in-out infinite}
+@keyframes onlP{50%{box-shadow:0 0 0 4px rgba(62,224,122,.12),0 0 12px #3ee07a}}
+@media (prefers-reduced-motion:reduce){#gonl .onldot{animation:none}}
+#gonl .clktx{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#gonl b{font-size:1.02rem;font-weight:900;font-variant-numeric:tabular-nums}
+#gonl small{font-size:.66rem;font-weight:700;opacity:.82}
+#gonl.mini{padding:0 10px 0 9px;gap:6px}
+#gonl.mini small{display:none}
+#gonl.below{padding:4px 10px;border-radius:11px;gap:6px;z-index:60}
+#gonl.below .clktx{flex-direction:row;align-items:baseline;gap:5px}
+#gonl.below b{font-size:.88rem}
+#gonl.below small{font-size:.68rem}
 #gclk[hidden]{display:none!important}
 #gclk .clkic{font-size:1.1rem}
 #gclk .clktx{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
@@ -4146,7 +4161,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.44.1</small>
+    <small class="pcver">Versión 9.45</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8939,8 +8954,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.44.1";
+const GAME_VER="9.45";
 const NEWS=[
+{v:"2026-12-13-945",ver:"9.45",at:"2026-12-13T11:12",t:"🟢 Jugadores en línea",tt:"Arriba ves siempre cuántos entrenadores están jugando",l:["En la barra de arriba, junto al reloj, sale siempre cuántos entrenadores están en línea ahora mismo (🟢 27 en línea).","Se actualiza solo. Al tocarlo te dice cuántos sois y te lleva a Online → PVP para ver quiénes son y retarlos.","Cuenta a los jugadores con cuenta que han estado activos en los últimos minutos. En pantallas estrechas sale en corto (🟢 27) o debajo de la barra."]},
 {v:"2026-12-13-9.44.1",ver:"9.44.1",at:"2026-12-13T10:28",t:"🔧 Arreglos: personajes de misión",tt:"Ya se les puede volver a hablar siempre",l:["💬 A los personajes que dan misiones (como Bañista Coral) no se les podía volver a hablar mientras su misión estaba en curso con otra persona, o si aún no tenían misión para ti. Ahora siempre contestan.","🧭 Si su misión está en marcha, te recuerdan lo que te falta. Si ya la terminaste, te dan las gracias, y si todavía no hay misión, te saludan."]},
 {v:"2026-12-13-9.44",ver:"9.44",at:"2026-12-13T10:15",t:"🧭 Nombres en el minimapa",tt:"Pasa el ratón por encima de un punto para ver quién es",l:["🖱️ En el minimapa de la Exploración (pequeño o ampliado, también con zoom), pasa el ratón por encima de un punto y sale su nombre.","📍 Tu punto rojo muestra tu nombre. Los entrenadores salen con ⚔️ y «(sin vencer)» si aún no les has ganado, y el resto de personajes con 💬.","➡️ Las salidas y puertas te dicen a qué zona llevan."]},
 {v:"2026-12-13-9.43.1",ver:"9.43.1",at:"2026-12-13T10:10",t:"🔧 Arreglos: cuevas",tt:"Destello y suelo de las cuevas",l:["🔦 Al usar Destello, la cueva se ilumina en ese momento (la oscuridad se abre en círculo) y ya no vuelve a oscurecerse mientras sigue el mensaje.","🪨 Dentro de las cuevas, los carteles, las Poké Balls, las rocas de Fuerza, los charcos y el agujero de salida ya tienen debajo el mismo suelo que el resto de la cueva, en vez de un recuadro más claro."]},
@@ -9503,7 +9519,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797154097";
+const GAME_B="1797156761";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -23690,7 +23706,7 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
   const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","wab","gclk"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
   b.hidden=false;clkTick();b.classList.remove("below");b.style.left="";b.style.top=Math.round(top)+"px";b.style.height=Math.round(h)+"px";b.style.right=Math.round(innerWidth-L+8)+"px";
   const dc=document.getElementById("dcb"),dcOn=dc&&vis(dc)&&dc.getBoundingClientRect().top<80;
-  for(const md of ["","noic","mini","mini tiny"]){b.classList.remove("mini","tiny","noic");if(md)b.classList.add(...md.split(" "));const w=b.getBoundingClientRect().width,room=L-8-edge-6;
+  for(const md of ["","noic","mini","mini tiny"]){b.classList.remove("mini","tiny","noic");if(md)b.classList.add(...md.split(" "));const w=b.getBoundingClientRect().width,room=L-8-edge-6-onlRes();
     if(dc&&dc._pm&&dcOn&&dc._fw&&md!=="mini"&&md!=="mini tiny"&&w<room-(dc._fw-40)-4){dc._pm=0;setTimeout(dcPlace,0);return}// vuelve a caber Discord con texto
     if(md==="noic"&&dc){// con la cuenta atrás: si no cabe, el botón de Discord se queda solo con el logo
       const sv=dc._pm||!dcOn?0:Math.max(0,(dc._fw||0)-40);
@@ -23700,7 +23716,44 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
   if(innerWidth<700&&!document.body.classList.contains("hubon")&&gt){b.classList.remove("mini","tiny","noic");b.classList.add("below");const gb=gt.getBoundingClientRect().bottom;
     b.style.right="auto";b.style.left="50%";b.style.top=Math.round(gb+6)+"px";b.style.height="";return}
   b.hidden=true}
-{const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}}}
+// =====================================================================================
+// JUGADORES EN LÍNEA (9.45): cuántos entrenadores con cuenta están jugando ahora mismo, siempre a la vista
+// en la barra de arriba, a la izquierda del reloj. Sale de la sala común (lobby) a la que ya entra cada
+// jugador con cuenta al abrir el juego (latido cada 4 min; se cuenta a quien se ha visto en los últimos
+// 10 min y al cerrar el juego se sale): no hace ninguna lectura más en Firestore.
+// El reloj deja sitio para la versión corta («🟢 5»); si sobra, sale también «en línea».
+// En móviles estrechos va debajo de la barra, junto al reloj. Sin cuenta («Jugar sin cuenta») no sale.
+// =====================================================================================
+const onlN=()=>{try{return typeof PR!=="undefined"&&PR&&PR.peers?PR.peers().length:0}catch(e){return 0}};
+const onlOn=()=>onlN()>0&&!document.body.classList.contains("exfsOn");
+(function(){if(document.getElementById("gonl"))return;
+  const b=document.createElement("button");b.id="gonl";b.type="button";b.hidden=true;
+  b.innerHTML='<span class="onldot" aria-hidden="true"></span><span class="clktx"><b></b><small>en línea</small></span>';
+  b.addEventListener("click",()=>{try{snd("ui")}catch(e){}const n=onlN();toast("🟢 "+(n===1?"Ahora mismo solo estás tú en línea.":"Hay "+n+" entrenadores en línea ahora mismo (tú incluido). En Online → PVP puedes ver quiénes son y retarlos."));
+    try{if(n>1)hubOpen("onl","pvpP")}catch(e){}});
+  document.body.appendChild(b)})();
+function onlTick(b){const n=onlN(),t=String(n),B=b.querySelector("b");if(B.textContent!==t)B.textContent=t;
+  const ti=n+(n===1?" entrenador":" entrenadores")+" en línea ahora mismo (con cuenta, activos en los últimos minutos)";if(b.title!==ti){b.title=ti;b.setAttribute("aria-label",ti)}}
+// sitio que el reloj tiene que dejar libre (la versión corta y el hueco)
+function onlRes(){const b=document.getElementById("gonl");if(!b||!onlOn())return 0;onlTick(b);
+  const h=b.hidden,c=b.className,v=b.style.visibility;b.hidden=false;b.style.visibility="hidden";b.className="mini";const w=b.getBoundingClientRect().width;
+  b.hidden=h;b.className=c;b.style.visibility=v;return w?Math.ceil(w)+6:0}
+function onlPlace(){const b=document.getElementById("gonl");if(!b)return;if(!onlOn()){b.hidden=true;return}onlTick(b);
+  const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"};
+  const ck=document.getElementById("gclk"),below=ck&&vis(ck)&&ck.classList.contains("below");
+  const R=["chb","fsb","optb"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  const ob=["dcb","wab","acct"].concat(below?[]:["gclk"]).map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","wab","gclk","gonl"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
+  b.hidden=false;b.classList.remove("below","mini");b.style.left="";
+  if(R.length){const L=Math.min(...R.concat(ob).map(r=>r.left)),room=L-8-edge-6;b.style.top=Math.round(R[0].top)+"px";b.style.height=Math.round(R[0].height)+"px";b.style.right=Math.round(innerWidth-L+8)+"px";
+    for(const md of ["","mini"]){b.classList.toggle("mini",md==="mini");if(b.getBoundingClientRect().width<room)return}}
+  // debajo de la barra, a la derecha del reloj (móviles estrechos)
+  if(below){const r=ck.getBoundingClientRect();b.classList.remove("mini");b.classList.add("below");b.style.height="";b.style.right="auto";b.style.top=Math.round(r.top)+"px";b.style.left=Math.round(r.right+6)+"px";
+    if(b.getBoundingClientRect().right<=innerWidth-6)return;b.classList.add("mini");if(b.getBoundingClientRect().right<=innerWidth-6)return}
+  // sin sitio en la barra ni reloj debajo: debajo de la barra, a la derecha (solo en la pantalla del pueblo)
+  else if(gt&&!document.body.classList.contains("hubon")){b.classList.remove("mini");b.classList.add("below");b.style.height="";b.style.left="auto";b.style.right="10px";b.style.top=Math.round(gt.getBoundingClientRect().bottom+6)+"px";return}
+  b.hidden=true}
+{const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}try{onlPlace()}catch(e){}}}
 addEventListener("resize",dcPlace);setInterval(dcPlace,1000);setTimeout(dcPlace,300);
 // acceso en el menú Más
 {const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"]);if(!g.act.some(x=>x[1]==="whatsapp"))g.act.splice(1,0,["🟢 WhatsApp","whatsapp"]);if(!g.act.some(x=>x[1]==="web"))g.act.splice(2,0,["🌐 Web del juego","web"])}}
@@ -28774,7 +28827,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.44.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.45";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

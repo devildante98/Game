@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.43.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.44"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797153029">
+<meta name="game-build" content="1797153312">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -2266,6 +2266,8 @@ body.gm #gBg .pcpar{display:none!important}
 .exmini.big{position:absolute}.exmini.big .exmmz{display:flex;position:absolute;right:14px;top:14px;z-index:2;gap:5px}
 .exmmz button{width:30px;height:30px;min-width:0;padding:0;border-radius:8px;font:800 17px/1 system-ui,sans-serif;background:rgba(20,22,48,.85);color:#fff;border:2px solid rgba(255,255,255,.55);cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .exmmz button:disabled{opacity:.4;cursor:default}
+.exmmtip{position:absolute;z-index:4;pointer-events:none;white-space:nowrap;padding:3px 8px;border-radius:7px;background:rgba(14,12,32,.92);color:#fff;font:700 12px/1.2 system-ui,sans-serif;border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.exmmtip[hidden]{display:none}
 .exmini.big,.exmini.big canvas{touch-action:none}.exmini.big.zoomed{cursor:grab}.exmini.big.zoomed:active{cursor:grabbing}
 @keyframes exmmin{from{opacity:0;transform:scale(.9)}}
 @media (max-width:700px){.exmini{max-width:34%;left:6px;top:auto;bottom:6px;padding:3px}.exmini canvas{max-height:90px}.exmini b{display:none}.exmini.big b{display:block}}
@@ -4144,7 +4146,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.43.1</small>
+    <small class="pcver">Versión 9.44</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8937,8 +8939,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.43.1";
+const GAME_VER="9.44";
 const NEWS=[
+{v:"2026-12-13-9.44",ver:"9.44",at:"2026-12-13T10:15",t:"🧭 Nombres en el minimapa",tt:"Pasa el ratón por encima de un punto para ver quién es",l:["🖱️ En el minimapa de la Exploración (pequeño o ampliado, también con zoom), pasa el ratón por encima de un punto y sale su nombre.","📍 Tu punto rojo muestra tu nombre. Los entrenadores salen con ⚔️ y «(sin vencer)» si aún no les has ganado, y el resto de personajes con 💬.","➡️ Las salidas y puertas te dicen a qué zona llevan."]},
 {v:"2026-12-13-9.43.1",ver:"9.43.1",at:"2026-12-13T10:10",t:"🔧 Arreglos: cuevas",tt:"Destello y suelo de las cuevas",l:["🔦 Al usar Destello, la cueva se ilumina en ese momento (la oscuridad se abre en círculo) y ya no vuelve a oscurecerse mientras sigue el mensaje.","🪨 Dentro de las cuevas, los carteles, las Poké Balls, las rocas de Fuerza, los charcos y el agujero de salida ya tienen debajo el mismo suelo que el resto de la cueva, en vez de un recuadro más claro."]},
 {v:"2026-12-13-9.43",ver:"9.43",at:"2026-12-13T10:03",t:"🧭 Zoom en el minimapa",tt:"Acerca y mueve el minimapa ampliado de la Exploración",l:["🔍 Con el minimapa ampliado, usa la rueda del ratón para acercar o alejar hacia donde apuntas (hasta ×6). En el móvil, pellizca con dos dedos.","✋ Con zoom, arrastra para moverte por el mapa. Con ◎ vuelve a centrarse en ti y te sigue al caminar.","➕ También hay botones ＋ y － arriba a la derecha. Al acercar, el mapa se ve nítido, no pixelado.","👆 Un toque sin arrastrar cierra el minimapa como siempre."]},
 {v:"2026-12-13-9.42.2",ver:"9.42.2",at:"2026-12-13T09:50",t:"🔧 Arreglos: imágenes de los Pokémon",tt:"Cargan mejor, también en los minijuegos",l:["🖼️ Si una imagen de un Pokémon no carga, ahora se prueba en los dos servidores de imágenes, del animado al fijo, y otra vez pasado un momento. Antes, si fallaba una vez, el juego se quedaba para siempre con el otro servidor aunque también fallara.","🃏 Memoria Pokémon: las imágenes de las 8 parejas se descargan antes de empezar (sale «Cargando…» y el reloj espera), así al dar la vuelta a una carta siempre se ve el Pokémon.","❓ ¿Quién es ese Pokémon?: el tiempo no empieza hasta que la silueta se ve de verdad. Si no hay manera de descargarla, sale el dibujo del Pokémon en silueta en vez de un hueco vacío."]},
@@ -9499,7 +9502,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797153029";
+const GAME_B="1797153312";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -15028,7 +15031,7 @@ function exMiniUI(){const sc=(EX.cv&&EX.cv.closest(".exscr"))||document.querySel
     w.addEventListener("click",e=>{e.stopPropagation();const zb=e.target.closest&&e.target.closest("[data-mz]");
       if(zb){const d=+zb.dataset.mz;if(d)exMiniZoom(d>0?1.5:1/1.5);else{EXMM.fol=true;exMiniDraw(true)}snd("ui");return}
       if(EXMM.drag&&EXMM.drag.moved){EXMM.drag=null;return}EXMM.drag=null;EXMM.big=!EXMM.big;if(!EXMM.big){EXMM.z=1;EXMM.fol=true}snd("ui");exMiniDraw(true)});
-    exMiniZoomUI(w);
+    exMiniZoomUI(w);exMiniTipUI(w);
     $("exMiniB").addEventListener("click",e=>{e.stopPropagation();exMiniToggle()});$("exWmB").addEventListener("click",e=>{e.stopPropagation();if(EX.dlg||EX.cut||EX.trans)return;wmShow()});setTimeout(()=>{try{exKeysTxt()}catch(e){}},0)}
   return w}
 // (9.43) con el minimapa ampliado: zoom con la rueda del ratón (hacia donde apuntas), con los botones ＋/－ o pellizcando
@@ -15048,6 +15051,23 @@ function exMiniZoomUI(w){const cvp=e=>{const cv=$("exMiniCv"),r=cv.getBoundingCl
     const D=EXMM.drag;if(!D||EXMM.z<=1)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;if(!D.moved&&Math.hypot(dx,dy)<5)return;
     D.moved=true;try{w.setPointerCapture(e.pointerId)}catch(x){}const k=cvp(e)[2];EXMM.vx-=dx*k/EXMM.z;EXMM.vy-=dy*k/EXMM.z;D.x=e.clientX;D.y=e.clientY;EXMM.fol=false;exMiniClamp();exMiniDraw(true)});
   const up=e=>{P.delete(e.pointerId);if(P.size<2)EXMM.pin=null};w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up)}
+// (9.44) al pasar el ratón por encima de un punto del minimapa sale su nombre: tú, los entrenadores y personajes, y a
+// dónde lleva cada salida
+function exMiniHit(e){const cv=$("exMiniCv");if(!cv||!EX.M||!EX.grid)return null;const r=cv.getBoundingClientRect();if(!r.width)return null;
+  const sx=cv.width/r.width,px=(e.clientX-r.left)*sx,py=(e.clientY-r.top)*sx,zz=EXMM.lzz||1,Z=EXMM.lz||EXMM.S*2;
+  const tx=(EXMM.vx+px/zz)/Z-.5,ty=(EXMM.vy+py/zz)/Z-.5,tol=Math.max(.75,12*sx/(Z*zz));let best=null;
+  const cand=(x,y,t,k)=>{const d=Math.hypot(x-tx,y-ty);if(d<=tol&&(!best||d<best.d))best={d,t,k,x,y}};
+  const M=EX.M;for(let y=0;y<EX.grid.length;y++)for(let x=0;x<EX.grid[0].length;x++){const wp=M.w&&M.w[exAt(x,y)];if(!wp)continue;const D=EXM[wp.to];
+    cand(x,y,(wp.look==="door"||wp.look==="mat"?"🚪 ":"➡️ ")+((D&&D.n)||"Salida"),"w")}
+  (EX.npcs||[]).forEach(n=>{if(n.hide||n.gone)return;const tr=!n.story&&n.t&&!n.beat;cand(n.px,n.py,(tr?"⚔️ ":"💬 ")+(n.n||"Personaje")+(tr?" (sin vencer)":""),"n")});
+  let me="Entrenador";try{me=v8Nick()}catch(x){}cand(EX.px,EX.py,"📍 "+me+" (tú)","p");if(best&&best.k!=="p"&&Math.hypot(EX.px-tx,EX.py-ty)<=best.d+.01)best.t="📍 "+me+" (tú)";
+  return best}
+function exMiniTipUI(w){let tip=null;const hide=()=>{if(tip)tip.hidden=true;if(w.dataset.t0){w.title=w.dataset.t0;delete w.dataset.t0}};
+  w.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const h=exMiniHit(e);if(!h){hide();return}
+    if(!tip){tip=document.createElement("div");tip.className="exmmtip";w.appendChild(tip)}if(w.title){w.dataset.t0=w.title;w.title=""}
+    const wr=w.getBoundingClientRect();tip.textContent=h.t;tip.hidden=false;const tw=tip.offsetWidth;
+    tip.style.left=Math.max(4,Math.min(wr.width-tw-4,e.clientX-wr.left-tw/2))+"px";tip.style.top=Math.max(4,e.clientY-wr.top-34)+"px"});
+  w.addEventListener("pointerleave",hide);w.addEventListener("pointerdown",hide)}
 function exMiniToggle(){EXMM.on=!EXMM.on;EXMM.big=false;EXMM.z=1;EXMM.fol=true;try{localStorage.setItem("exmm",EXMM.on?"1":"0")}catch(e){}snd("ui");exMiniDraw(true);try{EX.cv.focus({preventScroll:true})}catch(e){}}
 function exMiniDraw(force){const w=exMiniUI();if(!w)return;const bt=$("exMiniB");if(bt)bt.classList.toggle("on",EXMM.on);
   const hide=!EXMM.on||!EX.on||EX.title||!!EX.dlg||!!EX.trans||(!!EX.banner&&!EXMM.big)||!EX.M||!EX.grid;
@@ -15057,10 +15077,10 @@ function exMiniDraw(force){const w=exMiniUI();if(!w)return;const bt=$("exMiniB")
   if(cv.width!==B.width*k||cv.height!==B.height*k){cv.width=B.width*k;cv.height=B.height*k}
   const g=cv.getContext("2d"),Z=S*k,now=performance.now();g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   // zoom (solo ampliado): se sigue al jugador salvo que hayas movido el mapa a mano
-  const zz=EXMM.big?EXMM.z:1;if(!EXMM.big&&EXMM.z!==1){EXMM.z=1;EXMM.fol=true}
+  const zz=EXMM.big?EXMM.z:1;if(!EXMM.big&&EXMM.z!==1){EXMM.z=1;EXMM.fol=true}if(zz<=1){EXMM.vx=0;EXMM.vy=0}
   if(zz>1&&EXMM.fol){EXMM.vx=(EX.px+.5)*Z-cv.width/(2*zz);EXMM.vy=(EX.py+.5)*Z-cv.height/(2*zz);exMiniClamp()}
   let src=B;if(zz>1){const key=EX.map+"|"+EX.grid.length;if(EXMM.hk!==key||!EXMM.hb||EXMM.hg!==EX.grid){const nt=EX.grid.length*EX.grid[0].length;EXMM.hb=exMiniBase(nt>4000?12:16);EXMM.hk=key;EXMM.hg=EX.grid}if(EXMM.hb)src=EXMM.hb}
-  g.setTransform(zz,0,0,zz,-EXMM.vx*zz,-EXMM.vy*zz);g.drawImage(src,0,0,cv.width,cv.height);
+  g.setTransform(zz,0,0,zz,-EXMM.vx*zz,-EXMM.vy*zz);g.drawImage(src,0,0,cv.width,cv.height);EXMM.lz=Z;EXMM.lzz=zz;
   const rz=zz>1?(1+(zz-1)*.35)/zz:1;
   const dot=(x,y,r,fill,line)=>{g.beginPath();g.arc((x+.5)*Z,(y+.5)*Z,r*rz,0,Math.PI*2);g.fillStyle=fill;g.fill();if(line){g.lineWidth=Math.max(1.5,k*.9)*rz;g.strokeStyle=line;g.stroke()}};
   // salidas y puertas
@@ -28747,7 +28767,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.43.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.44";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

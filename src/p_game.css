@@ -569,6 +569,8 @@ body.gm #gBg .pcpar{display:none!important}
 .exmini.big{position:absolute}.exmini.big .exmmz{display:flex;position:absolute;right:14px;top:14px;z-index:2;gap:5px}
 .exmmz button{width:30px;height:30px;min-width:0;padding:0;border-radius:8px;font:800 17px/1 system-ui,sans-serif;background:rgba(20,22,48,.85);color:#fff;border:2px solid rgba(255,255,255,.55);cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .exmmz button:disabled{opacity:.4;cursor:default}
+.exmmtip{position:absolute;z-index:4;pointer-events:none;white-space:nowrap;padding:3px 8px;border-radius:7px;background:rgba(14,12,32,.92);color:#fff;font:700 12px/1.2 system-ui,sans-serif;border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.exmmtip[hidden]{display:none}
 .exmini.big,.exmini.big canvas{touch-action:none}.exmini.big.zoomed{cursor:grab}.exmini.big.zoomed:active{cursor:grabbing}
 @keyframes exmmin{from{opacity:0;transform:scale(.9)}}
 @media (max-width:700px){.exmini{max-width:34%;left:6px;top:auto;bottom:6px;padding:3px}.exmini canvas{max-height:90px}.exmini b{display:none}.exmini.big b{display:block}}

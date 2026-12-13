@@ -18,7 +18,7 @@ function exMiniUI(){const sc=(EX.cv&&EX.cv.closest(".exscr"))||document.querySel
     w.addEventListener("click",e=>{e.stopPropagation();const zb=e.target.closest&&e.target.closest("[data-mz]");
       if(zb){const d=+zb.dataset.mz;if(d)exMiniZoom(d>0?1.5:1/1.5);else{EXMM.fol=true;exMiniDraw(true)}snd("ui");return}
       if(EXMM.drag&&EXMM.drag.moved){EXMM.drag=null;return}EXMM.drag=null;EXMM.big=!EXMM.big;if(!EXMM.big){EXMM.z=1;EXMM.fol=true}snd("ui");exMiniDraw(true)});
-    exMiniZoomUI(w);
+    exMiniZoomUI(w);exMiniTipUI(w);
     $("exMiniB").addEventListener("click",e=>{e.stopPropagation();exMiniToggle()});$("exWmB").addEventListener("click",e=>{e.stopPropagation();if(EX.dlg||EX.cut||EX.trans)return;wmShow()});setTimeout(()=>{try{exKeysTxt()}catch(e){}},0)}
   return w}
 // (9.43) con el minimapa ampliado: zoom con la rueda del ratón (hacia donde apuntas), con los botones ＋/－ o pellizcando
@@ -38,6 +38,23 @@ function exMiniZoomUI(w){const cvp=e=>{const cv=$("exMiniCv"),r=cv.getBoundingCl
     const D=EXMM.drag;if(!D||EXMM.z<=1)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;if(!D.moved&&Math.hypot(dx,dy)<5)return;
     D.moved=true;try{w.setPointerCapture(e.pointerId)}catch(x){}const k=cvp(e)[2];EXMM.vx-=dx*k/EXMM.z;EXMM.vy-=dy*k/EXMM.z;D.x=e.clientX;D.y=e.clientY;EXMM.fol=false;exMiniClamp();exMiniDraw(true)});
   const up=e=>{P.delete(e.pointerId);if(P.size<2)EXMM.pin=null};w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up)}
+// (9.44) al pasar el ratón por encima de un punto del minimapa sale su nombre: tú, los entrenadores y personajes, y a
+// dónde lleva cada salida
+function exMiniHit(e){const cv=$("exMiniCv");if(!cv||!EX.M||!EX.grid)return null;const r=cv.getBoundingClientRect();if(!r.width)return null;
+  const sx=cv.width/r.width,px=(e.clientX-r.left)*sx,py=(e.clientY-r.top)*sx,zz=EXMM.lzz||1,Z=EXMM.lz||EXMM.S*2;
+  const tx=(EXMM.vx+px/zz)/Z-.5,ty=(EXMM.vy+py/zz)/Z-.5,tol=Math.max(.75,12*sx/(Z*zz));let best=null;
+  const cand=(x,y,t,k)=>{const d=Math.hypot(x-tx,y-ty);if(d<=tol&&(!best||d<best.d))best={d,t,k,x,y}};
+  const M=EX.M;for(let y=0;y<EX.grid.length;y++)for(let x=0;x<EX.grid[0].length;x++){const wp=M.w&&M.w[exAt(x,y)];if(!wp)continue;const D=EXM[wp.to];
+    cand(x,y,(wp.look==="door"||wp.look==="mat"?"🚪 ":"➡️ ")+((D&&D.n)||"Salida"),"w")}
+  (EX.npcs||[]).forEach(n=>{if(n.hide||n.gone)return;const tr=!n.story&&n.t&&!n.beat;cand(n.px,n.py,(tr?"⚔️ ":"💬 ")+(n.n||"Personaje")+(tr?" (sin vencer)":""),"n")});
+  let me="Entrenador";try{me=v8Nick()}catch(x){}cand(EX.px,EX.py,"📍 "+me+" (tú)","p");if(best&&best.k!=="p"&&Math.hypot(EX.px-tx,EX.py-ty)<=best.d+.01)best.t="📍 "+me+" (tú)";
+  return best}
+function exMiniTipUI(w){let tip=null;const hide=()=>{if(tip)tip.hidden=true;if(w.dataset.t0){w.title=w.dataset.t0;delete w.dataset.t0}};
+  w.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;const h=exMiniHit(e);if(!h){hide();return}
+    if(!tip){tip=document.createElement("div");tip.className="exmmtip";w.appendChild(tip)}if(w.title){w.dataset.t0=w.title;w.title=""}
+    const wr=w.getBoundingClientRect();tip.textContent=h.t;tip.hidden=false;const tw=tip.offsetWidth;
+    tip.style.left=Math.max(4,Math.min(wr.width-tw-4,e.clientX-wr.left-tw/2))+"px";tip.style.top=Math.max(4,e.clientY-wr.top-34)+"px"});
+  w.addEventListener("pointerleave",hide);w.addEventListener("pointerdown",hide)}
 function exMiniToggle(){EXMM.on=!EXMM.on;EXMM.big=false;EXMM.z=1;EXMM.fol=true;try{localStorage.setItem("exmm",EXMM.on?"1":"0")}catch(e){}snd("ui");exMiniDraw(true);try{EX.cv.focus({preventScroll:true})}catch(e){}}
 function exMiniDraw(force){const w=exMiniUI();if(!w)return;const bt=$("exMiniB");if(bt)bt.classList.toggle("on",EXMM.on);
   const hide=!EXMM.on||!EX.on||EX.title||!!EX.dlg||!!EX.trans||(!!EX.banner&&!EXMM.big)||!EX.M||!EX.grid;
@@ -47,10 +64,10 @@ function exMiniDraw(force){const w=exMiniUI();if(!w)return;const bt=$("exMiniB")
   if(cv.width!==B.width*k||cv.height!==B.height*k){cv.width=B.width*k;cv.height=B.height*k}
   const g=cv.getContext("2d"),Z=S*k,now=performance.now();g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
   // zoom (solo ampliado): se sigue al jugador salvo que hayas movido el mapa a mano
-  const zz=EXMM.big?EXMM.z:1;if(!EXMM.big&&EXMM.z!==1){EXMM.z=1;EXMM.fol=true}
+  const zz=EXMM.big?EXMM.z:1;if(!EXMM.big&&EXMM.z!==1){EXMM.z=1;EXMM.fol=true}if(zz<=1){EXMM.vx=0;EXMM.vy=0}
   if(zz>1&&EXMM.fol){EXMM.vx=(EX.px+.5)*Z-cv.width/(2*zz);EXMM.vy=(EX.py+.5)*Z-cv.height/(2*zz);exMiniClamp()}
   let src=B;if(zz>1){const key=EX.map+"|"+EX.grid.length;if(EXMM.hk!==key||!EXMM.hb||EXMM.hg!==EX.grid){const nt=EX.grid.length*EX.grid[0].length;EXMM.hb=exMiniBase(nt>4000?12:16);EXMM.hk=key;EXMM.hg=EX.grid}if(EXMM.hb)src=EXMM.hb}
-  g.setTransform(zz,0,0,zz,-EXMM.vx*zz,-EXMM.vy*zz);g.drawImage(src,0,0,cv.width,cv.height);
+  g.setTransform(zz,0,0,zz,-EXMM.vx*zz,-EXMM.vy*zz);g.drawImage(src,0,0,cv.width,cv.height);EXMM.lz=Z;EXMM.lzz=zz;
   const rz=zz>1?(1+(zz-1)*.35)/zz:1;
   const dot=(x,y,r,fill,line)=>{g.beginPath();g.arc((x+.5)*Z,(y+.5)*Z,r*rz,0,Math.PI*2);g.fillStyle=fill;g.fill();if(line){g.lineWidth=Math.max(1.5,k*.9)*rz;g.strokeStyle=line;g.stroke()}};
   // salidas y puertas

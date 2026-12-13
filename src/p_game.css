@@ -565,6 +565,11 @@ body.gm #gBg .pcpar{display:none!important}
 .exmini.big{left:50%;top:50%;bottom:auto;translate:-50% -50%;max-width:86%;cursor:zoom-out;padding:8px 8px 6px;z-index:8}
 .exmini.big canvas{max-height:min(70vh,560px)}
 .exmini.big b{font-size:.85rem}
+.exmini{position:absolute}.exmmz{display:none}
+.exmini.big{position:absolute}.exmini.big .exmmz{display:flex;position:absolute;right:14px;top:14px;z-index:2;gap:5px}
+.exmmz button{width:30px;height:30px;min-width:0;padding:0;border-radius:8px;font:800 17px/1 system-ui,sans-serif;background:rgba(20,22,48,.85);color:#fff;border:2px solid rgba(255,255,255,.55);cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.exmmz button:disabled{opacity:.4;cursor:default}
+.exmini.big,.exmini.big canvas{touch-action:none}.exmini.big.zoomed{cursor:grab}.exmini.big.zoomed:active{cursor:grabbing}
 @keyframes exmmin{from{opacity:0;transform:scale(.9)}}
 @media (max-width:700px){.exmini{max-width:34%;left:6px;top:auto;bottom:6px;padding:3px}.exmini canvas{max-height:90px}.exmini b{display:none}.exmini.big b{display:block}}
 .exwmb{right:210px!important;font-size:1.15rem}

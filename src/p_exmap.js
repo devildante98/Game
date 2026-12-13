@@ -1,9 +1,9 @@
 // ================= Exploración: minimapa de la zona =================
 // Se dibuja la zona entera en pequeño con las mismas casillas del mapa (colores reales de cada región),
 // y encima: tu posición, los entrenadores, las salidas y el trozo de mapa que ves en pantalla.
-const EXMM={map:null,base:null,S:4,on:true,big:false,t:0};
+const EXMM={map:null,base:null,S:4,on:true,big:false,t:0,z:1,vx:0,vy:0,fol:true,hb:null,hk:null};
 try{EXMM.on=localStorage.getItem("exmm")!=="0"}catch(e){}
-function exMiniBase(){const M=EX.M;if(!M||!EX.grid)return null;const S=EXMM.S,H=EX.grid.length,W=EX.grid[0].length;
+function exMiniBase(S0){const M=EX.M;if(!M||!EX.grid)return null;const S=S0||EXMM.S,H=EX.grid.length,W=EX.grid[0].length;
   const c=document.createElement("canvas");c.width=W*S;c.height=H*S;const g=c.getContext("2d");g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const ch=exAt(x,y),w=M.w&&M.w[ch];let t=null;
     try{t=ch==="w"?xCavePuddle(0,0):w&&w.look==="ladder"?xLadder():w&&w.look==="hole"?xCaveHole():w&&w.look==="cave"?xCaveMouth():xGround(x,y,0)}catch(e){}
@@ -14,28 +14,56 @@ function exMiniBase(){const M=EX.M;if(!M||!EX.grid)return null;const S=EXMM.S,H=
 function exMiniUI(){const sc=(EX.cv&&EX.cv.closest(".exscr"))||document.querySelector("#explPB .exscr");if(!sc)return null;let w=$("exMini");if(w&&!sc.contains(w)){sc.appendChild(w);["exMiniB","exWmB"].forEach(i=>{const e=$(i);if(e)sc.appendChild(e)})}
   if(!w){sc.insertAdjacentHTML("beforeend",'<div id="exMini" class="exmini" hidden title="Minimapa · tócalo para ampliarlo"><canvas id="exMiniCv"></canvas><b id="exMiniN"></b></div>'+
       '<button type="button" class="exfsb exmmb" id="exMiniB" title="Mostrar u ocultar el minimapa" aria-label="Minimapa">🧭</button><button type="button" class="exfsb exwmb" id="exWmB" title="Mapa de la región" aria-label="Mapa de la región">🗺️</button>');
-    w=$("exMini");w.addEventListener("click",e=>{e.stopPropagation();EXMM.big=!EXMM.big;snd("ui");exMiniDraw(true)});
+    w=$("exMini");w.insertAdjacentHTML("afterbegin",'<div class="exmmz"><button type="button" data-mz="1" title="Acercar" aria-label="Acercar">＋</button><button type="button" data-mz="-1" title="Alejar" aria-label="Alejar">－</button><button type="button" data-mz="0" title="Centrar en ti" aria-label="Centrar en ti">◎</button></div>');
+    w.addEventListener("click",e=>{e.stopPropagation();const zb=e.target.closest&&e.target.closest("[data-mz]");
+      if(zb){const d=+zb.dataset.mz;if(d)exMiniZoom(d>0?1.5:1/1.5);else{EXMM.fol=true;exMiniDraw(true)}snd("ui");return}
+      if(EXMM.drag&&EXMM.drag.moved){EXMM.drag=null;return}EXMM.drag=null;EXMM.big=!EXMM.big;if(!EXMM.big){EXMM.z=1;EXMM.fol=true}snd("ui");exMiniDraw(true)});
+    exMiniZoomUI(w);
     $("exMiniB").addEventListener("click",e=>{e.stopPropagation();exMiniToggle()});$("exWmB").addEventListener("click",e=>{e.stopPropagation();if(EX.dlg||EX.cut||EX.trans)return;wmShow()});setTimeout(()=>{try{exKeysTxt()}catch(e){}},0)}
   return w}
-function exMiniToggle(){EXMM.on=!EXMM.on;EXMM.big=false;try{localStorage.setItem("exmm",EXMM.on?"1":"0")}catch(e){}snd("ui");exMiniDraw(true);try{EX.cv.focus({preventScroll:true})}catch(e){}}
+// (9.43) con el minimapa ampliado: zoom con la rueda del ratón (hacia donde apuntas), con los botones ＋/－ o pellizcando
+// en el móvil, y arrastrar para moverlo. Con zoom se dibuja desde una copia del mapa a más resolución, para que se vea nítido.
+const EXMM_ZMAX=6;
+function exMiniClamp(){const cv=$("exMiniCv");if(!cv)return;const z=EXMM.z,mx=cv.width-cv.width/z,my=cv.height-cv.height/z;EXMM.vx=Math.max(0,Math.min(mx,EXMM.vx));EXMM.vy=Math.max(0,Math.min(my,EXMM.vy))}
+function exMiniZoom(f,px,py){const cv=$("exMiniCv");if(!cv||!EXMM.big)return;const z0=EXMM.z,z=Math.max(1,Math.min(EXMM_ZMAX,z0*f));if(z===z0)return;
+  if(px==null){px=cv.width/2;py=cv.height/2}else EXMM.fol=false;
+  const mx=EXMM.vx+px/z0,my=EXMM.vy+py/z0;EXMM.z=z;EXMM.vx=mx-px/z;EXMM.vy=my-py/z;if(z<=1){EXMM.vx=EXMM.vy=0;EXMM.fol=true}exMiniClamp();exMiniDraw(true)}
+function exMiniZoomUI(w){const cvp=e=>{const cv=$("exMiniCv"),r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height,cv.width/r.width]};
+  w.addEventListener("wheel",e=>{if(!EXMM.big)return;e.preventDefault();e.stopPropagation();const[x,y]=cvp(e);exMiniZoom(e.deltaY<0?1.25:1/1.25,x,y)},{passive:false});
+  const P=new Map();
+  w.addEventListener("pointerdown",e=>{if(!EXMM.big||(e.target.closest&&e.target.closest("[data-mz]")))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size===1)EXMM.drag={x:e.clientX,y:e.clientY,moved:false};else{const[a,b]=[...P.values()];EXMM.pin={d:Math.hypot(a.x-b.x,a.y-b.y)};if(EXMM.drag)EXMM.drag.moved=true}});
+  w.addEventListener("pointermove",e=>{if(!EXMM.big||!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P.size>=2&&EXMM.pin){const[a,b]=[...P.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(EXMM.pin.d>0){const[x,y]=cvp({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2});exMiniZoom(d/EXMM.pin.d,x,y)}EXMM.pin.d=d;return}
+    const D=EXMM.drag;if(!D||EXMM.z<=1)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;if(!D.moved&&Math.hypot(dx,dy)<5)return;
+    D.moved=true;try{w.setPointerCapture(e.pointerId)}catch(x){}const k=cvp(e)[2];EXMM.vx-=dx*k/EXMM.z;EXMM.vy-=dy*k/EXMM.z;D.x=e.clientX;D.y=e.clientY;EXMM.fol=false;exMiniClamp();exMiniDraw(true)});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)EXMM.pin=null};w.addEventListener("pointerup",up);w.addEventListener("pointercancel",up)}
+function exMiniToggle(){EXMM.on=!EXMM.on;EXMM.big=false;EXMM.z=1;EXMM.fol=true;try{localStorage.setItem("exmm",EXMM.on?"1":"0")}catch(e){}snd("ui");exMiniDraw(true);try{EX.cv.focus({preventScroll:true})}catch(e){}}
 function exMiniDraw(force){const w=exMiniUI();if(!w)return;const bt=$("exMiniB");if(bt)bt.classList.toggle("on",EXMM.on);
   const hide=!EXMM.on||!EX.on||EX.title||!!EX.dlg||!!EX.trans||(!!EX.banner&&!EXMM.big)||!EX.M||!EX.grid;
   w.hidden=hide;w.classList.toggle("big",EXMM.big);if(hide)return;
   if(EXMM.map!==EX.map||!EXMM.base||EXMM.grid!==EX.grid){EXMM.base=exMiniBase();EXMM.map=EX.map;EXMM.grid=EX.grid;$("exMiniN").textContent=EX.M.n||""}
   const B=EXMM.base;if(!B)return;const cv=$("exMiniCv"),S=EXMM.S,k=EXMM.big?3:2;
   if(cv.width!==B.width*k||cv.height!==B.height*k){cv.width=B.width*k;cv.height=B.height*k}
-  const g=cv.getContext("2d"),Z=S*k,now=performance.now();g.imageSmoothingEnabled=false;g.clearRect(0,0,cv.width,cv.height);g.drawImage(B,0,0,cv.width,cv.height);
-  const dot=(x,y,r,fill,line)=>{g.beginPath();g.arc((x+.5)*Z,(y+.5)*Z,r,0,Math.PI*2);g.fillStyle=fill;g.fill();if(line){g.lineWidth=Math.max(1.5,k*.9);g.strokeStyle=line;g.stroke()}};
+  const g=cv.getContext("2d"),Z=S*k,now=performance.now();g.imageSmoothingEnabled=false;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);
+  // zoom (solo ampliado): se sigue al jugador salvo que hayas movido el mapa a mano
+  const zz=EXMM.big?EXMM.z:1;if(!EXMM.big&&EXMM.z!==1){EXMM.z=1;EXMM.fol=true}
+  if(zz>1&&EXMM.fol){EXMM.vx=(EX.px+.5)*Z-cv.width/(2*zz);EXMM.vy=(EX.py+.5)*Z-cv.height/(2*zz);exMiniClamp()}
+  let src=B;if(zz>1){const key=EX.map+"|"+EX.grid.length;if(EXMM.hk!==key||!EXMM.hb||EXMM.hg!==EX.grid){const nt=EX.grid.length*EX.grid[0].length;EXMM.hb=exMiniBase(nt>4000?12:16);EXMM.hk=key;EXMM.hg=EX.grid}if(EXMM.hb)src=EXMM.hb}
+  g.setTransform(zz,0,0,zz,-EXMM.vx*zz,-EXMM.vy*zz);g.drawImage(src,0,0,cv.width,cv.height);
+  const rz=zz>1?(1+(zz-1)*.35)/zz:1;
+  const dot=(x,y,r,fill,line)=>{g.beginPath();g.arc((x+.5)*Z,(y+.5)*Z,r*rz,0,Math.PI*2);g.fillStyle=fill;g.fill();if(line){g.lineWidth=Math.max(1.5,k*.9)*rz;g.strokeStyle=line;g.stroke()}};
   // salidas y puertas
   const M=EX.M;for(let y=0;y<EX.grid.length;y++)for(let x=0;x<EX.grid[0].length;x++){const ch=exAt(x,y),wp=M.w&&M.w[ch];if(!wp)continue;
     g.fillStyle="#2b2440";g.fillRect(x*Z+Z*.15-1,y*Z+Z*.15-1,Z*.7+2,Z*.7+2);g.fillStyle=wp.look==="door"||wp.look==="mat"?"#ffd34d":"#5ad2ff";g.fillRect(x*Z+Z*.15,y*Z+Z*.15,Z*.7,Z*.7)}
   // personas: entrenadores sin vencer en rojo, el resto en blanco
   (EX.npcs||[]).forEach(n=>{if(n.hide||n.gone)return;const tr=!n.story&&n.t&&!n.beat;dot(n.px,n.py,Math.max(2.2,Z*.32),tr?"#ff4d5e":"#f4f1ff","#2b2440")});
   // lo que se ve en pantalla
-  try{const W=EX.cv.width/EXS,H=EX.cv.height/EXS,[cx,cy]=exCam(W,H),q=Z/EXTL;g.lineWidth=Math.max(1,k*.6);g.strokeStyle="rgba(255,255,255,.85)";g.setLineDash([Z*.6,Z*.4]);
+  try{const W=EX.cv.width/EXS,H=EX.cv.height/EXS,[cx,cy]=exCam(W,H),q=Z/EXTL;g.lineWidth=Math.max(1,k*.6)/zz;g.strokeStyle="rgba(255,255,255,.85)";g.setLineDash([Z*.6,Z*.4]);
     g.strokeRect(Math.max(0,cx*q)+.5,Math.max(0,cy*q)+.5,Math.min(cv.width,W*q)-1,Math.min(cv.height,H*q)-1);g.setLineDash([])}catch(e){}
   // tú (parpadea suavemente)
-  const a=.6+.4*Math.sin(now/220);dot(EX.px,EX.py,Math.max(3,Z*.42)*(1+.18*a),"#ff3a3a","#fff")}
+  const a=.6+.4*Math.sin(now/220);dot(EX.px,EX.py,Math.max(3,Z*.42)*(1+.18*a),"#ff3a3a","#fff");g.setTransform(1,0,0,1,0,0);
+  w.classList.toggle("zoomed",zz>1);const zb=w.querySelector('[data-mz="1"]'),zo=w.querySelector('[data-mz="-1"]');if(zb)zb.disabled=zz>=EXMM_ZMAX;if(zo)zo.disabled=zz<=1}
 {const _d=exDraw;exDraw=function(ts){const r=_d.apply(this,arguments);try{if(ts-EXMM.t>90){EXMM.t=ts;exMiniDraw()}}catch(e){}return r}}
 // ================= mapa de la región (todas las islas, pueblos y rutas) =================
 const WM_R={alba:{n:"Región de Alba",c:"#86cf6a",d:"#3f7d3a",tx:300,ty:612},esc:{n:"Región de Escarcha",c:"#e9f3ff",d:"#7f9cc4",tx:258,ty:28},bra:{n:"Región de Brasa",c:"#b98a6c",d:"#6a3f2c",tx:742,ty:28},tor:{n:"Región de Tormenta",c:"#8f8ac0",d:"#3f3a6e",tx:742,ty:612},cel:{n:"Región Celeste",c:"#9fe0f0",d:"#3a8aa8",tx:500,ty:84}};

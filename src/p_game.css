@@ -1508,7 +1508,7 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 /* 9.23 · reloj del juego en la barra de arriba */
 #gclk{position:fixed;z-index:61;display:flex;align-items:center;gap:7px;padding:0 12px 0 9px;border-radius:13px;background:linear-gradient(#2c3770,#161d45);color:#fff;font:inherit;border:2px solid #0a0f30;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 #0a0f30;box-sizing:border-box;cursor:pointer;white-space:nowrap;line-height:1;transition:filter .12s}
 #gclk:hover{filter:brightness(1.12)}
-#gonl{position:fixed;z-index:61;display:flex;align-items:center;gap:7px;padding:0 12px 0 10px;border-radius:13px;background:linear-gradient(#2c3770,#161d45);color:#fff;font:inherit;border:2px solid #0a0f30;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 #0a0f30;box-sizing:border-box;cursor:pointer;white-space:nowrap;line-height:1;transition:filter .12s}
+#gonl{position:relative;flex:none;z-index:61;display:flex;align-items:center;gap:7px;padding:0 12px 0 10px;border-radius:13px;background:linear-gradient(#2c3770,#161d45);color:#fff;font:inherit;border:2px solid #0a0f30;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 3px 0 #0a0f30;box-sizing:border-box;cursor:pointer;white-space:nowrap;line-height:1;transition:filter .12s}
 #gonl:hover{filter:brightness(1.12)}
 #gonl[hidden]{display:none!important}
 #gonl .onldot{width:10px;height:10px;border-radius:50%;background:#3ee07a;box-shadow:0 0 0 2px rgba(62,224,122,.25),0 0 8px #3ee07a;flex:none;animation:onlP 2s ease-in-out infinite}
@@ -1519,7 +1519,7 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 #gonl small{font-size:.66rem;font-weight:700;opacity:.82}
 #gonl.mini{padding:0 10px 0 9px;gap:6px}
 #gonl.mini small{display:none}
-#gonl.below{padding:4px 10px;border-radius:11px;gap:6px;z-index:60}
+#gonl.below{position:fixed;padding:4px 10px;border-radius:11px;gap:6px;z-index:60}
 #gonl.below .clktx{flex-direction:row;align-items:baseline;gap:5px}
 #gonl.below b{font-size:.88rem}
 #gonl.below small{font-size:.68rem}
@@ -1639,3 +1639,8 @@ body.calm #bdM .bdcake,body.calm #bdM .bdconf{animation:none;display:none}
 #aweb:hover{background:rgba(43,123,255,.18)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #aweb{color:#9cc3ff}}
 :root[data-theme="dark"] #aweb{color:#9cc3ff}
+
+/* 9.45.1: el texto del guardado («Guardando…», «Ya guardado», la hora…) tiene siempre el mismo ancho,
+   para que al pulsar Guardar no se muevan el reloj, el contador en línea ni los botones de la barra */
+@media (min-width:375px){#acct #sync{display:inline-block;flex:none;width:86px;max-width:none;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}}
+@media (min-width:375px) and (max-width:600px){#acct #sync{width:58px}}

@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.45";
+const GAME_VER="9.45.1";
 const NEWS=[
+{v:"2026-12-13-9451",ver:"9.45.1",at:"2026-12-13T11:29",t:"🔧 Arreglos/Mejoras",l:["Al pulsar Guardar ya no se mueven el reloj, el contador de jugadores en línea ni los botones de WhatsApp y Discord: el texto del guardado ocupa siempre lo mismo.","El contador de jugadores en línea va ahora justo después del nivel, en la parte izquierda de la barra.","Arreglado que, con poco sitio en la barra, el reloj y los botones de arriba pudieran quedarse cambiando de tamaño sin parar."]},
 {v:"2026-12-13-945",ver:"9.45",at:"2026-12-13T11:12",t:"🟢 Jugadores en línea",tt:"Arriba ves siempre cuántos entrenadores están jugando",l:["En la barra de arriba, junto al reloj, sale siempre cuántos entrenadores están en línea ahora mismo (🟢 27 en línea).","Se actualiza solo. Al tocarlo te dice cuántos sois y te lleva a Online → PVP para ver quiénes son y retarlos.","Cuenta a los jugadores con cuenta que han estado activos en los últimos minutos. En pantallas estrechas sale en corto (🟢 27) o debajo de la barra."]},
 {v:"2026-12-13-9.44.1",ver:"9.44.1",at:"2026-12-13T10:28",t:"🔧 Arreglos: personajes de misión",tt:"Ya se les puede volver a hablar siempre",l:["💬 A los personajes que dan misiones (como Bañista Coral) no se les podía volver a hablar mientras su misión estaba en curso con otra persona, o si aún no tenían misión para ti. Ahora siempre contestan.","🧭 Si su misión está en marcha, te recuerdan lo que te falta. Si ya la terminaste, te dan las gracias, y si todavía no hay misión, te saludan."]},
 {v:"2026-12-13-9.44",ver:"9.44",at:"2026-12-13T10:15",t:"🧭 Nombres en el minimapa",tt:"Pasa el ratón por encima de un punto para ver quién es",l:["🖱️ En el minimapa de la Exploración (pequeño o ampliado, también con zoom), pasa el ratón por encima de un punto y sale su nombre.","📍 Tu punto rojo muestra tu nombre. Los entrenadores salen con ⚔️ y «(sin vencer)» si aún no les has ganado, y el resto de personajes con 💬.","➡️ Las salidas y puertas te dicen a qué zona llevan."]},
@@ -944,7 +945,7 @@ rep('''  async function flush(){
   setInterval(()=>flush(0),AUTO);
   addEventListener("pagehide",()=>{flush(true);try{if(lobby)lobby.leave()}catch(e){}});
   document.addEventListener("visibilitychange",()=>{if(document.hidden)flush(20000)});
-  g("asave").onclick=async()=>{const b=g("asave");if(b.disabled)return;b.disabled=true;try{if(typeof save==="function")save()}catch(e){}if(pending===null||pending===lastSaved){g("sync").textContent="☁️ Ya estaba guardado";setTimeout(syncTxt,1500)}else await flush(true);setTimeout(()=>{b.disabled=false},5000)};''')
+  g("asave").onclick=async()=>{const b=g("asave");if(b.disabled)return;b.disabled=true;try{if(typeof save==="function")save()}catch(e){}if(pending===null||pending===lastSaved){g("sync").textContent="☁️ Ya guardado";setTimeout(syncTxt,1500)}else await flush(true);setTimeout(()=>{b.disabled=false},5000)};''')
 rep('''      this.hb=setInterval(()=>{if(!this.closed&&Object.keys(this.mine).length)this._w(true).catch(()=>{})},20000);''',
     '''      const lob=path[0]==="lobby";this.unsub=this._sub();
       // latido: en el vestibulo cada 4 min (y solo con la pestaña visible); en los duelos cada 20 s

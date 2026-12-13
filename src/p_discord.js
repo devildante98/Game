@@ -30,7 +30,7 @@ function dcPlace(){const a=document.getElementById("dcb"),wa=document.getElement
   const L=Math.min(...R.map(r=>r.left)),top=R[0].top,h=R[0].height;a.hidden=false;
   a.style.right=Math.round(innerWidth-L+8)+"px";a.style.top=Math.round(top)+"px";a.style.height=Math.round(h)+"px";if(wa){wa.hidden=false;wa.style.top=a.style.top;wa.style.height=a.style.height}
   // hasta dónde llega lo de la izquierda de la barra (avatar, tickets, racha, nivel)
-  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>e.id!=="acct"&&e.id!=="dcb"&&e.id!=="wab").map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
+  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>e.id!=="acct"&&e.id!=="dcb"&&e.id!=="wab"&&!e.classList.contains("below")).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
   const acOn=ac&&!ac.hidden&&ac.getBoundingClientRect().top<80,acW=acOn?ac.getBoundingClientRect().width:0;
   // con texto si cabe; si no, solo el logo; y si tampoco, se oculta (sigue en el menú Más)
   // (con WhatsApp, «w» es el ancho de los dos juntos; _fw guarda lo que el reloj puede ganar encogiéndolos: _fw-40)
@@ -69,13 +69,13 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
   if(!R.length||document.body.classList.contains("exfsOn")){b.hidden=true;return}
   const ob=["dcb","wab","acct"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
   const L=Math.min(...R.concat(ob).map(r=>r.left)),top=R[0].top,h=R[0].height;
-  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","wab","gclk"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
+  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","wab","gclk"].includes(e.id)&&!e.classList.contains("below")).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
   b.hidden=false;clkTick();b.classList.remove("below");b.style.left="";b.style.top=Math.round(top)+"px";b.style.height=Math.round(h)+"px";b.style.right=Math.round(innerWidth-L+8)+"px";
   const dc=document.getElementById("dcb"),dcOn=dc&&vis(dc)&&dc.getBoundingClientRect().top<80;
-  for(const md of ["","noic","mini","mini tiny"]){b.classList.remove("mini","tiny","noic");if(md)b.classList.add(...md.split(" "));const w=b.getBoundingClientRect().width,room=L-8-edge-6-onlRes();
+  for(const md of ["","noic","mini","mini tiny"]){b.classList.remove("mini","tiny","noic");if(md)b.classList.add(...md.split(" "));const w=b.getBoundingClientRect().width,room=L-8-edge-6;
     if(dc&&dc._pm&&dcOn&&dc._fw&&md!=="mini"&&md!=="mini tiny"&&w<room-(dc._fw-40)-4){dc._pm=0;setTimeout(dcPlace,0);return}// vuelve a caber Discord con texto
     if(md==="noic"&&dc){// con la cuenta atrás: si no cabe, el botón de Discord se queda solo con el logo
-      const sv=dc._pm||!dcOn?0:Math.max(0,(dc._fw||0)-40);
+      const sv=dc._pm||!dcOn||dc.classList.contains("mini")?0:Math.max(0,(dc._fw||0)-40);// (si ya va solo con el logo, encogerlo no gana nada: antes se quedaba cambiando sin parar)
       if(w<room){return}if(dcOn&&!dc._pm&&w<room+sv){dc._pm=1;setTimeout(dcPlace,0);return}if(dc._pm){dc._pm=0;setTimeout(dcPlace,0)}}
     else if(w<room&&(md!=="mini tiny"||innerWidth>=700))return}
   // móviles estrechos: debajo de la barra, centrado (solo en la pantalla del pueblo)
@@ -84,14 +84,14 @@ function clkPlace(){const b=document.getElementById("gclk");if(!b)return;
   b.hidden=true}
 // =====================================================================================
 // JUGADORES EN LÍNEA (9.45): cuántos entrenadores con cuenta están jugando ahora mismo, siempre a la vista
-// en la barra de arriba, a la izquierda del reloj. Sale de la sala común (lobby) a la que ya entra cada
-// jugador con cuenta al abrir el juego (latido cada 4 min; se cuenta a quien se ha visto en los últimos
-// 10 min y al cerrar el juego se sale): no hace ninguna lectura más en Firestore.
-// El reloj deja sitio para la versión corta («🟢 5»); si sobra, sale también «en línea».
-// En móviles estrechos va debajo de la barra, junto al reloj. Sin cuenta («Jugar sin cuenta») no sale.
+// en la barra de arriba. Sale de la sala común (lobby) a la que ya entra cada jugador con cuenta al abrir el
+// juego (latido cada 4 min; se cuenta a quien se ha visto en los últimos 10 min y al cerrar el juego se sale):
+// no hace ninguna lectura más en Firestore. Sin cuenta («Jugar sin cuenta») no sale.
+// 9.45.1: va en el grupo de la izquierda (detrás del pase/nivel), así el reloj, Discord y Guardar se colocan
+// después contando con él y no se mueven. Si no cabe entero sale en corto («🟢 27»); si tampoco, en móviles
+// estrechos va debajo de la barra, junto al reloj.
 // =====================================================================================
 const onlN=()=>{try{return typeof PR!=="undefined"&&PR&&PR.peers?PR.peers().length:0}catch(e){return 0}};
-const onlOn=()=>onlN()>0&&!document.body.classList.contains("exfsOn");
 (function(){if(document.getElementById("gonl"))return;
   const b=document.createElement("button");b.id="gonl";b.type="button";b.hidden=true;
   b.innerHTML='<span class="onldot" aria-hidden="true"></span><span class="clktx"><b></b><small>en línea</small></span>';
@@ -100,26 +100,23 @@ const onlOn=()=>onlN()>0&&!document.body.classList.contains("exfsOn");
   document.body.appendChild(b)})();
 function onlTick(b){const n=onlN(),t=String(n),B=b.querySelector("b");if(B.textContent!==t)B.textContent=t;
   const ti=n+(n===1?" entrenador":" entrenadores")+" en línea ahora mismo (con cuenta, activos en los últimos minutos)";if(b.title!==ti){b.title=ti;b.setAttribute("aria-label",ti)}}
-// sitio que el reloj tiene que dejar libre (la versión corta y el hueco)
-function onlRes(){const b=document.getElementById("gonl");if(!b||!onlOn())return 0;onlTick(b);
-  const h=b.hidden,c=b.className,v=b.style.visibility;b.hidden=false;b.style.visibility="hidden";b.className="mini";const w=b.getBoundingClientRect().width;
-  b.hidden=h;b.className=c;b.style.visibility=v;return w?Math.ceil(w)+6:0}
-function onlPlace(){const b=document.getElementById("gonl");if(!b)return;if(!onlOn()){b.hidden=true;return}onlTick(b);
+function onlPlace(){const b=document.getElementById("gonl"),gt=document.getElementById("gTop");if(!b)return;
   const vis=e=>{if(!e||e.hidden)return false;const c=getComputedStyle(e);return c.display!=="none"&&c.visibility!=="hidden"};
-  const ck=document.getElementById("gclk"),below=ck&&vis(ck)&&ck.classList.contains("below");
-  const R=["chb","fsb","optb"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
-  const ob=["dcb","wab","acct"].concat(below?[]:["gclk"]).map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
-  const gt=document.getElementById("gTop"),edge=gt?Math.max(0,...[...gt.children].filter(e=>!["acct","dcb","wab","gclk","gonl"].includes(e.id)).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.top<80).map(r=>r.right)):0;
-  b.hidden=false;b.classList.remove("below","mini");b.style.left="";
-  if(R.length){const L=Math.min(...R.concat(ob).map(r=>r.left)),room=L-8-edge-6;b.style.top=Math.round(R[0].top)+"px";b.style.height=Math.round(R[0].height)+"px";b.style.right=Math.round(innerWidth-L+8)+"px";
-    for(const md of ["","mini"]){b.classList.toggle("mini",md==="mini");if(b.getBoundingClientRect().width<room)return}}
-  // debajo de la barra, a la derecha del reloj (móviles estrechos)
-  if(below){const r=ck.getBoundingClientRect();b.classList.remove("mini");b.classList.add("below");b.style.height="";b.style.right="auto";b.style.top=Math.round(r.top)+"px";b.style.left=Math.round(r.right+6)+"px";
-    if(b.getBoundingClientRect().right<=innerWidth-6)return;b.classList.add("mini");if(b.getBoundingClientRect().right<=innerWidth-6)return}
-  // sin sitio en la barra ni reloj debajo: debajo de la barra, a la derecha (solo en la pantalla del pueblo)
-  else if(gt&&!document.body.classList.contains("hubon")){b.classList.remove("mini");b.classList.add("below");b.style.height="";b.style.left="auto";b.style.right="10px";b.style.top=Math.round(gt.getBoundingClientRect().bottom+6)+"px";return}
-  b.hidden=true}
-{const _dcP=dcPlace;dcPlace=function(){_dcP();try{clkPlace()}catch(e){}try{onlPlace()}catch(e){}}}
+  if(!onlN()||!gt||!vis(gt)||document.body.classList.contains("exfsOn")){b.hidden=true;return}onlTick(b);
+  if(b.parentNode!==gt)gt.appendChild(b);
+  // dónde empieza lo de la derecha (chat, pantalla completa, opciones y, si está arriba, Guardar)
+  const R=["chb","fsb","optb","acct"].map(id=>document.getElementById(id)).filter(vis).map(e=>e.getBoundingClientRect()).filter(r=>r.top<80&&r.width>0);
+  const L=R.length?Math.min(...R.map(r=>r.left)):innerWidth,ref=[...gt.children].find(e=>e!==b&&e.classList.contains("gres")&&e.getBoundingClientRect().width>0);
+  b.hidden=false;b.classList.remove("below","mini");b.style.left=b.style.top=b.style.right="";b.style.height=ref?Math.round(ref.getBoundingClientRect().height)+"px":"";
+  for(const md of ["","mini"]){b.classList.toggle("mini",md==="mini");if(b.getBoundingClientRect().right<L-10)return}
+  // no cabe en la barra: debajo, a la derecha del reloj si está ahí (móviles estrechos, solo en la pantalla del pueblo)
+  if(document.body.classList.contains("hubon")){b.hidden=true;return}
+  const ck=document.getElementById("gclk");b.classList.remove("mini");b.classList.add("below");b.style.height="";
+  if(ck&&vis(ck)&&ck.classList.contains("below")){const r=ck.getBoundingClientRect();b.style.top=Math.round(r.top)+"px";b.style.left=Math.round(r.right+6)+"px";
+    if(b.getBoundingClientRect().right<=innerWidth-6)return;b.classList.add("mini");if(b.getBoundingClientRect().right<=innerWidth-6)return;b.hidden=true;return}
+  b.style.left="auto";b.style.right="10px";b.style.top=Math.round(gt.getBoundingClientRect().bottom+6)+"px"}
+// se coloca antes que Discord y el reloj, que ya cuentan con él al medir lo que ocupa la izquierda de la barra
+{const _dcP=dcPlace;dcPlace=function(){try{onlPlace()}catch(e){}_dcP();try{clkPlace()}catch(e){}}}
 addEventListener("resize",dcPlace);setInterval(dcPlace,1000);setTimeout(dcPlace,300);
 // acceso en el menú Más
 {const g=HUB.find(x=>x.k==="mas");if(g){g.act=g.act||[];if(!g.act.some(x=>x[1]==="discord"))g.act.unshift(["💬 Discord","discord"]);if(!g.act.some(x=>x[1]==="whatsapp"))g.act.splice(1,0,["🟢 WhatsApp","whatsapp"]);if(!g.act.some(x=>x[1]==="web"))g.act.splice(2,0,["🌐 Web del juego","web"])}}

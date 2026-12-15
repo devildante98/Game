@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.46.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.46.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797333964">
+<meta name="game-build" content="1797335884">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4126,6 +4126,10 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .merc .merball{display:grid;place-items:center}
 .merc .merball .skprev{width:72px!important;height:72px!important}
 @media (max-width:560px){#merPB .mergrid{grid-template-columns:1fr 1fr;gap:12px 8px}#merPB .merc{padding:14px 6px 10px;gap:4px}#merPB .meric{height:60px}#merPB .meric img,#merPB .meric canvas{max-width:60px;max-height:60px}#merPB .merem{font-size:2.1rem}#merPB .merc b{font-size:.86rem}#merPB .merc small{font-size:.7rem}#merPB .merc button{padding:6px 10px;font-size:.82rem}#merPB .merball .skprev{width:56px!important;height:56px!important}}
+/* 9.46.2 · muchos más mensajes rápidos en el chat del Bingo: con «➕ Más» se ven en una caja con barra */
+.bngchq.more{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
+.bngchq .bchqh{flex:0 0 100%;margin:4px 0 0;font-size:.72rem;font-weight:800;opacity:.75}
+.bngchq:not(.more) .bchqh{display:none}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -4192,7 +4196,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.46.1</small>
+    <small class="pcver">Versión 9.46.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8985,8 +8989,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.46.1";
+const GAME_VER="9.46.2";
 const NEWS=[
+{v:"2026-12-15-9462",ver:"9.46.2",at:"2026-12-15T12:58",t:"🔧 Arreglos/Mejoras",l:["Chat del Bingo: muchos más mensajes rápidos (de 17 a 62). Con «➕ Más» se ven todos en una lista que se desplaza.","Nuevo apartado 🌶️ Más picantes, para los momentos de rabia: «¡Me cago en el bombo! 💩», «¡Manda huevos! 🥚», «¡La madre que me parió! 😤»… Sin insultar a nadie."]},
 {v:"2026-12-15-9461",ver:"9.46.1",at:"2026-12-15T12:26",t:"🔧 Arreglos/Mejoras",l:["Bingo más justo: el orden en que salen las bolas ahora es secreto hasta que se cierra la venta de cartones. Antes, sabiendo programar, se podía calcular justo después de comprar y seguir comprando cartones de uno en uno hasta que saliera un orden bueno.","Al empezar la partida verás «Sacando bolas…» durante un momento mientras el servidor saca el orden.","Si tienes el juego abierto desde antes de esta versión, recarga la página para poder jugar las partidas nuevas del Bingo."]},
 {v:"2026-12-15-946",ver:"9.46",at:"2026-12-15T12:10",t:"🧳 Mercader renovado",tt:"El doble de ofertas, oferta relámpago, caja misteriosa y aspectos exclusivos",l:["El Mercader misterioso trae ahora 8 ofertas en cada visita en vez de 4.","⚡ Oferta relámpago: durante los 10 primeros minutos de cada visita, una de las ofertas sale a mitad de precio. ¡Corre!","✨ Un segundo Pokémon: muchas veces, un variocolor asegurado.","🧪 Kits para entrenar: piedras evolutivas, mentas, MT, objetos para combatir o Teralitos.","📦 Caja misteriosa: no sabrás qué trae hasta abrirla. Puede tocarte hasta 3 Master Ball y 2 Cristales Supremos.","⭐ Exclusiva: 4 aspectos nuevos para la Poké Ball que solo vende el mercader (Maleta, Ámbar, Aurora y Zafiro), uno distinto en cada visita. Si ya los tienes todos, trae su Supercofre.","Más lotes de objetos distintos y, en el móvil, las ofertas se ven de dos en dos."]},
 {v:"2026-12-13-9451",ver:"9.45.1",at:"2026-12-13T11:29",t:"🔧 Arreglos/Mejoras",l:["Al pulsar Guardar ya no se mueven el reloj, el contador de jugadores en línea ni los botones de WhatsApp y Discord: el texto del guardado ocupa siempre lo mismo.","El contador de jugadores en línea va ahora justo después del nivel, en la parte izquierda de la barra.","Arreglado que, con poco sitio en la barra, el reloj y los botones de arriba pudieran quedarse cambiando de tamaño sin parar."]},
@@ -9553,7 +9558,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797333964";
+const GAME_B="1797335884";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25964,13 +25969,22 @@ setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))b
 const BCH={id:"",un:null,l:[],pend:[],last:0,lastT:"",seen:{},err:0};
 // (9.33) las 8 primeras se ven siempre; el resto, con «➕ Más»
 const BCH_Q=["¡Hola a todos! 👋","¡Suerte a todos! 🍀","¡Una para Línea! 🙋","¡Una para Bingo! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏",
-  "¡Qué nervios! 😬","¡No me sale ninguno! 😩","¡Esta es la mía! 😎","¡Bea, saca el mío! 🙏","¡Qué suerte tienes! 😮","¡Jajaja! 😂","¡Gracias! 💜","¡Otra partida! 🔁","¡Hasta la próxima! 👋"],BCH_QN=8;
+  "¡Qué nervios! 😬","¡No me sale ninguno! 😩","¡Esta es la mía! 😎","¡Bea, saca el mío! 🙏","¡Qué suerte tienes! 😮","¡Jajaja! 😂","¡Gracias! 💜","¡Otra partida! 🔁","¡Hasta la próxima! 👋",
+  // (9.46.2) muchos más
+  "¡Me falta solo una! 🤞","¡Me faltan dos! ✌️","¿Alguien más va a una? 👀","¡Que salga ya! ⏳","¡Ya casi la tengo! 😤","¡Ese era el mío! 😫","¡Uf, por los pelos! 😅",
+  "¡Por fin! 🙌","¡No me lo creo! 🤯","¡Esta vez sí! 🤩","¡Hoy es mi día! 🌟","¡Hoy no es mi día! 🌧️","¡Qué cartón más malo me ha tocado! 🙈","¡Esto está que arde! 🔥",
+  "¡Venga, Bea, tú puedes! 📣","¡Bea, no me falles! 🥺","¡Que alguien me preste suerte! 🍀","¡Menuda potra tienes! 🍀","¡Bien jugado! 🤝","¡Qué partidaza! 🏆",
+  "¿Cuántos cartones lleváis? 🎱","¡Yo llevo 4 cartones! 🃏","¡La racha es mía! 🔥","¡A por la siguiente! 💪","¡Voy a por más tickets! 🎟️","¡Me cambio de sala! 🚪",
+  "¡Esta sala da suerte! ✨","¡Esta sala está gafada! 🐈‍⬛","¡Buenos días! ☀️","¡Buenas noches a todos! 🌙","¡Nos vemos en la próxima! 😉"],BCH_QN=8;
+// (9.46.2) los más picantes, aparte (palabrotas suaves, sin insultar a nadie)
+const BCH_QV=["¡Me cago en el bombo! 💩","¡Me cago en la leche! 🥛","¡Hostia, qué suerte! 😳","¡Hostias, que me falta una! 😱","¡Manda huevos! 🥚","¡La madre que me parió! 😤",
+  "¡Qué cagada! 💩","¡Qué cojones! 😠","¡Esto está amañado, leches! 🤬","¡Me cago en todo lo que se menea! 🤬","¡A tomar por saco este cartón! 🗑️","¡Menuda potra, cabrito! 🐐","¡Mecachis en la mar! 🌊","¡Joroba, otra vez no! 😩"];
 function bchOpen(){const o=bngSt();return o.chOpen==null?innerWidth>700:!!o.chOpen}
 function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)return c;
   c=document.createElement("div");c.id="bngCh";c.className="bngch";
   c.innerHTML='<button type="button" class="bngchh" id="bngChT"><b>💬 Chat de la partida</b><small>se borra al acabar</small><span class="bngchn" id="bngChN" hidden></span><i id="bngChA">▾</i></button>'+
     '<div class="bngchb"><div class="bngchl" id="bngChL" aria-live="polite"></div>'+
-    '<div class="bngchq" id="bngChQ">'+BCH_Q.map((t,i)=>'<button type="button"'+(i>=BCH_QN?' class="bx"':'')+' data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<button type="button" class="bmore" data-bchmore="1">➕ Más</button></div>'+
+    '<div class="bngchq" id="bngChQ">'+BCH_Q.map((t,i)=>'<button type="button"'+(i>=BCH_QN?' class="bx"':'')+' data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<small class="bx bchqh">🌶️ Más picantes</small>'+BCH_QV.map(t=>'<button type="button" class="bx" data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<button type="button" class="bmore" data-bchmore="1">➕ Más</button></div>'+
     '<form class="bngchf" id="bngChF" autocomplete="off"><input id="bngChI" maxlength="80" placeholder="Escribe algo a la sala…" enterkeyhint="send"><button class="red mini" type="submit">Enviar</button></form>'+
     '<small class="mut bngchno" id="bngChNo" hidden>Inicia sesión con tu cuenta para escribir en el chat.</small></div>';
   p.appendChild(c);return c}
@@ -28912,7 +28926,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.46.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.46.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

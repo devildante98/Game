@@ -571,13 +571,22 @@ setInterval(()=>{if(document.body.classList.contains("bngfs")&&!nxOpen("bngP"))b
 const BCH={id:"",un:null,l:[],pend:[],last:0,lastT:"",seen:{},err:0};
 // (9.33) las 8 primeras se ven siempre; el resto, con «➕ Más»
 const BCH_Q=["¡Hola a todos! 👋","¡Suerte a todos! 🍀","¡Una para Línea! 🙋","¡Una para Bingo! 😱","¡Casi! 😭","¡Enhorabuena! 🎉","¡Vamos! 🔥","GG 👏",
-  "¡Qué nervios! 😬","¡No me sale ninguno! 😩","¡Esta es la mía! 😎","¡Bea, saca el mío! 🙏","¡Qué suerte tienes! 😮","¡Jajaja! 😂","¡Gracias! 💜","¡Otra partida! 🔁","¡Hasta la próxima! 👋"],BCH_QN=8;
+  "¡Qué nervios! 😬","¡No me sale ninguno! 😩","¡Esta es la mía! 😎","¡Bea, saca el mío! 🙏","¡Qué suerte tienes! 😮","¡Jajaja! 😂","¡Gracias! 💜","¡Otra partida! 🔁","¡Hasta la próxima! 👋",
+  // (9.46.2) muchos más
+  "¡Me falta solo una! 🤞","¡Me faltan dos! ✌️","¿Alguien más va a una? 👀","¡Que salga ya! ⏳","¡Ya casi la tengo! 😤","¡Ese era el mío! 😫","¡Uf, por los pelos! 😅",
+  "¡Por fin! 🙌","¡No me lo creo! 🤯","¡Esta vez sí! 🤩","¡Hoy es mi día! 🌟","¡Hoy no es mi día! 🌧️","¡Qué cartón más malo me ha tocado! 🙈","¡Esto está que arde! 🔥",
+  "¡Venga, Bea, tú puedes! 📣","¡Bea, no me falles! 🥺","¡Que alguien me preste suerte! 🍀","¡Menuda potra tienes! 🍀","¡Bien jugado! 🤝","¡Qué partidaza! 🏆",
+  "¿Cuántos cartones lleváis? 🎱","¡Yo llevo 4 cartones! 🃏","¡La racha es mía! 🔥","¡A por la siguiente! 💪","¡Voy a por más tickets! 🎟️","¡Me cambio de sala! 🚪",
+  "¡Esta sala da suerte! ✨","¡Esta sala está gafada! 🐈‍⬛","¡Buenos días! ☀️","¡Buenas noches a todos! 🌙","¡Nos vemos en la próxima! 😉"],BCH_QN=8;
+// (9.46.2) los más picantes, aparte (palabrotas suaves, sin insultar a nadie)
+const BCH_QV=["¡Me cago en el bombo! 💩","¡Me cago en la leche! 🥛","¡Hostia, qué suerte! 😳","¡Hostias, que me falta una! 😱","¡Manda huevos! 🥚","¡La madre que me parió! 😤",
+  "¡Qué cagada! 💩","¡Qué cojones! 😠","¡Esto está amañado, leches! 🤬","¡Me cago en todo lo que se menea! 🤬","¡A tomar por saco este cartón! 🗑️","¡Menuda potra, cabrito! 🐐","¡Mecachis en la mar! 🌊","¡Joroba, otra vez no! 😩"];
 function bchOpen(){const o=bngSt();return o.chOpen==null?innerWidth>700:!!o.chOpen}
 function bchBox(){const p=$("bngP");if(!p)return null;let c=$("bngCh");if(c)return c;
   c=document.createElement("div");c.id="bngCh";c.className="bngch";
   c.innerHTML='<button type="button" class="bngchh" id="bngChT"><b>💬 Chat de la partida</b><small>se borra al acabar</small><span class="bngchn" id="bngChN" hidden></span><i id="bngChA">▾</i></button>'+
     '<div class="bngchb"><div class="bngchl" id="bngChL" aria-live="polite"></div>'+
-    '<div class="bngchq" id="bngChQ">'+BCH_Q.map((t,i)=>'<button type="button"'+(i>=BCH_QN?' class="bx"':'')+' data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<button type="button" class="bmore" data-bchmore="1">➕ Más</button></div>'+
+    '<div class="bngchq" id="bngChQ">'+BCH_Q.map((t,i)=>'<button type="button"'+(i>=BCH_QN?' class="bx"':'')+' data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<small class="bx bchqh">🌶️ Más picantes</small>'+BCH_QV.map(t=>'<button type="button" class="bx" data-bchq="'+esc(t)+'">'+esc(t)+'</button>').join("")+'<button type="button" class="bmore" data-bchmore="1">➕ Más</button></div>'+
     '<form class="bngchf" id="bngChF" autocomplete="off"><input id="bngChI" maxlength="80" placeholder="Escribe algo a la sala…" enterkeyhint="send"><button class="red mini" type="submit">Enviar</button></form>'+
     '<small class="mut bngchno" id="bngChNo" hidden>Inicia sesión con tu cuenta para escribir en el chat.</small></div>';
   p.appendChild(c);return c}

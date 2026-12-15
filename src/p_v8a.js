@@ -207,6 +207,11 @@ const SKINS=[
   {k:"ghost",n:"Fantasma",d:"Translúcida y con niebla morada.",how:"Logro: 1.500 puntos en la Cueva oscura",ok:()=>((mgState().best||{}).cue|0)>=1500,prog:()=>[(mgState().best||{}).cue|0,1500]},
   {k:"leaf",n:"Hoja",d:"Hojas verdes que se mecen con el viento.",how:"Logro: gana 5 concursos Pokémon",ok:()=>((S.con||{}).w|0)>=5,prog:()=>[(S.con||{}).w|0,5]},
   {k:"thunder",n:"Trueno",d:"Electricidad pura recorriendo la superficie.",how:"Logro: racha de 14 días en el Pokémon del día",ok:()=>((S.pdd||{}).best|0)>=14,prog:()=>[(S.pdd||{}).best|0,14]},
+  // (9.46) exclusivos del Mercader misterioso: solo se consiguen comprándoselos a él (uno distinto en cada visita)
+  {k:"merch",n:"🧳 Maleta",d:"Cuero de viaje con costuras y remaches dorados, como la del mercader.",how:"Exclusiva del Mercader misterioso",mer:1},
+  {k:"amber",n:"🧳 Ámbar",d:"Resina dorada con burbujas… y algo atrapado dentro.",how:"Exclusiva del Mercader misterioso",mer:1},
+  {k:"aurora",n:"🧳 Aurora",d:"Luces del norte bailando en un cielo estrellado.",how:"Exclusiva del Mercader misterioso",mer:1},
+  {k:"sapphire",n:"🧳 Zafiro",d:"Una gema tallada que destella de vez en cuando.",how:"Exclusiva del Mercader misterioso",mer:1},
   {k:"rainbow",n:"Arcoíris",d:"Todos los colores a la vez.",how:"Logro: título Beta-Tester o 50 variocolores",ok:()=>!!S.beta||Object.keys(S.shiny||{}).filter(n=>S.shiny[n]>0).length>=50,prog:()=>[Object.keys(S.shiny||{}).filter(n=>S.shiny[n]>0).length,50]},
 ]);
 // los de logro se quedan para siempre en cuanto se cumple; los de evento hay que recogerlos mientras dura
@@ -218,7 +223,7 @@ function skinUI(){const b=$("skinPB");if(!b)return;const cur=S.skin||"";
   b.innerHTML='<div class="skgrid">'+SKINS.map(s=>{const has=skinHas(s),on=s.k===cur&&has,pr=s.prog?s.prog():null;
     return '<div class="skc'+(on?' on':'')+(has?'':s.price?' buy':' lock')+'"><div class="skball"><button type="button" class="bigball skprev'+(s.k?' bs-'+s.k:'')+'" tabindex="-1" aria-hidden="true"></button></div><b>'+esc(s.n)+'</b><small>'+esc(s.d)+'</small><small class="skhow">'+(s.event?'🎉 ':'')+esc(s.how)+'</small>'+
       (pr&&!has?'<div class="bar"><i style="width:'+Math.min(100,pr[0]/pr[1]*100)+'%"></i></div><small class="mut">'+fmt(Math.min(pr[0],pr[1]))+' / '+fmt(pr[1])+'</small>':'')+
-      (on?'<span class="skon">✓ Puesta</span>':has?'<button class="red" data-sku="'+s.k+'">Ponérmela</button>':s.price?'<button data-skb="'+s.k+'"'+(S.t<v8Disc(s.price)?' disabled':'')+'>Comprar · '+fmt(v8Disc(s.price))+' 🎟️</button>':s.event&&s.ok()?'<button class="red" data-skb="'+s.k+'">🎁 Conseguir gratis</button>':'<span class="mut">'+(s.event?'📅 Fuera de temporada':'🔒 Bloqueada')+'</span>')+'</div>'}).join("")+'</div>'}
+      (on?'<span class="skon">✓ Puesta</span>':has?'<button class="red" data-sku="'+s.k+'">Ponérmela</button>':s.price?'<button data-skb="'+s.k+'"'+(S.t<v8Disc(s.price)?' disabled':'')+'>Comprar · '+fmt(v8Disc(s.price))+' 🎟️</button>':s.event&&s.ok()?'<button class="red" data-skb="'+s.k+'">🎁 Conseguir gratis</button>':'<span class="mut">'+(s.event?'📅 Fuera de temporada':s.mer?'🧳 Solo en el Mercader':'🔒 Bloqueada')+'</span>')+'</div>'}).join("")+'</div>'}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#skinPB [data-sku],#skinPB [data-skb]");if(!t)return;
   if(t.dataset.sku!=null){S.skin=t.dataset.sku;save();skinApply();snd("ui");toast("🎨 ¡Aspecto cambiado!");skinUI();return}
   const s=SKINS.find(x=>x.k===t.dataset.skb);if(!s||skinHas(s))return;if(s.event){if(!s.ok())return}else{if(!s.price)return;const pr=v8Disc(s.price);if(S.t<pr){toast("No tienes tickets suficientes.");return}S.t-=pr;qEv("buy",1)}

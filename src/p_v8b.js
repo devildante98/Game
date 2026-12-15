@@ -8,7 +8,8 @@ function v8Team(names,lv,r){return names.filter(n=>PM[n]).map((n,i)=>monX(mkEnem
 const v8Pool=(rar,r,not)=>{const L=P.filter(p=>p[2]===rar&&v8Base(p)&&!(not||[]).includes(p[0]));return L.length?v8Pick(r,L)[0]:null};
 
 // ================= MERCADER MISTERIOSO =================
-// Llega 3 veces al día (hora de España, igual para todos) y se queda 30 minutos con 4 ofertas que cambian en cada visita.
+// Llega 3 veces al día (hora de España, igual para todos) y se queda 30 minutos con 8 ofertas que cambian en cada visita
+// (9.46: antes 4), una de ellas relámpago (mitad de precio los 10 primeros minutos) y otra exclusiva.
 // El servidor usa el mismo horario para avisar en Discord (_server/discord.js → mercader).
 const MER_D=30*60e3;
 // hora de España → momento exacto (teniendo en cuenta el horario de verano)
@@ -32,35 +33,76 @@ function merOffers(w){const r=v8Rng("merof|"+w.id),out=[],pc=merPull(),off=(ref,
   const leg=r()<.1,pk=(leg&&v8Pool("L",r))||v8Pool("E",r)||v8Pool("R",r),rar=PM[pk]?PM[pk][2]:"E",sh=r()<.2,pref=pc*(rar==="L"?100:rar==="E"?25:5)*(sh?8:1);
   out.push(Object.assign({k:"mon",n:pk,sh,ic:"🌟",t:(sh?"✨ ":"")+pk+(sh?" variocolor":""),d:(rar==="L"?"¡Un Pokémon legendario":"Un Pokémon poco común")+(sh?" y brillante":"")+" a tu nivel! En el gacha te costaría unas "+fmt(Math.round(pref/pc))+" tiradas."},off(pref,.75)));
   // 2) lote de objetos, grande · 65 % menos que en la tienda
-  const bundles=[{cand:10,ub:20},{mb:2,ub:10},{ppmax:5,cand:5},{crys:3,ub:15},{sb:40,ub:20,cand:4},{mb:1,cand:5,crys:1}],bd=v8Pick(r,bundles);
+  const bundles=[{cand:10,ub:20},{mb:2,ub:10},{ppmax:5,cand:5},{crys:3,ub:15},{sb:40,ub:20,cand:4},{mb:1,cand:5,crys:1},{tshard:8,cand:4},{ppmax:3,mb:1,ub:10},{crys:2,cand:6},{ub:30,sb:30,ppmax:2,cand:3}],bd=v8Pick(r,bundles);
   out.push(Object.assign({k:"it",it:bd,ic:"🎁",t:"Lote de objetos",d:Object.keys(bd).map(k=>bd[k]+" "+IN2(k)).join(" + ")},off(merItRef(bd),.65)));
   // 3) huevo especial (variocolor 1 de cada 20) · 75 % menos
   const eg=v8Pool("E",r,[pk])||v8Pool("R",r);out.push(Object.assign({k:"egg",n:eg,ic:"🥚",t:"Huevo especial",d:"¿Qué saldrá? Un Pokémon poco común (y 1 de cada 20, variocolor). Eclosiona con unos combates."},off(pc*15,.75)));
   // 4) Master Ball (en la mitad de las visitas; a veces 2) o un objeto equipable · 70 % menos que en la tienda
   if(r()<.5){const n=r()<.3?2:1;out.push(Object.assign({k:"it",it:{mb:n},ic:"🟣",t:n>1?"2 Master Ball":"Master Ball",d:"La Poké Ball definitiva: nunca falla. ¡A precio de ganga!"},off(merItRef({mb:n}),.7)))}
   else{const h=v8Pick(r,HOLD)[0];out.push(Object.assign({k:"it",it:{[h]:1},ic:"💼",t:IN2(h),d:"Objeto equipable difícil de encontrar."},off(merItRef({[h]:1}),.7)))}
+  // (9.46) cuatro ofertas más (van detrás de las de siempre para que no cambie lo ya comprado en esta visita)
+  merOffers2(w,r,pc,pk,off).forEach(o=>out.push(o));
   return out}
+// 5) otro Pokémon: un variocolor asegurado (de los raros) o un épico distinto del primero · 70 % menos que en el gacha
+// 6) kit para entrenar: piedras evolutivas, mentas, MT, Teralitos u objetos equipables · 60 % menos
+// 7) caja misteriosa: no se sabe qué trae hasta abrirla (de Caramelos Raros a Master Ball y Cristales Supremos)
+// 8) ⭐ exclusiva: un aspecto de Poké Ball que solo vende el mercader (uno distinto en cada visita) o, si ya los tienes
+//    todos, su Supercofre
+const MER_BOX=[[.5,{cand:4,ub:20,ppmax:1}],[.3,{cand:6,tshard:5,crys:1}],[.15,{mb:1,crys:1,cand:8}],[.05,{mb:3,crys:2,cand:10}]];
+const MER_SUP={mb:3,crys:2,cand:10,tshard:10},MER_SKP=2.5e8;
+function merOffers2(w,r,pc,pk,off){const out=[];
+  if(r()<.5){const n=v8Pool("R",r,[pk])||v8Pool("C",r),pref=pc*5*8;
+    out.push(Object.assign({k:"mon",n,sh:true,ic:"✨",t:"✨ "+n+" variocolor",d:"¡Variocolor asegurado y a tu nivel! En el gacha te costaría unas "+fmt(40)+" tiradas."},off(pref,.7)))}
+  else{const n=v8Pool("E",r,[pk])||v8Pool("R",r,[pk]),sh=r()<.1,pref=pc*25*(sh?8:1);
+    out.push(Object.assign({k:"mon",n,sh,ic:"🐾",t:(sh?"✨ ":"")+n+(sh?" variocolor":""),d:"Otro Pokémon poco común"+(sh?" y brillante":"")+" a tu nivel. En el gacha te costaría unas "+fmt(Math.round(pref/pc))+" tiradas."},off(pref,.7)))}
+  const tag=t=>ITEMS.filter(i=>i[7]===t&&+i[2]>0),few=(L,n)=>{const c=L.slice(),o=[];while(o.length<n&&c.length)o.push(c.splice(Math.floor(r()*c.length),1)[0][0]);return o},
+    kits=[["🪨","Kit de evolución","evo",3,2],["🌿","Kit de naturalezas","mint",3,1],["💿","Pack de MT","mt",2,1],["🧤","Pack de combate","hold",2,1]],kk=r();
+  let kit;if(kk<.2)kit={ic:"💎",t:"Saco de Teralitos",it:{tshard:12}};
+  else{const q=kits[Math.floor((kk-.2)/.8*kits.length)%kits.length],L=q[2]==="mt"?tag("mt").sort((a,b)=>b[2]-a[2]).slice(0,40):tag(q[2]),it={};few(L,q[3]).forEach(k=>it[k]=q[4]);kit={ic:q[0],t:q[1],it}}
+  if(!Object.keys(kit.it).length)kit={ic:"💎",t:"Saco de Teralitos",it:{tshard:12}};
+  out.push(Object.assign({k:"it",it:kit.it,ic:kit.ic,t:kit.t,d:Object.keys(kit.it).map(k=>kit.it[k]+" "+IN2(k)).join(" + ")},off(merItRef(kit.it),.6)));
+  const ev=MER_BOX.reduce((a,[p,it])=>a+p*merItRef(it),0);
+  out.push(Object.assign({k:"box",ic:"📦",t:"Caja misteriosa",d:"¿Qué habrá dentro? Caramelos Raros, Teralitos, Cristales Supremos… ¡y con suerte, 3 Master Ball!",refL:"Valor medio"},off(ev,.55)));
+  // la exclusiva: el aspecto que toca en esta visita; si ya lo tienes, el siguiente que te falte
+  const SK=SKINS.filter(x=>x.mer),r2=v8Rng("mersk|"+w.id),st=S.mer&&S.mer.w===w.id?S.mer:null;
+  let sk=st&&st.sk?SK.find(x=>x.k===st.sk):null;
+  if(!sk){const a=Math.floor(r2()*SK.length);for(let q=0;q<SK.length&&!sk;q++){const c=SK[(a+q)%SK.length];if(!(S.skins&&S.skins[c.k]))sk=c}}
+  if(sk)out.push({k:"skin",sk:sk.k,ic:"🎨",t:"Aspecto «"+sk.n.replace(/^🧳 /,"")+"»",d:sk.d+" Solo lo vende el mercader.",ex:1,ref:MER_SKP,price:MER_SKP,pct:0});
+  else out.push(Object.assign({k:"it",it:MER_SUP,ic:"🧰",t:"Supercofre del mercader",d:Object.keys(MER_SUP).map(k=>MER_SUP[k]+" "+IN2(k)).join(" + "),ex:1},off(merItRef(MER_SUP),.6)));
+  return out}
+// ⚡ oferta relámpago: los 10 primeros minutos de cada visita, una de las 6 primeras ofertas sale a mitad de precio
+const MER_FL=10*60e3;
+const merFlash=w=>w&&Date.now()<w.a+MER_FL?Math.floor(v8Rng("merfl|"+w.id)()*6):-1;
+const merPrice=(o,i,w)=>{const p=v8Disc(o.price);return i===merFlash(w)?Math.max(1,Math.round(p/2)):p};
+
 const merSt=w=>{S.mer=S.mer&&S.mer.w===w.id?S.mer:{w:w.id,b:{}};return S.mer};
-v8Tab("act","merP","🧳 Mercader","🧳 Mercader misterioso","Llega al pueblo 3 veces al día y se queda solo 30 minutos con ofertas que no verás en ninguna tienda. ¡Te avisamos en el juego y en Discord!",()=>merUI(),0);
+v8Tab("act","merP","🧳 Mercader","🧳 Mercader misterioso","Llega al pueblo 3 veces al día y se queda solo 30 minutos con 8 ofertas que no verás en ninguna tienda: una relámpago a mitad de precio y otra exclusiva. ¡Te avisamos en el juego y en Discord!",()=>merUI(),0);
 const merHM=t=>new Date(t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});
 function merUI(){const b=$("merPB");if(!b)return;const w=merNow();
   if(!w){const n=merNext(),today=merSlots(v8Day());b.innerHTML='<div class="merwait"><div class="merbig">🧳</div><b>El mercader no está ahora mismo.</b>'+(n?'<p>Volverá a las <b>'+merHM(n.a)+'</b> (hora de España) — dentro de '+H2((n.a-Date.now())/1000)+'.</p>':'')+
     '<small class="mut">Visitas de hoy: '+today.map(s=>merHM(s.a)).join(" · ")+'. Cada visita dura 30 minutos.</small></div>';return}
-  const st=merSt(w),L=merOffers(w),left=w.b-Date.now();
-  b.innerHTML='<div class="merhd"><span class="merbig">🧳</span><div><b>¡El mercader está en el pueblo!</b><small>Se va en <b id="merLeft">'+H2(left/1000)+'</b>. Cada oferta se puede comprar una vez.</small></div></div>'+
-    '<div class="mergrid">'+L.map((o,i)=>{const got=st.b[i],can=S.t>=v8Disc(o.price)&&!got&&!(o.k==="egg"&&(S.eggs||[]).length>=6);
-      return '<div class="merc'+(got?' got':'')+'"><span class="meric">'+(o.n&&PM[o.n]?icoHD(PM[o.n],72,false,!!o.sh):'<span class="merem">'+o.ic+'</span>')+'</span><b>'+esc(o.t)+'</b><small>'+esc(o.d)+'</small>'+
-        (got?'<span class="skon">✓ Comprado</span>':'<span class="merpct">−'+Math.round((1-v8Disc(o.price)/o.ref)*100)+' %</span><small class="merref">Precio normal: <s>'+fmt(o.ref)+' 🎟️</s></small><button class="red" data-merb="'+i+'"'+(can?'':' disabled')+'>'+fmt(v8Disc(o.price))+' 🎟️</button>')+(o.k==="egg"&&(S.eggs||[]).length>=6&&!got?'<small class="mut">Ya llevas 6 huevos.</small>':'')+'</div>'}).join("")+'</div>'}
+  const st=merSt(w),L=merOffers(w),left=w.b-Date.now(),fl=merFlash(w);
+  b.innerHTML='<div class="merhd"><span class="merbig">🧳</span><div><b>¡El mercader está en el pueblo!</b><small>Se va en <b id="merLeft">'+H2(left/1000)+'</b> · '+L.length+' ofertas · cada una se puede comprar una vez</small>'+
+    (fl>=0?'<small class="merfl">⚡ Oferta relámpago a mitad de precio: quedan <b id="merFlL">'+H2((w.a+MER_FL-Date.now())/1000)+'</b></small>':'')+'</div></div>'+
+    '<div class="mergrid">'+L.map((o,i)=>{const got=st.b[i],pr=merPrice(o,i,w),eggF=o.k==="egg"&&(S.eggs||[]).length>=6,can=S.t>=pr&&!got&&!eggF,pct=Math.round((1-pr/o.ref)*100);
+      const ic=o.k==="skin"?'<span class="merball"><button type="button" class="bigball skprev bs-'+o.sk+'" tabindex="-1" aria-hidden="true"></button></span>':o.n&&PM[o.n]?icoHD(PM[o.n],72,false,!!o.sh):'<span class="merem">'+o.ic+'</span>';
+      return '<div class="merc'+(got?' got':'')+(o.ex?' ex':'')+(i===fl&&!got?' mflash':'')+'">'+(o.ex?'<span class="mertag">⭐ Exclusiva</span>':i===fl&&!got?'<span class="mertag">⚡ Relámpago</span>':'')+'<span class="meric">'+ic+'</span><b>'+esc(got&&o.k==="box"&&st.bx?"📦 "+st.bx:o.t)+'</b><small>'+esc(o.d)+'</small>'+
+        (got?'<span class="skon">✓ Comprado</span>':(pct>0?'<span class="merpct">−'+pct+' %</span><small class="merref">'+(o.refL||"Precio normal")+': <s>'+fmt(o.ref)+' 🎟️</s></small>':'<span class="merpct ex">Solo aquí</span>')+'<button class="red" data-merb="'+i+'"'+(can?'':' disabled')+'>'+fmt(pr)+' 🎟️</button>')+(eggF&&!got?'<small class="mut">Ya llevas 6 huevos.</small>':'')+'</div>'}).join("")+'</div>'}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#merPB [data-merb]");if(!t)return;const w=merNow();if(!w){merUI();return}
-  const st=merSt(w),i=+t.dataset.merb,o=merOffers(w)[i];if(!o||st.b[i]||S.t<v8Disc(o.price))return;if(o.k==="egg"&&(S.eggs||[]).length>=6){toast("Ya llevas 6 huevos.");return}
-  S.t-=v8Disc(o.price);st.b[i]=1;qEv("buy",1);
+  const st=merSt(w),i=+t.dataset.merb,o=merOffers(w)[i];if(!o||st.b[i])return;const pr=merPrice(o,i,w);if(S.t<pr)return;if(o.k==="egg"&&(S.eggs||[]).length>=6){toast("Ya llevas 6 huevos.");return}
+  if(o.k==="skin"&&S.skins&&S.skins[o.sk]){merUI();return}
+  S.t-=pr;st.b[i]=1;qEv("buy",1);
   if(o.k==="mon"){const lv=clampL(Math.max(5,leadLevel()-2));giveMon(o.n,lv,o.sh);toast("🧳 ¡"+o.t+" se une a tu equipo!");if(o.sh)diaryAdd("🧳","Has comprado un "+o.n+" variocolor al mercader misterioso.",o.n,1,"pk")}
   else if(o.k==="egg"){const sp=eggBase(o.n);S.eggs=S.eggs||[];S.eggs.push({s:sp,st:0,need:Math.max(2,eggNeed(sp)-2),at:Date.now(),sh:Math.random()<1/20?1:0,nt:Math.floor(Math.random()*NAT.length),mer:1});toast("🥚 ¡Huevo especial! Llévalo contigo en los combates para que eclosione.")}
+  else if(o.k==="box"){let x=Math.random(),it=MER_BOX[0][1];for(const[p,q]of MER_BOX){if(x<p){it=q;break}x-=p}
+    Object.keys(it).forEach(k=>{S.bag[k]=(S.bag[k]||0)+it[k]});const tx=Object.keys(it).map(k=>it[k]+" "+IN2(k)).join(" + ");st.bx=tx;
+    nxModal('<div class="hofb">📦</div><h3>'+(it.mb>=3?"¡¡Premio gordo!!":"¡Caja abierta!")+'</h3><p>Dentro había: <b>'+esc(tx)+'</b>.</p><div class="mgbtns"><button class="red" id="merBxOk">¡Genial!</button></div>');$("merBxOk").onclick=()=>nxModalClose()}
+  else if(o.k==="skin"){S.skins=S.skins||{};S.skins[o.sk]=1;st.sk=o.sk;const sk=SKINS.find(x=>x.k===o.sk);toast("🎨 ¡Aspecto exclusivo «"+(sk?sk.n:o.sk)+"»! Póntelo en Aspectos de Poké Ball.");try{diaryAdd("🎨","Aspecto exclusivo del mercader para la Poké Ball: "+(sk?sk.n:o.sk)+".",null,0,"o")}catch(e){}}
   else{Object.keys(o.it).forEach(k=>{S.bag[k]=(S.bag[k]||0)+o.it[k]});toast("🧳 Has comprado: "+o.d)}
   snd("lvl");save();render();merUI()});
 // aviso al llegar (una vez por visita) y botón en la pantalla principal mientras está
 let _merSeen="";
-setInterval(()=>{try{if(typeof S==="undefined"||!S||!S.owned)return;const w=merNow();const el=$("merLeft");if(el&&w)el.textContent=H2((w.b-Date.now())/1000);
+setInterval(()=>{try{if(typeof S==="undefined"||!S||!S.owned)return;const w=merNow();const el=$("merLeft");if(el&&w)el.textContent=H2((w.b-Date.now())/1000);{const f=$("merFlL");if(f&&w){const q=w.a+MER_FL-Date.now();if(q>0)f.textContent=H2(q/1000);else merUI()}}
   let bt=$("gMer");const side=$("gSideL");
   if(w&&side){if(!bt){bt=document.createElement("button");bt.id="gMer";bt.type="button";bt.style.setProperty("--c","#b07a2a");bt.innerHTML='<span class="gsi"><span class="mersi">🧳</span></span><b>Mercader</b>';bt.onclick=()=>{snd("ui");hubOpen("act","merP")};side.appendChild(bt)}}
   else if(bt)bt.remove();
@@ -68,7 +110,7 @@ setInterval(()=>{try{if(typeof S==="undefined"||!S||!S.owned)return;const w=merN
     nxModal('<div class="hofb">🧳</div><h3>¡Ha llegado el Mercader misterioso!</h3><p>Trae ofertas que no verás en ninguna tienda, pero solo se queda <b>hasta las '+merHM(w.b)+'</b>.</p><div class="mgbtns"><button class="red" id="merGo">Ver ofertas</button><button class="alt" id="merNo">Ahora no</button></div>');
     $("merGo").onclick=()=>{nxModalClose();hubOpen("act","merP")};$("merNo").onclick=()=>nxModalClose();snd("lvl")}}catch(e){}},3000);
 {const _ce=calEvents;calEvents=function(){const L=_ce.apply(this,arguments);try{const now=Date.now();[0,864e5].forEach(off=>merSlots(v8Day(now+off)).forEach(s=>{if(s.b>now)L.push({a:s.a,b:s.b,ic:"🧳",t:"Mercader misterioso",d:"Ofertas especiales durante 30 minutos",c:"#b07a2a"})}));L.sort((a,b)=>a.a-b.a)}catch(e){}return L}}
-{const _hb=hubBadges;hubBadges=function(){const o=_hb();try{const w=merNow();if(w){const st=merSt(w);if(Object.keys(st.b).length<4)o.act=(o.act|0)+1}}catch(e){}return o}}
+{const _hb=hubBadges;hubBadges=function(){const o=_hb();try{const w=merNow();if(w){const st=merSt(w);if(Object.keys(st.b).length<merOffers(w).length)o.act=(o.act|0)+1}}catch(e){}return o}}
 
 // ================= RIVAL PERSONAL =================
 // Un rival con nombre y carácter propios (salen de tu cuenta, siempre los mismos). Te reta cada 2 días con un equipo a tu

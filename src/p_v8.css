@@ -718,3 +718,20 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngrh span{padding:2px 8px;border-radius:999px;background:var(--bg,#f5f3ff);border:1px solid var(--line,#ddd6fe)}.bngrh span b{margin-right:4px}
 .bngrh span.ok{background:linear-gradient(90deg,#f97316,#db2777);color:#fff;border-color:transparent}
 .bngrh span.mut{background:none;border:0;padding:0}
+/* 9.46 · Mercader misterioso: 8 ofertas, relámpago y exclusiva */
+.merhd small{display:block}
+.merhd small b{display:inline;font-size:inherit}
+.merhd .merfl{margin-top:4px;font-weight:800;color:#c2410c;opacity:1}
+@media (min-width:900px){#merPB .mergrid{grid-template-columns:repeat(4,1fr)}}
+.merc{position:relative}
+.merc .mertag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:900;white-space:nowrap;color:#fff;background:#b07a2a;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.merc.ex{border-color:#d4a017;background:linear-gradient(180deg,rgba(255,215,90,.22),var(--bg,#f8f4ec) 55%)}
+.merc.ex .mertag{background:linear-gradient(90deg,#d4a017,#f0c040);color:#3a2600}
+.merc.mflash{border-color:#f97316;animation:merFl 1.6s ease-in-out infinite}
+.merc.mflash .mertag{background:#f97316}
+@keyframes merFl{50%{box-shadow:0 0 0 3px rgba(249,115,22,.25)}}
+@media (prefers-reduced-motion:reduce){.merc.mflash{animation:none}}
+.merc .merpct.ex{background:#d4a017;color:#3a2600}
+.merc .merball{display:grid;place-items:center}
+.merc .merball .skprev{width:72px!important;height:72px!important}
+@media (max-width:560px){#merPB .mergrid{grid-template-columns:1fr 1fr;gap:12px 8px}#merPB .merc{padding:14px 6px 10px;gap:4px}#merPB .meric{height:60px}#merPB .meric img,#merPB .meric canvas{max-width:60px;max-height:60px}#merPB .merem{font-size:2.1rem}#merPB .merc b{font-size:.86rem}#merPB .merc small{font-size:.7rem}#merPB .merc button{padding:6px 10px;font-size:.82rem}#merPB .merball .skprev{width:56px!important;height:56px!important}}

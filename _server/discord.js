@@ -200,7 +200,7 @@ async function eventosV8(db, ahora) {
   const w = merSlots(M.day).find((s) => ahora >= s.a && ahora < s.b);
   if (w) {
     await unaVez(db, "mercader_" + w.id, () => enviar("eventos", {embeds: [{color: 0xb07a2a, title: "🧳 ¡Ha llegado el Mercader misterioso!", url: WEB,
-      description: "Trae ofertas que no verás en ninguna tienda: Pokémon poco comunes, lotes de objetos y huevos especiales.\n\nSe va " + ts(w.b, "R") + " (a las " + ts(w.b, "t") + "). ¡Corre a **Actividades › 🧳 Mercader**!",
+      description: "Trae 8 ofertas que no verás en ninguna tienda: Pokémon poco comunes y variocolores, lotes de objetos, huevos especiales, una caja misteriosa, una oferta relámpago a mitad de precio los 10 primeros minutos y un aspecto de Poké Ball exclusivo.\n\nSe va " + ts(w.b, "R") + " (a las " + ts(w.b, "t") + "). ¡Corre a **Actividades › 🧳 Mercader**!",
       footer: {text: "Poke Gacha Online · pokegachaonline.es"}}]}));
   }
   // a partir de las 10:00, la pista del tesoro de mañana

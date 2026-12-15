@@ -10,6 +10,11 @@
 // 3 jugadores o más.
 // Los cartones los saca el servidor al azar al comprarlos. El orden de las bolas sale de «x», que cambia con cada
 // cartón vendido: nadie lo puede saber hasta que se cierra la venta.
+// (9.46.1) «x» se ve en la partida, así que justo después de comprar se podía calcular el orden con el «x» de ese
+// momento y, comprando el último y de uno en uno, seguir comprando hasta que saliera un orden bueno para tus cartones.
+// Ahora (partidas con h: 1) el orden sale de «xr» = x mezclado con una clave secreta que solo tiene el servidor
+// (privado/bingo, que nadie más puede leer). El servidor escribe «xr» en la partida en cuanto se cierra la venta
+// (en la primera jugada que le llega después: los jugadores piden «ver» al empezar las bolas). Antes nadie lo sabe.
 // (9.40) Hacen falta 2 jugadores o más: si al cerrarse la venta solo hay uno, la partida no se juega y se le
 // devuelven los cartones (op "devolver", o solo en su siguiente jugada del bingo). El ganador del bingo (no la línea)
 // gana además Puntos del Casino ⭐ (SALAS[s].st, más cuanto más cara es la sala). Salas nuevas: Diamante y Galaxia.
@@ -18,6 +23,7 @@
 //   bingo/{sala_ronda}/p/{uid}: {c: [cartones en texto], nk, pl: cobrada la línea, pb: cobrado el bingo}
 // =====================================================================================
 const E = require("./economia");
+const crypto = require("crypto");
 const D = require("./datos.json");
 
 // Pokémon sorpresa del premio del bingo: especies normales (sin megas, gigamax ni formas) comunes, raras, épicas o
@@ -61,6 +67,17 @@ function rng(str) {
   let a = h >>> 0;
   return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
+// (9.46.1) clave secreta del orden de las bolas (se crea sola la primera vez) y el «x» de verdad de una partida
+let CLAVE = null;
+async function clave(tx, db) {
+  if (CLAVE) return {k: CLAVE};
+  const ref = db.doc("privado/bingo"), sn = await tx.get(ref), v = sn.exists ? sn.data().k : null;
+  if (typeof v === "string" && v.length >= 32) { CLAVE = v; return {k: v}; }
+  return {k: crypto.randomBytes(32).toString("hex"), nueva: ref}; // se guarda en esta misma transacción
+}
+const revelar = (k, id, x) => (((x >>> 0) ^ crypto.createHmac("sha256", k).update(id + "|" + (x >>> 0)).digest().readUInt32BE(0)) >>> 0);
+// semilla del orden: la revelada en las partidas nuevas, «x» en las de antes de la 9.46.1
+const semilla = (d, k, id) => (d && d.h ? (d.xr != null ? d.xr >>> 0 : revelar(k, id, d.x)) : (d && d.x) >>> 0);
 // orden de las 60 bolas
 function bolas(s, r, x) {
   const R = rng("bingo|" + s + "|" + r + "|" + (x >>> 0)), L = [];
@@ -114,9 +131,17 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
   const op = ac && ac.op, k = idOk(ac);
   if (!k) return {error: "bingo-sala"};
   const ref = db.doc("bingo/" + k.id), pref = db.doc("bingo/" + k.id + "/p/" + uid);
-  const rs = await tx.get(ref), ps = await tx.get(pref);
-  const d = rs.exists ? rs.data() : {s: k.s, r: k.r, n: 0, np: 0, x: 0, nk: []}, p = ps.exists ? ps.data() : null;
+  const rs = await tx.get(ref), ps = await tx.get(pref), K = await clave(tx, db);
+  const d = rs.exists ? rs.data() : {s: k.s, r: k.r, n: 0, np: 0, x: 0, nk: [], h: 1}, p = ps.exists ? ps.data() : null;
   const ahoraR = Math.floor(ahora / PER);
+  // (9.46.1) las partidas nuevas solo se juegan con la versión que sabe leer el orden revelado
+  if (d.h && !(Number(ac.bv) >= 2)) return {error: "version"};
+  if (K.nueva) tx.set(K.nueva, {k: K.k});
+  // venta cerrada: se publica el orden (una sola vez)
+  let revela = false;
+  if (rs.exists && d.h && d.xr == null && ahora >= k.r * PER + LOB) { d.xr = revelar(K.k, k.id, d.x); revela = true; }
+  let escrito = false;
+  const res = ((set) => {
 
   if (op === "ver") return {out: {op, s: k.s, r: k.r}};
 
@@ -139,7 +164,8 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
       nk: p ? (Array.isArray(d.nk) ? d.nk : []) : (Array.isArray(d.nk) ? d.nk : []).concat([nk]).slice(-40)};
     if (d.ln) out.ln = d.ln;
     if (d.bn) out.bn = d.bn;
-    tx.set(ref, out);
+    if (d.h) out.h = 1;
+    set(out);
     tx.set(pref, Object.assign({}, p || {}, {c: (p && Array.isArray(p.c) ? p.c : []).concat(nuevos), nk, at: ahora}));
     if (!R.p.includes(k.id)) R.p.push(k.id);
     return {out: {op, s: k.s, r: k.r, c: nuevos, coste}, dia: {d: hoy, n: dia + n}};
@@ -153,7 +179,7 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
     const cur = cantadas(k.r, ahora);
     if (!cur) return {error: "bingo-pronto"};
     if (ahora >= (k.r + 1) * PER) return {error: "bingo-tarde"};
-    const orden = bolas(k.s, k.r, d.x);
+    const orden = bolas(k.s, k.r, semilla(d, K.k, k.id));
     // la mejor jugada de sus cartones que ya se ha completado
     let ci = 99;
     for (const c of p.c) { const m = completa(String(c), orden); if (m[t] <= cur) ci = Math.min(ci, m[t]); }
@@ -170,7 +196,7 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
       if ((prev.w || []).includes(uid)) return {out: {op, s: k.s, r: k.r, t, c: ci, ya: 1}};
       nuevo = {c: ci, w: (prev.w || []).concat([uid]).slice(0, 50), wn: (prev.wn || []).concat([nk]).slice(0, 50)};
     } else return {error: "bingo-ya"};
-    tx.set(ref, Object.assign({}, d, {[key]: nuevo}));
+    set(Object.assign({}, d, {[key]: nuevo}));
     return {out: {op, s: k.s, r: k.r, t, c: ci}};
   }
 
@@ -220,6 +246,9 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
     return {out: {op, s: k.s, r: k.r, t, n: p.c.length}};
   }
   return {error: "bingo-op"};
+  })((o) => { escrito = true; tx.set(ref, o); });
+  if (revela && !escrito) tx.set(ref, d);
+  return res;
 }
 
 // =====================================================================================
@@ -310,4 +339,4 @@ async function limpiarChat(db, s, r) {
   return n;
 }
 
-module.exports = {bingo, limpiarChat, sola, rachaMul, rachaExtra, rachaLimpia, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};
+module.exports = {bingo, limpiarChat, sola, revelar, semilla, rachaMul, rachaExtra, rachaLimpia, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};

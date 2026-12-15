@@ -11,6 +11,7 @@ const SRV = path.join(__dirname, "..", "..", "_server");
 const rq = createRequire(path.join(SRV, "index.js"));
 const B = require(path.join(SRV, "bingo.js"));
 
+let CLAVE = "";
 const RACHA_MIN = Number(process.env.RACHA_MIN || 5), DIAS = Number(process.env.DIAS || 7), SIM = 6000;
 
 // generador con semilla (para que el resultado sea siempre el mismo)
@@ -59,6 +60,8 @@ async function auditar(db, auth) {
   console.log(`Jugadores con racha actual de ${RACHA_MIN} o más: ${us.size}`);
   if (!us.size) return;
   const gs = await db.collection("bingo").where("r", ">=", rmin).get();
+  const ks = await db.doc("privado/bingo").get();
+  CLAVE = ks.exists ? ks.data().k : "";
   console.log(`Partidas de Bingo de los últimos ${DIAS} días: ${gs.size}`);
   const partidas = gs.docs.map((d) => ({id: d.id, d: d.data()})).filter((x) => /^[a-z]_[0-9]+$/.test(x.id) && B.SALAS[x.id[0]]).sort((a, b) => a.d.r - b.d.r);
   const edad = {};
@@ -82,7 +85,7 @@ async function auditar(db, auth) {
     let seed = 1, falla = 0, cartM = 0, cartO = 0, nO = 0, conGanadorPerdido = 0;
     for (const x of mias) {
       const all = await db.collection("bingo/" + x.id + "/p").get();
-      const orden = B.bolas(x.id[0], x.d.r, x.d.x);
+      const orden = B.bolas(x.id[0], x.d.r, B.semilla(x.d, CLAVE, x.id)); // (9.46.1) orden revelado en las partidas nuevas
       let mios = [], otros = [], mejorOtro = 99, miAt = 0, otroAt = 0;
       all.docs.forEach((p) => {
         if (p.id === uid) miAt = +p.data().at || 0; else otroAt = Math.max(otroAt, +p.data().at || 0);

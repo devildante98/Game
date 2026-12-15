@@ -31,6 +31,19 @@ function probGanar(mios, otros, seed) {
   }
   return g / SIM;
 }
+// qué parte de los órdenes al azar habrían completado sus cartones más tarde que el orden real (0,5 = lo normal; cerca de 1 = muy buena suerte)
+function percentil(mios, real, seed) {
+  const R = rnd(seed), M = mios.map(B.leer), pos = new Array(B.POOL);
+  let peor = 0;
+  for (let s = 0; s < 3000; s++) {
+    const L = []; for (let i = 0; i < B.POOL; i++) L.push(i);
+    for (let i = B.POOL - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; }
+    L.forEach((v, i) => { pos[v] = i + 1; });
+    const b = Math.min(...M.map((c) => Math.max(...c.map((v) => pos[v]))));
+    peor += b > real ? 1 : b === real ? 0.5 : 0;
+  }
+  return peor / 3000;
+}
 // probabilidad de ganar k o más partidas (cada una con su probabilidad)
 function probAlMenos(ps, k) {
   let d = [1];
@@ -58,8 +71,9 @@ async function auditar(db, auth) {
     const uid = u.id, bgr = u.data().bgr || {}, tag = "Jugador " + String.fromCharCode(65 + letra++);
     console.log(`\n===== ${tag}: racha actual ${bgr.n | 0}, mejor racha ${bgr.m | 0}, cuenta creada hace ${(await edadDe(uid)).toFixed(1)} días =====`);
     const mias = [];
+    const fin = (x) => Date.now() >= (x.d.r + 1) * B.PER || !!(x.d.bn && B.bolaT(x.d.r, Date.now()) > x.d.bn.c + B.GR);
     for (const x of partidas) {
-      if (!(x.d.np >= 2)) continue;
+      if (!(x.d.np >= 2) || !fin(x)) continue;
       const ps = await db.doc("bingo/" + x.id + "/p/" + uid).get();
       if (ps.exists) mias.push(x);
     }
@@ -69,8 +83,9 @@ async function auditar(db, auth) {
     for (const x of mias) {
       const all = await db.collection("bingo/" + x.id + "/p").get();
       const orden = B.bolas(x.id[0], x.d.r, x.d.x);
-      let mios = [], otros = [], mejorOtro = 99;
+      let mios = [], otros = [], mejorOtro = 99, miAt = 0, otroAt = 0;
       all.docs.forEach((p) => {
+        if (p.id === uid) miAt = +p.data().at || 0; else otroAt = Math.max(otroAt, +p.data().at || 0);
         const c = Array.isArray(p.data().c) ? p.data().c.map(String) : [];
         if (c.some((q) => !cartonOk(q)) || c.length > B.MAXC) falla++;
         if (p.id === uid) mios = c;
@@ -84,7 +99,10 @@ async function auditar(db, auth) {
       // ¿ganó aunque otro completó antes y no cantó a tiempo?
       if (gano && mejorOtro < miMejor) conGanadorPerdido++;
       const p = probGanar(mios, otros, seed++);
-      filas.push({id: x.id, r: x.d.r, np: x.d.np, mios: mios.length, total: mios.length + otros.length, gano, p});
+      const cierre = x.d.r * B.PER + B.LOB, ultimo = miAt > otroAt, antes = (cierre - miAt) / 1000;
+      // calidad de sus cartones con el orden real: qué parte de los órdenes al azar le habrían ido peor (0,5 = normal)
+      const q = percentil(mios, miMejor, seed++);
+      filas.push({id: x.id, r: x.d.r, np: x.d.np, mios: mios.length, total: mios.length + otros.length, gano, p, ultimo, antes, q});
     }
     if (!filas.length) continue;
     const gan = filas.filter((f) => f.gano).length, esp = filas.reduce((a, f) => a + f.p, 0);
@@ -98,6 +116,9 @@ async function auditar(db, auth) {
       console.log(`Racha de las últimas ${racha.length} partidas seguidas: probabilidad ${pct(pr)} (${uno(pr)}). Partida a partida:`);
       racha.forEach((f, i) => console.log(`  ${i + 1}. sala ${f.id[0]}, ${f.np} jugadores, sus cartones ${f.mios} de ${f.total}, probabilidad de ganarla ${pct(f.p)}`));
     }
+    const ul = filas.filter((f) => f.ultimo), nu = filas.filter((f) => !f.ultimo), med = (L, k) => L.length ? (L.reduce((a, f) => a + f[k], 0) / L.length) : NaN;
+    console.log(`Fue el último en comprar en ${ul.length} de ${filas.length} partidas; su última compra, de media ${med(filas, "antes").toFixed(0)} s antes de cerrarse la venta (${filas.filter((f) => f.antes <= 10).length} partidas en los 10 últimos segundos)`);
+    console.log(`Calidad de sus cartones con el orden real de las bolas (0,50 = lo normal): ${med(filas, "q").toFixed(2)} de media · comprando el último ${med(ul, "q").toFixed(2)} (gana ${ul.filter((f) => f.gano).length} de ${ul.length}) · sin ser el último ${med(nu, "q").toFixed(2)} (gana ${nu.filter((f) => f.gano).length} de ${nu.length})`);
     console.log(`Cartones por partida: los suyos ${(cartM / filas.length).toFixed(1)}, cada rival ${(cartO / Math.max(1, nO)).toFixed(1)} de media`);
     console.log(`Victorias que no cuadran con sus cartones: ${invalidas.length} · cartones mal formados en sus partidas: ${falla}`);
     console.log(`Victorias en las que un rival completó antes pero no cantó a tiempo: ${conGanadorPerdido}`);

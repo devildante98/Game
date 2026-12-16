@@ -534,7 +534,10 @@ match /roadv/{u} {
 }
 // 8.3 · Bingo Pokémon: partidas y cartones, solo los escribe el servidor (_server/bingo.js)
 match /bingo/{id} {
-  allow read: if request.auth != null;
+  // (9.48) se lee partida a partida (get), nunca la lista entera: así las salas privadas (bingo/{sala_ronda_CÓDIGO})
+  // solo las encuentra quien sabe el código
+  allow get: if request.auth != null;
+  allow list: if false;
   allow write: if false;
   match /p/{u} {
     allow get: if request.auth != null && request.auth.uid == u;
@@ -549,7 +552,7 @@ match /bingo/{id} {
       && request.resource.data.u == request.auth.uid
       && request.resource.data.t is string && request.resource.data.t.size() > 0 && request.resource.data.t.size() <= 80
       && str(request.resource.data.n, 20) && request.resource.data.at == request.time
-      && id.matches('[bclmxyz]_[0-9]+')
+      && id.matches('[bclmxyz]_[0-9]+(_[A-HJ-NP-Z2-9]{6})?')
       && request.time.toMillis() < (int(id.split('_')[1]) + 1) * 360000;
     allow update: if false;
     allow delete: if isAdmin();

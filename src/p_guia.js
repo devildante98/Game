@@ -87,6 +87,7 @@ const GUIA=[
   {go:"h:onl/spxP",t:"👀 Espectador",d:"Mira en directo los duelos PVP de otros y anímalos con reacciones que les salen en pantalla."}]},
  {k:"cas",ic:"🎲",n:"Casino",d:"Bingo en directo y juegos con fichas gratis.",steps:[
   {go:"h:cas/bngP",t:"🎱 Bingo",d:"Compra hasta 4 cartones por partida con tickets y juega en directo con otros entrenadores: la presentadora va sacando Pokémon y se marcan en tus cartones. Canta <b>línea</b> o <b>bingo</b> para llevarte el bote. Las ganancias seguidas dan racha, y tiene chat con mensajes rápidos."},
+  {go:"h:cas/bngP",el:".bngpv",since:"9.48",t:"🔒 Salas privadas del bingo",d:"¿Quieres jugar solo con tus colegas? Pulsa <b>Crear sala privada</b> y pásales el código de 6 letras (o invítalos por privado o en el chat del gremio). Solo quien tenga el código puede ver y entrar en esa partida. El horario y el precio del cartón son los de la sala que elijas, y el bote es el 90&nbsp;% de lo vendido sin mínimo; no dan Puntos del Casino ni cuentan para la racha. Tus últimos códigos se guardan para volver con un toque."},
   {go:"h:cas/casSlP",t:"🪙 Las fichas del Casino",d:"En el Casino <b>no se apuesta nada</b>: cada día tienes 15 fichas gratis, cada jugada gasta una y siempre tiene premio. Si quieres más, puedes comprarlas con tickets. Ganas tickets, objetos y ⭐ Puntos del Casino."},
   {go:"h:cas/casSlP",t:"🎰 Tragaperras",d:"Tira de la palanca y consigue tres iguales."},
   {go:"h:cas/casRuP",t:"🎡 Ruleta de tipos",d:"Elige un tipo y gira: si sale tu tipo, o uno de su trío, el premio es mayor."},

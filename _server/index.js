@@ -37,7 +37,7 @@ exports.guardar = onCall({memory: "512MiB", timeoutSeconds: 30}, async (req) => 
   // (9.31) al comprar cartones, se borra el chat de las partidas ya terminadas de esa sala
   try {
     const ac = req.data && req.data.accion;
-    if (r && r.ok && ac && ac.k === "bingo" && ac.op === "comprar") await bingo.limpiarChat(db, String(ac.s || ""), Math.floor(Number(ac.r)));
+    if (r && r.ok && ac && ac.k === "bingo" && ac.op === "comprar") await bingo.limpiarChat(db, String(ac.s || ""), Math.floor(Number(ac.r)), ac.c);
   } catch (e) { /* nunca afecta a la compra */ }
   // el primer guardado de la semana nueva anuncia en Discord el podio del torneo de la anterior (una sola vez)
   try { await discord.torneoSemanal(db, Date.now()); } catch (e) { /* un fallo de Discord nunca afecta al guardado */ }

@@ -21,6 +21,10 @@
 // Firestore (solo escribe el servidor):
 //   bingo/{sala_ronda}: {s, r, n: cartones, np: jugadores, x, nk: [apodos], ln: {c, w: [uid], wn}, bn: {…}}
 //   bingo/{sala_ronda}/p/{uid}: {c: [cartones en texto], nk, pl: cobrada la línea, pb: cobrado el bingo}
+// (9.48) SALAS PRIVADAS: misma sala y mismo horario, pero con un código de 6 letras (ac.c) que se pasa a los amigos.
+//   La partida es bingo/{sala_ronda_CÓDIGO} (pv: 1) y solo la encuentra quien sabe el código (las reglas no dejan
+//   listar la colección). Para que no se pueda sacar ventaja jugando entre amigos: el bote es solo el 90 % de lo
+//   vendido (sin el mínimo de 3 cartones), sin los objetos extra de 3 jugadores, sin Puntos del Casino y sin racha.
 // =====================================================================================
 const E = require("./economia");
 const crypto = require("crypto");
@@ -107,16 +111,22 @@ function completa(c, orden) {
   return {l: Math.min(fila(0), fila(1), fila(2)), b: Math.max(...v.map((x) => pos[x]))};
 }
 // bote de una partida
-function bote(s, d) {
+function bote(s, d, pv) {
   const S = SALAS[s], n = Math.max(0, d.n | 0), np = Math.max(0, d.np | 0);
-  const t = Math.max(Math.floor(0.9 * n * S.p), np >= 2 ? 3 * S.p : 0);
-  return {l: Math.floor(t * 0.3), b: t - Math.floor(t * 0.3), il: S.l, ib: Object.assign({}, S.b, np >= 3 ? S.b3 : {})};
+  const t = Math.max(Math.floor(0.9 * n * S.p), np >= 2 && !pv ? 3 * S.p : 0);
+  return {l: Math.floor(t * 0.3), b: t - Math.floor(t * 0.3), il: S.l, ib: Object.assign({}, S.b, np >= 3 && !pv ? S.b3 : {})};
 }
 const sumar = (a, b) => { const o = Object.assign({}, a); for (const k in b) o[k] = (o[k] | 0) + b[k]; return o; };
+// código de una sala privada: 6 letras o cifras sin las que se confunden (I, O, 0, 1)
+const CODIGO = /^[A-HJ-NP-Z2-9]{6}$/;
 const idOk = (ac) => {
-  const s = String((ac && ac.s) || ""), r = Math.floor(Number(ac && ac.r));
-  return SALAS[s] && isFinite(r) && r > 0 ? {s, r, id: s + "_" + r} : null;
+  const s = String((ac && ac.s) || ""), r = Math.floor(Number(ac && ac.r)), c = ac && ac.c != null && ac.c !== "" ? String(ac.c) : "";
+  if (c && !CODIGO.test(c)) return null;
+  return SALAS[s] && isFinite(r) && r > 0 ? {s, r, c, pv: c ? 1 : 0, id: s + "_" + r + (c ? "_" + c : "")} : null;
 };
+const privada = (id) => String(id).split("_").length > 2;
+// clave de sala que entiende el juego: «b» o «b~CÓDIGO»
+const salaK = (id) => { const q = String(id).split("_"); return q[0] + (q[2] ? "~" + q[2] : ""); };
 
 // devuelve el precio de los cartones de esa partida (9.40)
 function devuelve(S, s, p) {
@@ -132,7 +142,7 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
   if (!k) return {error: "bingo-sala"};
   const ref = db.doc("bingo/" + k.id), pref = db.doc("bingo/" + k.id + "/p/" + uid);
   const rs = await tx.get(ref), ps = await tx.get(pref), K = await clave(tx, db);
-  const d = rs.exists ? rs.data() : {s: k.s, r: k.r, n: 0, np: 0, x: 0, nk: [], h: 1}, p = ps.exists ? ps.data() : null;
+  const d = rs.exists ? rs.data() : Object.assign({s: k.s, r: k.r, n: 0, np: 0, x: 0, nk: [], h: 1}, k.pv ? {pv: 1, c: k.c} : {}), p = ps.exists ? ps.data() : null;
   const ahoraR = Math.floor(ahora / PER);
   // (9.46.1) las partidas nuevas solo se juegan con la versión que sabe leer el orden revelado
   if (d.h && !(Number(ac.bv) >= 2)) return {error: "version"};
@@ -165,6 +175,7 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
     if (d.ln) out.ln = d.ln;
     if (d.bn) out.bn = d.bn;
     if (d.h) out.h = 1;
+    if (k.pv) { out.pv = 1; out.c = k.c; }
     set(out);
     tx.set(pref, Object.assign({}, p || {}, {c: (p && Array.isArray(p.c) ? p.c : []).concat(nuevos), nk, at: ahora}));
     if (!R.p.includes(k.id)) R.p.push(k.id);
@@ -202,7 +213,7 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
 
   if (op === "cobrar") {
     if (!p) return {error: "bingo-sin-carton"};
-    const b = bote(k.s, d);
+    const b = bote(k.s, d, k.pv);
     const cerrado = (x) => x && (bolaT(k.r, ahora) > x.c + GR || ahora >= (k.r + 1) * PER);
     let t = 0, it = {}, pl = !!p.pl, pb = !!p.pb, ok = 0, pk = null;
     if (!pl && cerrado(d.ln) && (d.ln.w || []).includes(uid)) { const w = d.ln.w.length; t += Math.floor(b.l / w); it = sumar(it, w === 1 ? b.il : {}); pl = true; ok |= 1; }
@@ -210,11 +221,12 @@ async function bingoOp(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, R) {
     if (!ok) return {error: "bingo-nada"};
     if ((d.np | 0) < 2) return {error: "bingo-solo"};
     // (9.40) Puntos del Casino para quien canta bingo (cada ganador los suyos); guardar.js los suma a users/{uid}.cas
-    const pts = ok & 2 ? SALAS[k.s].st | 0 : 0;
+    const pts = ok & 2 && !k.pv ? SALAS[k.s].st | 0 : 0;
     // (9.34) racha: esta partida cuenta como victoria (si había 2 jugadores o más) y el premio lleva el bonus.
     // (9.41.4) solo la gana quien canta el bingo ganador (o empata en él); la línea sola no la sube
-    if ((d.np | 0) >= 2 && cerrado(d.bn) && (d.bn.w || []).includes(uid)) rachaGana(R, k.id);
-    const rn = R.g[k.id] | 0, mul = rachaMul(rn);
+    // (9.48) las salas privadas no cuentan para la racha
+    if (!k.pv && (d.np | 0) >= 2 && cerrado(d.bn) && (d.bn.w || []).includes(uid)) rachaGana(R, k.id);
+    const rn = k.pv ? 0 : R.g[k.id] | 0, mul = rachaMul(rn);
     let rb = null;
     if (rn) {
       const extra = Math.floor(t * mul) - t;
@@ -269,7 +281,7 @@ function rachaExtra(n) {
   if (n >= 10) it.crys = 1;
   return it;
 }
-const idTxt = (x) => typeof x === "string" && /^[a-z]_[0-9]+$/.test(x);
+const idTxt = (x) => typeof x === "string" && /^[a-z]_[0-9]+(_[A-HJ-NP-Z2-9]{6})?$/.test(x);
 const ronda = (id) => Number(String(id).split("_")[1]) || 0;
 function rachaLimpia(x) {
   x = x && typeof x === "object" ? x : {};
@@ -309,6 +321,7 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, prevRacha) {
     const d = docs[id];
     if (sola(d, ronda(id), ahora)) { if (!(cur && cur.id === id && ac.op === "devolver")) R.p = R.p.filter((x) => x !== id); return; } // partidas de 1 jugador: no se juegan
     if (!terminada(d, id, ahora)) return;
+    if (privada(id)) { R.p = R.p.filter((x) => x !== id); return; } // (9.48) sin racha en las privadas
     const gano = (x) => x && (x.w || []).includes(uid);
     if (gano(d.bn)) rachaGana(R, id); else rachaPierde(R, id); // (9.41.4) solo el bingo ganador (o el empate en él)
   });
@@ -317,7 +330,7 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, prevRacha) {
   if (dev.length) {
     k.out.dev = dev.map(({id, p}) => {
       tx.set(db.doc("bingo/" + id + "/p/" + uid), Object.assign({}, p, {rf: 1}));
-      return {s: id[0], r: ronda(id), t: devuelve(S, id[0], p), n: p.c.length};
+      return {s: salaK(id), r: ronda(id), t: devuelve(S, id[0], p), n: p.c.length};
     });
   }
   k.out.racha = {n: R.n, m: R.m};
@@ -326,11 +339,12 @@ async function bingo(tx, db, uid, S, ac, ahora, prevDia, hoy, rnd, prevRacha) {
 }
 
 // (9.31) borra el chat temporal de partidas ya terminadas de esa sala (se llama al comprar cartones para otra)
-async function limpiarChat(db, s, r) {
+async function limpiarChat(db, s, r, c) {
   if (!SALAS[s] || !(r > 2)) return 0;
+  c = c && CODIGO.test(String(c)) ? "_" + c : "";
   let n = 0;
   for (const rr of [r - 2, r - 3]) {
-    const sn = await db.collection("bingo/" + s + "_" + rr + "/ch").limit(200).get();
+    const sn = await db.collection("bingo/" + s + "_" + rr + c + "/ch").limit(200).get();
     if (sn.empty) continue;
     const b = db.batch();
     sn.docs.forEach((d) => { b.delete(d.ref); n++; });
@@ -339,4 +353,4 @@ async function limpiarChat(db, s, r) {
   return n;
 }
 
-module.exports = {bingo, limpiarChat, sola, revelar, semilla, rachaMul, rachaExtra, rachaLimpia, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};
+module.exports = {bingo, limpiarChat, idOk, privada, salaK, CODIGO, sola, revelar, semilla, rachaMul, rachaExtra, rachaLimpia, sorpresa, PKB, bolas, cantadas, bolaT, carton, completa, bote, leer, SALAS, PER, LOB, CALL, POOL, MAXC, DIA, GR};

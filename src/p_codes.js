@@ -7,7 +7,7 @@
 //   noviembre de 2026, ambos incluidos).
 // =====================================================================================
 const CODE_TXT={"codigo-mal":"Escribe un código válido.","codigo-no":"Ese código no existe. Revisa que esté bien escrito.","codigo-off":"Ese código ya no está activo.",
-  "codigo-caducado":"Ese código ha caducado.","codigo-usado":"Ya has canjeado ese código.","codigo-agotado":"Ese código ya se ha usado todas las veces posibles."};
+  "codigo-caducado":"Ese código ha caducado.","codigo-usado":"Ya has canjeado ese código.","codigo-agotado":"Ese código ya se ha usado todas las veces posibles.","codigo-otro":"🔒 Ese código es personal y no es para tu cuenta: solo lo puede canjear el jugador al que se lo han dado."};
 const codeClean=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,24);
 function codePrizeTxt(p){const L=[];if(p.mon)L.push((p.sh?"✨ ":"")+p.mon);if(p.t)L.push(fmt(p.t)+" 🎟️");Object.keys(p.it||{}).forEach(k=>L.push(p.it[k]+" "+IN2(k)));return L.join(" + ")||"—"}
 // ---------- canjear (jugadores) ----------
@@ -90,22 +90,29 @@ async function codeAdmUI(reload){const b=$("codeAPB");if(!b||!(typeof MOD!=="und
       '<label>Usos máximos (0 = sin límite)<input id="cdN" type="number" min="0" value="0"></label>'+
       '<label>Válido hasta (opcional)<input id="cdU" type="date"></label>'+
       '<label class="cdwide">Mensaje al canjearlo (opcional)<input id="cdG" maxlength="140" placeholder="¡Gracias por participar en el sorteo!"></label>'+
-      '<label class="cdchk cdwide"><input id="cdP" type="checkbox" checked> 📢 Mostrar en la lista pública de códigos (desmárcalo para códigos personales)</label>'+
+      '<label class="cdwide">👤 Solo para estos jugadores (opcional: sus nombres de jugador separados por comas; nadie más podrá canjearlo aunque sepa el código)<input id="cdF" maxlength="400" placeholder="Ash, Misty"></label>'+
+      '<label class="cdchk cdwide"><input id="cdP" type="checkbox" checked> 📢 Mostrar en la lista pública de códigos</label>'+
       '</div><button class="red" id="cdSave">🎁 Crear código</button><small id="cdMsg" class="mut"></small><h3 class="shh">Códigos creados</h3><div id="cdList" class="mut">Cargando…</div>';
-    $("cdC").addEventListener("input",e=>{e.target.value=codeClean(e.target.value)})}
+    $("cdC").addEventListener("input",e=>{e.target.value=codeClean(e.target.value)});
+    // (9.49) un código personal nunca sale en la lista pública
+    $("cdF").addEventListener("input",e=>{const p=$("cdP"),on=!!e.target.value.trim();p.disabled=on;if(on)p.checked=false})}
   try{CODES=(await window.FB.codeList()).sort((a,z)=>(z.at||0)-(a.at||0))}catch(e){$("cdList").textContent="No se han podido cargar los códigos ("+((e&&e.code)||"error")+").";return}
   const L=$("cdList");if(!L)return;
   L.innerHTML=CODES.length?CODES.map(c=>{const p={t:c.t,it:c.it,mon:c.mon,sh:c.sh},exp=c.until&&Date.now()>c.until,full=c.max&&(c.n||0)>=c.max;
-    return '<div class="cdrow'+(c.on===false||exp||full?' off':'')+'"><b class="noi18n">'+esc(c.id)+'</b><span>'+esc(codePrizeTxt(p))+'</span><small>'+(c.n||0)+(c.max?' / '+c.max:'')+' usos'+(c.until?' · hasta el '+new Date(c.until).toLocaleDateString("es"):'')+(c.on===false?' · desactivado':exp?' · caducado':full?' · agotado':'')+(c.pub?' · 📢 público':' · 🔒 oculto')+'</small>'+
-      '<button class="alt mini" data-cdpub="'+esc(c.id)+'">'+(c.pub?'Ocultar':'📢 Publicar')+'</button><button class="alt mini" data-cdon="'+esc(c.id)+'">'+(c.on===false?'Activar':'Desactivar')+'</button><button class="alt mini" data-cddel="'+esc(c.id)+'">🗑️</button></div>'}).join(""):'Todavía no hay códigos.'}
+    return '<div class="cdrow'+(c.on===false||exp||full?' off':'')+'"><b class="noi18n">'+esc(c.id)+'</b><span>'+esc(codePrizeTxt(p))+'</span><small>'+(c.n||0)+(c.max?' / '+c.max:'')+' usos'+(c.until?' · hasta el '+new Date(c.until).toLocaleDateString("es"):'')+(c.on===false?' · desactivado':exp?' · caducado':full?' · agotado':'')+(codeFor(c).length?' · 👤 solo para '+esc((Array.isArray(c.forN)?c.forN:[]).join(", ")||codeFor(c).length+' jugador'+(codeFor(c).length>1?'es':'')):c.pub?' · 📢 público':' · 🔒 oculto')+'</small>'+
+      (codeFor(c).length?'':'<button class="alt mini" data-cdpub="'+esc(c.id)+'">'+(c.pub?'Ocultar':'📢 Publicar')+'</button>')+'<button class="alt mini" data-cdon="'+esc(c.id)+'">'+(c.on===false?'Activar':'Desactivar')+'</button><button class="alt mini" data-cddel="'+esc(c.id)+'">🗑️</button></div>'}).join(""):'Todavía no hay códigos.'}
+const codeFor=c=>Array.isArray(c.for)?c.for:c.for?[c.for]:[];
 async function codeAdmSave(){const m=$("cdMsg"),c=codeClean($("cdC").value);if(c.length<3){m.textContent="El código debe tener al menos 3 letras o números.";return}
   if(CODES.some(x=>x.id===c)&&!(await askOk("El código «"+c+"» ya existe. ¿Sustituir su premio?")))return;
   const it={};document.querySelectorAll("#codeAPB [data-cdi]").forEach(i=>{const v=Math.floor(+i.value||0);if(v>0)it[i.dataset.cdi]=Math.min(v,9999)});
   const mon=$("cdM").value.trim(),t=Math.max(0,Math.floor(+$("cdT").value||0));if(mon&&!PM[mon]){m.textContent="Ese Pokémon no existe. Elige uno de la lista.";return}
   if(!t&&!mon&&!Object.keys(it).length){m.textContent="Pon al menos un premio.";return}
+  // (9.49) jugadores a los que va dirigido: se busca la cuenta de cada nombre
+  const nks=[...new Set(String(($("cdF")||{}).value||"").split(",").map(x=>x.trim()).filter(Boolean))].slice(0,20),fu=[],fn=[];
+  if(nks.length){m.textContent="⏳ Buscando a los jugadores…";for(const n of nks){try{const id=await window.FB.nickUid(n);if(!fu.includes(id)){fu.push(id);fn.push(n.slice(0,30))}}catch(e){m.textContent=e&&e.code==="nf"?"No hay ningún jugador llamado «"+n+"». Revisa que esté bien escrito.":"No se ha podido comprobar a «"+n+"». Inténtalo de nuevo.";return}}}
   const u=$("cdU").value,d={t:t,it:it,mon:mon||null,sh:mon&&$("cdS").checked?1:0,max:Math.max(0,Math.floor(+$("cdN").value||0)),until:u?new Date(u+"T23:59:59").getTime():0,msg:$("cdG").value.trim().slice(0,140),on:true,at:Date.now()};
-  const old=CODES.find(x=>x.id===c);if(!old)d.n=0;d.pub=!!($("cdP")&&$("cdP").checked);
-  try{await window.FB.codeSet(c,d);if(d.pub){await window.FB.codePubSet(c,codePubData(Object.assign({},old||{},d)));dcAviso("codigo",c)}else if(old&&old.pub)await window.FB.codePubDel(c);m.textContent="✅ Código «"+c+"» creado: "+codePrizeTxt(d);snd("win");$("cdC").value="";codeAdmUI(false)}catch(e){m.textContent="No se ha podido guardar ("+((e&&e.code)||"error")+")."}}
+  const old=CODES.find(x=>x.id===c);if(!old)d.n=0;d.for=fu;d.forN=fn;d.pub=!fu.length&&!!($("cdP")&&$("cdP").checked);
+  try{await window.FB.codeSet(c,d);if(d.pub){await window.FB.codePubSet(c,codePubData(Object.assign({},old||{},d)));dcAviso("codigo",c)}else if(old&&old.pub)await window.FB.codePubDel(c);m.textContent="✅ Código «"+c+"» creado: "+codePrizeTxt(d)+(fn.length?" · 👤 solo para "+fn.join(", "):"");if($("cdF"))$("cdF").value="";if($("cdP"))$("cdP").disabled=false;snd("win");$("cdC").value="";codeAdmUI(false)}catch(e){m.textContent="No se ha podido guardar ("+((e&&e.code)||"error")+")."}}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.closest("#codeAPB"))return;
   if(t.closest("#cdSave")){codeAdmSave();return}
   const on=t.closest("[data-cdon]");if(on){const c=CODES.find(x=>x.id===on.dataset.cdon);if(c)try{await window.FB.codeSet(c.id,{on:c.on===false});if(c.pub)await window.FB.codePubSet(c.id,{on:c.on===false});codeAdmUI()}catch(x){toast("No se ha podido cambiar.")}return}

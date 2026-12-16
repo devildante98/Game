@@ -122,7 +122,7 @@ const GUIA=[
   {go:"h:mas/roadP",t:"🚀 Próximamente",d:"Lo que se está preparando. Vota las ideas que más te gusten para que lleguen antes."},
   {go:"h:mas/rafP",t:"🎉 Sorteos",d:"Pulsa «🎟️ ¡Apuntarme!» en cada sorteo: solo participa quien se apunta. No hace falta estar conectado cuando se sortea, y si te toca el premio te espera aquí sin caducar."},
   {go:"h:mas/refP",t:"📨 Invitar amigos",d:"Comparte tu código: cuando alguien nuevo empieza con él, ganáis los dos, y tú sigues ganando cuando avanza."},
-  {go:"h:mas/codeP",t:"🎁 Canjear código",d:"Escribe los códigos de regalo que damos en sorteos, eventos y redes. Cada uno, una vez por cuenta."},
+  {go:"h:mas/codeP",since:"9.49",t:"🎁 Canjear código",d:"Escribe los códigos de regalo que damos en sorteos, eventos y redes. Cada uno, una vez por cuenta. Algunos son <b>personales</b>: van a tu nombre de jugador y solo los puedes canjear tú, aunque otra persona sepa el código."},
   {go:"h:mas/sugP",t:"💡 Sugerencias",d:"Manda ideas o fallos (con fotos si quieres). En «Mis sugerencias» ves en qué estado están y la respuesta."},
   {go:"h:mas/supP",t:"💝 Apoyar",d:"El juego es gratis. Si quieres, puedes donar para pagar los servidores; no da ninguna ventaja dentro del juego."},
   {go:"h:mas/newsP",el:"#hubQ",t:"❓ La ayuda de cada sección",d:"En casi todas las pantallas hay un botón <b>(?)</b> arriba con la explicación detallada de esa sección. ¡Úsalo cuando tengas dudas! Y esta guía siempre está en Menú → Más → 📖 Guía."}]}

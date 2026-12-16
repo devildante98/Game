@@ -1,7 +1,8 @@
 // =====================================================================================
 // Códigos de regalo. Un administrador los crea desde el juego (Más → 🎁 Códigos) en codes/{CODIGO}:
 //   {t: tickets, it: {objeto: cantidad}, mon: "Pokémon", sh: 1 si es variocolor, max: usos (0 = sin límite),
-//    n: usos hechos, until: fecha límite en ms (0 = sin fecha), on: false si está desactivado, msg: texto opcional}
+//    n: usos hechos, until: fecha límite en ms (0 = sin fecha), on: false si está desactivado, msg: texto opcional,
+//    for: [uid, …] (9.49) si el código es personal: solo lo pueden canjear esas cuentas, aunque otro sepa el código}
 // Al canjearlo, el servidor comprueba el código, que esa cuenta no lo haya usado (codes/{CODIGO}/r/{uid}) y que queden
 // usos, y mete el premio en la partida dentro de la misma transacción del guardado. Así no se puede canjear dos veces
 // ni inventar códigos, y los jugadores nunca ven la lista de códigos (solo la leen los administradores).
@@ -35,6 +36,9 @@ async function canjear(tx, db, uid, S, ac, ahora) {
   const rs = await tx.get(rref);
   if (!cs.exists) return {error: "codigo-no"};
   const d = cs.data() || {};
+  // código personal: solo para las cuentas elegidas (las demás no pueden canjearlo aunque lo conozcan)
+  const para = Array.isArray(d.for) ? d.for.map(String) : d.for ? [String(d.for)] : [];
+  if (para.length && !para.includes(uid)) return {error: "codigo-otro"};
   if (d.on === false) return {error: "codigo-off"};
   if (d.until && ahora > E.num(d.until)) return {error: "codigo-caducado"};
   if (rs.exists) return {error: "codigo-usado"};

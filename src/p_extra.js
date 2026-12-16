@@ -175,6 +175,8 @@ const PASS_N=30;
 // cada nivel pide más que el anterior: 150 XP el 1, +50 por nivel (1.600 el 30; 26.250 en total)
 const passNeed=L=>150+50*(L-1),passCum=L=>150*L+25*L*(L-1);
 const PASS_PULLCAP=200;// XP máxima al día por tiradas
+// (9.48.1) los combates dan bastante más XP, con su propio tope diario para que no se pueda completar el pase en una tarde
+const PASS_BATCAP=1500,PASS_BAT=new Set(["win","tr","pvp","pvpwin","gboss"]);
 const passMonth=()=>today().slice(0,7);
 // Pokémon de la temporada (los mismos para todos): legendario final, otro legendario, épico y dos épicos variocolor
 function passMon(m){let h=0;for(const ch of "pass"+m)h=(h*31+ch.charCodeAt(0))|0;const P0=P.filter(p=>!(typeof MEGA_ZA!=="undefined"&&MEGA_ZA.has(p[0]))),L=P0.filter(p=>p[2]==="L"),E=P0.filter(p=>p[2]==="E");
@@ -203,9 +205,10 @@ function passSt(){const m=passMonth();if(!S.pass||S.pass.m!==m)S.pass={m:m,xp:0,
   return s}
 const passLv=()=>{const x=passSt().xp;let l=0;while(l<PASS_N&&passCum(l+1)<=x)l++;return l};
 const passProg=()=>{const s=passSt(),l=passLv();return l>=PASS_N?[1,1]:[s.xp-passCum(l),passNeed(l+1)]};
-const PASS_EV={win:12,cap:10,pull:2,spull:3,mg:15,pvp:15,pvpwin:10,new:6,evo:20,daily:30,tr:6,gboss:20,dm:8,shiny:25};
+const PASS_EV={win:30,cap:10,pull:2,spull:3,mg:15,pvp:25,pvpwin:25,new:6,evo:20,daily:30,tr:20,gboss:50,dm:8,shiny:25};
 {const _q=qEv;qEv=function(ev,n){_q(ev,n);try{const p=PASS_EV[ev];if(p){const s=passSt(),o=passLv();let g=p*(n||1);
   if(ev==="pull"||ev==="spull"){const d=today();if(!s.pd||s.pd.d!==d)s.pd={d:d,x:0};g=Math.max(0,Math.min(g,PASS_PULLCAP-s.pd.x));s.pd.x+=g}
+  if(PASS_BAT.has(ev)){const d=today();if(!s.bd||s.bd.d!==d)s.bd={d:d,x:0};g=Math.max(0,Math.min(g,PASS_BATCAP-s.bd.x));s.bd.x+=g}
   s.xp+=g;const nl=passLv();if(nl>o){toast("🎫 ¡Pase de temporada: has subido al nivel "+nl+"! Reclama tu premio en Progreso.");snd("lvl")}passMini()}}catch(e){}}}
 nxPanel("passP","🎫 Pase de temporada","Cada mes hay un pase nuevo con 30 niveles. Subes de nivel haciendo de todo: combates, tiradas, minijuegos, PVP… Cada nivel trae un premio mejor que el anterior, y en el nivel 30 te espera ¡un legendario variocolor!");
 {const g=HUB.find(x=>x.k==="prg");if(g&&!g.tabs.some(t=>t[0]==="passP"))g.tabs.unshift(["passP","Pase de temporada"]);HUBP.passP="prg";HUBR.passP=()=>passUI()}
@@ -216,7 +219,7 @@ function passUI(){
   let h='<div class="passtop"><div class="passmon">'+icoHD(M.leg,110,false,true)+'</div><div><small>TEMPORADA DE '+d.toLocaleDateString("es",{month:"long"}).toUpperCase()+' · termina en '+left+' día'+(left===1?'':'s')+'</small><b>Nivel '+lv+' / '+PASS_N+'</b><div class="nxbar pbig"><i style="width:'+(lv>=PASS_N?100:Math.round(passProg()[0]/passProg()[1]*100))+'%"></i></div><small>'+(lv>=PASS_N?'¡Has completado el pase!':fmt(passProg()[0])+'/'+fmt(passProg()[1])+' XP para el nivel '+(lv+1))+' · Premio final: <b>✨ '+esc(M.leg[0])+'</b></small>'+(ready.length?'<button class="red" data-pass="all">🎁 Reclamar '+ready.length+' premio'+(ready.length>1?'s':'')+'</button>':'')+'</div></div>';
   h+='<div class="passtrk">'+Array.from({length:PASS_N},(_,k)=>{const i=k+1,r=passRw(i),got=!!s.cl[i],ok=i<=lv,big=!!r.mon||i%5===0;
     return '<div class="passn'+(got?' got':ok?' ok':'')+(big?' big':'')+'"><span class="passl">'+i+'</span><div class="passi">'+(r.mon?icoHD(M[r.mon],56,false,!!r.sh):r.it?itemIco(Object.keys(r.it)[0],34):r.hold?itemIco("left",34):r.evo?'💎':'🎟️')+'</div><small>'+esc(passRwTxt(r,s.m))+'</small>'+(got?'<span class="passok">✅</span>':ok?'<button class="mini red" data-pass="'+i+'">Reclamar</button>':'<span class="passlk">🔒</span>')+'</div>'}).join("")+'</div>';
-  h+='<div class="passhow"><b>¿Cómo se gana experiencia?</b><small>Cada nivel pide 50 XP más que el anterior (del 150 del nivel 1 a los 1.600 del nivel 30).</small><small>Combate ganado +12 · Captura +10 · Tirada +2 (súper +3; máx. '+PASS_PULLCAP+' XP al día'+(s.pd&&s.pd.d===today()?', hoy llevas '+s.pd.x:'')+') · Minijuego +15 · Combate PVP +15 (victoria +10 extra) · Pokémon nuevo +6 · Evolución +20 · Regalo diario +30 · Variocolor +25 · Misión diaria +8</small></div>';
+  h+='<div class="passhow"><b>¿Cómo se gana experiencia?</b><small>Cada nivel pide 50 XP más que el anterior (del 150 del nivel 1 a los 1.600 del nivel 30).</small><small>Combate ganado +30 (contra entrenador, +20 extra) · Combate PVP +25 (victoria +25 extra) · Jefe de la semana derrotado +50 · máx. '+fmt(PASS_BATCAP)+' XP al día por combates'+(s.bd&&s.bd.d===today()?', hoy llevas '+fmt(s.bd.x):'')+'</small><small>Captura +10 · Tirada +2 (súper +3; máx. '+PASS_PULLCAP+' XP al día'+(s.pd&&s.pd.d===today()?', hoy llevas '+s.pd.x:'')+') · Minijuego +15 · Pokémon nuevo +6 · Evolución +20 · Regalo diario +30 · Variocolor +25 · Misión diaria +8</small></div>';
   box.innerHTML=h;const t=box.querySelector(".passn.ok:not(.got)")||box.querySelector(".passn:not(.got)");if(t)t.scrollIntoView({block:"nearest",inline:"center"});
 }
 function passClaim(i){const s=passSt();if(s.cl[i]||i>passLv())return null;const r=passRw(i),M=passMon(s.m),rw={t:passTk(r),it:Object.assign({},r.it||{})};

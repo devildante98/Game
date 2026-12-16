@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.48"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.48.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797411936">
+<meta name="game-build" content="1797412010">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4226,7 +4226,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.48</small>
+    <small class="pcver">Versión 9.48.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9034,8 +9034,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.48";
+const GAME_VER="9.48.1";
 const NEWS=[
+{v:"2026-12-16-9.48.1",ver:"9.48.1",at:"2026-12-16T10:06",t:"🎫 Más experiencia del pase por combatir",l:["Los combates dan mucha más experiencia para el pase de temporada: <b>+30</b> por combate ganado (antes +12) y <b>+20 extra</b> si es contra un entrenador (antes +6).","PVP: <b>+25</b> por jugar y <b>+25 extra</b> si ganas (antes +15 y +10). Derrotar al jefe de la semana da <b>+50</b>.","Para que no se pueda completar el pase en una tarde, los combates dan como máximo <b>1.500 XP al día</b> (en el pase ves cuánto llevas hoy). Lo demás no cambia."]},
 {v:"2026-12-16-9.48",ver:"9.48",at:"2026-12-16T10:04",t:"🔒 Salas privadas en el Bingo",tt:"Juega solo con tus colegas",l:["En el Bingo hay un botón nuevo: <b>🔒 Crear sala privada</b>. Te da un código de 6 letras para pasárselo a quien tú quieras.","Solo quien tenga el código puede ver y entrar en esa partida: nadie más se puede colar.","También puedes entrar con un código que te pasen (<b>🔑 Entrar con código</b>) o invitar por mensaje privado o en el chat del gremio. Tus últimos códigos se guardan para volver con un toque.","Mismo horario y mismo precio de cartón que la sala que elijas. Hacen falta 2 jugadores, como siempre.","El bote es el 90&nbsp;% de lo vendido, sin mínimo, y hay objetos y Pokémon sorpresa para quien cante. Las salas privadas no dan Puntos del Casino ni cuentan para la racha.","La guía tiene un paso nuevo que lo explica."]},
 {v:"2026-12-16-9471",ver:"9.47.1",at:"2026-12-16T09:56",t:"🔧 Arreglos/Mejoras",l:["Combates 2 vs 2 y combates dobles: los ataques en área ya funcionan como en los juegos.","Terremoto, Surf, Explosión, Autodestrucción, Humareda, Chispazo, Onda Tóxica… golpean a todos los Pokémon de alrededor, también a tu compañero. Explosión y Autodestrucción debilitan al que las usa.","Avalancha, Onda Ígnea, Vozarrón, Ventisca, Viento Hielo, Gruñido, Malicioso… golpean a los dos rivales a la vez.","Cuando un ataque en área golpea a varios Pokémon, hace un 75 % del daño a cada uno, igual que en los juegos. Con estos ataques ya no hace falta elegir objetivo.","Si juegas una sala 2 vs 2 online, recargad la página todos los jugadores para usar las mismas reglas."]},
 {v:"2026-12-16-947",ver:"9.47",at:"2026-12-16T09:28",t:"📖 Guía completa del juego",tt:"Tutorial ampliado y guía de todo el juego",l:["Nueva 📖 Guía en Menú → Más: 13 capítulos y casi 100 pasos que explican todo el juego, desde la pantalla principal hasta el Mercader, el Bingo, el Casino, el PVP, la Base secreta o los sorteos.","Pulsa ▶ en un capítulo y te lo enseñamos en pantalla: se abre cada menú y se ilumina lo que se explica. Con ◀ y ▶ (o las flechas del teclado) vas hacia atrás y hacia delante.","También puedes leerla entera y buscar cualquier cosa: «bingo», «MT», «PS», «mercader»…","El tutorial de los jugadores nuevos explica más cosas (racha, ticket automático, Súper tiradas, Mejoras del pueblo) y al terminar ofrece seguir con la guía.","A partir de ahora, cada novedad se añadirá también a la guía, y te avisaremos para que veas solo lo nuevo."]},
@@ -9606,7 +9607,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797411936";
+const GAME_B="1797412010";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -12103,6 +12104,8 @@ const PASS_N=30;
 // cada nivel pide más que el anterior: 150 XP el 1, +50 por nivel (1.600 el 30; 26.250 en total)
 const passNeed=L=>150+50*(L-1),passCum=L=>150*L+25*L*(L-1);
 const PASS_PULLCAP=200;// XP máxima al día por tiradas
+// (9.48.1) los combates dan bastante más XP, con su propio tope diario para que no se pueda completar el pase en una tarde
+const PASS_BATCAP=1500,PASS_BAT=new Set(["win","tr","pvp","pvpwin","gboss"]);
 const passMonth=()=>today().slice(0,7);
 // Pokémon de la temporada (los mismos para todos): legendario final, otro legendario, épico y dos épicos variocolor
 function passMon(m){let h=0;for(const ch of "pass"+m)h=(h*31+ch.charCodeAt(0))|0;const P0=P.filter(p=>!(typeof MEGA_ZA!=="undefined"&&MEGA_ZA.has(p[0]))),L=P0.filter(p=>p[2]==="L"),E=P0.filter(p=>p[2]==="E");
@@ -12131,9 +12134,10 @@ function passSt(){const m=passMonth();if(!S.pass||S.pass.m!==m)S.pass={m:m,xp:0,
   return s}
 const passLv=()=>{const x=passSt().xp;let l=0;while(l<PASS_N&&passCum(l+1)<=x)l++;return l};
 const passProg=()=>{const s=passSt(),l=passLv();return l>=PASS_N?[1,1]:[s.xp-passCum(l),passNeed(l+1)]};
-const PASS_EV={win:12,cap:10,pull:2,spull:3,mg:15,pvp:15,pvpwin:10,new:6,evo:20,daily:30,tr:6,gboss:20,dm:8,shiny:25};
+const PASS_EV={win:30,cap:10,pull:2,spull:3,mg:15,pvp:25,pvpwin:25,new:6,evo:20,daily:30,tr:20,gboss:50,dm:8,shiny:25};
 {const _q=qEv;qEv=function(ev,n){_q(ev,n);try{const p=PASS_EV[ev];if(p){const s=passSt(),o=passLv();let g=p*(n||1);
   if(ev==="pull"||ev==="spull"){const d=today();if(!s.pd||s.pd.d!==d)s.pd={d:d,x:0};g=Math.max(0,Math.min(g,PASS_PULLCAP-s.pd.x));s.pd.x+=g}
+  if(PASS_BAT.has(ev)){const d=today();if(!s.bd||s.bd.d!==d)s.bd={d:d,x:0};g=Math.max(0,Math.min(g,PASS_BATCAP-s.bd.x));s.bd.x+=g}
   s.xp+=g;const nl=passLv();if(nl>o){toast("🎫 ¡Pase de temporada: has subido al nivel "+nl+"! Reclama tu premio en Progreso.");snd("lvl")}passMini()}}catch(e){}}}
 nxPanel("passP","🎫 Pase de temporada","Cada mes hay un pase nuevo con 30 niveles. Subes de nivel haciendo de todo: combates, tiradas, minijuegos, PVP… Cada nivel trae un premio mejor que el anterior, y en el nivel 30 te espera ¡un legendario variocolor!");
 {const g=HUB.find(x=>x.k==="prg");if(g&&!g.tabs.some(t=>t[0]==="passP"))g.tabs.unshift(["passP","Pase de temporada"]);HUBP.passP="prg";HUBR.passP=()=>passUI()}
@@ -12144,7 +12148,7 @@ function passUI(){
   let h='<div class="passtop"><div class="passmon">'+icoHD(M.leg,110,false,true)+'</div><div><small>TEMPORADA DE '+d.toLocaleDateString("es",{month:"long"}).toUpperCase()+' · termina en '+left+' día'+(left===1?'':'s')+'</small><b>Nivel '+lv+' / '+PASS_N+'</b><div class="nxbar pbig"><i style="width:'+(lv>=PASS_N?100:Math.round(passProg()[0]/passProg()[1]*100))+'%"></i></div><small>'+(lv>=PASS_N?'¡Has completado el pase!':fmt(passProg()[0])+'/'+fmt(passProg()[1])+' XP para el nivel '+(lv+1))+' · Premio final: <b>✨ '+esc(M.leg[0])+'</b></small>'+(ready.length?'<button class="red" data-pass="all">🎁 Reclamar '+ready.length+' premio'+(ready.length>1?'s':'')+'</button>':'')+'</div></div>';
   h+='<div class="passtrk">'+Array.from({length:PASS_N},(_,k)=>{const i=k+1,r=passRw(i),got=!!s.cl[i],ok=i<=lv,big=!!r.mon||i%5===0;
     return '<div class="passn'+(got?' got':ok?' ok':'')+(big?' big':'')+'"><span class="passl">'+i+'</span><div class="passi">'+(r.mon?icoHD(M[r.mon],56,false,!!r.sh):r.it?itemIco(Object.keys(r.it)[0],34):r.hold?itemIco("left",34):r.evo?'💎':'🎟️')+'</div><small>'+esc(passRwTxt(r,s.m))+'</small>'+(got?'<span class="passok">✅</span>':ok?'<button class="mini red" data-pass="'+i+'">Reclamar</button>':'<span class="passlk">🔒</span>')+'</div>'}).join("")+'</div>';
-  h+='<div class="passhow"><b>¿Cómo se gana experiencia?</b><small>Cada nivel pide 50 XP más que el anterior (del 150 del nivel 1 a los 1.600 del nivel 30).</small><small>Combate ganado +12 · Captura +10 · Tirada +2 (súper +3; máx. '+PASS_PULLCAP+' XP al día'+(s.pd&&s.pd.d===today()?', hoy llevas '+s.pd.x:'')+') · Minijuego +15 · Combate PVP +15 (victoria +10 extra) · Pokémon nuevo +6 · Evolución +20 · Regalo diario +30 · Variocolor +25 · Misión diaria +8</small></div>';
+  h+='<div class="passhow"><b>¿Cómo se gana experiencia?</b><small>Cada nivel pide 50 XP más que el anterior (del 150 del nivel 1 a los 1.600 del nivel 30).</small><small>Combate ganado +30 (contra entrenador, +20 extra) · Combate PVP +25 (victoria +25 extra) · Jefe de la semana derrotado +50 · máx. '+fmt(PASS_BATCAP)+' XP al día por combates'+(s.bd&&s.bd.d===today()?', hoy llevas '+fmt(s.bd.x):'')+'</small><small>Captura +10 · Tirada +2 (súper +3; máx. '+PASS_PULLCAP+' XP al día'+(s.pd&&s.pd.d===today()?', hoy llevas '+s.pd.x:'')+') · Minijuego +15 · Pokémon nuevo +6 · Evolución +20 · Regalo diario +30 · Variocolor +25 · Misión diaria +8</small></div>';
   box.innerHTML=h;const t=box.querySelector(".passn.ok:not(.got)")||box.querySelector(".passn:not(.got)");if(t)t.scrollIntoView({block:"nearest",inline:"center"});
 }
 function passClaim(i){const s=passSt();if(s.cl[i]||i>passLv())return null;const r=passRw(i),M=passMon(s.m),rw={t:passTk(r),it:Object.assign({},r.it||{})};
@@ -28767,7 +28771,7 @@ const GUIA=[
   {go:"h:soc/mktP",t:"🛒 Mercadillo",d:"Compra y vende Pokémon y objetos con otros jugadores por tickets. Al vender cobras solo (con un 5&nbsp;% de comisión)."},
   {go:"h:soc/parP",t:"💞 Pareja",d:"Forma pareja con otro jugador de la Exploración: más experiencia juntos, un regalo al día y los días que lleváis juntos."}]},
  {k:"prg",ic:"🏅",n:"Progreso",d:"Pase, misiones, logros y prestigio.",steps:[
-  {go:"h:prg/passP",t:"🎫 Pase de temporada",d:"Cada mes, un pase con 30 niveles y premios cada vez mejores. En el nivel 30, un legendario variocolor."},
+  {go:"h:prg/passP",since:"9.48.1",t:"🎫 Pase de temporada",d:"Cada mes, un pase con 30 niveles y premios cada vez mejores. En el nivel 30, un legendario variocolor. La experiencia se gana con casi todo, y sobre todo combatiendo: +30 por combate ganado, +20 extra contra entrenadores y hasta +50 en PVP (máximo 1.500 al día por combates)."},
   {go:"h:prg/qP",t:"📅 Misiones diarias",d:"Cada día, una Fácil, una Normal y una Difícil (puedes cambiar 2 al día). Al reclamar las 3 se abre el cofre diario, y las ★ de la semana abren los cofres semanales."},
   {go:"h:prg/achP",t:"🏅 Logros",d:"Objetivos a largo plazo por niveles. Cuantas más ★ tiene un logro, mejor es su premio. Usa «Reclamar todos»."},
   {go:"h:prg/prsP",t:"🌟 Prestigio",d:"Con todos los logros (los «extra» no hacen falta) puedes reiniciar la partida para subir de prestigio: ventajas para siempre y logros nuevos. ¡Si reinicias sin tenerlos todos, lo pierdes todo!"}]},
@@ -29245,7 +29249,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.48";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.48.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

@@ -32,8 +32,8 @@ const GUIA=[
   {go:"home",el:["#acct #sync","#acct"],t:"💾 Guardar y tu cuenta",d:"Con la cuenta iniciada, tu partida se guarda sola en la nube cada pocos minutos y puedes seguir en cualquier aparato. Pulsa <b>Guardar</b> para guardar al momento (por ejemplo, antes de cambiar de móvil)."},
   {go:"home",el:"#optb",t:"⚙️ Ajustes y música",d:"Música, volumen de efectos, saltar animaciones, combates en ventana grande o pantalla completa, fondo decorativo y más opciones."}]},
  {k:"gacha",ic:"🎰",n:"Gacha y Pokédex",d:"Tiradas, rarezas, tu colección y qué hacer con los repetidos.",steps:[
-  {go:"g:stage",el:"#p1",t:"🎰 Las tiradas",d:"Cada tirada te da un Pokémon al azar. En la normal: Común 75 %, Raro 20 %, Épico 4 % y Legendario 1 %. Puedes tirar de 1 en 1, de 10 en 10 o de 100 en 100. Cada 10 tiradas el precio de las siguientes sube, así que mejora tu pueblo para poder seguir."},
-  {go:"g:stage",el:"#stage .sup,#p1",t:"✨ Las Súper tiradas",d:"Cuestan más, pero dan Común 45 %, Raro 33 %, Épico 17 % y Legendario 5 %, y el doble de probabilidad de variocolor (1 de cada 250 en vez de 1 de cada 500)."},
+  {go:"g:stage",el:"#p1",t:"🎰 Las tiradas",d:"Cada tirada te da un Pokémon al azar. En la normal: Común 75&nbsp;%, Raro 20&nbsp;%, Épico 4&nbsp;% y Legendario 1&nbsp;%. Puedes tirar de 1 en 1, de 10 en 10 o de 100 en 100. Cada 10 tiradas el precio de las siguientes sube, así que mejora tu pueblo para poder seguir."},
+  {go:"g:stage",el:"#stage .sup,#p1",t:"✨ Las Súper tiradas",d:"Cuestan más, pero dan Común 45&nbsp;%, Raro 33&nbsp;%, Épico 17&nbsp;% y Legendario 5&nbsp;%, y el doble de probabilidad de variocolor (1 de cada 250 en vez de 1 de cada 500)."},
   {go:"g:stage",t:"🎯 Garantizado y Pokémon de la semana",d:"Cada <b>30 tiradas</b> te toca seguro un Épico o mejor: el contador de la máquina te dice cuánto falta. Además, el <b>⭐ Pokémon de la semana</b> sale mucho más a menudo hasta el lunes."},
   {go:"h:dex/collP",t:"📚 La Pokédex",d:"Más de 1.200 Pokémon, con megaevoluciones, Gigamax y formas regionales. Filtra por rareza, tipo, generación, los que tienes o te faltan, repetidos, variocolores, favoritos, fecha o cantidad, y ordénalos como quieras."},
   {go:"h:dex/collP",t:"🔍 La ficha de cada Pokémon",d:"Toca cualquier Pokémon para abrir su ficha: ponle mote, márcalo como ⭐ favorito, mira sus estadísticas y ataques, hazlo evolucionar, equípale un objeto o un cristal Z, enséñale MT o cambia su teratipo."},
@@ -42,6 +42,7 @@ const GUIA=[
  {k:"bat",ic:"⚔️",n:"Combate, objetos y curación",d:"Equipo, combates, PS y PP, Mochila, tiendas y Centro Pokémon.",steps:[
   {go:"g:batP",el:"#team",t:"🧩 Tu equipo",d:"Hasta 6 Pokémon. Toca una casilla para elegir; en «Filtros y sets de equipo» puedes guardar varios equipos y cambiar entre ellos de un toque."},
   {go:"g:batP",el:"#fgo",t:"⚔️ Combates salvajes",d:"Elige una zona (se desbloquean más con las medallas) y pulsa «¡Combatir!». Lucha por turnos, cambia de Pokémon en tu turno y usa los tipos a tu favor. Ganar o capturar da tickets, experiencia y a veces objetos. Hay también combates dobles."},
+  {go:"g:batP",el:"#dbGo",since:"9.47.1",t:"💥 Combates dobles y ataques en área",d:"En el <b>Combate doble</b> y en las salas 2 vs 2 del PVP luchas con un compañero contra dos rivales. Los ataques en área funcionan como en los juegos: Terremoto, Surf o Explosión golpean a todos los de alrededor (¡también a tu compañero!), y Avalancha o Vozarrón, a los dos rivales. Al golpear a varios, hacen un 75&nbsp;% del daño a cada uno."},
   {go:"g:batP",t:"🔴 Capturar Pokémon",d:"Durante el combate, abre la Bolsa y lanza una Poké Ball. Cuanto menos PS le quede al salvaje y mejor sea la Ball (Super, Ultra, Master), más fácil. Los gimnasios marcan hasta qué nivel puedes capturar."},
   {go:"g:batP",t:"❤️ PS y PP",d:"Los PS (vida) y los PP (usos de cada ataque) <b>no se recuperan solos</b>. Usa pociones, Éter o Elixir de la Mochila, o cura a todo el equipo en el Centro Pokémon."},
   {go:"g:batP",t:"💎 Teracristal y Movimientos Z",d:"Una vez por combate puedes <b>teracristalizar</b> a un Pokémon (sus ataques de su teratipo pegan más); el Teraorbe se recarga en el Centro Pokémon. Con un <b>cristal Z</b> equipado aparece un ataque Z, muchísimo más fuerte, una vez por combate."},
@@ -98,7 +99,7 @@ const GUIA=[
   {go:"h:soc/chatP",t:"💬 Chat",d:"Chat general, de gremio y privado con tus amigos, en un panel lateral."},
   {go:"h:soc/gdP",t:"🛡️ Gremios",d:"Únete a uno o funda el tuyo con nombre, siglas, icono y bandera (hasta 30 miembros). Sus siglas salen junto a tu apodo en el PVP."},
   {go:"h:soc/wonP",t:"✨ Intercambio Milagroso",d:"Manda un Pokémon y recibe al azar el que haya mandado otro entrenador."},
-  {go:"h:soc/mktP",t:"🛒 Mercadillo",d:"Compra y vende Pokémon y objetos con otros jugadores por tickets. Al vender cobras solo (con un 5 % de comisión)."},
+  {go:"h:soc/mktP",t:"🛒 Mercadillo",d:"Compra y vende Pokémon y objetos con otros jugadores por tickets. Al vender cobras solo (con un 5&nbsp;% de comisión)."},
   {go:"h:soc/parP",t:"💞 Pareja",d:"Forma pareja con otro jugador de la Exploración: más experiencia juntos, un regalo al día y los días que lleváis juntos."}]},
  {k:"prg",ic:"🏅",n:"Progreso",d:"Pase, misiones, logros y prestigio.",steps:[
   {go:"h:prg/passP",t:"🎫 Pase de temporada",d:"Cada mes, un pase con 30 niveles y premios cada vez mejores. En el nivel 30, un legendario variocolor."},

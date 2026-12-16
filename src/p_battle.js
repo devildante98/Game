@@ -55,6 +55,11 @@ function beStat(E,j,ch,push,src,tag){
   if(any)axStatPost(E,j,ch,push,src,tag);
   return any;
 }
+// ataques en área de los juegos (datos de PokeAPI, move_targets): 9 = a todos los demás (también al compañero),
+// 11 = a todos los rivales. Solo cuentan en combates con más de dos Pokémon (2 vs 2 y combate doble).
+const beSPR9=new Set("57,89,120,153,222,298,435,436,482,485,523,545,570,572,586,664,693,720,802,810".split(",")),beSPR11=new Set("13,39,43,45,51,59,75,81,129,139,145,157,178,181,196,230,239,257,284,304,314,323,330,377,445,464,510,522,527,547,549,555,574,591,599,605,614,615,616,618,619,687,691,704,728,730,784,786,807,820,822,824,825,831,846,847,848,866,874,906,920".split(","));
+function beSpread(E,i,mv){if(!mv||mv.tself||E.sd.length<3)return null;const id=String(mv.id),a9=beSPR9.has(id);if(!a9&&!beSPR11.has(id))return null;
+  const live=j=>!E.sd[j].out&&beAct(E.sd[j]).mh>0,ti=beTeamOf(E,i);let L=beFoes(E,i).filter(live);if(a9)L=L.concat((E.tm[ti]||[]).filter(j=>j!==i&&live(j)));return L}
 function beUse(E,i,a,rng,push,acted,faint){
   const sd=E.sd[i],me=beAct(sd),v=sd.v;
   if(v.rech){v.rech=0;push({k:"rech",s:i,n:me.p[0]});return}
@@ -80,6 +85,8 @@ function beUse(E,i,a,rng,push,acted,faint){
   if((mv.id==="252"||mv.id==="660")&&(sd.v.tn|0)>0){push({k:"fail",s:i});return}
   let tg=i;
   if(!mv.tself){const fo=beFoes(E,i).filter(j=>!E.sd[j].out&&beAct(E.sd[j]).mh>0);tg=q[2]!=null&&fo.includes(+q[2])?+q[2]:fo[0];if(tg==null){push({k:"none",s:i});return}}
+  // ataques en área (combates dobles): el resto se aplica a cada objetivo por separado
+  let lo1=0;const hit=(tg,mv)=>{
   const ts=E.sd[tg],tm=beAct(ts);
   if(mv.id==="389"&&tg!==i){const q=String((E._acts||{})[tg]||"").match(/^m(\d)/),tmv=q?tm.m[+q[1]]:null;if(acted[tg]||!tmv||tmv.cl===0){push({k:"fail",s:i});return}}
   if(tg!==i&&ts.v.prot&&!(me.ab===260&&mv.cl===1)&&!(me.gmx&&GMX[me.gmx]&&GMX[me.gmx][2]==="oneblow")){push({k:"blocked",s:tg,n:tm.p[0]});return}
@@ -109,7 +116,7 @@ function beUse(E,i,a,rng,push,acted,faint){
     let d;const cr=!special&&!axNoCrit(me,tm)&&rng()<(mv.crit?1/8:1/24)*(me.it==="scope"?2:1)*((me.it==="leek"&&/^(Farfetch|Sirfetch)/.test(me.p[0]))||(me.it==="lpunch"&&/^Chansey/.test(me.p[0]))?4:1)*(me.ab===105?2:1)*axCritK(me,tm);
     if(mv.fixed)d=mv.fixed;else if(mv.flv)d=me.l;else if(mv.half)d=Math.max(1,Math.floor(tm.mh/2));else if(mv.pct)d=Math.max(1,Math.floor(tm.mh*mv.pct/100));
     else{const phy=mv.cl!==2;let am=tm.ab===109&&!axMB(me)?1:STG(phy?v.st.atk:v.st.spa),dm=me.ab===109?1:STG(phy?ts.v.st.def:ts.v.st.spd);if(cr){am=Math.max(1,am);dm=Math.min(1,dm)}
-      d=Math.max(1,Math.round(me.ma*(phy?(me.na||1):(me.nsa||1)*bsSR(me.p))*bsDF(tm.p,phy)*(me.tera&&ty===me.tera&&mv.pw<60&&!mv.hits&&!(mv.pr>0)?60:mv.pw)/45*e*stab*(.85+rng()*.15)*(cr?(me.ab===97?2.25:1.5):1)*am/dm*(ts.v.g&&me.ab!==151&&me.ab!==242?.5:1)*(me.it==="lorb"?1.3:1)*(!phy&&tm.it==="avest"?2/3:1)/((phy?tm.nd:tm.nsd)||1)*(me.sts==="brn"&&mv.cl===1&&me.ab!==62?.5:1)*abAtk(me,mv,ty)*abDef(tm,ty,me)*axDmg(E,i,tg,me,tm,mv,ty,e,acted)*(pb&&h===1?.25:1)*(typeof itDmg==="function"?itDmg(me,tm,mv,phy,e):1)))}
+      d=Math.max(1,Math.round(me.ma*(phy?(me.na||1):(me.nsa||1)*bsSR(me.p))*bsDF(tm.p,phy)*(me.tera&&ty===me.tera&&mv.pw<60&&!mv.hits&&!(mv.pr>0)?60:mv.pw)/45*e*stab*(.85+rng()*.15)*(cr?(me.ab===97?2.25:1.5):1)*am/dm*(ts.v.g&&me.ab!==151&&me.ab!==242?.5:1)*(me.it==="lorb"?1.3:1)*(!phy&&tm.it==="avest"?2/3:1)/((phy?tm.nd:tm.nsd)||1)*(me.sts==="brn"&&mv.cl===1&&me.ab!==62?.5:1)*abAtk(me,mv,ty)*abDef(tm,ty,me)*axDmg(E,i,tg,me,tm,mv,ty,e,acted)*(pb&&h===1?.25:1)*(mv.spr?.75:1)*(typeof itDmg==="function"?itDmg(me,tm,mv,phy,e):1)))}
     if(cr)crit++;
     if(d>0&&axZero(E,tg,tm,mv,me,push))d=0;
     if(mv.id==="206"&&d>=tm.mh&&tm.mh>1)d=tm.mh-1;
@@ -120,14 +127,14 @@ function beUse(E,i,a,rng,push,acted,faint){
     tm.mh=Math.max(0,tm.mh-d);tot+=d;nh++;
     push({k:"hit",s:i,tg:tg,e:e,d:d,cr:cr?1:0});if(d>0&&tg!==i&&beIll(E.sd[tg],tm)){tm.illOff=1;push({k:"illoff",s:tg,n:tm.p[0]})}if(sash===3)push({k:"abil",s:tg,n:tm.p[0],ab:5});else if(sash)push({k:"item",s:tg,n:tm.p[0],it:sash===4?"fband":sash===2?"bud":"sash"});
   }
-  push({k:"after",s:i,tg:tg,e:e,crit:crit,nh:nh});
+  push(Object.assign({k:"after",s:i,tg:tg,e:e,crit:crit,nh:nh},mv.spr?{tn:tm.p[0]}:{}));
   if(mv.drain&&tot&&me.mh>0){if(tm.ab===64&&!axMB(me)){me.mh=Math.max(0,me.mh-Math.max(1,Math.round(tot*mv.drain/100)));axSay(push,tg,tm,"¡{o} ha absorbido el lodo de {w} y pierde PS!",{i:i,m:me},{});faint(i)}else{const b=me.mh;me.mh=Math.min(me.mx,me.mh+Math.max(1,Math.round(tot*mv.drain/100*(me.it==="broot"?1.3:1))));push({k:"drain",s:i,tg:tg,n:tm.p[0],h:me.mh-b})}}
   if(mv.rec&&tot&&!((me.ab===69||me.ab===98)&&mv.id!=="forc")){const d=Math.max(1,Math.round((mv.id==="forc"?me.mx:tot)*mv.rec/100));me.mh=Math.max(0,me.mh-d);push({k:"recoil",s:i,n:me.p[0]})}
   if(tot&&mv.cl===1&&tg!==i&&me.mh>0&&tm.it==="rhelm"&&me.ab!==98&&me.it!=="ppads"){me.mh=Math.max(0,me.mh-Math.max(1,Math.floor(me.mx/6)));push({k:"item",s:i,n:me.p[0],it:"rhelm"});faint(i)}
   if(tot&&mv.cl===1&&tg!==i&&me.mh>0&&me.ab!==203&&me.it!=="ppads"){const ta=tm.ab;if((ta===24||ta===160)&&me.ab!==98){me.mh=Math.max(0,me.mh-Math.max(1,Math.floor(me.mx/8)));push({k:"abil",s:tg,n:tm.p[0],ab:ta,o:i,on:me.p[0]})}
     else if((ta===9||ta===38||ta===49||ta===27)&&!me.sts&&rng()<.3){const a2=ta===9?"par":ta===38?"psn":ta===49?"brn":["psn","par","slp"][Math.floor(rng()*3)];push({k:"abil",s:tg,n:tm.p[0],ab:ta});beAil(E,i,a2,push,rng,false,tg)}}
   if(me.it==="shell"&&tot&&me.mh>0&&me.mh<me.mx){me.mh=Math.min(me.mx,me.mh+Math.max(1,Math.round(tot/8)));push({k:"item",s:i,n:me.p[0],it:"shell"})}
-  if(me.it==="lorb"&&tot&&me.mh>0&&me.ab!==98){me.mh=Math.max(0,me.mh-Math.max(1,Math.floor(me.mx/10)));push({k:"item",s:i,n:me.p[0],it:"lorb"})}
+  if(me.it==="lorb"&&tot&&me.mh>0&&me.ab!==98&&!lo1){lo1=1;me.mh=Math.max(0,me.mh-Math.max(1,Math.floor(me.mx/10)));push({k:"item",s:i,n:me.p[0],it:"lorb"})}
   if(["369","521","812"].includes(mv.id)&&me.mh>0)sd.piv=1;
   faint(tg);if(tg!==i)beBerry(E,tg,push);beBerry(E,i,push);axAfterHit(E,i,tg,me,tm,mv,ty,tot,e,crit,h0,k,push,rng,acted,faint);
   if(tm.mh>0&&!axNoSec(me,tm)){
@@ -138,7 +145,14 @@ function beUse(E,i,a,rng,push,acted,faint){
   if(mv.ch.length&&mv.self&&me.mh>0&&rng()*100<mv.sc)beStat(E,i,mv.ch,push);
   if(mv.kami)me.mh=0;
   if(mv.rech&&me.mh>0)v.rech=1;
-  faint(i);
+  faint(i);};
+  const SP=beSpread(E,i,mv);
+  if(SP&&SP.length>1){
+    // Terremoto, Surf, Explosión… golpean a todos los que tocan (cada uno con un 75 % del daño); Explosión debilita al que la usa una sola vez
+    const m2=Object.assign({},mv,{spr:1,kami:0,rech:0});push({k:"spread",s:i,n:me.p[0],all:beSPR9.has(String(mv.id))?1:0});
+    for(const t of SP){if(E.over!=null)break;const s2=E.sd[t];if(s2.out||beAct(s2).mh<=0)continue;hit(t,m2)}
+    if(mv.kami)me.mh=0;if(mv.rech&&me.mh>0)v.rech=1;faint(i);return}
+  hit(tg,mv);
 }
 function beTurn(E,acts,rng){
   const ev=[],push=o=>{o.snap=beSnap(E);ev.push(o)},N=E.sd.length,acted={};E._acts=acts;
@@ -229,12 +243,13 @@ async function bePlay(ev){
     const e=ev[x],i=e.s,sl=B.SL[i]||{},mine=B.mine?B.mine(i):i===0,who=e.n!=null?beWho(i,e.n):"";
     switch(e.k){
       case "use":{bePaint(e.snap);const mv=MVI(e.mv);await say("¡"+who+" usa "+mv.n+"!");
-        const nx=ev[x+1]||{};
+        let nx=ev[x+1]||{};if(nx.k==="spread")nx=ev[x+2]||{};
         if(mv.cl>0&&nx.k==="hit"){snd("atk",{ty:mv.typeless?"normal":mv.t,big:mv.pw>=100});await fxMove(mv,sl.sp,B.SL[nx.tg].sp,mine)}
         else if(mv.cl===0&&!["miss","blocked","fail","none"].includes(nx.k)){snd("buff");await fxStatusMove(mv,sl.sp)}
         break}
       case "hit":{bePaint(e.snap);hitFx($(B.SL[e.tg].sp),e.e);snd("hit",e.e);if((ev[x+1]||{}).k==="hit")await sleep(260);break}
-      case "after":await sleep(420);if(e.crit)await say(e.crit>1?"¡Golpes críticos!":"¡Un golpe crítico!");if(e.e>1)await say("¡Es súper eficaz!");else if(e.e<1)await say("No es muy eficaz...");if(e.nh>1)await say("¡Golpeó "+e.nh+" veces!");break;
+      case "spread":await say(e.all?"¡Golpea a todos los Pokémon a su alrededor, también a su compañero!":"¡Golpea a todos los rivales!");break;
+      case "after":{await sleep(420);const ct=e.tn?" contra "+beWho(e.tg,e.tn):"";if(e.crit)await say(e.crit>1?"¡Golpes críticos"+ct+"!":"¡Un golpe crítico"+ct+"!");if(e.e>1)await say("¡Es súper eficaz"+ct+"!");else if(e.e<1)await say("No es muy eficaz"+ct+"...");if(e.nh>1)await say("¡Golpeó "+e.nh+" veces!");break;}
       case "miss":snd("miss");await say("¡Pero ha fallado!");break;
       case "none":await say("¡Pero no hay ningún objetivo!");break;
       case "blocked":await fxProt(sl.sp);await say("¡"+who+" se ha protegido!");break;

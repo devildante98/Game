@@ -491,7 +491,7 @@ $("menu").addEventListener("click",e=>{
     const mk=v.slice(3),side=R2.E.sd[R2.me],pm=beAct(side),mv=mk==="st"?STRUG:pm.m[+mk.slice(1)];
     const foes=dvFoes(R2.me).filter(i=>!R2.E.sd[i].out&&beAct(R2.E.sd[i]).mh>0);
     if(!mv)return;
-    if(mv.tself||foes.length<2){dvAct(mk+(foes.length===1&&!mv.tself?"t"+foes[0]:""));return}
+    if(mv.tself||foes.length<2||beSpread(R2.E,R2.me,mv)){dvAct(mk+(foes.length>=1&&!mv.tself?"t"+foes[0]:""));return}
     snd("ui");R2.sub="t"+mk;R2._m="";dvTick();return;
   }
   if(/^(?:(?:m[0-3]|st)t[0-3]|d|s[0-5])$/.test(v))dvAct(v);

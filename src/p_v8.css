@@ -739,3 +739,24 @@ body.gm #hubM:has(.casp:not([hidden])) .hubw{width:min(1180px,100%)}
 .bngchq.more{max-height:190px;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 .bngchq .bchqh{flex:0 0 100%;margin:4px 0 0;font-size:.72rem;font-weight:800;opacity:.75}
 .bngchq:not(.more) .bchqh{display:none}
+/* ---- guía completa (9.47): el recorrido va por encima del menú ---- */
+#tutSpot.gd{z-index:2147482000;box-shadow:0 0 0 4px #ffd35c,0 0 0 9999px rgba(10,12,32,.42);animation:gdp 1.4s ease-in-out infinite}
+@keyframes gdp{50%{box-shadow:0 0 0 8px #ffd35c,0 0 0 9999px rgba(10,12,32,.42)}}
+body.calm #tutSpot.gd{animation:none}
+#tutBox.gd{z-index:2147482001}#tutBox.gd p{max-height:42vh;overflow-y:auto}
+.gdnew{color:#e0447a;font-weight:900}
+.gdtop{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+#gdQ{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:10px}
+.gdch{border:2px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.gdch.op{border-color:#ffd35c}
+.gdh{display:flex;align-items:center}
+.gdtg{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;background:none!important;border:0!important;box-shadow:none!important;padding:10px 12px;color:inherit;cursor:pointer;font:inherit}
+.gdtg>span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
+.gdtg small{color:var(--mute);font-size:.8rem;font-weight:600}
+.gdtg i{font-style:normal;color:var(--mute)}
+.gdi{font-size:1.6rem}
+.gdplay{margin:8px;min-width:44px;flex:none}
+.gdst{margin:0;padding:2px 14px 12px 34px}
+.gdst li{margin:10px 0}
+.gdst p{margin:2px 0 6px;line-height:1.45;font-size:.92rem}
+.gdsee{font-size:.8rem!important;padding:4px 10px!important}

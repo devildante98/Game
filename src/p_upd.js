@@ -397,7 +397,7 @@ function bagFilter(){const g=$("bgrid"),i=$("bagQ");if(!g||!i)return;const q=nrm
 
 // ================= ventanas al entrar: de una en una =================
 // orden para jugadores nuevos: bienvenida → apodo → tutorial → pase diario; los avisos de logros esperan a que no haya ventanas
-function popBusy(){return ["welc","newsM","strkM","privM","lrnM","nkM","gacM"].some(id=>{const e=$(id);return e&&!e.hidden})||(typeof TS!=="undefined"&&TS.i>=0)}
+function popBusy(){return ["welc","newsM","strkM","privM","lrnM","nkM","gacM"].some(id=>{const e=$(id);return e&&!e.hidden})||(typeof TS!=="undefined"&&TS.i>=0)||!!(window.gdBusy&&window.gdBusy())}
 const tutPending=()=>typeof TS!=="undefined"&&(TS.i>=0||(!S.tutDone&&!((S.pulls|0)>0)));
 function popFree(){return !popBusy()&&!tutPending()&&!(typeof nkPopNeeded==="function"&&nkPopNeeded())}
 const _popQ=[];let _popT=0;

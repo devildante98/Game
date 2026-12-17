@@ -86,7 +86,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest
 const GGP={k:"",sel:[],q:""};
 function ggPick(k){GGP.k=k;GGP.sel=(S.ggTm||[]).filter(n=>S.owned&&S.owned[n]>0&&ggCan(n)).slice(0,3);GGP.q="";let m=$("ggPk");if(m)m.remove();m=document.createElement("div");m.id="ggPk";m.className="ggpk";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
   m.innerHTML='<div class="nxmw"><div class="pkph"><h3>'+(k==="atk"?'⚔️ Equipo para atacar '+esc(GG_T[GG.sel][0]):'🛡️ Equipo defensor de '+esc(GG_T[GG.sel][0]))+'</h3><button type="button" class="alt pkpxb" data-ggx="1" aria-label="Cerrar">✕</button></div>'+
-    '<small class="mut">Elige 3 Pokémon tuyos (como mucho 1 legendario o singular). Todos lucharán a nivel 50.</small><div class="ggsel" id="ggSel"></div><div class="tfil"><input id="ggQ" placeholder="🔍 Buscar Pokémon…" autocomplete="off"></div><div class="pkpg" id="ggG"></div>'+
+    '<small class="mut">Elige 3 Pokémon tuyos (como mucho 1 legendario o singular). Todos lucharán a nivel 50.</small><div class="ggsel" id="ggSel"></div><small class="mut ggselh">Arrastra para cambiar el orden (el 1.º sale primero). Toca uno para quitarlo.</small><div class="tfil"><input id="ggQ" placeholder="🔍 Buscar Pokémon…" autocomplete="off"></div><div class="pkpg" id="ggG"></div>'+
     '<button type="button" class="red" id="ggGo" disabled>'+(k==="atk"?'⚔️ ¡Al ataque!':'🛡️ Guardar defensa')+'</button></div>';
   document.body.appendChild(m);ggPickDraw()}
 function ggPickDraw(){const g=$("ggG");if(!g)return;const q=nrm(GGP.q||""),own=Object.keys(S.owned||{}).filter(n=>S.owned[n]>0&&PM[n]);
@@ -94,13 +94,28 @@ function ggPickDraw(){const g=$("ggG");if(!g)return;const q=nrm(GGP.q||""),own=O
   const L=own.filter(n=>!q||nrm(n).includes(q)).sort((a,b)=>pw(b)-pw(a)||a.localeCompare(b)).slice(0,240);
   const legN=GGP.sel.filter(ggLeg).length;
   g.innerHTML=L.map(n=>{const on=GGP.sel.includes(n),bad=!ggCan(n),lk=!on&&(GGP.sel.length>=3||(ggLeg(n)&&legN>=1)||bad);return '<button type="button" class="pkpc r'+PM[n][2]+(on?' on':'')+(lk?' lk':'')+'" data-ggpn="'+esc(n)+'"'+(bad?' title="Sin ataques a nivel 50"':'')+'><span class="pkpci">'+ico(PM[n],56)+'</span><small>'+esc(n)+'</small></button>'}).join("")||'<small class="mut">No tienes Pokémon que coincidan.</small>';
-  $("ggSel").innerHTML=[0,1,2].map(i=>{const n=GGP.sel[i];return '<span class="ggslot">'+(n?ico(PM[n],48)+'<small>'+esc(n)+'</small>':'<i>?</i>')+'</span>'}).join("");
+  $("ggSel").innerHTML=[0,1,2].map(i=>{const n=GGP.sel[i];return '<span class="ggslot'+(n?' full':'')+'" data-ggs="'+i+'"'+(n?' title="Arrastra para mover · toca para quitar"':'')+'><b class="ggsn">'+(i+1)+'</b>'+(n?ico(PM[n],48)+'<small>'+esc(n)+'</small>':'<i>?</i>')+'</span>'}).join("");
   $("ggGo").disabled=GGP.sel.length!==3}
 document.addEventListener("click",e=>{const M2=$("ggPk");if(!M2||!M2.contains(e.target))return;const t=e.target;
   if(t===M2||t.closest("[data-ggx]")){M2.remove();return}
   const c=t.closest("[data-ggpn]");if(c){const n=c.dataset.ggpn,i=GGP.sel.indexOf(n);if(i>=0)GGP.sel.splice(i,1);else{if(!ggCan(n)){toast("Ese Pokémon no tiene ataques que hagan daño a nivel 50.");return}if(GGP.sel.length>=3){toast("Ya tienes 3. Quita uno antes.");return}if(ggLeg(n)&&GGP.sel.some(ggLeg)){toast("Como mucho 1 legendario o singular por equipo.");return}GGP.sel.push(n)}snd("ui");ggPickDraw();return}
   if(t.closest("#ggGo")){const tm=GGP.sel.slice();S.ggTm=tm;save();M2.remove();if(GGP.k==="atk")ggAttack(GG.sel,tm);else ggDefend(GG.sel,tm)}});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="ggQ"){GGP.q=e.target.value;ggPickDraw()}});
+let GGD=null;
+function ggSlotAt(x,y){let r=null;document.querySelectorAll("#ggSel .ggslot").forEach(s=>{if(GGD&&s===GGD.s)return;const b=s.getBoundingClientRect();if(x>=b.left-8&&x<=b.right+8&&y>=b.top-8&&y<=b.bottom+8)r=s});return r}
+function ggDragEnd(e,ok){const D=GGD;GGD=null;if(!D)return;document.querySelectorAll("#ggSel .ggslot").forEach(x=>{x.classList.remove("ov","drag");x.style.transform=""});
+  if(!ok)return;const i=D.i;
+  if(!D.mv){GGP.sel.splice(i,1);snd("ui");ggPickDraw();return}
+  const o=ggSlotAt(e.clientX,e.clientY);if(!o)return;let j=Math.min(+o.dataset.ggs,GGP.sel.length-1);if(j===i)return;
+  const n=GGP.sel.splice(i,1)[0];GGP.sel.splice(j,0,n);snd("ui");ggPickDraw()}
+document.addEventListener("pointerdown",e=>{const s=e.target.closest&&e.target.closest("#ggSel .ggslot.full");if(!s||(e.button!=null&&e.button>0))return;
+  e.preventDefault();GGD={i:+s.dataset.ggs,x:e.clientX,y:e.clientY,s,mv:0,id:e.pointerId};try{s.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener("pointermove",e=>{if(!GGD||e.pointerId!==GGD.id)return;const dx=e.clientX-GGD.x,dy=e.clientY-GGD.y;if(!GGD.mv&&Math.hypot(dx,dy)<6)return;
+  GGD.mv=1;GGD.s.classList.add("drag");GGD.s.style.transform="translate("+dx+"px,"+dy+"px)";const o=ggSlotAt(e.clientX,e.clientY);
+  document.querySelectorAll("#ggSel .ggslot").forEach(x=>x.classList.toggle("ov",x===o))});
+document.addEventListener("pointerup",e=>{if(GGD&&e.pointerId===GGD.id)ggDragEnd(e,1)});
+document.addEventListener("pointercancel",e=>{if(GGD&&e.pointerId===GGD.id)ggDragEnd(e,0)});
+document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest("#ggSel"))e.preventDefault()});
 
 async function ggDefend(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=await FB.juego({m:"gg",op:"defender",t,g:ggMyG(),tm});GG.busy=false;
   if(!r||!r.ok){toast(ggErr(r));ggUI();return}GG.mine={t,g:ggMyG(),tm,n:pvNick()};GG.dfs[t]=null;snd("win");toast("🛡️ ¡Tu equipo defiende "+GG_T[t][0]+"! Control: "+r.pc);

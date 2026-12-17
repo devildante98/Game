@@ -843,7 +843,22 @@ body.calm #tutSpot.gd{animation:none}
 .ggsel{display:flex;gap:8px;justify-content:center}
 .ggslot{width:84px;height:84px;border-radius:14px;border:2px dashed #a78bfa;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7em;text-align:center}
 .ggslot i{font-style:normal;font-size:2em;opacity:.4}
+.ggslot{position:relative;user-select:none;-webkit-user-select:none}.ggslot img{pointer-events:none;-webkit-user-drag:none}
+.ggslot.full{cursor:grab;touch-action:none;border-style:solid;background:color-mix(in srgb,#7a4ae0 10%,var(--panel,#fff));transition:box-shadow .15s}
+.ggslot.drag{cursor:grabbing;z-index:5;opacity:.9;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:none}
+.ggslot.ov{border:2px solid #16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.35)}
+.ggsn{position:absolute;top:3px;left:6px;font-size:1.1em;opacity:.7}
+.ggselh{text-align:center}
 .pkpc.on{outline:3px solid #16a34a;background:color-mix(in srgb,#16a34a 20%,var(--panel,#fff))}.pkpc.lk{opacity:.4}
+#ggPk .pkph{display:flex;justify-content:space-between;align-items:center;gap:8px}#ggPk .pkph h3{margin:0}
+#ggPk .pkpxb{width:38px;height:38px;min-width:0;padding:0;margin:0;flex:none;border-radius:50%;display:grid;place-items:center;font-size:16px}
+#ggPk .pkpg{width:100%;box-sizing:border-box;align-self:stretch;max-height:46vh;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:8px;border-radius:12px;background:rgba(120,110,200,.08)}
+#ggPk .pkpc{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;margin:0;padding:8px 4px 6px;min-width:0;height:auto;border-radius:12px;background:var(--panel,#fff);color:var(--ink,#2b2550);border:2px solid var(--line,#d8d3f0);box-shadow:none;cursor:pointer}
+#ggPk .pkpc:hover{transform:translateY(-2px);border-color:#7b6cf6}
+#ggPk .pkpci{width:60px;height:60px;display:grid;place-items:center;overflow:hidden;flex:none}
+#ggPk .pkpc small{display:block;width:100%;font-size:11px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#ggPk .pkpc.rR{border-color:#5aa9f0}#ggPk .pkpc.rE{border-color:#b06cf0}#ggPk .pkpc.rM{border-color:#f0a43a}#ggPk .pkpc.rL{border-color:#e64a6a}
+#ggPk .pkpc.on{outline:3px solid #16a34a;border-color:#16a34a;background:color-mix(in srgb,#16a34a 20%,var(--panel,#fff))}#ggPk .pkpc.lk{opacity:.4}
 #mbM #mbX{min-width:34px;height:34px;padding:0;border-radius:50%;background:color-mix(in srgb,#7a4ae0 8%,var(--panel,#fff));color:var(--ink);border:1px solid var(--line,#e4e1ef);box-shadow:none;font-size:16px;line-height:1}
 #mbM .mbff{background:var(--panel,#fff);color:color-mix(in srgb,#c33 75%,var(--ink));border:1px solid color-mix(in srgb,#c33 40%,var(--panel,#fff));box-shadow:none;padding:6px 12px;font-size:13px;border-radius:10px}
 /* ===== 9.52 Supervivencia ===== */

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.52.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.52.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797505019">
+<meta name="game-build" content="1797505952">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4234,7 +4234,22 @@ body.calm #tutSpot.gd{animation:none}
 .ggsel{display:flex;gap:8px;justify-content:center}
 .ggslot{width:84px;height:84px;border-radius:14px;border:2px dashed #a78bfa;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7em;text-align:center}
 .ggslot i{font-style:normal;font-size:2em;opacity:.4}
+.ggslot{position:relative;user-select:none;-webkit-user-select:none}.ggslot img{pointer-events:none;-webkit-user-drag:none}
+.ggslot.full{cursor:grab;touch-action:none;border-style:solid;background:color-mix(in srgb,#7a4ae0 10%,var(--panel,#fff));transition:box-shadow .15s}
+.ggslot.drag{cursor:grabbing;z-index:5;opacity:.9;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:none}
+.ggslot.ov{border:2px solid #16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.35)}
+.ggsn{position:absolute;top:3px;left:6px;font-size:1.1em;opacity:.7}
+.ggselh{text-align:center}
 .pkpc.on{outline:3px solid #16a34a;background:color-mix(in srgb,#16a34a 20%,var(--panel,#fff))}.pkpc.lk{opacity:.4}
+#ggPk .pkph{display:flex;justify-content:space-between;align-items:center;gap:8px}#ggPk .pkph h3{margin:0}
+#ggPk .pkpxb{width:38px;height:38px;min-width:0;padding:0;margin:0;flex:none;border-radius:50%;display:grid;place-items:center;font-size:16px}
+#ggPk .pkpg{width:100%;box-sizing:border-box;align-self:stretch;max-height:46vh;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;padding:8px;border-radius:12px;background:rgba(120,110,200,.08)}
+#ggPk .pkpc{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;margin:0;padding:8px 4px 6px;min-width:0;height:auto;border-radius:12px;background:var(--panel,#fff);color:var(--ink,#2b2550);border:2px solid var(--line,#d8d3f0);box-shadow:none;cursor:pointer}
+#ggPk .pkpc:hover{transform:translateY(-2px);border-color:#7b6cf6}
+#ggPk .pkpci{width:60px;height:60px;display:grid;place-items:center;overflow:hidden;flex:none}
+#ggPk .pkpc small{display:block;width:100%;font-size:11px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-align:center}
+#ggPk .pkpc.rR{border-color:#5aa9f0}#ggPk .pkpc.rE{border-color:#b06cf0}#ggPk .pkpc.rM{border-color:#f0a43a}#ggPk .pkpc.rL{border-color:#e64a6a}
+#ggPk .pkpc.on{outline:3px solid #16a34a;border-color:#16a34a;background:color-mix(in srgb,#16a34a 20%,var(--panel,#fff))}#ggPk .pkpc.lk{opacity:.4}
 #mbM #mbX{min-width:34px;height:34px;padding:0;border-radius:50%;background:color-mix(in srgb,#7a4ae0 8%,var(--panel,#fff));color:var(--ink);border:1px solid var(--line,#e4e1ef);box-shadow:none;font-size:16px;line-height:1}
 #mbM .mbff{background:var(--panel,#fff);color:color-mix(in srgb,#c33 75%,var(--ink));border:1px solid color-mix(in srgb,#c33 40%,var(--panel,#fff));box-shadow:none;padding:6px 12px;font-size:13px;border-radius:10px}
 /* ===== 9.52 Supervivencia ===== */
@@ -4338,7 +4353,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.52.1</small>
+    <small class="pcver">Versión 9.52.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9146,8 +9161,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.52.1";
+const GAME_VER="9.52.2";
 const NEWS=[
+{v:"2026-12-17-9.52.2",ver:"9.52.2",at:"2026-12-17T12:12",t:"🔧 Mejoras",l:["Guerra de Gremios: al elegir tu equipo puedes arrastrar los Pokémon elegidos (con el ratón o con el dedo) para cambiar su orden. El 1.º es el que sale primero al combate.","Toca uno de los elegidos para quitarlo del equipo.","La lista para elegir Pokémon de la Guerra ahora se ve en cuadrícula, igual que en el resto del juego, y se lee bien con el tema oscuro."]},
 {v:"2026-12-17-9.52.1",ver:"9.52.1",at:"2026-12-17T11:56",t:"🔧 Arreglos",l:["Supervivencia: con el tema oscuro ya se leen bien los textos de la sala de espera, las horas, las acciones, el equipo y la clasificación.","Combates de Guerra de Gremios y Supervivencia: el contador, el resultado y los botones también se adaptan al tema oscuro."]},
 {v:"2026-12-17-952",ver:"9.52",at:"2026-12-17T10:13",t:"👑 ¡Llega la Supervivencia de 50 entrenadores!",tt:"Un battle royale en directo: el último en pie gana",l:["Nueva sección Online → 👑 Supervivencia. Hay partidas todos los días a las 13:00, 17:00, 20:00 y 22:00.","Media hora antes se abre la inscripción, que cuesta tickets (según tu pueblo). Si no se llega a 50 entrenadores, el resto de plazas son bots 🤖, así que siempre se juega.","Todos empezáis con 1 Pokémon al azar a nivel 50 en un mapa de 11×11 zonas de distintos tipos.","Cada ronda dura 25 segundos: muévete a una zona vecina, explora (Pokémon salvajes para tu equipo de hasta 3, Pociones, Revivir, Éter…), cúrate o escóndete.","Si coincides en una zona con otro entrenador, combatís en la arena de siempre. Tienes 25 segundos para elegir cada turno; si no, se elige solo. Quien pierde queda eliminado.","La tormenta 🌪️ va cerrando el mapa hacia el centro y hace daño a quien se queda fuera.","Premios para los 10 primeros y por cada eliminación. Del 11.º al 25.º recuperas la entrada. El ganador se lleva Master Ball y una 👑 junto a su nombre en el chat durante una semana.","Todo lo decide el servidor: nadie puede hacer trampas. Si te eliminan, puedes seguir viendo la partida hasta el final.","Ya está en la Guía (Menú → Más → 📖 Guía)."]},
 {v:"2026-12-17-9511",ver:"9.51.1",at:"2026-12-17T10:06",t:"🔧 Arreglos/Mejoras",l:["Los combates de la Guerra de Gremios ahora son iguales que los combates normales: la misma arena, con el entrenador rival, la Poké Ball, las animaciones de cada ataque, las barras de PS y el menú de movimientos y de equipo de siempre.","Los Guardianes salen como un entrenador veterano y los defensores de otros gremios, con su nombre.","Cuando cae un Pokémon del rival, saca el siguiente en el mismo turno: ya no hace falta pulsar otra vez.","El combate lo sigue decidiendo el servidor, así que nadie puede hacer trampas."]},
@@ -9725,7 +9741,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797505019";
+const GAME_B="1797505952";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -29047,7 +29063,7 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest
 const GGP={k:"",sel:[],q:""};
 function ggPick(k){GGP.k=k;GGP.sel=(S.ggTm||[]).filter(n=>S.owned&&S.owned[n]>0&&ggCan(n)).slice(0,3);GGP.q="";let m=$("ggPk");if(m)m.remove();m=document.createElement("div");m.id="ggPk";m.className="ggpk";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
   m.innerHTML='<div class="nxmw"><div class="pkph"><h3>'+(k==="atk"?'⚔️ Equipo para atacar '+esc(GG_T[GG.sel][0]):'🛡️ Equipo defensor de '+esc(GG_T[GG.sel][0]))+'</h3><button type="button" class="alt pkpxb" data-ggx="1" aria-label="Cerrar">✕</button></div>'+
-    '<small class="mut">Elige 3 Pokémon tuyos (como mucho 1 legendario o singular). Todos lucharán a nivel 50.</small><div class="ggsel" id="ggSel"></div><div class="tfil"><input id="ggQ" placeholder="🔍 Buscar Pokémon…" autocomplete="off"></div><div class="pkpg" id="ggG"></div>'+
+    '<small class="mut">Elige 3 Pokémon tuyos (como mucho 1 legendario o singular). Todos lucharán a nivel 50.</small><div class="ggsel" id="ggSel"></div><small class="mut ggselh">Arrastra para cambiar el orden (el 1.º sale primero). Toca uno para quitarlo.</small><div class="tfil"><input id="ggQ" placeholder="🔍 Buscar Pokémon…" autocomplete="off"></div><div class="pkpg" id="ggG"></div>'+
     '<button type="button" class="red" id="ggGo" disabled>'+(k==="atk"?'⚔️ ¡Al ataque!':'🛡️ Guardar defensa')+'</button></div>';
   document.body.appendChild(m);ggPickDraw()}
 function ggPickDraw(){const g=$("ggG");if(!g)return;const q=nrm(GGP.q||""),own=Object.keys(S.owned||{}).filter(n=>S.owned[n]>0&&PM[n]);
@@ -29055,13 +29071,28 @@ function ggPickDraw(){const g=$("ggG");if(!g)return;const q=nrm(GGP.q||""),own=O
   const L=own.filter(n=>!q||nrm(n).includes(q)).sort((a,b)=>pw(b)-pw(a)||a.localeCompare(b)).slice(0,240);
   const legN=GGP.sel.filter(ggLeg).length;
   g.innerHTML=L.map(n=>{const on=GGP.sel.includes(n),bad=!ggCan(n),lk=!on&&(GGP.sel.length>=3||(ggLeg(n)&&legN>=1)||bad);return '<button type="button" class="pkpc r'+PM[n][2]+(on?' on':'')+(lk?' lk':'')+'" data-ggpn="'+esc(n)+'"'+(bad?' title="Sin ataques a nivel 50"':'')+'><span class="pkpci">'+ico(PM[n],56)+'</span><small>'+esc(n)+'</small></button>'}).join("")||'<small class="mut">No tienes Pokémon que coincidan.</small>';
-  $("ggSel").innerHTML=[0,1,2].map(i=>{const n=GGP.sel[i];return '<span class="ggslot">'+(n?ico(PM[n],48)+'<small>'+esc(n)+'</small>':'<i>?</i>')+'</span>'}).join("");
+  $("ggSel").innerHTML=[0,1,2].map(i=>{const n=GGP.sel[i];return '<span class="ggslot'+(n?' full':'')+'" data-ggs="'+i+'"'+(n?' title="Arrastra para mover · toca para quitar"':'')+'><b class="ggsn">'+(i+1)+'</b>'+(n?ico(PM[n],48)+'<small>'+esc(n)+'</small>':'<i>?</i>')+'</span>'}).join("");
   $("ggGo").disabled=GGP.sel.length!==3}
 document.addEventListener("click",e=>{const M2=$("ggPk");if(!M2||!M2.contains(e.target))return;const t=e.target;
   if(t===M2||t.closest("[data-ggx]")){M2.remove();return}
   const c=t.closest("[data-ggpn]");if(c){const n=c.dataset.ggpn,i=GGP.sel.indexOf(n);if(i>=0)GGP.sel.splice(i,1);else{if(!ggCan(n)){toast("Ese Pokémon no tiene ataques que hagan daño a nivel 50.");return}if(GGP.sel.length>=3){toast("Ya tienes 3. Quita uno antes.");return}if(ggLeg(n)&&GGP.sel.some(ggLeg)){toast("Como mucho 1 legendario o singular por equipo.");return}GGP.sel.push(n)}snd("ui");ggPickDraw();return}
   if(t.closest("#ggGo")){const tm=GGP.sel.slice();S.ggTm=tm;save();M2.remove();if(GGP.k==="atk")ggAttack(GG.sel,tm);else ggDefend(GG.sel,tm)}});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="ggQ"){GGP.q=e.target.value;ggPickDraw()}});
+let GGD=null;
+function ggSlotAt(x,y){let r=null;document.querySelectorAll("#ggSel .ggslot").forEach(s=>{if(GGD&&s===GGD.s)return;const b=s.getBoundingClientRect();if(x>=b.left-8&&x<=b.right+8&&y>=b.top-8&&y<=b.bottom+8)r=s});return r}
+function ggDragEnd(e,ok){const D=GGD;GGD=null;if(!D)return;document.querySelectorAll("#ggSel .ggslot").forEach(x=>{x.classList.remove("ov","drag");x.style.transform=""});
+  if(!ok)return;const i=D.i;
+  if(!D.mv){GGP.sel.splice(i,1);snd("ui");ggPickDraw();return}
+  const o=ggSlotAt(e.clientX,e.clientY);if(!o)return;let j=Math.min(+o.dataset.ggs,GGP.sel.length-1);if(j===i)return;
+  const n=GGP.sel.splice(i,1)[0];GGP.sel.splice(j,0,n);snd("ui");ggPickDraw()}
+document.addEventListener("pointerdown",e=>{const s=e.target.closest&&e.target.closest("#ggSel .ggslot.full");if(!s||(e.button!=null&&e.button>0))return;
+  e.preventDefault();GGD={i:+s.dataset.ggs,x:e.clientX,y:e.clientY,s,mv:0,id:e.pointerId};try{s.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener("pointermove",e=>{if(!GGD||e.pointerId!==GGD.id)return;const dx=e.clientX-GGD.x,dy=e.clientY-GGD.y;if(!GGD.mv&&Math.hypot(dx,dy)<6)return;
+  GGD.mv=1;GGD.s.classList.add("drag");GGD.s.style.transform="translate("+dx+"px,"+dy+"px)";const o=ggSlotAt(e.clientX,e.clientY);
+  document.querySelectorAll("#ggSel .ggslot").forEach(x=>x.classList.toggle("ov",x===o))});
+document.addEventListener("pointerup",e=>{if(GGD&&e.pointerId===GGD.id)ggDragEnd(e,1)});
+document.addEventListener("pointercancel",e=>{if(GGD&&e.pointerId===GGD.id)ggDragEnd(e,0)});
+document.addEventListener("dragstart",e=>{if(e.target.closest&&e.target.closest("#ggSel"))e.preventDefault()});
 
 async function ggDefend(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=await FB.juego({m:"gg",op:"defender",t,g:ggMyG(),tm});GG.busy=false;
   if(!r||!r.ok){toast(ggErr(r));ggUI();return}GG.mine={t,g:ggMyG(),tm,n:pvNick()};GG.dfs[t]=null;snd("win");toast("🛡️ ¡Tu equipo defiende "+GG_T[t][0]+"! Control: "+r.pc);
@@ -29357,7 +29388,7 @@ const GUIA=[
   {go:"h:soc/frP",t:"👥 Amigos",d:"Envía solicitudes con el apodo de otro jugador. Verás cuándo están conectados y podrás retarlos o invitarlos a tu sala 2 vs 2."},
   {go:"h:soc/chatP",t:"💬 Chat",d:"Chat general, de gremio y privado con tus amigos, en un panel lateral."},
   {go:"h:soc/gdP",t:"🛡️ Gremios",d:"Únete a uno o funda el tuyo con nombre, siglas, icono y bandera (hasta 30 miembros). Sus siglas salen junto a tu apodo en el PVP."},
-  {go:"h:soc/ggP",since:"9.51",t:"⚔️ Guerra de Gremios",d:"Cada semana (de lunes a domingo) los gremios se disputan 12 territorios del mapa a base de combates. Tienes <b>5 ataques al día</b>: eliges 3 de tus Pokémon (máximo 1 legendario o singular) y luchas contra el equipo que dejó un defensor del gremio dueño, o contra los Guardianes si el territorio es neutral. Cada victoria baja el control de la zona; cuando llega a 0, tu gremio la conquista. Para proteger lo vuestro, deja un equipo <b>defendiendo</b>: lucha por ti aunque no estés conectado. Todos los combates son a nivel 50 y los decide el servidor. El lunes, cobra el premio según los territorios de tu gremio (y extra si quedó campeón)."},
+  {go:"h:soc/ggP",since:"9.51",t:"⚔️ Guerra de Gremios",d:"Cada semana (de lunes a domingo) los gremios se disputan 12 territorios del mapa a base de combates. Tienes <b>5 ataques al día</b>: eliges 3 de tus Pokémon (máximo 1 legendario o singular; arrastra las casillas de arriba para cambiar el orden, el 1.º sale primero) y luchas contra el equipo que dejó un defensor del gremio dueño, o contra los Guardianes si el territorio es neutral. Cada victoria baja el control de la zona; cuando llega a 0, tu gremio la conquista. Para proteger lo vuestro, deja un equipo <b>defendiendo</b>: lucha por ti aunque no estés conectado. Todos los combates son a nivel 50 y los decide el servidor. El lunes, cobra el premio según los territorios de tu gremio (y extra si quedó campeón)."},
   {go:"h:soc/wonP",t:"✨ Intercambio Milagroso",d:"Manda un Pokémon y recibe al azar el que haya mandado otro entrenador."},
   {go:"h:soc/mktP",t:"🛒 Mercadillo",d:"Compra y vende Pokémon y objetos con otros jugadores por tickets. Al vender cobras solo (con un 5&nbsp;% de comisión)."},
   {go:"h:soc/parP",t:"💞 Pareja",d:"Forma pareja con otro jugador de la Exploración: más experiencia juntos, un regalo al día y los días que lleváis juntos."}]},
@@ -29856,7 +29887,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.52.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.52.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

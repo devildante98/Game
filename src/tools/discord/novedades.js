@@ -27,7 +27,8 @@ function novedades() {
 const WEB = "https://pokegachaonline.es";
 // mensajes como los que se ponían a mano en #novedades: la portada «NOVEDADES» y debajo el título, la mención al rol de avisos,
 // la lista con viñetas y el enlace al juego. Si no cabe en un mensaje (2000 letras), sigue en otro.
-const limpiar = (x) => String(x).replace(/@/g, "@​").replace(/([\\*_~`|])/g, "\\$1");
+// las novedades son texto plano: si se cuela alguna etiqueta HTML (<b>…) o &nbsp;, se quita
+const limpiar = (x) => String(x).replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").replace(/@/g, "@​").replace(/([\\*_~`|])/g, "\\$1");
 function mensajes(o, rol) {
   const ic = (/^(\p{Extended_Pictographic}️?)/u.exec(o.t || "") || [])[1] || "🆕";
   const tit = o.tt ? String(o.tt) : /Arreglos|Mejoras/.test(o.t || "") ? "Arreglos y mejoras" : "¡Novedades!";

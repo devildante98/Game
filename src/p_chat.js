@@ -27,7 +27,7 @@ function chUnsub(k){if(CH.unsub[k]){try{CH.unsub[k]()}catch(e){}delete CH.unsub[
 let _chSync="";
 function chSync(){
   if(!window.FB||!window.FB.chWatch||!chMe())return;
-  const want=["global"];if(GS.gid)want.push("g:"+GS.gid);Object.keys(FR.l||{}).slice(0,40).forEach(u=>want.push("d:"+dmKey(u)));
+  const want=["global"];if(GS.gid)want.push("g:"+GS.gid);chDmIds().slice(0,50).forEach(u=>want.push("d:"+dmKey(u)));
   CH.lim=CH.lim||{};want.forEach(k=>{if(CH.unsub[k]&&CH.lim[k]!==chLimFor(k)){try{CH.unsub[k]()}catch(e){}delete CH.unsub[k];_chSync=""}});
   const key=want.join("|")+"#"+want.filter(k=>CH.unsub[k]).length;if(key===_chSync)return;_chSync=key;
   Object.keys(CH.unsub).forEach(k=>{if(!want.includes(k))chUnsub(k)});want.forEach(chSub);
@@ -69,11 +69,18 @@ function chToggle(v){
 }
 // conversaciones privadas: primero las personas con las que hablaste por última vez; las que no tienen mensajes, por orden alfabético
 const chDmAt=u=>{const l=CH.msgs["d:"+dmKey(u)]||[];return l.length?(l[l.length-1].at||0):0};
+// (9.50) conversaciones privadas: tus amigos, más el equipo del juego que te haya escrito (buzón dmin) y, si eres
+// administrador, los jugadores a los que has escrito tú desde el buzón (S.dmOut)
+CH.st={};
+const chDmIds=()=>[...new Set([...Object.keys(FR.l||{}),...Object.keys(CH.st||{}),...Object.keys((typeof S!=="undefined"&&S&&S.dmOut)||{})])];
+const chStaff=u=>!!(CH.st&&CH.st[u]);
+setInterval(()=>{try{if(CH.stUn||!window.FB||!window.FB.dminWatch||!chMe())return;CH.stUn=window.FB.dminWatch(L=>{if(!L)return;const o={};L.forEach(x=>{o[x.u]=x;if(x.n&&!FRN[x.u])FRN[x.u]=pvClean(x.n)});CH.st=o;try{chSync();chBtn();if(CH.open){chTabs();if(CH.tab==="dm"&&!CH.dm)chRender()}}catch(e){}})}catch(e){}},4000);
+try{if(typeof S!=="undefined"&&S&&S.dmOut)Object.keys(S.dmOut).forEach(u=>{if(!FRN[u]&&S.dmOut[u].n)FRN[u]=S.dmOut[u].n})}catch(e){}
 const chDmSort=ids=>ids.slice().sort((a,b)=>chDmAt(b)-chDmAt(a)||String(frName(a)).localeCompare(String(frName(b))));
 const chDmMatch=(u,q)=>!q||nrm(pvClean(frName(u)||"")).includes(q)||nrm(pvClean((FR.l[u]||{}).n||"")).includes(q);
 document.addEventListener("input",e=>{const t=e.target;if(!t)return;if(t.id==="chDmQ"){CH.dq=t.value;chRender(true)}else if(t.id==="chHubQ"){CH.hq=t.value;chHubUI()}});
 function chTabs(){
-  const t=$("chTabs");if(!t)return;const gu=GS.gid?chUnread("g:"+GS.gid):0,du=Object.keys(FR.l||{}).reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
+  const t=$("chTabs");if(!t)return;const gu=GS.gid?chUnread("g:"+GS.gid):0,du=chDmIds().reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
   const b=(k,lab,n)=>'<button class="'+(CH.tab===k?'on':'')+'" data-cht="'+k+'">'+lab+(n?'<i>'+n+'</i>':'')+'</button>';
   t.innerHTML=b("global","🌍 Global",0)+b("guild","🛡️ Gremio",gu)+b("dm","👥 Amigos",du);
 }
@@ -84,14 +91,14 @@ function chRender(keep){
   $("chF").hidden=false;sub.innerHTML="";
   if(!window.FB||!me){L.innerHTML='<p class="chempty">Inicia sesión con tu cuenta para chatear con otros jugadores.</p>';$("chF").hidden=true;return}
   if(CH.tab==="guild"&&!GS.gid){L.innerHTML='<p class="chempty">Únete a un gremio para hablar con sus miembros. Lo encontrarás en Social → Gremio.</p>';$("chF").hidden=true;return}
-  {const qw=$("chDmQw");if(qw)qw.hidden=!(CH.tab==="dm"&&!CH.dm&&Object.keys(FR.l||{}).length)}
+  {const qw=$("chDmQw");if(qw)qw.hidden=!(CH.tab==="dm"&&!CH.dm&&chDmIds().length)}
   if(CH.tab==="dm"&&!CH.dm){
-    const all=Object.keys(FR.l||{}),q=nrm(CH.dq||""),ids=chDmSort(all).filter(u=>chDmMatch(u,q));$("chF").hidden=true;
+    const all=chDmIds(),q=nrm(CH.dq||""),ids=chDmSort(all).filter(u=>chDmMatch(u,q));$("chF").hidden=true;
     if(all.length&&!ids.length){L.innerHTML='<p class="chempty">Ningún amigo coincide con «'+esc(CH.dq)+'».</p>';return}
-    L.innerHTML=ids.length?'<div class="chdml">'+ids.map(u=>{const k="d:"+dmKey(u),l=CH.msgs[k]||[],last=l[l.length-1],n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chdm="'+esc(u)+'"><span class="chav">'+(last&&last.u===u?chAv(last.tr):'👤')+'</span><span class="chdmt"><b>'+esc(frName(u))+'</b><small>'+(last?esc((last.u===me?"Tú: ":"")+(last.p?"📸 Pokémon: "+last.p.n:last.t)).slice(0,60):"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'</button>'}).join("")+'</div>':'<p class="chempty">Añade amigos en Social → Amigos para poder escribirles en privado.</p>';
+    L.innerHTML=ids.length?'<div class="chdml">'+ids.map(u=>{const k="d:"+dmKey(u),l=CH.msgs[k]||[],last=l[l.length-1],n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chdm="'+esc(u)+'"><span class="chav">'+(last&&last.u===u?chAv(last.tr):'👤')+'</span><span class="chdmt"><b>'+(chStaff(u)?'🛡️ ':'')+esc(frName(u))+'</b><small>'+(last?esc((last.u===me?"Tú: ":"")+(last.p?"📸 Pokémon: "+last.p.n:last.t)).slice(0,60):"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'</button>'}).join("")+'</div>':'<p class="chempty">Añade amigos en Social → Amigos para poder escribirles en privado.</p>';
     return;
   }
-  if(CH.tab==="dm"&&CH.dm){const f=(FR.l||{})[CH.dm];sub.innerHTML='<button class="chback" data-chback="1">← Amigos</button><b>'+esc(pvClean(f?f.n:"Amigo"))+'</b><span class="mut">Conversación privada</span>'}
+  if(CH.tab==="dm"&&CH.dm){sub.innerHTML='<button class="chback" data-chback="1">← Amigos</button><b>'+esc(pvClean(frName(CH.dm)))+'</b><span class="mut">'+(chStaff(CH.dm)?'🛡️ Equipo del juego · ':'')+'Conversación privada</span>'}
   else if(CH.tab==="guild"&&GS.doc)sub.innerHTML='<span class="mut">Solo lo ven los miembros de</span> <b>'+esc(GS.doc.name||"tu gremio")+'</b>';
   else if(CH.tab==="global")sub.innerHTML='<span class="mut">Sé amable 😊 · Pulsa un nombre para ver su perfil</span>';
   const k=chKey();chSub(k);const list=(CH.msgs[k]||[]).filter(m=>!chMuted(m.u));
@@ -155,17 +162,17 @@ chBtn();
 function chOpenAt(tab,dm){hubClose();CH.tab=tab||"global";CH.dm=dm||null;CH.emo=CH.pick=false;if(CH.open){chPanels();chTabs();chRender()}else chToggle(true);snd("ui")}
 nxPanel("chatP","💬 Chat","Habla con todos los jugadores, con tu gremio o en privado con tus amigos. El chat se abre en un panel lateral, así que puedes seguir jugando mientras hablas.");
 {const g=HUB.find(x=>x.k==="soc");if(g&&!g.tabs.some(t=>t[0]==="chatP")){g.tabs.splice(1,0,["chatP","Chat"]);g.d="Amigos, chat, intercambios y gremio"}HUBP.chatP="soc";HUBR.chatP=()=>chHubUI()}
-function chLast(k){const l=CH.msgs[k]||[],m=[...l].reverse().find(x=>!chMuted(x.u));return m?(m.sys?esc(m.t||""):esc(pvClean(m.n||""))+": "+esc(m.inv?"✉️ Invitación":m.img?"📷 Foto temporal":m.p?"📸 "+m.p.n:m.t||"").slice(0,70)):""}
+function chLast(k){const l=CH.msgs[k]||[],m=[...l].reverse().find(x=>!chMuted(x.u));return m?(m.sys?esc(m.t||""):esc(pvClean(m.n||""))+": "+esc(m.inv?(m.inv.k==="code"?"🎁 Código de regalo":"✉️ Invitación"):m.img?"📷 Foto temporal":m.p?"📸 "+m.p.n:m.t||"").slice(0,70)):""}
 function chHubUI(){
   const box=$("chatPB");if(!box)return;const on=!!(window.FB&&chMe());if(on)chSync();
   const card=(ic,t,d,k,btn,attr,n,last)=>'<div class="chcard"><span class="chci">'+ic+'</span><div><b>'+t+(n?' <i class="chcn">'+n+'</i>':'')+'</b><small class="mut">'+d+'</small>'+(last?'<small class="chcl">'+last+'</small>':'')+'</div><button class="red" '+attr+'>'+btn+'</button></div>';
   if(!on){box.innerHTML='<p class="mut">Inicia sesión con tu cuenta para chatear con otros jugadores.</p>';return}
-  const ids=Object.keys(FR.l||{}),du=ids.reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
+  const ids=chDmIds(),du=ids.reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
   let h='<div class="chcards">'+card("🌍","Chat global","Todos los jugadores conectados","global","Abrir",'data-cho="global"',0,chLast("global"))+
     card("🛡️","Chat del gremio",GS.gid?"Solo para los miembros de "+esc((GS.doc&&GS.doc.name)||"tu gremio"):"Únete a un gremio para usarlo","guild","Abrir",'data-cho="guild"'+(GS.gid?'':' disabled'),GS.gid?chUnread("g:"+GS.gid):0,GS.gid?chLast("g:"+GS.gid):"")+
     card("👥","Mensajes privados",ids.length?ids.length+" amigo"+(ids.length===1?"":"s"):"Añade amigos para escribirles","dm","Abrir",'data-cho="dm"',du,"")+'</div>';
   const q=nrm(CH.hq||""),L2=chDmSort(ids).filter(u=>chDmMatch(u,q));
-  if(ids.length)h+='<h3 class="shh">Escribir a un amigo</h3>'+(ids.length>1?'<div class="shopqw"><input id="chHubQ" type="search" placeholder="🔍 Buscar conversación…" aria-label="Buscar conversación" autocomplete="off" value="'+esc(CH.hq||"")+'"></div>':'')+(L2.length?'':'<small class="mut">Ningún amigo coincide con «'+esc(CH.hq||"")+'».</small>')+'<div class="chdml">'+L2.map(u=>{const k="d:"+dmKey(u),n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chodm="'+esc(u)+'"><span class="chav">👤</span><span class="chdmt"><b>'+esc(frName(u))+'</b><small>'+(chLast(k)||"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'<span>💬</span></button>'}).join("")+'</div>';
+  if(ids.length)h+='<h3 class="shh">Escribir a un amigo</h3>'+(ids.length>1?'<div class="shopqw"><input id="chHubQ" type="search" placeholder="🔍 Buscar conversación…" aria-label="Buscar conversación" autocomplete="off" value="'+esc(CH.hq||"")+'"></div>':'')+(L2.length?'':'<small class="mut">Ningún amigo coincide con «'+esc(CH.hq||"")+'».</small>')+'<div class="chdml">'+L2.map(u=>{const k="d:"+dmKey(u),n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chodm="'+esc(u)+'"><span class="chav">'+(chStaff(u)?'🛡️':'👤')+'</span><span class="chdmt"><b>'+esc(frName(u))+'</b><small>'+(chLast(k)||"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'<span>💬</span></button>'}).join("")+'</div>';
   const a=document.activeElement,af=a&&a.id==="chHubQ",pos=af?a.selectionStart:null;box.innerHTML=h;if(af){const i=$("chHubQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cho],[data-chodm],[data-frmsg]");if(!b)return;

@@ -107,6 +107,15 @@ match /gchats/{gid}/msgs/{m} {
     && request.auth.uid in get(/databases/$(database)/documents/guilds/$(gid)).data.members && !banned();
   allow delete: if request.auth != null && (resource.data.u == request.auth.uid || isAdmin());
 }
+// (9.50) buzón del equipo: un ADMINISTRADOR puede abrir una conversación privada con cualquier jugador (por ejemplo, para
+// mandarle un código de regalo personal). dmin/{jugador}/f/{admin} le dice al jugador que tiene esa conversación aunque no
+// seáis amigos. Solo lo escriben administradores (para sí mismos como remitentes) y solo lo lee el destinatario.
+match /dmin/{to}/f/{from} {
+  allow read: if request.auth != null && request.auth.uid == to;
+  allow create, update: if isAdmin() && request.auth.uid == from && to != from
+    && request.resource.data.keys().hasOnly(['n', 'at']) && str(request.resource.data.n, 30) && num(request.resource.data.at, 0, 9999999999999);
+  allow delete: if request.auth != null && (request.auth.uid == to || isAdmin());
+}
 match /dms/{pair}/msgs/{m} {
   allow read: if request.auth != null && request.auth.uid in pair.split('_');
   allow create: if request.auth != null && request.resource.data.u == request.auth.uid

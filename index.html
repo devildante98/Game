@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.49"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.50"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797418827">
+<meta name="game-build" content="1797493762">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4226,7 +4226,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.49</small>
+    <small class="pcver">Versión 9.50</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9034,8 +9034,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.49";
+const GAME_VER="9.50";
 const NEWS=[
+{v:"2026-12-17-9.50",ver:"9.50",at:"2026-12-17T08:49",t:"🎁 Códigos personales por el chat",l:["Si el equipo del juego tiene un código de regalo personal para ti, ahora te lo puede mandar por <b>mensaje privado en el chat</b>, aunque no seáis amigos.","Te llega como una tarjeta con el botón <b>🎁 Canjear</b>: un toque y el premio es tuyo. Sigue siendo solo para tu cuenta.","Las conversaciones con el equipo salen en tus mensajes privados con el escudo 🛡️, y puedes contestar."]},
 {v:"2026-12-16-9.49",ver:"9.49",at:"2026-12-16T12:00",t:"🔒 Códigos de regalo personales",l:["Ahora hay códigos de regalo <b>personales</b>: van a nombre de uno o varios jugadores, y solo esas cuentas los pueden canjear.","Si otra persona se entera del código y lo intenta canjear, no le funciona: el servidor comprueba que el código sea para su cuenta.","Los códigos personales no salen en la lista pública de códigos."]},
 {v:"2026-12-16-9.48.1",ver:"9.48.1",at:"2026-12-16T10:06",t:"🎫 Más experiencia del pase por combatir",l:["Los combates dan mucha más experiencia para el pase de temporada: <b>+30</b> por combate ganado (antes +12) y <b>+20 extra</b> si es contra un entrenador (antes +6).","PVP: <b>+25</b> por jugar y <b>+25 extra</b> si ganas (antes +15 y +10). Derrotar al jefe de la semana da <b>+50</b>.","Para que no se pueda completar el pase en una tarde, los combates dan como máximo <b>1.500 XP al día</b> (en el pase ves cuánto llevas hoy). Lo demás no cambia."]},
 {v:"2026-12-16-9.48",ver:"9.48",at:"2026-12-16T10:04",t:"🔒 Salas privadas en el Bingo",tt:"Juega solo con tus colegas",l:["En el Bingo hay un botón nuevo: <b>🔒 Crear sala privada</b>. Te da un código de 6 letras para pasárselo a quien tú quieras.","Solo quien tenga el código puede ver y entrar en esa partida: nadie más se puede colar.","También puedes entrar con un código que te pasen (<b>🔑 Entrar con código</b>) o invitar por mensaje privado o en el chat del gremio. Tus últimos códigos se guardan para volver con un toque.","Mismo horario y mismo precio de cartón que la sala que elijas. Hacen falta 2 jugadores, como siempre.","El bote es el 90&nbsp;% de lo vendido, sin mínimo, y hay objetos y Pokémon sorpresa para quien cante. Las salas privadas no dan Puntos del Casino ni cuentan para la racha.","La guía tiene un paso nuevo que lo explica."]},
@@ -9608,7 +9609,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797418827";
+const GAME_B="1797493762";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -10829,7 +10830,7 @@ function chUnsub(k){if(CH.unsub[k]){try{CH.unsub[k]()}catch(e){}delete CH.unsub[
 let _chSync="";
 function chSync(){
   if(!window.FB||!window.FB.chWatch||!chMe())return;
-  const want=["global"];if(GS.gid)want.push("g:"+GS.gid);Object.keys(FR.l||{}).slice(0,40).forEach(u=>want.push("d:"+dmKey(u)));
+  const want=["global"];if(GS.gid)want.push("g:"+GS.gid);chDmIds().slice(0,50).forEach(u=>want.push("d:"+dmKey(u)));
   CH.lim=CH.lim||{};want.forEach(k=>{if(CH.unsub[k]&&CH.lim[k]!==chLimFor(k)){try{CH.unsub[k]()}catch(e){}delete CH.unsub[k];_chSync=""}});
   const key=want.join("|")+"#"+want.filter(k=>CH.unsub[k]).length;if(key===_chSync)return;_chSync=key;
   Object.keys(CH.unsub).forEach(k=>{if(!want.includes(k))chUnsub(k)});want.forEach(chSub);
@@ -10871,11 +10872,18 @@ function chToggle(v){
 }
 // conversaciones privadas: primero las personas con las que hablaste por última vez; las que no tienen mensajes, por orden alfabético
 const chDmAt=u=>{const l=CH.msgs["d:"+dmKey(u)]||[];return l.length?(l[l.length-1].at||0):0};
+// (9.50) conversaciones privadas: tus amigos, más el equipo del juego que te haya escrito (buzón dmin) y, si eres
+// administrador, los jugadores a los que has escrito tú desde el buzón (S.dmOut)
+CH.st={};
+const chDmIds=()=>[...new Set([...Object.keys(FR.l||{}),...Object.keys(CH.st||{}),...Object.keys((typeof S!=="undefined"&&S&&S.dmOut)||{})])];
+const chStaff=u=>!!(CH.st&&CH.st[u]);
+setInterval(()=>{try{if(CH.stUn||!window.FB||!window.FB.dminWatch||!chMe())return;CH.stUn=window.FB.dminWatch(L=>{if(!L)return;const o={};L.forEach(x=>{o[x.u]=x;if(x.n&&!FRN[x.u])FRN[x.u]=pvClean(x.n)});CH.st=o;try{chSync();chBtn();if(CH.open){chTabs();if(CH.tab==="dm"&&!CH.dm)chRender()}}catch(e){}})}catch(e){}},4000);
+try{if(typeof S!=="undefined"&&S&&S.dmOut)Object.keys(S.dmOut).forEach(u=>{if(!FRN[u]&&S.dmOut[u].n)FRN[u]=S.dmOut[u].n})}catch(e){}
 const chDmSort=ids=>ids.slice().sort((a,b)=>chDmAt(b)-chDmAt(a)||String(frName(a)).localeCompare(String(frName(b))));
 const chDmMatch=(u,q)=>!q||nrm(pvClean(frName(u)||"")).includes(q)||nrm(pvClean((FR.l[u]||{}).n||"")).includes(q);
 document.addEventListener("input",e=>{const t=e.target;if(!t)return;if(t.id==="chDmQ"){CH.dq=t.value;chRender(true)}else if(t.id==="chHubQ"){CH.hq=t.value;chHubUI()}});
 function chTabs(){
-  const t=$("chTabs");if(!t)return;const gu=GS.gid?chUnread("g:"+GS.gid):0,du=Object.keys(FR.l||{}).reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
+  const t=$("chTabs");if(!t)return;const gu=GS.gid?chUnread("g:"+GS.gid):0,du=chDmIds().reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
   const b=(k,lab,n)=>'<button class="'+(CH.tab===k?'on':'')+'" data-cht="'+k+'">'+lab+(n?'<i>'+n+'</i>':'')+'</button>';
   t.innerHTML=b("global","🌍 Global",0)+b("guild","🛡️ Gremio",gu)+b("dm","👥 Amigos",du);
 }
@@ -10886,14 +10894,14 @@ function chRender(keep){
   $("chF").hidden=false;sub.innerHTML="";
   if(!window.FB||!me){L.innerHTML='<p class="chempty">Inicia sesión con tu cuenta para chatear con otros jugadores.</p>';$("chF").hidden=true;return}
   if(CH.tab==="guild"&&!GS.gid){L.innerHTML='<p class="chempty">Únete a un gremio para hablar con sus miembros. Lo encontrarás en Social → Gremio.</p>';$("chF").hidden=true;return}
-  {const qw=$("chDmQw");if(qw)qw.hidden=!(CH.tab==="dm"&&!CH.dm&&Object.keys(FR.l||{}).length)}
+  {const qw=$("chDmQw");if(qw)qw.hidden=!(CH.tab==="dm"&&!CH.dm&&chDmIds().length)}
   if(CH.tab==="dm"&&!CH.dm){
-    const all=Object.keys(FR.l||{}),q=nrm(CH.dq||""),ids=chDmSort(all).filter(u=>chDmMatch(u,q));$("chF").hidden=true;
+    const all=chDmIds(),q=nrm(CH.dq||""),ids=chDmSort(all).filter(u=>chDmMatch(u,q));$("chF").hidden=true;
     if(all.length&&!ids.length){L.innerHTML='<p class="chempty">Ningún amigo coincide con «'+esc(CH.dq)+'».</p>';return}
-    L.innerHTML=ids.length?'<div class="chdml">'+ids.map(u=>{const k="d:"+dmKey(u),l=CH.msgs[k]||[],last=l[l.length-1],n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chdm="'+esc(u)+'"><span class="chav">'+(last&&last.u===u?chAv(last.tr):'👤')+'</span><span class="chdmt"><b>'+esc(frName(u))+'</b><small>'+(last?esc((last.u===me?"Tú: ":"")+(last.p?"📸 Pokémon: "+last.p.n:last.t)).slice(0,60):"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'</button>'}).join("")+'</div>':'<p class="chempty">Añade amigos en Social → Amigos para poder escribirles en privado.</p>';
+    L.innerHTML=ids.length?'<div class="chdml">'+ids.map(u=>{const k="d:"+dmKey(u),l=CH.msgs[k]||[],last=l[l.length-1],n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chdm="'+esc(u)+'"><span class="chav">'+(last&&last.u===u?chAv(last.tr):'👤')+'</span><span class="chdmt"><b>'+(chStaff(u)?'🛡️ ':'')+esc(frName(u))+'</b><small>'+(last?esc((last.u===me?"Tú: ":"")+(last.p?"📸 Pokémon: "+last.p.n:last.t)).slice(0,60):"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'</button>'}).join("")+'</div>':'<p class="chempty">Añade amigos en Social → Amigos para poder escribirles en privado.</p>';
     return;
   }
-  if(CH.tab==="dm"&&CH.dm){const f=(FR.l||{})[CH.dm];sub.innerHTML='<button class="chback" data-chback="1">← Amigos</button><b>'+esc(pvClean(f?f.n:"Amigo"))+'</b><span class="mut">Conversación privada</span>'}
+  if(CH.tab==="dm"&&CH.dm){sub.innerHTML='<button class="chback" data-chback="1">← Amigos</button><b>'+esc(pvClean(frName(CH.dm)))+'</b><span class="mut">'+(chStaff(CH.dm)?'🛡️ Equipo del juego · ':'')+'Conversación privada</span>'}
   else if(CH.tab==="guild"&&GS.doc)sub.innerHTML='<span class="mut">Solo lo ven los miembros de</span> <b>'+esc(GS.doc.name||"tu gremio")+'</b>';
   else if(CH.tab==="global")sub.innerHTML='<span class="mut">Sé amable 😊 · Pulsa un nombre para ver su perfil</span>';
   const k=chKey();chSub(k);const list=(CH.msgs[k]||[]).filter(m=>!chMuted(m.u));
@@ -10957,17 +10965,17 @@ chBtn();
 function chOpenAt(tab,dm){hubClose();CH.tab=tab||"global";CH.dm=dm||null;CH.emo=CH.pick=false;if(CH.open){chPanels();chTabs();chRender()}else chToggle(true);snd("ui")}
 nxPanel("chatP","💬 Chat","Habla con todos los jugadores, con tu gremio o en privado con tus amigos. El chat se abre en un panel lateral, así que puedes seguir jugando mientras hablas.");
 {const g=HUB.find(x=>x.k==="soc");if(g&&!g.tabs.some(t=>t[0]==="chatP")){g.tabs.splice(1,0,["chatP","Chat"]);g.d="Amigos, chat, intercambios y gremio"}HUBP.chatP="soc";HUBR.chatP=()=>chHubUI()}
-function chLast(k){const l=CH.msgs[k]||[],m=[...l].reverse().find(x=>!chMuted(x.u));return m?(m.sys?esc(m.t||""):esc(pvClean(m.n||""))+": "+esc(m.inv?"✉️ Invitación":m.img?"📷 Foto temporal":m.p?"📸 "+m.p.n:m.t||"").slice(0,70)):""}
+function chLast(k){const l=CH.msgs[k]||[],m=[...l].reverse().find(x=>!chMuted(x.u));return m?(m.sys?esc(m.t||""):esc(pvClean(m.n||""))+": "+esc(m.inv?(m.inv.k==="code"?"🎁 Código de regalo":"✉️ Invitación"):m.img?"📷 Foto temporal":m.p?"📸 "+m.p.n:m.t||"").slice(0,70)):""}
 function chHubUI(){
   const box=$("chatPB");if(!box)return;const on=!!(window.FB&&chMe());if(on)chSync();
   const card=(ic,t,d,k,btn,attr,n,last)=>'<div class="chcard"><span class="chci">'+ic+'</span><div><b>'+t+(n?' <i class="chcn">'+n+'</i>':'')+'</b><small class="mut">'+d+'</small>'+(last?'<small class="chcl">'+last+'</small>':'')+'</div><button class="red" '+attr+'>'+btn+'</button></div>';
   if(!on){box.innerHTML='<p class="mut">Inicia sesión con tu cuenta para chatear con otros jugadores.</p>';return}
-  const ids=Object.keys(FR.l||{}),du=ids.reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
+  const ids=chDmIds(),du=ids.reduce((a,u)=>a+chUnread("d:"+dmKey(u)),0);
   let h='<div class="chcards">'+card("🌍","Chat global","Todos los jugadores conectados","global","Abrir",'data-cho="global"',0,chLast("global"))+
     card("🛡️","Chat del gremio",GS.gid?"Solo para los miembros de "+esc((GS.doc&&GS.doc.name)||"tu gremio"):"Únete a un gremio para usarlo","guild","Abrir",'data-cho="guild"'+(GS.gid?'':' disabled'),GS.gid?chUnread("g:"+GS.gid):0,GS.gid?chLast("g:"+GS.gid):"")+
     card("👥","Mensajes privados",ids.length?ids.length+" amigo"+(ids.length===1?"":"s"):"Añade amigos para escribirles","dm","Abrir",'data-cho="dm"',du,"")+'</div>';
   const q=nrm(CH.hq||""),L2=chDmSort(ids).filter(u=>chDmMatch(u,q));
-  if(ids.length)h+='<h3 class="shh">Escribir a un amigo</h3>'+(ids.length>1?'<div class="shopqw"><input id="chHubQ" type="search" placeholder="🔍 Buscar conversación…" aria-label="Buscar conversación" autocomplete="off" value="'+esc(CH.hq||"")+'"></div>':'')+(L2.length?'':'<small class="mut">Ningún amigo coincide con «'+esc(CH.hq||"")+'».</small>')+'<div class="chdml">'+L2.map(u=>{const k="d:"+dmKey(u),n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chodm="'+esc(u)+'"><span class="chav">👤</span><span class="chdmt"><b>'+esc(frName(u))+'</b><small>'+(chLast(k)||"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'<span>💬</span></button>'}).join("")+'</div>';
+  if(ids.length)h+='<h3 class="shh">Escribir a un amigo</h3>'+(ids.length>1?'<div class="shopqw"><input id="chHubQ" type="search" placeholder="🔍 Buscar conversación…" aria-label="Buscar conversación" autocomplete="off" value="'+esc(CH.hq||"")+'"></div>':'')+(L2.length?'':'<small class="mut">Ningún amigo coincide con «'+esc(CH.hq||"")+'».</small>')+'<div class="chdml">'+L2.map(u=>{const k="d:"+dmKey(u),n=chUnread(k),f=FR.l[u];return '<button class="chdm" data-chodm="'+esc(u)+'"><span class="chav">'+(chStaff(u)?'🛡️':'👤')+'</span><span class="chdmt"><b>'+esc(frName(u))+'</b><small>'+(chLast(k)||"Sin mensajes todavía")+'</small></span>'+(n?'<i>'+n+'</i>':'')+'<span>💬</span></button>'}).join("")+'</div>';
   const a=document.activeElement,af=a&&a.id==="chHubQ",pos=af?a.selectionStart:null;box.innerHTML=h;if(af){const i=$("chHubQ");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cho],[data-chodm],[data-frmsg]");if(!b)return;
@@ -23492,7 +23500,7 @@ async function codeAdmUI(reload){const b=$("codeAPB");if(!b||!(typeof MOD!=="und
   const L=$("cdList");if(!L)return;
   L.innerHTML=CODES.length?CODES.map(c=>{const p={t:c.t,it:c.it,mon:c.mon,sh:c.sh},exp=c.until&&Date.now()>c.until,full=c.max&&(c.n||0)>=c.max;
     return '<div class="cdrow'+(c.on===false||exp||full?' off':'')+'"><b class="noi18n">'+esc(c.id)+'</b><span>'+esc(codePrizeTxt(p))+'</span><small>'+(c.n||0)+(c.max?' / '+c.max:'')+' usos'+(c.until?' · hasta el '+new Date(c.until).toLocaleDateString("es"):'')+(c.on===false?' · desactivado':exp?' · caducado':full?' · agotado':'')+(codeFor(c).length?' · 👤 solo para '+esc((Array.isArray(c.forN)?c.forN:[]).join(", ")||codeFor(c).length+' jugador'+(codeFor(c).length>1?'es':'')):c.pub?' · 📢 público':' · 🔒 oculto')+'</small>'+
-      (codeFor(c).length?'':'<button class="alt mini" data-cdpub="'+esc(c.id)+'">'+(c.pub?'Ocultar':'📢 Publicar')+'</button>')+'<button class="alt mini" data-cdon="'+esc(c.id)+'">'+(c.on===false?'Activar':'Desactivar')+'</button><button class="alt mini" data-cddel="'+esc(c.id)+'">🗑️</button></div>'}).join(""):'Todavía no hay códigos.'}
+      (codeFor(c).length?'<button class="red mini" data-cdchat="'+esc(c.id)+'">💬 Enviar por el chat</button>':'<button class="alt mini" data-cdpub="'+esc(c.id)+'">'+(c.pub?'Ocultar':'📢 Publicar')+'</button>')+'<button class="alt mini" data-cdon="'+esc(c.id)+'">'+(c.on===false?'Activar':'Desactivar')+'</button><button class="alt mini" data-cddel="'+esc(c.id)+'">🗑️</button></div>'}).join(""):'Todavía no hay códigos.'}
 const codeFor=c=>Array.isArray(c.for)?c.for:c.for?[c.for]:[];
 async function codeAdmSave(){const m=$("cdMsg"),c=codeClean($("cdC").value);if(c.length<3){m.textContent="El código debe tener al menos 3 letras o números.";return}
   if(CODES.some(x=>x.id===c)&&!(await askOk("El código «"+c+"» ya existe. ¿Sustituir su premio?")))return;
@@ -23507,9 +23515,30 @@ async function codeAdmSave(){const m=$("cdMsg"),c=codeClean($("cdC").value);if(c
   try{await window.FB.codeSet(c,d);if(d.pub){await window.FB.codePubSet(c,codePubData(Object.assign({},old||{},d)));dcAviso("codigo",c)}else if(old&&old.pub)await window.FB.codePubDel(c);m.textContent="✅ Código «"+c+"» creado: "+codePrizeTxt(d)+(fn.length?" · 👤 solo para "+fn.join(", "):"");if($("cdF"))$("cdF").value="";if($("cdP"))$("cdP").disabled=false;snd("win");$("cdC").value="";codeAdmUI(false)}catch(e){m.textContent="No se ha podido guardar ("+((e&&e.code)||"error")+")."}}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.closest("#codeAPB"))return;
   if(t.closest("#cdSave")){codeAdmSave();return}
+  const ch=t.closest("[data-cdchat]");if(ch){const c=CODES.find(x=>x.id===ch.dataset.cdchat);if(c)codeChatSend(c,ch);return}
   const on=t.closest("[data-cdon]");if(on){const c=CODES.find(x=>x.id===on.dataset.cdon);if(c)try{await window.FB.codeSet(c.id,{on:c.on===false});if(c.pub)await window.FB.codePubSet(c.id,{on:c.on===false});codeAdmUI()}catch(x){toast("No se ha podido cambiar.")}return}
   const pb=t.closest("[data-cdpub]");if(pb){const c=CODES.find(x=>x.id===pb.dataset.cdpub);if(c)try{if(c.pub){await window.FB.codePubDel(c.id);await window.FB.codeSet(c.id,{pub:false})}else{await window.FB.codeSet(c.id,{pub:true});await window.FB.codePubSet(c.id,codePubData(c));dcAviso("codigo",c.id)}codeAdmUI()}catch(x){toast("No se ha podido cambiar ("+((x&&x.code)||"error")+").")}return}
   const del=t.closest("[data-cddel]");if(del){if(!(await askOk("¿Borrar el código «"+del.dataset.cddel+"»? Ya no se podrá canjear.")))return;try{const c=CODES.find(x=>x.id===del.dataset.cddel);await window.FB.codeDel(del.dataset.cddel);if(c&&c.pub)await window.FB.codePubDel(del.dataset.cddel);codeAdmUI()}catch(x){toast("No se ha podido borrar.")}}});
+// (9.50) mandar un código personal por mensaje privado a cada jugador al que va dirigido (aunque no seáis amigos: el
+// buzón del equipo, dmin, le abre la conversación). En el chat sale como una tarjeta con su botón «🎁 Canjear».
+async function codeChatSend(c,btn){const F=window.FB,me=F&&F.uid&&F.uid(),us=codeFor(c),ns=Array.isArray(c.forN)?c.forN:[];
+  if(!me||!F.chSend||!F.dminSet){toast("Inicia sesión para enviar mensajes.");return}if(!us.length)return;
+  const who=us.map((u,i)=>ns[i]||"jugador").join(", ");if(!(await askOk("¿Enviar el código «"+c.id+"» por mensaje privado a "+who+"?")))return;
+  btn.disabled=true;let ok=0,bad=0;const nick=pvClean(pvNick()).slice(0,30);
+  for(let i=0;i<us.length;i++){const u=String(us[i]);if(u===me)continue;
+    try{await F.dminSet(u,nick);
+      const d={u:me,n:nick,cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:{k:"code",c:String(c.id).slice(0,24),pz:codePrizeTxt({t:c.t,it:c.it,mon:c.mon,sh:c.sh}).slice(0,120)},at:Date.now()};
+      await F.chSend("d",dmKey(u),d);S.dmOut=S.dmOut||{};S.dmOut[u]={n:String(ns[i]||"Jugador").slice(0,30),at:Date.now()};if(typeof FRN!=="undefined"&&ns[i])FRN[u]=ns[i];ok++}
+    catch(e){bad++}}
+  const ks=Object.keys(S.dmOut||{}).sort((a,z)=>S.dmOut[z].at-S.dmOut[a].at);ks.slice(20).forEach(k=>delete S.dmOut[k]);save();
+  btn.disabled=false;toast(ok?"💬 Código enviado por privado a "+ok+" jugador"+(ok>1?"es":"")+(bad?" ("+bad+" no se ha podido)":"")+".":"No se ha podido enviar el mensaje.");if(ok)snd("pop")}
+// la tarjeta del código en el chat
+{const _h=chInvHTML;chInvHTML=function(m,mine){const v=m.inv||{};if(v.k!=="code")return _h.apply(this,arguments);
+  const c=codeClean(v.c),got=!!(S.codes&&S.codes[c]);
+  const st=mine?'<small class="chinvst">Código personal enviado</small>':got?'<small class="chinvst">✅ Ya lo has canjeado</small>':'<div class="chinvb"><button class="red mini" data-cdgo="'+esc(c)+'">🎁 Canjear</button></div>';
+  return '<div class="chinv chinv-code"><span class="chinvi">🎁</span><div><div>Código de regalo <b>personal</b> · <code>'+esc(c)+'</code></div><small>'+esc(String(v.pz||""))+' · solo lo puedes canjear tú</small>'+st+'</div></div>'}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cdgo]");if(!b)return;const c=b.dataset.cdgo;try{chToggle(false)}catch(x){}
+  hubOpen(HUBP.codeP||"mas","codeP");setTimeout(()=>{const i=$("codeIn");if(i){i.value=c;codeRedeem()}},250)});
 // aviso en el servidor de Discord (si está configurado); no molesta si falla
 function dcAviso(k,id){try{if(window.FB&&window.FB.discord)window.FB.discord(k,id).then(r=>{if(r&&r.ok&&!r.ya)toast("💬 Anunciado en Discord")})}catch(e){}}
 // lo que se publica de un código en la lista pública (el mensaje al canjearlo no, que es una sorpresa)
@@ -28798,7 +28827,7 @@ const GUIA=[
   {go:"h:mas/roadP",t:"🚀 Próximamente",d:"Lo que se está preparando. Vota las ideas que más te gusten para que lleguen antes."},
   {go:"h:mas/rafP",t:"🎉 Sorteos",d:"Pulsa «🎟️ ¡Apuntarme!» en cada sorteo: solo participa quien se apunta. No hace falta estar conectado cuando se sortea, y si te toca el premio te espera aquí sin caducar."},
   {go:"h:mas/refP",t:"📨 Invitar amigos",d:"Comparte tu código: cuando alguien nuevo empieza con él, ganáis los dos, y tú sigues ganando cuando avanza."},
-  {go:"h:mas/codeP",since:"9.49",t:"🎁 Canjear código",d:"Escribe los códigos de regalo que damos en sorteos, eventos y redes. Cada uno, una vez por cuenta. Algunos son <b>personales</b>: van a tu nombre de jugador y solo los puedes canjear tú, aunque otra persona sepa el código."},
+  {go:"h:mas/codeP",since:"9.50",t:"🎁 Canjear código",d:"Escribe los códigos de regalo que damos en sorteos, eventos y redes. Cada uno, una vez por cuenta. Algunos son <b>personales</b>: van a tu nombre de jugador y solo los puedes canjear tú, aunque otra persona sepa el código. Si el equipo del juego te manda uno, te llega por mensaje privado en el chat (🛡️) con un botón para canjearlo al momento."},
   {go:"h:mas/sugP",t:"💡 Sugerencias",d:"Manda ideas o fallos (con fotos si quieres). En «Mis sugerencias» ves en qué estado están y la respuesta."},
   {go:"h:mas/supP",t:"💝 Apoyar",d:"El juego es gratis. Si quieres, puedes donar para pagar los servidores; no da ninguna ventaja dentro del juego."},
   {go:"h:mas/newsP",el:"#hubQ",t:"❓ La ayuda de cada sección",d:"En casi todas las pantallas hay un botón <b>(?)</b> arriba con la explicación detallada de esa sección. ¡Úsalo cuando tengas dudas! Y esta guía siempre está en Menú → Más → 📖 Guía."}]}
@@ -29042,6 +29071,8 @@ async function main(){
     async bingoMine(id){const s=await S.getDoc(S.doc(db,"bingo",id,"p",uid));return s.exists()?s.data():null},
     // (9.31) chat temporal de cada partida del Bingo: bingo/{sala_ronda}/ch
     bchWatch:(id,cb)=>S.onSnapshot(S.query(S.collection(db,"bingo",id,"ch"),S.orderBy("at","desc"),S.limit(30)),sn=>{const L=[];sn.forEach(d=>{const v=d.data({serverTimestamps:"estimate"});L.push({id:d.id,u:String(v.u||""),n:String(v.n||""),t:String(v.t||""),at:v.at&&v.at.toMillis?v.at.toMillis():Date.now()})});cb(L)},()=>cb(null)),
+    dminWatch:cb=>S.onSnapshot(S.query(S.collection(db,"dmin",uid,"f"),S.orderBy("at","desc"),S.limit(10)),sn=>{const L=[];sn.forEach(d=>{const v=d.data();L.push({u:d.id,n:String(v.n||"").slice(0,30),at:+v.at||0})});cb(L)},()=>cb(null)),
+    dminSet:(to,n)=>S.setDoc(S.doc(db,"dmin",String(to),"f",uid),{n:String(n||"").slice(0,30),at:Date.now()}),
     bchSend:(id,n,t)=>S.addDoc(S.collection(db,"bingo",id,"ch"),{u:uid,n:String(n||"").slice(0,20),t:String(t||"").slice(0,80),at:S.serverTimestamp()}),
     cmWatch:(w,cb)=>S.onSnapshot(S.doc(db,"comunidad",w),s=>cb(s.exists()?(+s.data().n||0):0),()=>cb(null)),
     async cmGet(w){const s=await S.getDoc(S.doc(db,"comunidad",w));return s.exists()?(+s.data().n||0):0},
@@ -29258,7 +29289,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.49";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.50";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

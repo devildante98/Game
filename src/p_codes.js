@@ -100,7 +100,7 @@ async function codeAdmUI(reload){const b=$("codeAPB");if(!b||!(typeof MOD!=="und
   const L=$("cdList");if(!L)return;
   L.innerHTML=CODES.length?CODES.map(c=>{const p={t:c.t,it:c.it,mon:c.mon,sh:c.sh},exp=c.until&&Date.now()>c.until,full=c.max&&(c.n||0)>=c.max;
     return '<div class="cdrow'+(c.on===false||exp||full?' off':'')+'"><b class="noi18n">'+esc(c.id)+'</b><span>'+esc(codePrizeTxt(p))+'</span><small>'+(c.n||0)+(c.max?' / '+c.max:'')+' usos'+(c.until?' · hasta el '+new Date(c.until).toLocaleDateString("es"):'')+(c.on===false?' · desactivado':exp?' · caducado':full?' · agotado':'')+(codeFor(c).length?' · 👤 solo para '+esc((Array.isArray(c.forN)?c.forN:[]).join(", ")||codeFor(c).length+' jugador'+(codeFor(c).length>1?'es':'')):c.pub?' · 📢 público':' · 🔒 oculto')+'</small>'+
-      (codeFor(c).length?'':'<button class="alt mini" data-cdpub="'+esc(c.id)+'">'+(c.pub?'Ocultar':'📢 Publicar')+'</button>')+'<button class="alt mini" data-cdon="'+esc(c.id)+'">'+(c.on===false?'Activar':'Desactivar')+'</button><button class="alt mini" data-cddel="'+esc(c.id)+'">🗑️</button></div>'}).join(""):'Todavía no hay códigos.'}
+      (codeFor(c).length?'<button class="red mini" data-cdchat="'+esc(c.id)+'">💬 Enviar por el chat</button>':'<button class="alt mini" data-cdpub="'+esc(c.id)+'">'+(c.pub?'Ocultar':'📢 Publicar')+'</button>')+'<button class="alt mini" data-cdon="'+esc(c.id)+'">'+(c.on===false?'Activar':'Desactivar')+'</button><button class="alt mini" data-cddel="'+esc(c.id)+'">🗑️</button></div>'}).join(""):'Todavía no hay códigos.'}
 const codeFor=c=>Array.isArray(c.for)?c.for:c.for?[c.for]:[];
 async function codeAdmSave(){const m=$("cdMsg"),c=codeClean($("cdC").value);if(c.length<3){m.textContent="El código debe tener al menos 3 letras o números.";return}
   if(CODES.some(x=>x.id===c)&&!(await askOk("El código «"+c+"» ya existe. ¿Sustituir su premio?")))return;
@@ -115,9 +115,30 @@ async function codeAdmSave(){const m=$("cdMsg"),c=codeClean($("cdC").value);if(c
   try{await window.FB.codeSet(c,d);if(d.pub){await window.FB.codePubSet(c,codePubData(Object.assign({},old||{},d)));dcAviso("codigo",c)}else if(old&&old.pub)await window.FB.codePubDel(c);m.textContent="✅ Código «"+c+"» creado: "+codePrizeTxt(d)+(fn.length?" · 👤 solo para "+fn.join(", "):"");if($("cdF"))$("cdF").value="";if($("cdP"))$("cdP").disabled=false;snd("win");$("cdC").value="";codeAdmUI(false)}catch(e){m.textContent="No se ha podido guardar ("+((e&&e.code)||"error")+")."}}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.closest("#codeAPB"))return;
   if(t.closest("#cdSave")){codeAdmSave();return}
+  const ch=t.closest("[data-cdchat]");if(ch){const c=CODES.find(x=>x.id===ch.dataset.cdchat);if(c)codeChatSend(c,ch);return}
   const on=t.closest("[data-cdon]");if(on){const c=CODES.find(x=>x.id===on.dataset.cdon);if(c)try{await window.FB.codeSet(c.id,{on:c.on===false});if(c.pub)await window.FB.codePubSet(c.id,{on:c.on===false});codeAdmUI()}catch(x){toast("No se ha podido cambiar.")}return}
   const pb=t.closest("[data-cdpub]");if(pb){const c=CODES.find(x=>x.id===pb.dataset.cdpub);if(c)try{if(c.pub){await window.FB.codePubDel(c.id);await window.FB.codeSet(c.id,{pub:false})}else{await window.FB.codeSet(c.id,{pub:true});await window.FB.codePubSet(c.id,codePubData(c));dcAviso("codigo",c.id)}codeAdmUI()}catch(x){toast("No se ha podido cambiar ("+((x&&x.code)||"error")+").")}return}
   const del=t.closest("[data-cddel]");if(del){if(!(await askOk("¿Borrar el código «"+del.dataset.cddel+"»? Ya no se podrá canjear.")))return;try{const c=CODES.find(x=>x.id===del.dataset.cddel);await window.FB.codeDel(del.dataset.cddel);if(c&&c.pub)await window.FB.codePubDel(del.dataset.cddel);codeAdmUI()}catch(x){toast("No se ha podido borrar.")}}});
+// (9.50) mandar un código personal por mensaje privado a cada jugador al que va dirigido (aunque no seáis amigos: el
+// buzón del equipo, dmin, le abre la conversación). En el chat sale como una tarjeta con su botón «🎁 Canjear».
+async function codeChatSend(c,btn){const F=window.FB,me=F&&F.uid&&F.uid(),us=codeFor(c),ns=Array.isArray(c.forN)?c.forN:[];
+  if(!me||!F.chSend||!F.dminSet){toast("Inicia sesión para enviar mensajes.");return}if(!us.length)return;
+  const who=us.map((u,i)=>ns[i]||"jugador").join(", ");if(!(await askOk("¿Enviar el código «"+c.id+"» por mensaje privado a "+who+"?")))return;
+  btn.disabled=true;let ok=0,bad=0;const nick=pvClean(pvNick()).slice(0,30);
+  for(let i=0;i<us.length;i++){const u=String(us[i]);if(u===me)continue;
+    try{await F.dminSet(u,nick);
+      const d={u:me,n:nick,cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:{k:"code",c:String(c.id).slice(0,24),pz:codePrizeTxt({t:c.t,it:c.it,mon:c.mon,sh:c.sh}).slice(0,120)},at:Date.now()};
+      await F.chSend("d",dmKey(u),d);S.dmOut=S.dmOut||{};S.dmOut[u]={n:String(ns[i]||"Jugador").slice(0,30),at:Date.now()};if(typeof FRN!=="undefined"&&ns[i])FRN[u]=ns[i];ok++}
+    catch(e){bad++}}
+  const ks=Object.keys(S.dmOut||{}).sort((a,z)=>S.dmOut[z].at-S.dmOut[a].at);ks.slice(20).forEach(k=>delete S.dmOut[k]);save();
+  btn.disabled=false;toast(ok?"💬 Código enviado por privado a "+ok+" jugador"+(ok>1?"es":"")+(bad?" ("+bad+" no se ha podido)":"")+".":"No se ha podido enviar el mensaje.");if(ok)snd("pop")}
+// la tarjeta del código en el chat
+{const _h=chInvHTML;chInvHTML=function(m,mine){const v=m.inv||{};if(v.k!=="code")return _h.apply(this,arguments);
+  const c=codeClean(v.c),got=!!(S.codes&&S.codes[c]);
+  const st=mine?'<small class="chinvst">Código personal enviado</small>':got?'<small class="chinvst">✅ Ya lo has canjeado</small>':'<div class="chinvb"><button class="red mini" data-cdgo="'+esc(c)+'">🎁 Canjear</button></div>';
+  return '<div class="chinv chinv-code"><span class="chinvi">🎁</span><div><div>Código de regalo <b>personal</b> · <code>'+esc(c)+'</code></div><small>'+esc(String(v.pz||""))+' · solo lo puedes canjear tú</small>'+st+'</div></div>'}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cdgo]");if(!b)return;const c=b.dataset.cdgo;try{chToggle(false)}catch(x){}
+  hubOpen(HUBP.codeP||"mas","codeP");setTimeout(()=>{const i=$("codeIn");if(i){i.value=c;codeRedeem()}},250)});
 // aviso en el servidor de Discord (si está configurado); no molesta si falla
 function dcAviso(k,id){try{if(window.FB&&window.FB.discord)window.FB.discord(k,id).then(r=>{if(r&&r.ok&&!r.ya)toast("💬 Anunciado en Discord")})}catch(e){}}
 // lo que se publica de un código en la lista pública (el mensaje al canjearlo no, que es una sorpresa)

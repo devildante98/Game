@@ -69,7 +69,7 @@ function msgOk(sysOk) {
   let d = request.resource.data;
   return d.keys().hasOnly(['u', 'n', 'cr', 'tr', 'g', 't', 'at', 'rp', 'mn', 'p', 'img', 'exp', 'inv', 'sys', 'pd'])
     && d.u == request.auth.uid && str(d.t, 200) && nowOk(d.at)
-    && optStr('n', 30) && optStr('tr', 80) && optStr('g', 4) && optNum('cr', 0, 3)
+    && optStr('n', 30) && optStr('tr', 80) && optStr('g', 4) && optNum('cr', 0, 4)
     && (!('img' in d) || (str(d.img, 400000) && d.img.matches('data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}')))
     && (!('exp' in d) || num(d.exp, 0, request.time.toMillis() + 172800000))
     && (!('rp' in d) || (d.rp is map && d.rp.keys().hasOnly(['id', 'n', 't'])))
@@ -113,6 +113,19 @@ match /gg/{w} { allow read: if request.auth != null; }
 match /ggd/{w}/d/{u} { allow read: if request.auth != null; }
 match /ggb/{u} { allow read: if request.auth != null && request.auth.uid == u; }
 match /ggu/{u} { allow read: if request.auth != null && request.auth.uid == u; }
+// 9.52 · Supervivencia: la partida es pública; lo tuyo y tus combates solo los ves tú; tu acción de la ronda la
+// escribes tú (solo la ronda y una acción corta); todo lo demás lo escribe el servidor
+match /br/{g} { allow read: if request.auth != null; }
+match /br/{g}/p/{u} { allow read: if request.auth != null && request.auth.uid == u; }
+match /br/{g}/j/{u} { allow read: if request.auth != null && request.auth.uid == u; }
+match /br/{g}/a/{u} {
+  allow read: if request.auth != null && request.auth.uid == u;
+  allow write: if request.auth != null && request.auth.uid == u
+    && request.resource.data.keys().hasOnly(['r', 'a'])
+    && request.resource.data.r is int && request.resource.data.a is string && request.resource.data.a.size() <= 4;
+}
+match /br/{g}/b/{b} { allow read: if request.auth != null && request.auth.uid in resource.data.u; }
+match /bru/{u} { allow read: if request.auth != null && request.auth.uid == u; }
 // (9.50) buzón del equipo: un ADMINISTRADOR puede abrir una conversación privada con cualquier jugador (por ejemplo, para
 // mandarle un código de regalo personal). dmin/{jugador}/f/{admin} le dice al jugador que tiene esa conversación aunque no
 // seáis amigos. Solo lo escriben administradores (para sí mismos como remitentes) y solo lo lee el destinatario.

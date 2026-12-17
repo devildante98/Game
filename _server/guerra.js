@@ -137,6 +137,8 @@ async function op(db, uid, a, ahora) {
       const r = M.rngS(M.hashS(B.seed + ":" + Eb.turn + ":" + (Eb.s[0].need ? 1 : 0) + (Eb.s[1].need ? 1 : 0)));
       const ai = Eb.s[0].need && !Eb.s[1].need ? "x" : M.ia(Eb, 1, r, 0.9);
       ev = M.turno(Eb, {0: ac, 1: ai}, r);
+      // si solo el rival tiene que sacar otro Pokémon, lo saca ya (no te hace pulsar otra vez para nada)
+      if (Eb.over < 0 && Eb.s[1].need && !Eb.s[0].need) ev.push(...M.turno(Eb, {0: "x", 1: M.ia(Eb, 1, r, 0.9)}, r));
       if (Eb.over < 0 && Eb.turn > 80) { M.desempate(Eb); ev.push({k: "over", w: Eb.over, des: 1}); }
     }
     B.ev = ev;

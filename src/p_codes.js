@@ -127,7 +127,7 @@ async function codeChatSend(c,btn){const F=window.FB,me=F&&F.uid&&F.uid(),us=cod
   btn.disabled=true;let ok=0,bad=0;const nick=pvClean(pvNick()).slice(0,30);
   for(let i=0;i<us.length;i++){const u=String(us[i]);if(u===me)continue;
     try{await F.dminSet(u,nick);
-      const d={u:me,n:nick,cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:{k:"code",c:String(c.id).slice(0,24),pz:codePrizeTxt({t:c.t,it:c.it,mon:c.mon,sh:c.sh}).slice(0,120)},at:Date.now()};
+      const d={u:me,n:nick,cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:{k:"code",c:String(c.id).slice(0,24),pz:codePrizeTxt({t:c.t,it:c.it,mon:c.mon,sh:c.sh}).slice(0,120)},at:Date.now()};
       await F.chSend("d",dmKey(u),d);S.dmOut=S.dmOut||{};S.dmOut[u]={n:String(ns[i]||"Jugador").slice(0,30),at:Date.now()};if(typeof FRN!=="undefined"&&ns[i])FRN[u]=ns[i];ok++}
     catch(e){bad++}}
   const ks=Object.keys(S.dmOut||{}).sort((a,z)=>S.dmOut[z].at-S.dmOut[a].at);ks.slice(20).forEach(k=>delete S.dmOut[k]);save();

@@ -7,6 +7,8 @@ const CH_MAX=200,CH_WAIT=2500;
 const CH_BAD=["puta","puto","gilipollas","cabron","cabrón","maricon","maricón","zorra","mierda","joder","coño","hijo de puta","hdp","pendejo","subnormal","retrasado","imbecil","imbécil","idiota","polla","follar","nazi","fuck","shit","bitch"];
 const chSeenGet=()=>{try{return JSON.parse(localStorage.getItem("chSeen")||"{}")}catch(e){return {}}};
 CH.seen=chSeenGet();
+// (9.52) corona del chat: la del torneo semanal o, si no, la de ganador de la Supervivencia (una semana)
+function chCrown(){let c=0;try{c=typeof myCrown==="function"?myCrown():0}catch(e){}return c||((+S.svW||0)>Date.now()?4:0)}
 function chSeenSet(k,at){CH.seen[k]=Math.max(CH.seen[k]||0,at||0);try{localStorage.setItem("chSeen",JSON.stringify(CH.seen))}catch(e){}}
 function chClean(t){t=String(t||"").replace(/[\u0000-\u001f]/g," ").replace(/\s+/g," ").trim().slice(0,CH_MAX);if(O.chf===false)return t;
   CH_BAD.forEach(w=>{const re=new RegExp("(^|[^a-záéíóúñ])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?=$|[^a-záéíóúñ])","gi");t=t.replace(re,(m,a,b)=>a+"*".repeat(b.length))});return t}
@@ -105,7 +107,7 @@ function chRender(keep){
   const atB=L.scrollHeight-L.scrollTop-L.clientHeight<60;
   L.innerHTML=list.length?list.map((m,i)=>{if(m.sys)return '<div class="chsys"><span>'+esc(m.t||"")+'</span><small>'+chTime(m.at)+'</small></div>';const mine=m.u===me,prev=list[i-1],grp=prev&&prev.u===m.u&&!prev.sys&&(m.at-prev.at)<120e3;
     const body=(m.rp&&m.rp.id?chQuote(m.rp):'')+(m.inv?chInvHTML(m,mine):'')+(m.img?chImgHTML(m):'')+((m.img||m.inv)&&!m.t?'':(m.p&&PM[m.p.n]?'<div class="chpkm '+PM[m.p.n][2]+(m.p.s?' shiny':'')+'">'+ico(PM[m.p.n],56,false,!!m.p.s)+'<div><b>'+(m.p.s?"✨ ":"")+esc(m.p.k||m.p.n)+'</b><small>'+(m.p.k?esc(m.p.n)+' · ':'')+'Nv'+(m.p.l|0)+' · '+STAR[PM[m.p.n][2]]+'</small></div></div>'+(m.t?'<p>'+chTxt(m.t,m)+'</p>':''):'<p>'+chTxt(m.t||"",m)+'</p>'));
-    return '<div class="chm'+(mine?' me':'')+(grp?' grp':'')+(chMent(m)?' chment':'')+'" data-mid="'+esc(m.id||"")+'">'+(mine||grp?'':'<span class="chav" data-prof="'+esc(m.u)+'">'+chAv(m.tr)+'</span>')+'<div class="chbub">'+(grp||mine?'':'<div class="chn"><b class="plink" data-prof="'+esc(m.u)+'">'+(m.cr>=1&&m.cr<=3?'<span class="chcr" title="'+["Campeón","Subcampeón","Podio"][m.cr-1]+' del torneo semanal">'+["👑","🥈","🥉"][m.cr-1]+'</span> ':'')+esc(pvClean(m.n||"Entrenador"))+'</b>'+(window.CREADOR_UID&&m.u===window.CREADOR_UID?' <span class="chcrea" title="Creador del juego">👑 Creador</span>':'')+(window.CONSORTE_UID&&m.u===window.CONSORTE_UID?' <span class="chcons" title="Pareja del creador del juego">💖 Pareja del creador</span>':'')+(m.g?' <span class="gtag">'+esc(String(m.g).slice(0,4))+'</span>':'')+'</div>')+body+'<small class="cht">'+chTime(m.at)+' <button class="chmute" data-chrp="'+esc(m.id||"")+'" title="Responder" aria-label="Responder">↩️</button>'+(mine?' <button class="chdel" data-chdel="'+esc(m.id)+'" title="Borrar mensaje" aria-label="Borrar mensaje">🗑️</button>':' <button class="chmute" data-chmute="'+esc(m.u)+'" data-chmn="'+esc(pvClean(m.n||""))+'" title="Silenciar a este jugador" aria-label="Silenciar">🔇</button> <button class="chmute" data-chrep="'+esc(m.id)+'" title="Reportar este mensaje" aria-label="Reportar">🚩</button>'+((typeof MOD!=="undefined"&&MOD.admin)?' <button class="chmute" data-chadel="'+esc(m.id)+'" title="Borrar (moderación)">🗑️</button>':''))+'</small></div></div>'}).join(""):'<p class="chempty">'+(CH.msgs[k]?'Todavía no hay mensajes. ¡Saluda! 👋':'Cargando mensajes…')+'</p>';
+    return '<div class="chm'+(mine?' me':'')+(grp?' grp':'')+(chMent(m)?' chment':'')+'" data-mid="'+esc(m.id||"")+'">'+(mine||grp?'':'<span class="chav" data-prof="'+esc(m.u)+'">'+chAv(m.tr)+'</span>')+'<div class="chbub">'+(grp||mine?'':'<div class="chn"><b class="plink" data-prof="'+esc(m.u)+'">'+(m.cr>=1&&m.cr<=4?'<span class="chcr" title="'+["Campeón del torneo semanal","Subcampeón del torneo semanal","Podio del torneo semanal","Ganador de la Supervivencia"][m.cr-1]+'">'+["👑","🥈","🥉","👑"][m.cr-1]+'</span> ':'')+esc(pvClean(m.n||"Entrenador"))+'</b>'+(window.CREADOR_UID&&m.u===window.CREADOR_UID?' <span class="chcrea" title="Creador del juego">👑 Creador</span>':'')+(window.CONSORTE_UID&&m.u===window.CONSORTE_UID?' <span class="chcons" title="Pareja del creador del juego">💖 Pareja del creador</span>':'')+(m.g?' <span class="gtag">'+esc(String(m.g).slice(0,4))+'</span>':'')+'</div>')+body+'<small class="cht">'+chTime(m.at)+' <button class="chmute" data-chrp="'+esc(m.id||"")+'" title="Responder" aria-label="Responder">↩️</button>'+(mine?' <button class="chdel" data-chdel="'+esc(m.id)+'" title="Borrar mensaje" aria-label="Borrar mensaje">🗑️</button>':' <button class="chmute" data-chmute="'+esc(m.u)+'" data-chmn="'+esc(pvClean(m.n||""))+'" title="Silenciar a este jugador" aria-label="Silenciar">🔇</button> <button class="chmute" data-chrep="'+esc(m.id)+'" title="Reportar este mensaje" aria-label="Reportar">🚩</button>'+((typeof MOD!=="undefined"&&MOD.admin)?' <button class="chmute" data-chadel="'+esc(m.id)+'" title="Borrar (moderación)">🗑️</button>':''))+'</small></div></div>'}).join(""):'<p class="chempty">'+(CH.msgs[k]?'Todavía no hay mensajes. ¡Saluda! 👋':'Cargando mensajes…')+'</p>';
   if(!keep||atB)L.scrollTop=L.scrollHeight;
   if(list.length)chSeenSet(k,list[list.length-1].at);chBtn();chTabs();
 }
@@ -123,7 +125,7 @@ async function chSend(pk){
   if(now-CH.last<CH_WAIT){chFlash("Espera un momento antes de enviar otro mensaje.");return}
   if(!pk&&typeof pddFake==="function"&&pddFake(t)){chFlash("Para compartir tu resultado del Pokémon del día, usa el botón «💬 Compartir en el chat» del propio juego.");return}
   CH.last=now;
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:pk?"":t,at:now};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:pk?"":t,at:now};
   if(CH.rp&&CH.rp.k===k){d.rp={id:CH.rp.id,n:CH.rp.n,t:CH.rp.t}}CH.rp=null;chRpUI();
   if(!pk){const mn=chMentUids(t);if(mn.length)d.mn=mn}
   if(pk){const sh=S.shiny&&S.shiny[pk]>0;d.p={n:pk,l:lvd(pk).l,s:sh?1:0,k:S.mote&&S.mote[pk]?String(S.mote[pk]).slice(0,12):""}}
@@ -193,7 +195,7 @@ async function chSendImg(file){
   let img="";try{img=await sugComp(file)}catch(e){chFlash("No se ha podido leer esa imagen.");return}
   if(img.length>240000){chFlash("La foto es demasiado grande.");return}
   CH.last=Date.now();const i=$("chI"),t=chClean(i.value);i.value="";
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,img:img,exp:Date.now()+CH_IMG_TTL,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,img:img,exp:Date.now()+CH_IMG_TTL,at:Date.now()};
   const [tp,id]=k==="global"?["global","global"]:k.split(":");
   try{await window.FB.chSend(tp,id,d);snd("click")}catch(e){chFlash("No se ha podido enviar la foto.");i.value=t}
 }
@@ -227,7 +229,7 @@ async function chSendInv(k){
   else if(k==="raid"){if(!(typeof RD!=="undefined"&&RD.id&&RD.phase==="lobby"&&RD.d))return;inv={k:"raid",id:String(RD.id),boss:String(RD.d.boss||"")}}
   else if(k==="r2"){if(!(typeof R2!=="undefined"&&R2&&R2.ph==="lobby"))return;inv={k:"r2",code:String(R2.code)}}
   if(!inv)return;inv.exp=pvT()+INV_TTL[k];CH.last=Date.now();
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
   const [tp,id]=key==="global"?["global","global"]:key.split(":");
   try{await window.FB.chSend(tp,id,d);snd("pop");if(k==="pvp"||k==="du")toast((k==="du"?"❓":"⚔️")+" Reto enviado. Cuando alguien lo acepte, el duelo empezará solo (mantén el juego abierto).")}catch(e){chFlash("No se ha podido enviar la invitación.")}
 }

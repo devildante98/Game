@@ -108,7 +108,10 @@ async function ggDefend(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=awai
 async function ggAttack(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=await FB.juego({m:"gg",op:"atacar",t,g:ggMyG(),tm});GG.busy=false;ggUI();
   if(!r||!r.ok){if(r&&r.why==="gg-en-combate"&&r.b){ggBattle(r.b);return}toast(ggErr(r));return}
   ggBattle(r.b)}
-function ggBattle(v){mbOpen({v,title:"⚔️ "+v.tn,sub:"contra "+v.dfn,foeName:v.dfn,surrender:true,noClose:"Termina el combate o ríndete antes de salir.",
+function ggBattle(v){const gu=/^Guardianes de /.test(v.dfn||"");
+  mbOpen({v,title:"⚔️ "+v.tn,sub:"contra "+v.dfn,foeName:gu?"Guardianes":v.dfn,foeOf:gu?"de los Guardianes":"de "+v.dfn,foeIc:gu?"🗿":"🛡️",
+  tsrc:gu?{k:"veteran",n:"Guardián"}:{k:typeof exTrKey==="function"?exTrKey(v.dfn):"acetrainer",n:v.dfn},
+  intro:gu?"¡Los Guardianes de "+v.tn+" te cortan el paso!":"¡"+v.dfn+" defiende "+v.tn+" para su gremio!",surrender:true,noClose:"Termina el combate o ríndete antes de salir.",
   onAct:async a=>{const r=await FB.juego({m:"gg",op:a==="ff"?"rendirse":"turno",a});if(!r||!r.ok){toast(ggErr(r));if(r&&r.b)mbUpdate(r.b);else{MB.wait=false;mbCtl()}return}mbUpdate(r.b);if(r.b.over===0)try{qEv("win")}catch(e){}},
   result:v=>{const x=v.res||{};if(v.over!==0)return '<p class="mbres">💥 Esta vez no ha podido ser. '+(ggLeft5()>0?(ggLeft5()===1?'Te queda 1 ataque hoy.':'Te quedan '+ggLeft5()+' ataques hoy.'):'Mañana tendrás '+GG_ATQ+' ataques más.')+'</p>';
     if(x.conq)return '<p class="mbres win">🚩 <b>¡'+esc(v.tn)+' es de tu gremio!</b> Pon tu equipo defensor para protegerlo.</p>';

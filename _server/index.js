@@ -49,11 +49,13 @@ exports.guardar = onCall({memory: "512MiB", timeoutSeconds: 30}, async (req) => 
 // (9.51) Guerra de Gremios y Supervivencia: combates que decide el servidor (motor.js), sin mandar la partida entera
 // en cada turno. Los premios se cobran con el guardado (guardar.js), dentro de la misma transacción que la partida.
 const guerra = require("./guerra");
+const superv = require("./superv");
 exports.juego = onCall({memory: "256MiB", timeoutSeconds: 30}, async (req) => {
   const uid = req.auth ? req.auth.uid : null, a = req.data && typeof req.data === "object" ? req.data : {};
   if (!uid) return {ok: false, why: "sin-cuenta"};
   try {
     if (a.m === "gg") return await guerra.op(db, uid, a, Date.now());
+    if (a.m === "br") return await superv.op(db, uid, a, Date.now());
     return {ok: false, why: "accion"};
   } catch (e) { console.error("juego", a.m, a.op, e && e.message); return {ok: false, why: "error"}; }
 });

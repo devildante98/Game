@@ -135,7 +135,7 @@ async function pddChat(){
   if(Date.now()-CH.last<CH_WAIT){toast("Espera un momento antes de enviar otro mensaje.");return}CH.last=Date.now();
   const v0=PDD.v;if(!v0||!v0.fin||v0.d!==v8Day()){toast("Termina antes el Pokémon del día de hoy.");return}if(v0.imp){toast("El resultado de hoy no se puede compartir.");return}
   const t=pddShare().split("\n").filter(l=>!/^https?:/.test(l)).join(" ").slice(0,CH_MAX);
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,at:Date.now()};
   // (9.35.1) el resultado va también como datos (pd): el chat dibuja la tarjeta con ellos y no con el texto, y las reglas
   // de Firestore solo aceptan el número del Pokémon del día de hoy. Así no se puede copiar el de otro día y cambiarle el número.
   d.pd={n:v0.n,k:v0.ok?v0.k:0,st:v0.st|0,q:String(v0.q||"")};

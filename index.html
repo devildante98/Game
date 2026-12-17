@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.51"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.51.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797496576">
+<meta name="game-build" content="1797498418">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4163,7 +4163,7 @@ body.calm #tutSpot.gd{animation:none}
 /* (9.51) pantalla de combate del servidor (Guerra de Gremios y Supervivencia) */
 #mbM{position:fixed;inset:0;z-index:2147482500;background:rgba(10,8,30,.72);display:flex;align-items:center;justify-content:center;padding:10px}
 #mbM[hidden]{display:none}
-.mbw{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--panel,#fff);border-radius:20px;border:3px solid #7c3aed;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.mbw{width:min(980px,100%);max-height:100%;overflow:auto;background:var(--panel,#fff);border-radius:20px;border:3px solid #7c3aed;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column}
 .mbh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line,#ddd6fe)}
 .mbh>div{flex:1;min-width:0}.mbh b{display:block}.mbh small{color:var(--mut,#777)}
 .mbt{font-weight:800;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:10px;background:#ede9fe;color:#5b21b6}
@@ -4237,6 +4237,41 @@ body.calm #tutSpot.gd{animation:none}
 .pkpc.on{outline:3px solid #16a34a;background:#dcfce7}.pkpc.lk{opacity:.4}
 #mbM #mbX{min-width:34px;height:34px;padding:0;border-radius:50%;background:#eef0f6;color:#333;border:1px solid #d5d8e3;box-shadow:none;font-size:16px;line-height:1}
 #mbM .mbff{background:#fff;color:#a33;border:1px solid #e3b4b4;box-shadow:none;padding:6px 12px;font-size:13px;border-radius:10px}
+/* ===== 9.52 Supervivencia ===== */
+.svsch{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}.svsch>div{display:flex;flex-wrap:wrap;gap:6px}
+.svhr{padding:4px 10px;border-radius:999px;background:#f1eefb;font-size:13px}.svhr.on{background:#7a4ae0;color:#fff}
+.svbox{background:#fff;border:1px solid #e4e1ef;border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.svlob{background:linear-gradient(135deg,#fff7df,#fde9f3);border:1px solid #f0dcc0;border-radius:18px;padding:14px;margin:8px 0}
+.svlobh{display:flex;gap:10px;align-items:center}.svlobh small{display:block;color:#7a4ae0;font-weight:700}.svcrown{font-size:38px}
+.svjs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.svjs span{background:#fff;border-radius:8px;padding:2px 8px;font-size:12px}
+.svok{color:#1b8a4b;font-weight:700}
+.svtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#211a3a;color:#fff;border-radius:14px;padding:8px 12px;margin:6px 0}
+.svclk{font-variant-numeric:tabular-nums;background:#fff2;padding:2px 8px;border-radius:8px}.svstorm{color:#e8c8ff}
+.svgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
+.svmap{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;background:#5b4c86;padding:3px;border-radius:12px;max-width:560px}
+.svc{position:relative;aspect-ratio:1;border:0;border-radius:4px;background:var(--bg);padding:0;min-width:0;min-height:0;box-shadow:none;cursor:default;font-size:clamp(9px,2.2vw,15px);line-height:1;display:flex;align-items:center;justify-content:center}
+.svc i{font-style:normal;opacity:.55}.svc.st{background:linear-gradient(135deg,#4b2a6e,#6c3c8f)}.svc.st i{opacity:.25}
+.svc.st2{box-shadow:inset 0 0 0 2px #b46ad9}
+.svc em{position:absolute;right:1px;bottom:1px;font-style:normal;font-weight:800;font-size:clamp(8px,1.8vw,12px);background:#e33;color:#fff;border-radius:6px;padding:0 3px}
+.svc.me{outline:3px solid #ffcf33;z-index:1}.svyo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3vw,20px)}
+.svc.nb{cursor:pointer;box-shadow:inset 0 0 0 2px #fff}.svc.nb:hover{filter:brightness(1.08)}.svc.sel{box-shadow:inset 0 0 0 3px #1b8a4b;filter:brightness(1.1)}
+.svleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#666;margin:6px 0}.svleg .lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.svleg .lg.st{background:#5a3380}.svleg .lg.st2{box-shadow:inset 0 0 0 2px #b46ad9;background:#eee}
+.svteam{display:flex;flex-direction:column;gap:6px}.svmon{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:4px 8px;border:1px solid #eee}
+.svmon>div{flex:1;min-width:0}.svmon.ko{opacity:.45;filter:grayscale(1)}.svmon small{color:#666}
+.svinv{display:flex;gap:10px;font-size:14px;padding:2px 4px}
+.svacts{background:#fff;border-radius:14px;padding:10px;border:1px solid #e4e1ef;margin:8px 0}.svnow{margin:0 0 4px}
+.svab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.svab button{background:#f3f0fb;color:#2a2340;box-shadow:none;border:2px solid transparent}
+.svab button.on{border-color:#1b8a4b;background:#e3f6ea}.svwarn{color:#8a2cc0;font-weight:700;margin:0 0 6px}
+.svmsg{margin:6px 0;padding-left:18px;font-size:14px}.svlog{background:#faf9fe;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.svlog>div{padding:2px 0;border-bottom:1px dashed #eee}
+.svpod{background:#fff;border-radius:14px;padding:10px;margin:8px 0;border:1px solid #eee}.svpr{display:flex;gap:8px;align-items:center;padding:3px 0}.svpr span{width:34px;text-align:center}.svpr b{flex:1}.svpr.w{font-size:17px}
+.svhelp{margin-top:12px}.svhelp li{margin:4px 0}
+@media(max-width:720px){.svgrid{grid-template-columns:1fr}.svmap{max-width:none}}
+#mbA{padding:6px}#mbA #arena{margin:0}.mbres0 .mbres{margin:0 0 6px}.mbres0{grid-column:1/-1;width:100%}
+.mbt{font-weight:800;font-variant-numeric:tabular-nums;background:#f1eefb;border-radius:10px;padding:4px 10px}.mbt.low{background:#fde2e2;color:#c22}
+@media(max-width:600px){#mbM{padding:0}.mbw{border-radius:0;border-width:0;height:100%}}
+#mbA .bspd{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+@media(max-width:600px){#mbA .bspd small{display:none}#mbA .bspd #bigW,#mbA .bspd #bigF{display:none}}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -4303,7 +4338,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.51</small>
+    <small class="pcver">Versión 9.51.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9111,8 +9146,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.51";
+const GAME_VER="9.51.1";
 const NEWS=[
+{v:"2026-12-17-9511",ver:"9.51.1",at:"2026-12-17T10:06",t:"🔧 Arreglos/Mejoras",l:["Los combates de la Guerra de Gremios ahora son iguales que los combates normales: la misma arena, con el entrenador rival, la Poké Ball, las animaciones de cada ataque, las barras de PS y el menú de movimientos y de equipo de siempre.","Los Guardianes salen como un entrenador veterano y los defensores de otros gremios, con su nombre.","Cuando cae un Pokémon del rival, saca el siguiente en el mismo turno: ya no hace falta pulsar otra vez.","El combate lo sigue decidiendo el servidor, así que nadie puede hacer trampas."]},
 {v:"2026-12-17-951",ver:"9.51",at:"2026-12-17T09:36",t:"⚔️ ¡Llega la Guerra de Gremios!",tt:"Cada semana, los gremios se disputan el mapa a base de combates",l:["Nueva sección Social → ⚔️ Guerra: un mapa con 12 territorios, cada uno de su tipo. Cada lunes el mapa vuelve a ser neutral y empieza una semana nueva.","Tienes 5 ataques al día. Eliges 3 de tus Pokémon (como mucho 1 legendario o singular) y luchas contra los Guardianes de la zona o contra el equipo que dejó un defensor del gremio rival.","Cada victoria baja el control del territorio. Cuando llega a 0, ¡pasa a ser de tu gremio!","Deja tu equipo defendiendo un territorio de tu gremio: lucha por ti aunque no estés conectado y suma control.","Combates por turnos nuevos, todos a nivel 50 y decididos por el servidor: nadie puede hacer trampas. Eliges ataque o cambio en cada turno, y puedes rendirte.","Al acabar la semana, cobra el premio: tickets y caramelos por cada territorio de tu gremio, y extra si tu gremio queda campeón.","La Isla Eclipse vale más y la vigilan legendarios. ¡Coordinaos en el chat del gremio!","Ya está en la Guía (Menú → Más → 📖 Guía)."]},
 {v:"2026-12-17-9.50",ver:"9.50",at:"2026-12-17T08:49",t:"🎁 Códigos personales por el chat",l:["Si el equipo del juego tiene un código de regalo personal para ti, ahora te lo puede mandar por mensaje privado en el chat, aunque no seáis amigos.","Te llega como una tarjeta con el botón 🎁 Canjear: un toque y el premio es tuyo. Sigue siendo solo para tu cuenta.","Las conversaciones con el equipo salen en tus mensajes privados con el escudo 🛡️, y puedes contestar."]},
 {v:"2026-12-16-9.49",ver:"9.49",at:"2026-12-16T12:00",t:"🔒 Códigos de regalo personales",l:["Ahora hay códigos de regalo personales: van a nombre de uno o varios jugadores, y solo esas cuentas los pueden canjear.","Si otra persona se entera del código y lo intenta canjear, no le funciona: el servidor comprueba que el código sea para su cuenta.","Los códigos personales no salen en la lista pública de códigos."]},
@@ -9687,7 +9723,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797496576";
+const GAME_B="1797498418";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -10888,6 +10924,8 @@ const CH_MAX=200,CH_WAIT=2500;
 const CH_BAD=["puta","puto","gilipollas","cabron","cabrón","maricon","maricón","zorra","mierda","joder","coño","hijo de puta","hdp","pendejo","subnormal","retrasado","imbecil","imbécil","idiota","polla","follar","nazi","fuck","shit","bitch"];
 const chSeenGet=()=>{try{return JSON.parse(localStorage.getItem("chSeen")||"{}")}catch(e){return {}}};
 CH.seen=chSeenGet();
+// (9.52) corona del chat: la del torneo semanal o, si no, la de ganador de la Supervivencia (una semana)
+function chCrown(){let c=0;try{c=typeof myCrown==="function"?myCrown():0}catch(e){}return c||((+S.svW||0)>Date.now()?4:0)}
 function chSeenSet(k,at){CH.seen[k]=Math.max(CH.seen[k]||0,at||0);try{localStorage.setItem("chSeen",JSON.stringify(CH.seen))}catch(e){}}
 function chClean(t){t=String(t||"").replace(/[\u0000-\u001f]/g," ").replace(/\s+/g," ").trim().slice(0,CH_MAX);if(O.chf===false)return t;
   CH_BAD.forEach(w=>{const re=new RegExp("(^|[^a-záéíóúñ])("+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?=$|[^a-záéíóúñ])","gi");t=t.replace(re,(m,a,b)=>a+"*".repeat(b.length))});return t}
@@ -10986,7 +11024,7 @@ function chRender(keep){
   const atB=L.scrollHeight-L.scrollTop-L.clientHeight<60;
   L.innerHTML=list.length?list.map((m,i)=>{if(m.sys)return '<div class="chsys"><span>'+esc(m.t||"")+'</span><small>'+chTime(m.at)+'</small></div>';const mine=m.u===me,prev=list[i-1],grp=prev&&prev.u===m.u&&!prev.sys&&(m.at-prev.at)<120e3;
     const body=(m.rp&&m.rp.id?chQuote(m.rp):'')+(m.inv?chInvHTML(m,mine):'')+(m.img?chImgHTML(m):'')+((m.img||m.inv)&&!m.t?'':(m.p&&PM[m.p.n]?'<div class="chpkm '+PM[m.p.n][2]+(m.p.s?' shiny':'')+'">'+ico(PM[m.p.n],56,false,!!m.p.s)+'<div><b>'+(m.p.s?"✨ ":"")+esc(m.p.k||m.p.n)+'</b><small>'+(m.p.k?esc(m.p.n)+' · ':'')+'Nv'+(m.p.l|0)+' · '+STAR[PM[m.p.n][2]]+'</small></div></div>'+(m.t?'<p>'+chTxt(m.t,m)+'</p>':''):'<p>'+chTxt(m.t||"",m)+'</p>'));
-    return '<div class="chm'+(mine?' me':'')+(grp?' grp':'')+(chMent(m)?' chment':'')+'" data-mid="'+esc(m.id||"")+'">'+(mine||grp?'':'<span class="chav" data-prof="'+esc(m.u)+'">'+chAv(m.tr)+'</span>')+'<div class="chbub">'+(grp||mine?'':'<div class="chn"><b class="plink" data-prof="'+esc(m.u)+'">'+(m.cr>=1&&m.cr<=3?'<span class="chcr" title="'+["Campeón","Subcampeón","Podio"][m.cr-1]+' del torneo semanal">'+["👑","🥈","🥉"][m.cr-1]+'</span> ':'')+esc(pvClean(m.n||"Entrenador"))+'</b>'+(window.CREADOR_UID&&m.u===window.CREADOR_UID?' <span class="chcrea" title="Creador del juego">👑 Creador</span>':'')+(window.CONSORTE_UID&&m.u===window.CONSORTE_UID?' <span class="chcons" title="Pareja del creador del juego">💖 Pareja del creador</span>':'')+(m.g?' <span class="gtag">'+esc(String(m.g).slice(0,4))+'</span>':'')+'</div>')+body+'<small class="cht">'+chTime(m.at)+' <button class="chmute" data-chrp="'+esc(m.id||"")+'" title="Responder" aria-label="Responder">↩️</button>'+(mine?' <button class="chdel" data-chdel="'+esc(m.id)+'" title="Borrar mensaje" aria-label="Borrar mensaje">🗑️</button>':' <button class="chmute" data-chmute="'+esc(m.u)+'" data-chmn="'+esc(pvClean(m.n||""))+'" title="Silenciar a este jugador" aria-label="Silenciar">🔇</button> <button class="chmute" data-chrep="'+esc(m.id)+'" title="Reportar este mensaje" aria-label="Reportar">🚩</button>'+((typeof MOD!=="undefined"&&MOD.admin)?' <button class="chmute" data-chadel="'+esc(m.id)+'" title="Borrar (moderación)">🗑️</button>':''))+'</small></div></div>'}).join(""):'<p class="chempty">'+(CH.msgs[k]?'Todavía no hay mensajes. ¡Saluda! 👋':'Cargando mensajes…')+'</p>';
+    return '<div class="chm'+(mine?' me':'')+(grp?' grp':'')+(chMent(m)?' chment':'')+'" data-mid="'+esc(m.id||"")+'">'+(mine||grp?'':'<span class="chav" data-prof="'+esc(m.u)+'">'+chAv(m.tr)+'</span>')+'<div class="chbub">'+(grp||mine?'':'<div class="chn"><b class="plink" data-prof="'+esc(m.u)+'">'+(m.cr>=1&&m.cr<=4?'<span class="chcr" title="'+["Campeón del torneo semanal","Subcampeón del torneo semanal","Podio del torneo semanal","Ganador de la Supervivencia"][m.cr-1]+'">'+["👑","🥈","🥉","👑"][m.cr-1]+'</span> ':'')+esc(pvClean(m.n||"Entrenador"))+'</b>'+(window.CREADOR_UID&&m.u===window.CREADOR_UID?' <span class="chcrea" title="Creador del juego">👑 Creador</span>':'')+(window.CONSORTE_UID&&m.u===window.CONSORTE_UID?' <span class="chcons" title="Pareja del creador del juego">💖 Pareja del creador</span>':'')+(m.g?' <span class="gtag">'+esc(String(m.g).slice(0,4))+'</span>':'')+'</div>')+body+'<small class="cht">'+chTime(m.at)+' <button class="chmute" data-chrp="'+esc(m.id||"")+'" title="Responder" aria-label="Responder">↩️</button>'+(mine?' <button class="chdel" data-chdel="'+esc(m.id)+'" title="Borrar mensaje" aria-label="Borrar mensaje">🗑️</button>':' <button class="chmute" data-chmute="'+esc(m.u)+'" data-chmn="'+esc(pvClean(m.n||""))+'" title="Silenciar a este jugador" aria-label="Silenciar">🔇</button> <button class="chmute" data-chrep="'+esc(m.id)+'" title="Reportar este mensaje" aria-label="Reportar">🚩</button>'+((typeof MOD!=="undefined"&&MOD.admin)?' <button class="chmute" data-chadel="'+esc(m.id)+'" title="Borrar (moderación)">🗑️</button>':''))+'</small></div></div>'}).join(""):'<p class="chempty">'+(CH.msgs[k]?'Todavía no hay mensajes. ¡Saluda! 👋':'Cargando mensajes…')+'</p>';
   if(!keep||atB)L.scrollTop=L.scrollHeight;
   if(list.length)chSeenSet(k,list[list.length-1].at);chBtn();chTabs();
 }
@@ -11004,7 +11042,7 @@ async function chSend(pk){
   if(now-CH.last<CH_WAIT){chFlash("Espera un momento antes de enviar otro mensaje.");return}
   if(!pk&&typeof pddFake==="function"&&pddFake(t)){chFlash("Para compartir tu resultado del Pokémon del día, usa el botón «💬 Compartir en el chat» del propio juego.");return}
   CH.last=now;
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:pk?"":t,at:now};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:pk?"":t,at:now};
   if(CH.rp&&CH.rp.k===k){d.rp={id:CH.rp.id,n:CH.rp.n,t:CH.rp.t}}CH.rp=null;chRpUI();
   if(!pk){const mn=chMentUids(t);if(mn.length)d.mn=mn}
   if(pk){const sh=S.shiny&&S.shiny[pk]>0;d.p={n:pk,l:lvd(pk).l,s:sh?1:0,k:S.mote&&S.mote[pk]?String(S.mote[pk]).slice(0,12):""}}
@@ -11074,7 +11112,7 @@ async function chSendImg(file){
   let img="";try{img=await sugComp(file)}catch(e){chFlash("No se ha podido leer esa imagen.");return}
   if(img.length>240000){chFlash("La foto es demasiado grande.");return}
   CH.last=Date.now();const i=$("chI"),t=chClean(i.value);i.value="";
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,img:img,exp:Date.now()+CH_IMG_TTL,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,img:img,exp:Date.now()+CH_IMG_TTL,at:Date.now()};
   const [tp,id]=k==="global"?["global","global"]:k.split(":");
   try{await window.FB.chSend(tp,id,d);snd("click")}catch(e){chFlash("No se ha podido enviar la foto.");i.value=t}
 }
@@ -11108,7 +11146,7 @@ async function chSendInv(k){
   else if(k==="raid"){if(!(typeof RD!=="undefined"&&RD.id&&RD.phase==="lobby"&&RD.d))return;inv={k:"raid",id:String(RD.id),boss:String(RD.d.boss||"")}}
   else if(k==="r2"){if(!(typeof R2!=="undefined"&&R2&&R2.ph==="lobby"))return;inv={k:"r2",code:String(R2.code)}}
   if(!inv)return;inv.exp=pvT()+INV_TTL[k];CH.last=Date.now();
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
   const [tp,id]=key==="global"?["global","global"]:key.split(":");
   try{await window.FB.chSend(tp,id,d);snd("pop");if(k==="pvp"||k==="du")toast((k==="du"?"❓":"⚔️")+" Reto enviado. Cuando alguien lo acepte, el duelo empezará solo (mantén el juego abierto).")}catch(e){chFlash("No se ha podido enviar la invitación.")}
 }
@@ -23604,7 +23642,7 @@ async function codeChatSend(c,btn){const F=window.FB,me=F&&F.uid&&F.uid(),us=cod
   btn.disabled=true;let ok=0,bad=0;const nick=pvClean(pvNick()).slice(0,30);
   for(let i=0;i<us.length;i++){const u=String(us[i]);if(u===me)continue;
     try{await F.dminSet(u,nick);
-      const d={u:me,n:nick,cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:{k:"code",c:String(c.id).slice(0,24),pz:codePrizeTxt({t:c.t,it:c.it,mon:c.mon,sh:c.sh}).slice(0,120)},at:Date.now()};
+      const d={u:me,n:nick,cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:{k:"code",c:String(c.id).slice(0,24),pz:codePrizeTxt({t:c.t,it:c.it,mon:c.mon,sh:c.sh}).slice(0,120)},at:Date.now()};
       await F.chSend("d",dmKey(u),d);S.dmOut=S.dmOut||{};S.dmOut[u]={n:String(ns[i]||"Jugador").slice(0,30),at:Date.now()};if(typeof FRN!=="undefined"&&ns[i])FRN[u]=ns[i];ok++}
     catch(e){bad++}}
   const ks=Object.keys(S.dmOut||{}).sort((a,z)=>S.dmOut[z].at-S.dmOut[a].at);ks.slice(20).forEach(k=>delete S.dmOut[k]);save();
@@ -24561,7 +24599,7 @@ async function pddChat(){
   if(Date.now()-CH.last<CH_WAIT){toast("Espera un momento antes de enviar otro mensaje.");return}CH.last=Date.now();
   const v0=PDD.v;if(!v0||!v0.fin||v0.d!==v8Day()){toast("Termina antes el Pokémon del día de hoy.");return}if(v0.imp){toast("El resultado de hoy no se puede compartir.");return}
   const t=pddShare().split("\n").filter(l=>!/^https?:/.test(l)).join(" ").slice(0,CH_MAX);
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:t,at:Date.now()};
   // (9.35.1) el resultado va también como datos (pd): el chat dibuja la tarjeta con ellos y no con el texto, y las reglas
   // de Firestore solo aceptan el número del Pokémon del día de hoy. Así no se puede copiar el de otro día y cambiarle el número.
   d.pd={n:v0.n,k:v0.ok?v0.k:0,st:v0.st|0,q:String(v0.q||"")};
@@ -25995,7 +26033,7 @@ const bngHora=t=>new Date(t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"
   // (9.48) el código de una sala privada no se publica en el chat general: solo por privado o en el del gremio
   if(o.pc&&key==="global"){chFlash("🔒 Es una sala privada: invita por mensaje privado o en el chat del gremio, que en el general lo vería todo el mundo.");return}
   CH.last=Date.now();
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
   const [tp,id]=key==="global"?["global","global"]:key.split(":");
   try{await window.FB.chSend(tp,id,d);snd("pop");toast("🎱 ¡Invitación al Bingo enviada! La partida empieza a las "+bngHora(inv.exp)+".")}catch(e){chFlash("No se ha podido enviar la invitación.")}}}
 {const _h=chInvHTML;chInvHTML=function(m,mine){const v=m.inv||{};if(v.k!=="bingo")return _h.apply(this,arguments);
@@ -28780,93 +28818,145 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;cons
 // avisos (la insignia del Progreso cuenta también los cofres listos)
 {const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{const n=(dmxChestReady()?1:0)+dmxWeekReady();if(n)o.prg=(o.prg|0)+n}catch(e){}return o}}
 
-// ================= COMBATES DEL SERVIDOR (9.51): pantalla de combate de la Guerra de Gremios y la Supervivencia =================
-// El combate lo decide el servidor (_server/motor.js): aquí solo se enseña lo que ha pasado (la lista de sucesos de
-// cada turno, uno detrás de otro) y se mandan tus elecciones. Todos a nivel 50, sin habilidades ni objetos.
-const MB={v:null,o:null,d:null,q:[],play:false,wait:false,tm:null,fast:false};
-const MB_ST={atk:"Ataque",def:"Defensa",spa:"At. Esp.",spd:"Def. Esp.",spe:"Velocidad",acc:"Precisión",eva:"Evasión"};
-const MB_AIL={par:"está paralizado",brn:"se ha quemado",psn:"ha sido envenenado",tox:"ha sido gravemente envenenado",slp:"se ha dormido",frz:"se ha congelado",cnf:"está confuso"};
+// ================= COMBATES DEL SERVIDOR (9.51): Guerra de Gremios y Supervivencia =================
+// El combate lo decide el servidor (_server/motor.js). Aquí se juega en la MISMA arena que los combates normales y el
+// PVP (sprites, entrenador rival, Poké Ball, animaciones de los ataques, menú de movimientos y de equipo): lo que
+// manda el servidor (la lista de sucesos de cada turno) se pasa al formato del combate normal y se reproduce con bePlay.
+// Tú siempre eres el lado 0. Todos a nivel 50, sin habilidades ni objetos.
+const MB={v:null,o:null,q:[],play:false,wait:false,tm:null,fast:false,home:null,sw:false,ended:false,seq:0};
 const MB_STS={par:"PAR",brn:"QUE",psn:"ENV",tox:"ENV",slp:"DOR",frz:"CON"};
-// estado que se ve (activo y PS de cada lado), para ir moviendo las barras suceso a suceso
-const mbDisp=v=>({a:[v.s[0].a,v.s[1].a],hp:v.s.map(sd=>sd.t.map(x=>x.hp)),sts:v.s.map(sd=>sd.t.map(x=>x.sts||""))});
-function mbWho(i,n){const d=MB.d,v=MB.v;n=n||(v&&v.s[i].t[d?d.a[i]:v.s[i].a]||{}).n||"";return i===0?"tu "+n:n+(MB.o&&MB.o.foeTag?" "+MB.o.foeTag:" rival")}
-function mbOpen(o){MB.o=o||{};MB.v=null;MB.d=null;MB.q=[];MB.play=false;MB.wait=false;
+const srvNowMB=()=>{const t=typeof cmuNow==="function"?+cmuNow():NaN;return isFinite(t)&&t>0?t:Date.now()};
+const mbIsOpen=()=>{const m=$("mbM");return !!(m&&!m.hidden&&MB.o)};
+
+// un lado del servidor -> equipo del combate normal (mismos objetos que usa la arena)
+function mbTeam(sd){return sd.t.map(x=>{const p=PM[x.n]||PM.Pikachu,ids=x.m.map(m=>m[0]),t=beMon(p,x.l,x.hp,ids,x.m.map(m=>m[3]));
+  t.mx=x.mx;t.mh=Math.max(0,Math.min(x.hp,x.mx));t.sts=x.sts||"";t.ppx=x.m.map(m=>m[4]);return t})}
+function mbBuild(v){const E=beNew([beSide(mbTeam(v.s[0])),beSide(mbTeam(v.s[1]))],[[0],[1]],1);E.sd.forEach((s,i)=>{s.ai=v.s[i].a;s.need=v.s[i].need?1:0});E.over=v.over>=0?(v.over===0?0:1):null;return E}
+// deja el combate del juego igual que el del servidor (PS, PP, estados, quién está fuera)
+function mbSync(v){const E=B&&B.E;if(!E)return;v.s.forEach((sd,i)=>{const s=E.sd[i];s.ai=sd.a;s.need=sd.need?1:0;
+  sd.t.forEach((x,j)=>{const t=s.t[j];if(!t)return;t.mh=Math.max(0,x.hp);t.mx=x.mx;t.sts=x.sts||"";t.pp=x.m.map(m=>m[3]);t.ppx=x.m.map(m=>m[4])});
+  s.out=s.t.every(t=>t.mh<=0)?1:0});E.over=v.over>=0?(v.over===0?0:1):null}
+
+// sucesos del servidor -> sucesos del combate normal, cada uno con su «foto» (PS, estados y quién está fuera)
+function mbConv(v){const E=B.E,cur={ai:E.sd.map(s=>s.ai),hp:E.sd.map(s=>s.t.map(t=>Math.max(0,t.mh))),st:E.sd.map(s=>s.t.map(t=>t.sts||""))};
+  const snap=()=>({il:[null,null],ai:cur.ai.slice(),hp:cur.hp.map(a=>a.slice()),st:cur.st.map(a=>a.slice())});
+  const nm=i=>E.sd[i].t[cur.ai[i]].p[0],out=[],L=v.ev||[];let hitAcc=null;
+  const flush=()=>{if(hitAcc){out.push({k:"after",s:hitAcc.s,tg:hitAcc.tg,e:hitAcc.e,crit:hitAcc.cr,nh:hitAcc.nh,snap:snap()});hitAcc=null}};
+  for(const e of L){const s=e.s,o=Object.assign({},e);
+    if(e.k!=="hit"&&e.k!=="hits")flush();
+    switch(e.k){
+      case "use":o.n=nm(s);o.mv=e.mv;break;
+      case "hit":cur.hp[e.tg][cur.ai[e.tg]]=Math.max(0,e.hp);if(!hitAcc)hitAcc={s,tg:e.tg,e:e.e,cr:0,nh:0};hitAcc.cr+=e.cr?1:0;hitAcc.nh++;hitAcc.e=e.e;o.n=nm(s);break;
+      case "hits":if(hitAcc)hitAcc.nh=e.n;continue;
+      case "heal":case "rest":case "recoil":case "cnfhit":case "res":if(e.hp!=null)cur.hp[s][cur.ai[s]]=Math.max(0,e.hp);if(e.k==="rest")cur.st[s][cur.ai[s]]="slp";o.h=1;o.n=nm(s);break;
+      case "drain":if(e.hp!=null)cur.hp[s][cur.ai[s]]=Math.max(0,e.hp);out.push({k:"msg",s,t:"¡"+mbWho(s,nm(s))+" absorbe energía del rival!",snap:snap()});continue;
+      case "kami":cur.hp[s][cur.ai[s]]=0;continue;
+      case "ail":if(e.a!=="cnf")cur.st[s][cur.ai[s]]=e.a;o.n=nm(s);break;
+      case "wake":case "thaw":cur.st[s][cur.ai[s]]="";o.n=nm(s);break;
+      case "faint":cur.hp[s][cur.ai[s]]=0;o.n=nm(s);break;
+      case "send":{const old=nm(s);cur.ai[s]=e.i;if(e.hp!=null)cur.hp[s][e.i]=e.hp;o.forced=!e.old;o.old=e.old||old;o.n=nm(s);break}
+      case "timeout":out.push({k:"msg",s,t:s===0?"⏱️ Se te ha acabado el tiempo: se ha elegido solo.":"⏱️ El rival no ha elegido a tiempo: se ha elegido solo.",snap:snap()});continue;
+      case "ff":o.n=nm(s);break;
+      case "over":continue;
+      default:o.n=nm(s);
+    }
+    o.snap=snap();out.push(o)}
+  flush();return out}
+function mbWho(i,n){return i===0?n:n+" "+(MB.o&&MB.o.foeOf?MB.o.foeOf:"rival")}
+
+// ---------- abrir y cerrar ----------
+function mbOpen(o){
+  if(typeof fcd!=="undefined"&&fcd&&!(B&&B.mode==="sv")){toast("Termina antes el combate que tienes abierto.");return}
+  MB.o=o||{};MB.v=null;MB.q=[];MB.play=false;MB.wait=false;MB.sw=false;MB.ended=false;const seq=++MB.seq;
   let m=$("mbM");if(!m){m=document.createElement("div");m.id="mbM";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m)}
   m.hidden=false;document.body.classList.add("mbon");
-  m.innerHTML='<div class="mbw"><div class="mbh"><div><b id="mbTi"></b><small id="mbSu"></small></div><span class="mbt" id="mbT" hidden></span><button type="button" class="alt mini" id="mbX" aria-label="Cerrar">✕</button></div>'+
-    '<div class="mbf"><div class="mbs foe" id="mbS1"></div><div class="mbs me" id="mbS0"></div></div><div class="mblog" id="mbL" title="Toca para ir más rápido"></div><div class="mbc" id="mbC"></div></div>';
+  m.innerHTML='<div class="mbw"><div class="mbh"><div><b id="mbTi"></b><small id="mbSu"></small></div><span class="mbt" id="mbT" hidden></span><button type="button" class="alt mini" id="mbX" aria-label="Cerrar">✕</button></div><div id="mbA"></div></div>';
   $("mbTi").textContent=MB.o.title||"Combate";$("mbSu").textContent=MB.o.sub||"";
   $("mbX").onclick=()=>{if(MB.v&&MB.v.over<0&&MB.o.noClose){toast(MB.o.noClose);return}mbClose()};
-  $("mbL").onclick=()=>{MB.fast=true};
-  if(o&&o.v)mbUpdate(o.v);
-  clearInterval(MB.tm);MB.tm=setInterval(mbTick,250)}
-function mbClose(){const m=$("mbM");if(m)m.hidden=true;document.body.classList.remove("mbon");clearInterval(MB.tm);const f=MB.o&&MB.o.onClose;MB.o=null;MB.v=null;if(f)try{f()}catch(e){}}
-const mbIsOpen=()=>{const m=$("mbM");return !!(m&&!m.hidden&&MB.o)};
-// llega un estado nuevo del servidor: se reproducen sus sucesos y después se enseña tal cual
-function mbUpdate(v){if(!v)return;const old=MB.v;MB.v=v;MB.wait=false;
+  const a=$("arena");if(!MB.home)MB.home=a.parentNode;$("mbA").appendChild(a);a.hidden=false;arenaReset();
+  fcd=true;try{if(typeof updTeam==="function")updTeam()}catch(e){}
+  $("hlpp").hidden=true;$("menu").innerHTML="";$("fmsg").textContent="";
+  clearInterval(MB.tm);MB.tm=setInterval(mbTick,250);
+  if(o&&o.v)mbStart(o.v,seq)}
+async function mbStart(v,seq){
+  MB.v=v;const E=mbBuild(v),fo=MB.o.foeName||"Rival";
+  B={mode:"sv",E,me:0,SL:[SL_ME,SL_OP],trainer:fo,trainerName:fo,tsrc:MB.o.tsrc||{k:"acetrainer",n:fo},showOpp:true,busy:true,
+    who:(i,n)=>mbWho(i,n),mine:i=>i===0,onSend:mbSend,onFf:async e=>{await say(e.s===0?"Te has retirado del combate.":"¡El rival se ha retirado!")}};
+  const sn=beSnap(E);setSpr(0,sn);setSpr(1,sn);bePaint(sn);xpBar();try{$("otn").textContent=(MB.o.foeIc||"🛡️")+" "+fo}catch(e){}
+  setScene($("bscene"),envOf(beAct(E.sd[1]).p[1]));
+  ["osp","msp","oi","mi"].forEach(id=>{$(id).style.opacity=0});
+  MB.play=true;
+  try{await introFlash();playerIn();await trainerEnter("i");snd("wild");await say(MB.o.intro||("¡"+fo+" te desafía!"));
+    await trainerSendOut(true,"osp","oi",beAct(E.sd[1]).p[0]);await playerThrow(beAct(E.sd[0]),"msp","mi")}catch(e){}
+  if(seq!==MB.seq)return;
+  ["osp","msp","oi","mi"].forEach(id=>{$(id).style.opacity=1});bePaint(beSnap(E));
+  MB.play=false;if(MB.q.length){const n=MB.q.pop();MB.q=[];mbUpdate(n)}else mbCtl()}
+function mbClose(){const m=$("mbM");if(m)m.hidden=true;document.body.classList.remove("mbon");clearInterval(MB.tm);MB.seq++;
+  try{arenaReset()}catch(e){}const a=$("arena");if(a){a.hidden=true;(MB.home||$("batP")).appendChild(a)}
+  if(B&&B.mode==="sv"){B=null;fcd=false}
+  try{updTeam();render()}catch(e){}
+  const f=MB.o&&MB.o.onClose;MB.o=null;MB.v=null;MB.play=false;if(f)try{f()}catch(e){}}
+
+// ---------- un estado nuevo del servidor ----------
+async function mbUpdate(v){if(!v||!MB.o)return;
+  if(MB.play){MB.q.push(v);return}
+  const old=MB.v;MB.v=v;MB.wait=false;
+  if(!B||B.mode!=="sv")return;
   const nuevo=!old||old.turn!==v.turn||old.over!==v.over||JSON.stringify(old.ev)!==JSON.stringify(v.ev);
-  if(!old||!v.ev||!v.ev.length||!nuevo){MB.d=mbDisp(v);mbDraw();return}
-  if(!MB.d)MB.d=mbDisp(old);
-  MB.q=v.ev.slice();MB.fast=false;if(!MB.play)mbStep()}
-function mbStep(){const e=MB.q.shift();if(!e){MB.play=false;MB.d=mbDisp(MB.v);mbDraw();mbMsg(mbEnd());return}
-  MB.play=true;const t=mbEv(e);mbDraw();if(t)mbMsg(t);const fx=e.k==="hit"?"hit":"";if(fx){const el=$("mbS"+e.tg);if(el){el.classList.remove("hitfx");void el.offsetWidth;el.classList.add("hitfx")}try{snd(e.e>1?"pop":"click")}catch(x){}}
-  setTimeout(mbStep,t?(MB.fast?120:720):(MB.fast?20:60))}
-function mbEnd(){const v=MB.v;if(!v)return "";if(v.over>=0)return v.over===0?"🏆 ¡Has ganado el combate!":v.over===2?"Empate":"💥 Has perdido el combate…";
-  if(v.s[0].need)return "¿Qué Pokémon sacas?";return "¿Qué hará "+(v.s[0].t[v.s[0].a]||{}).n+"?"}
-// cada suceso: cambia lo que se ve y devuelve el texto
-function mbEv(e){const d=MB.d,s=e.s,W=i=>mbWho(i);
-  const sh=(i,hp)=>{if(hp!=null)d.hp[i][d.a[i]]=hp};
-  switch(e.k){
-    case "use":return "¡"+cap(W(s))+" usa "+e.n+"!";
-    case "hit":sh(e.tg,e.hp);return (e.cr?"¡Golpe crítico! ":"")+(e.e>1?"¡Es muy eficaz!":e.e<1?"No es muy eficaz…":"");
-    case "hits":return "¡Ha golpeado "+e.n+" veces!";
-    case "miss":return "¡Pero ha fallado!";case "fail":return "¡Pero ha fallado!";case "noeff":return "No ha tenido ningún efecto.";
-    case "noaff":return "No afecta a "+W(s)+"…";case "blocked":return cap(W(s))+" se ha protegido.";case "prot":return cap(W(s))+" se protege.";
-    case "none":return "¡No hay a quién atacar!";
-    case "heal":case "drain":sh(s,e.hp);return cap(W(s))+" recupera PS.";
-    case "rest":sh(s,e.hp);d.sts[s][d.a[s]]="slp";return cap(W(s))+" se echa a dormir y recupera todos sus PS.";
-    case "recoil":sh(s,e.hp);return cap(W(s))+" también se hace daño.";
-    case "cnfhit":sh(s,e.hp);return "¡Está tan confuso que se hiere a sí mismo!";
-    case "kami":sh(s,0);return "";
-    case "res":sh(s,e.hp);return cap(W(s))+(e.a==="brn"?" sufre por la quemadura.":" sufre por el veneno.");
-    case "ail":if(e.a!=="cnf")d.sts[s][d.a[s]]=e.a;return cap(W(s))+" "+(MB_AIL[e.a]||"")+".";
-    case "ailfail":return "¡Pero no le afecta!";
-    case "stat":return (MB_ST[e.st]||e.st)+" de "+W(s)+(e.c>0?(e.c>1?" sube mucho":" sube"):(e.c<-1?" baja mucho":" baja"))+".";
-    case "statmax":return (MB_ST[e.st]||e.st)+" de "+W(s)+" no puede "+(e.up?"subir":"bajar")+" más.";
-    case "send":d.a[s]=e.i;if(e.hp!=null)d.hp[s][e.i]=e.hp;return s===0?"¡Adelante, "+e.n+"!":(MB.o&&MB.o.foeName?MB.o.foeName:"El rival")+" saca a "+e.n+".";
-    case "faint":sh(s,0);try{snd("bad")}catch(x){}return "¡"+cap(W(s))+" se ha debilitado!";
-    case "rech":return cap(W(s))+" necesita recuperarse.";case "slp":return cap(W(s))+" está dormido.";case "wake":d.sts[s][d.a[s]]="";return "¡"+cap(W(s))+" se ha despertado!";
-    case "frz":return cap(W(s))+" está congelado.";case "thaw":d.sts[s][d.a[s]]="";return "¡"+cap(W(s))+" se ha descongelado!";
-    case "flinch":return cap(W(s))+" se ha amedrentado y no se mueve.";case "par":return "¡"+cap(W(s))+" está paralizado y no se puede mover!";
-    case "cnf":return cap(W(s))+" está confuso…";case "cnfend":return cap(W(s))+" ya no está confuso.";
-    case "ff":return s===0?"Te has retirado del combate.":"El rival se ha retirado.";
-    case "timeout":return "⏱️ Se acabó el tiempo: se elige solo.";
-    case "over":return "";
-  }return ""}
-const cap=t=>t?t[0].toUpperCase()+t.slice(1):t;
-function mbMsg(t){const l=$("mbL");if(l&&t!=null)l.textContent=t}
-function mbSide(i){const v=MB.v,d=MB.d||mbDisp(v),sd=v.s[i],k=d.a[i],x=sd.t[k]||sd.t[0],hp=d.hp[i][k],pc=Math.max(0,Math.min(100,hp/x.mx*100)),p=PM[x.n],sts=d.sts[i][k];
-  const balls=sd.t.map((y,j)=>'<i class="'+(d.hp[i][j]>0?'ok':'ko')+(j===k?' on':'')+'"></i>').join("");
-  return '<div class="mbinfo"><b>'+esc(x.n)+'</b> <small>Nv '+x.l+'</small>'+(sts&&MB_STS[sts]?' <span class="mbsts '+sts+'">'+MB_STS[sts]+'</span>':'')+
-    '<div class="mbhp"><i style="width:'+pc+'%" class="'+(pc>50?'g':pc>20?'y':'r')+'"></i></div>'+(i===0?'<small class="mbhpn">'+Math.max(0,hp)+' / '+x.mx+' PS</small>':'')+'<span class="mbballs">'+balls+'</span></div>'+
-    '<div class="mbspr'+(hp<=0?' ko':'')+'">'+(p?ico(p,i===0?150:130,i===0):'<span class="mbq">❔</span>')+'</div>'}
-function mbDraw(){const v=MB.v;if(!v||!$("mbM"))return;$("mbS0").innerHTML=mbSide(0);$("mbS1").innerHTML=mbSide(1);mbCtl()}
-function mbCtl(){const v=MB.v,c=$("mbC");if(!c)return;
-  if(MB.play){c.innerHTML='<small class="mut">…</small>';return}
-  if(v.over>=0){c.innerHTML=(MB.o&&MB.o.result?MB.o.result(v):'')+'<button type="button" class="red" id="mbOk">Continuar</button>';$("mbOk").onclick=mbClose;return}
-  const off=MB.wait||(MB.o.dl&&srvNowMB()>MB.o.dl);
-  const me=v.s[0],x=me.t[me.a],sw=me.t.map((y,j)=>v.op.includes("s"+j)?'<button type="button" class="alt mbsw" data-mba="s'+j+'"'+(off?' disabled':'')+'>'+(PM[y.n]?ico(PM[y.n],34):'')+'<span>'+esc(y.n)+'<small>'+y.hp+'/'+y.mx+'</small></span></button>':'').join("");
-  if(me.need||!v.op.some(a=>a[0]==="m"||a==="st"||a==="x")){c.innerHTML='<b class="mbq2">¿Qué Pokémon sacas?</b><div class="mbsws">'+sw+'</div>';return}
-  const mv=x.m.map((m,k)=>{const ok=v.op.includes("m"+k);return '<button type="button" class="mbmv" style="--tc:'+((typeof N4T!=="undefined"&&N4T[m[2]])||"#888")+'" data-mba="m'+k+'"'+(ok&&!off?'':' disabled')+'><b>'+esc(m[1])+'</b><small>'+((typeof TYN!=="undefined"&&TYN[m[2]])||m[2])+' · '+(m[6]?(m[5]?m[5]+' pot.':'—'):'estado')+' · PP '+m[3]+'/'+m[4]+'</small></button>'}).join("");
-  c.innerHTML='<div class="mbmvs">'+mv+(v.op.includes("st")?'<button type="button" class="mbmv" data-mba="st"'+(off?' disabled':'')+'><b>Forcejeo</b><small>sin PP</small></button>':'')+(v.op.includes("x")?'<button type="button" class="mbmv" data-mba="x"'+(off?' disabled':'')+'><b>Recuperarse</b><small>tras un ataque muy potente</small></button>':'')+'</div>'+
-    (sw?'<div class="mbsws"><small class="mut">Cambiar:</small>'+sw+'</div>':'')+(MB.o.surrender?'<button type="button" class="alt mini mbff" data-mba="ff">🏳️ Rendirse</button>':'')}
-const srvNowMB=()=>{const t=typeof cmuNow==="function"?+cmuNow():NaN;return isFinite(t)&&t>0?t:Date.now()};
+  if(!nuevo||!v.ev||!v.ev.length){mbSync(v);bePaint(beSnap(B.E));mbCtl();return}
+  MB.play=true;$("menu").innerHTML="";const seq=MB.seq;
+  try{await bePlay(mbConv(v))}catch(e){console.error(e)}
+  if(seq!==MB.seq)return;
+  mbSync(v);try{bePaint(beSnap(B.E))}catch(e){}
+  if(v.over>=0&&!MB.ended){MB.ended=true;
+    try{if(v.over===0){$("osp").style.opacity=0;await trainerEnter("l");snd("win");await say(MB.o.winTxt||"¡Has ganado el combate!")}
+      else{await trainerEnter("w");snd("lose");await say(MB.o.loseTxt||"¡Todo tu equipo se ha debilitado! Has perdido…")}}catch(e){}}
+  if(seq!==MB.seq)return;
+  MB.play=false;
+  if(MB.q.length){const n=MB.q.pop();MB.q=[];mbUpdate(n);return}
+  mbCtl()}
+async function mbSend(e){
+  if(e.s===0){
+    if(!e.forced){await say("¡Vuelve, "+e.old+"!");await pbRecall("msp")}
+    $("msp").style.opacity=0;setSpr(0,e.snap);bePaint(e.snap);$("msp").style.opacity=0;
+    const sp=say("¡Adelante, "+e.n+"!");await sendOut(PM[e.n]);await sp;
+  }else{
+    if(!e.forced){await say("¡"+(B.trainer||"El rival")+" retira a "+e.old+"!");await pbRecall("osp")}
+    $("osp").style.opacity=0;setSpr(1,e.snap);bePaint(e.snap);$("osp").style.opacity=0;
+    await trainerSendOut(false,"osp","oi",e.n);
+  }}
+
+// ---------- menú (el mismo aspecto que el de los combates normales) ----------
+function mbCtl(){const v=MB.v,m=$("menu"),box=$("fmsg");if(!v||!m||!B||B.mode!=="sv")return;
+  if(MB.play){m.innerHTML="";return}
+  if(v.over>=0){box.textContent=v.over===0?"🏆 ¡Has ganado el combate!":"💥 Has perdido el combate…";
+    m.innerHTML=(MB.o&&MB.o.result?'<div class="mbres0">'+MB.o.result(v)+'</div>':'')+'<button type="button" id="mbOk" data-sb="ok">Continuar</button>';return}
+  const ff=MB.o.surrender?'<button type="button" data-sb="ff">🏳️ Rendirse</button>':'';
+  if(v.esp){box.textContent="⏳ Esperando la elección del rival…";m.innerHTML=ff;return}
+  if(MB.wait){box.textContent="⏳ Esperando…";m.innerHTML="";return}
+  const off=MB.o.dl&&srvNowMB()>MB.o.dl,E=B.E,sd=E.sd[0],pm=beAct(sd),foe=beAct(E.sd[1]),op=v.op||[];
+  const sw=(lbl)=>swGrid(sd.t.map((t,i)=>{const ok=op.includes("s"+i)&&!off;return swCard(t,'data-sb="s'+i+'"',!ok,i===sd.ai&&t.mh>0?"En combate":t.mh<=0?"Debilitado":"")}).join(""))+(lbl||"");
+  if(sd.need||!op.some(a=>a[0]==="m"||a==="st"||a==="x")){box.textContent="Elige tu siguiente Pokémon:";m.innerHTML=sw("");return}
+  if(MB.sw){box.textContent="¿A quién sacas?";m.innerHTML=sw('<button type="button" data-sb="back">Atrás</button>');return}
+  box.textContent="¿Qué hará "+pm.p[0]+"?";
+  let mv;
+  if(op.includes("x"))mv='<button class="mvb" data-sb="x" style="--tc:#999"'+(off?' disabled':'')+'>Recuperarse<small>Necesita descansar tras un ataque muy potente</small></button>';
+  else if(op.includes("st"))mv='<button class="mvb" data-sb="st" style="--tc:#999"'+(off?' disabled':'')+'>Forcejeo<small>¡Sin PP! Ataque desesperado</small></button>';
+  else mv=pm.m.map((x,k)=>{const ok=op.includes("m"+k)&&!off;return mvBtn(x,ok?pm.pp[k]:0,(pm.ppx&&pm.ppx[k])||x.pp,'data-sb="m'+k+'"',foe,pm)}).join("");
+  const alive=sd.t.some((t,i)=>i!==sd.ai&&t.mh>0);
+  m.innerHTML=mv+'<button type="button" disabled title="Aquí no se pueden usar objetos">🎒 Bolsa</button><button type="button" data-sb="sw"'+(alive&&!off?'':' disabled')+'>🔁 Equipo</button>'+ff}
+$("menu").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.sb||b.disabled||!MB.o||!B||B.mode!=="sv")return;const a=b.dataset.sb;
+  if(a==="ok"){snd("ui");mbClose();return}
+  if(a==="sw"){MB.sw=true;snd("ui");mbCtl();return}
+  if(a==="back"){MB.sw=false;snd("ui");mbCtl();return}
+  if(a==="ff"){askOk("¿Seguro que quieres rendirte? Contará como derrota.").then(ok=>{if(ok&&MB.o&&MB.o.onAct){MB.wait=true;mbCtl();MB.o.onAct("ff")}});return}
+  MB.sw=false;MB.wait=true;mbCtl();try{snd("ui")}catch(x){}if(MB.o.onAct)MB.o.onAct(a)});
+
+// ---------- reloj (Supervivencia: tiempo para elegir) ----------
 function mbTick(){if(!mbIsOpen())return;const t=$("mbT");if(!t)return;const dl=MB.o.dl;
   if(!dl||!MB.v||MB.v.over>=0){t.hidden=true;return}const left=Math.ceil((dl-srvNowMB())/1000);t.hidden=false;t.textContent="⏱️ "+Math.max(0,left);t.classList.toggle("low",left<=5);
-  if(left<=0&&!MB.play)mbCtl();if(MB.o.onTick)try{MB.o.onTick()}catch(e){}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mbM [data-mba]");if(!b||b.disabled||!MB.o)return;const a=b.dataset.mba;
-  if(a==="ff"){askOk("¿Seguro que quieres rendirte? Contará como derrota.").then(ok=>{if(ok&&MB.o&&MB.o.onAct){MB.wait=true;mbCtl();MB.o.onAct("ff")}});return}
-  MB.wait=true;mbCtl();mbMsg("Esperando…");try{snd("ui")}catch(x){}if(MB.o.onAct)MB.o.onAct(a)});
+  if(left<=0&&!MB.play&&!MB.wait&&!MB.offD){MB.offD=1;mbCtl()}if(left>0)MB.offD=0;
+  if(MB.o.onTick)try{MB.o.onTick()}catch(e){}}
 
 // ================= GUERRA DE GREMIOS (9.51): Social › ⚔️ Guerra de Gremios =================
 // Un mapa con 12 territorios que los gremios se disputan cada semana a base de combates (_server/guerra.js).
@@ -28978,7 +29068,10 @@ async function ggDefend(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=awai
 async function ggAttack(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=await FB.juego({m:"gg",op:"atacar",t,g:ggMyG(),tm});GG.busy=false;ggUI();
   if(!r||!r.ok){if(r&&r.why==="gg-en-combate"&&r.b){ggBattle(r.b);return}toast(ggErr(r));return}
   ggBattle(r.b)}
-function ggBattle(v){mbOpen({v,title:"⚔️ "+v.tn,sub:"contra "+v.dfn,foeName:v.dfn,surrender:true,noClose:"Termina el combate o ríndete antes de salir.",
+function ggBattle(v){const gu=/^Guardianes de /.test(v.dfn||"");
+  mbOpen({v,title:"⚔️ "+v.tn,sub:"contra "+v.dfn,foeName:gu?"Guardianes":v.dfn,foeOf:gu?"de los Guardianes":"de "+v.dfn,foeIc:gu?"🗿":"🛡️",
+  tsrc:gu?{k:"veteran",n:"Guardián"}:{k:typeof exTrKey==="function"?exTrKey(v.dfn):"acetrainer",n:v.dfn},
+  intro:gu?"¡Los Guardianes de "+v.tn+" te cortan el paso!":"¡"+v.dfn+" defiende "+v.tn+" para su gremio!",surrender:true,noClose:"Termina el combate o ríndete antes de salir.",
   onAct:async a=>{const r=await FB.juego({m:"gg",op:a==="ff"?"rendirse":"turno",a});if(!r||!r.ok){toast(ggErr(r));if(r&&r.b)mbUpdate(r.b);else{MB.wait=false;mbCtl()}return}mbUpdate(r.b);if(r.b.over===0)try{qEv("win")}catch(e){}},
   result:v=>{const x=v.res||{};if(v.over!==0)return '<p class="mbres">💥 Esta vez no ha podido ser. '+(ggLeft5()>0?(ggLeft5()===1?'Te queda 1 ataque hoy.':'Te quedan '+ggLeft5()+' ataques hoy.'):'Mañana tendrás '+GG_ATQ+' ataques más.')+'</p>';
     if(x.conq)return '<p class="mbres win">🚩 <b>¡'+esc(v.tn)+' es de tu gremio!</b> Pon tu equipo defensor para protegerlo.</p>';
@@ -29373,6 +29466,11 @@ async function main(){
     async ggbGet(){const s=await S.getDoc(S.doc(db,"ggb",uid));return s.exists()?s.data():null},
     async ggdMine(w){const s=await S.getDoc(S.doc(db,"ggd",w,"d",uid));return s.exists()?s.data():null},
     async ggdList(w,t,g){const sn=await S.getDocs(S.query(S.collection(db,"ggd",w,"d"),S.where("t","==",t),S.where("g","==",g),S.limit(40)));return sn.docs.map(d=>Object.assign({u:d.id},d.data()))},
+    // (9.52) Supervivencia: la partida (br), lo tuyo (br/{g}/p), tu combate (br/{g}/b) y tu acción de la ronda (br/{g}/a)
+    brWatch:(g,cb)=>S.onSnapshot(S.doc(db,"br",g),s=>cb(s.exists()?s.data():null),()=>cb(undefined)),
+    brMeWatch:(g,cb)=>S.onSnapshot(S.doc(db,"br",g,"p",uid),s=>cb(s.exists()?s.data():null),()=>cb(undefined)),
+    brBWatch:(g,b,cb)=>S.onSnapshot(S.doc(db,"br",g,"b",b),s=>cb(s.exists()?s.data():null),()=>cb(undefined)),
+    brAct:(g,r,a)=>S.setDoc(S.doc(db,"br",g,"a",uid),{r:r|0,a:String(a).slice(0,4)}),
     dminWatch:cb=>S.onSnapshot(S.query(S.collection(db,"dmin",uid,"f"),S.orderBy("at","desc"),S.limit(10)),sn=>{const L=[];sn.forEach(d=>{const v=d.data();L.push({u:d.id,n:String(v.n||"").slice(0,30),at:+v.at||0})});cb(L)},()=>cb(null)),
     dminSet:(to,n)=>S.setDoc(S.doc(db,"dmin",String(to),"f",uid),{n:String(n||"").slice(0,30),at:Date.now()}),
     bchSend:(id,n,t)=>S.addDoc(S.collection(db,"bingo",id,"ch"),{u:uid,n:String(n||"").slice(0,20),t:String(t||"").slice(0,80),at:S.serverTimestamp()}),
@@ -29591,7 +29689,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.51";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.51.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

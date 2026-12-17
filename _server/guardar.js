@@ -25,6 +25,7 @@ const bingo = require("./bingo");
 const casino = require("./casino");
 const pdd = require("./pdd");
 const guerra = require("./guerra");
+const superv = require("./superv");
 
 const MAX = 1000000;
 const VMIN = [7, 2];
@@ -71,7 +72,7 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
   const q = p && typeof p.q === "number" && isFinite(p.q) ? p.q : 0;
   if (typeof data !== "string" || data.length > MAX) return {ok: false, why: "formato"};
   if (!leer(data)) return {ok: false, why: "formato"};
-  if (ac && !["tirar", "mejorar", "semana", "diario", "minijuego", "codigo", "sorteo", "bingo", "casino", "pdd", "gg"].includes(ac.k)) return {ok: false, why: "accion"};
+  if (ac && !["tirar", "mejorar", "semana", "diario", "minijuego", "codigo", "sorteo", "bingo", "casino", "pdd", "gg", "br"].includes(ac.k)) return {ok: false, why: "accion"};
 
   let flags = [];
   const out = await db.runTransaction(async (tx) => {
@@ -161,6 +162,12 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
       const k = await guerra.cobrar(tx, db, uid, next, ahora);
       if (k.error) return {ok: false, why: k.error};
       Object.assign(extra, {gg: k.out});
+      dataOut = firmar(next, uid);
+    } else if (ac && ac.k === "br") {
+      // (9.52) Supervivencia: apuntarse pagando la entrada, o cobrar el premio de tu última partida (superv.js)
+      const k = await superv.br(tx, db, uid, next, ac, ahora);
+      if (k.error) return {ok: false, why: k.error, coste: k.coste};
+      Object.assign(extra, {br: k.out});
       dataOut = firmar(next, uid);
     } else if (ac && ac.k === "minijuego") {
       // premio de una partida de minijuego: puntuación comprobada y 3 partidas con premio al día, contadas aquí

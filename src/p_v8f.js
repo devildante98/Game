@@ -428,7 +428,7 @@ const bngHora=t=>new Date(t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"
   // (9.48) el código de una sala privada no se publica en el chat general: solo por privado o en el del gremio
   if(o.pc&&key==="global"){chFlash("🔒 Es una sala privada: invita por mensaje privado o en el chat del gremio, que en el general lo vería todo el mundo.");return}
   CH.last=Date.now();
-  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:typeof myCrown==="function"?myCrown():0,tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
+  const d={u:me,n:pvClean(pvNick()).slice(0,30),cr:chCrown(),tr:trEnc(myLook()),g:GS.doc&&GS.doc.tag?String(GS.doc.tag).slice(0,4):"",t:"",inv:inv,at:Date.now()};
   const [tp,id]=key==="global"?["global","global"]:key.split(":");
   try{await window.FB.chSend(tp,id,d);snd("pop");toast("🎱 ¡Invitación al Bingo enviada! La partida empieza a las "+bngHora(inv.exp)+".")}catch(e){chFlash("No se ha podido enviar la invitación.")}}}
 {const _h=chInvHTML;chInvHTML=function(m,mine){const v=m.inv||{};if(v.k!=="bingo")return _h.apply(this,arguments);

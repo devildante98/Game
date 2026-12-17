@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.52"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.52.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797498796">
+<meta name="game-build" content="1797505019">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4165,9 +4165,9 @@ body.calm #tutSpot.gd{animation:none}
 #mbM[hidden]{display:none}
 .mbw{width:min(980px,100%);max-height:100%;overflow:auto;background:var(--panel,#fff);border-radius:20px;border:3px solid #7c3aed;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column}
 .mbh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line,#ddd6fe)}
-.mbh>div{flex:1;min-width:0}.mbh b{display:block}.mbh small{color:var(--mut,#777)}
-.mbt{font-weight:800;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:10px;background:#ede9fe;color:#5b21b6}
-.mbt.low{background:#fee2e2;color:#b91c1c;animation:mbpulse .5s infinite alternate}
+.mbh>div{flex:1;min-width:0}.mbh b{display:block}.mbh small{color:var(--mute,#777)}
+.mbt{font-weight:800;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:10px;background:color-mix(in srgb,#7a4ae0 16%,var(--panel,#fff));color:color-mix(in srgb,#5b21b6 60%,var(--ink))}
+.mbt.low{background:color-mix(in srgb,#e33 18%,var(--panel,#fff));color:color-mix(in srgb,#c22 70%,var(--ink));animation:mbpulse .5s infinite alternate}
 @keyframes mbpulse{to{transform:scale(1.08)}}
 .mbf{position:relative;height:300px;background:linear-gradient(180deg,#bfe6ff 0%,#e6f7ff 45%,#b6e3a0 46%,#8fcf7a 100%);overflow:hidden}
 .mbs{position:absolute;display:flex;gap:10px;align-items:flex-end}
@@ -4196,12 +4196,12 @@ body.calm #tutSpot.gd{animation:none}
 .mbsws{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .mbsw{display:flex;align-items:center;gap:4px;padding:3px 8px 3px 3px}.mbsw span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}.mbsw small{opacity:.7;font-size:.75em}
 .mbff{align-self:flex-end}
-.mbres{margin:0;padding:10px 12px;border-radius:12px;background:#fee2e2}.mbres.win{background:#dcfce7}
+.mbres{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#e33 16%,var(--panel,#fff));color:var(--ink)}.mbres.win{background:color-mix(in srgb,#22c55e 20%,var(--panel,#fff))}
 .mbq2{display:block}
 @media (max-width:520px){.mbf{height:250px}.mbinfo{min-width:130px;font-size:.9em}.mbmvs{grid-template-columns:1fr 1fr}.mbmv{padding:7px 8px}}
 /* (9.51) Guerra de Gremios */
 .ggtop{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
-.ggtop small{display:block;color:var(--mut,#777)}
+.ggtop small{display:block;color:var(--mute,#777)}
 .ggme{display:flex;flex-wrap:wrap;gap:6px}.ggme span{padding:4px 10px;border-radius:10px;background:var(--panel,#fff);border:2px solid var(--line,#ddd6fe);font-size:.9em}
 .ggprize{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#fef3c7,#fde68a);margin-bottom:10px;color:#713f12;font-weight:700}
 .ggmap{position:relative;width:100%;aspect-ratio:16/10;min-height:300px;border-radius:18px;overflow:hidden;border:3px solid #a78bfa;
@@ -4220,11 +4220,11 @@ body.calm #tutSpot.gd{animation:none}
 .ggn.mine .ggbar i{background:#16a34a}.ggn.foe .ggbar i{background:hsl(var(--gh) 70% 45%)}
 .ggtip{margin:10px 0}
 .ggdet{margin:12px 0;padding:12px 14px;border-radius:16px;border:2px solid var(--line,#ddd6fe);background:var(--panel,#fff);display:flex;flex-direction:column;gap:8px}
-.ggdh{display:flex;gap:10px;align-items:center}.ggdh .ggi{font-size:2em}.ggdh small{display:block;color:var(--mut,#777)}
+.ggdh{display:flex;gap:10px;align-items:center}.ggdh .ggi{font-size:2em}.ggdh small{display:block;color:var(--mute,#777)}
 .ggown{display:inline-flex;align-self:flex-start;gap:4px;padding:3px 10px;border-radius:10px;font-weight:700;background:hsl(var(--gh,260) 80% 92%);color:hsl(var(--gh,260) 60% 28%)}
 .ggown.neu{background:#f3f4f6;color:#4b5563}
 .ggpc{display:flex;align-items:center;gap:8px}.ggpc .ggbar{flex:1;height:10px}
-.ggdfs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ggdfs span{padding:2px 8px;border-radius:8px;background:#ede9fe;font-size:.85em}
+.ggdfs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ggdfs span{padding:2px 8px;border-radius:8px;background:color-mix(in srgb,#7a4ae0 16%,var(--panel,#fff));color:var(--ink);font-size:.85em}
 .ggact{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .ggrk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
 .ggrk ol,.ggrk ul{margin:4px 0;padding-left:20px}.ggrk li{margin:3px 0;display:list-item}.ggrk li b{margin-left:6px}.ggrk li.me{font-weight:800}
@@ -4234,17 +4234,17 @@ body.calm #tutSpot.gd{animation:none}
 .ggsel{display:flex;gap:8px;justify-content:center}
 .ggslot{width:84px;height:84px;border-radius:14px;border:2px dashed #a78bfa;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7em;text-align:center}
 .ggslot i{font-style:normal;font-size:2em;opacity:.4}
-.pkpc.on{outline:3px solid #16a34a;background:#dcfce7}.pkpc.lk{opacity:.4}
-#mbM #mbX{min-width:34px;height:34px;padding:0;border-radius:50%;background:#eef0f6;color:#333;border:1px solid #d5d8e3;box-shadow:none;font-size:16px;line-height:1}
-#mbM .mbff{background:#fff;color:#a33;border:1px solid #e3b4b4;box-shadow:none;padding:6px 12px;font-size:13px;border-radius:10px}
+.pkpc.on{outline:3px solid #16a34a;background:color-mix(in srgb,#16a34a 20%,var(--panel,#fff))}.pkpc.lk{opacity:.4}
+#mbM #mbX{min-width:34px;height:34px;padding:0;border-radius:50%;background:color-mix(in srgb,#7a4ae0 8%,var(--panel,#fff));color:var(--ink);border:1px solid var(--line,#e4e1ef);box-shadow:none;font-size:16px;line-height:1}
+#mbM .mbff{background:var(--panel,#fff);color:color-mix(in srgb,#c33 75%,var(--ink));border:1px solid color-mix(in srgb,#c33 40%,var(--panel,#fff));box-shadow:none;padding:6px 12px;font-size:13px;border-radius:10px}
 /* ===== 9.52 Supervivencia ===== */
 .svsch{display:flex;flex-direction:column;gap:6px;margin:4px 0 10px}.svsch>div{display:flex;flex-wrap:wrap;gap:6px}
-.svhr{padding:4px 10px;border-radius:999px;background:#f1eefb;font-size:13px}.svhr.on{background:#7a4ae0;color:#fff}
-.svbox{background:#fff;border:1px solid #e4e1ef;border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.svlob{background:linear-gradient(135deg,#fff7df,#fde9f3);border:1px solid #f0dcc0;border-radius:18px;padding:14px;margin:8px 0}
-.svlobh{display:flex;gap:10px;align-items:center}.svlobh small{display:block;color:#7a4ae0;font-weight:700}.svcrown{font-size:38px}
-.svjs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.svjs span{background:#fff;border-radius:8px;padding:2px 8px;font-size:12px}
-.svok{color:#1b8a4b;font-weight:700}
+.svhr{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#7a4ae0 14%,var(--panel,#fff));color:var(--ink);font-size:13px}.svhr.on{background:#7a4ae0;color:#fff}
+.svbox{background:var(--panel,#fff);color:var(--ink);border:1px solid var(--line,#e4e1ef);border-radius:14px;padding:10px 12px;margin:8px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.svlob{background:linear-gradient(135deg,color-mix(in srgb,#f5b400 14%,var(--panel,#fff)),color-mix(in srgb,#e84a9a 12%,var(--panel,#fff)));color:var(--ink);border:1px solid color-mix(in srgb,#f0a030 35%,var(--panel,#fff));border-radius:18px;padding:14px;margin:8px 0}
+.svlobh{display:flex;gap:10px;align-items:center}.svlobh small{display:block;color:color-mix(in srgb,#7a4ae0 70%,var(--ink));font-weight:700}.svcrown{font-size:38px}
+.svjs{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.svjs span{background:var(--panel,#fff);color:var(--ink);border-radius:8px;padding:2px 8px;font-size:12px}
+.svok{color:color-mix(in srgb,#1b8a4b 75%,var(--ink));font-weight:700}
 .svtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#211a3a;color:#fff;border-radius:14px;padding:8px 12px;margin:6px 0}
 .svclk{font-variant-numeric:tabular-nums;background:#fff2;padding:2px 8px;border-radius:8px}.svstorm{color:#e8c8ff}
 .svgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;align-items:start}
@@ -4255,20 +4255,20 @@ body.calm #tutSpot.gd{animation:none}
 .svc em{position:absolute;right:1px;bottom:1px;font-style:normal;font-weight:800;font-size:clamp(8px,1.8vw,12px);background:#e33;color:#fff;border-radius:6px;padding:0 3px}
 .svc.me{outline:3px solid #ffcf33;z-index:1}.svyo{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,3vw,20px)}
 .svc.nb{cursor:pointer;box-shadow:inset 0 0 0 2px #fff}.svc.nb:hover{filter:brightness(1.08)}.svc.sel{box-shadow:inset 0 0 0 3px #1b8a4b;filter:brightness(1.1)}
-.svleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#666;margin:6px 0}.svleg .lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
-.svleg .lg.st{background:#5a3380}.svleg .lg.st2{box-shadow:inset 0 0 0 2px #b46ad9;background:#eee}
-.svteam{display:flex;flex-direction:column;gap:6px}.svmon{display:flex;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:4px 8px;border:1px solid #eee}
-.svmon>div{flex:1;min-width:0}.svmon.ko{opacity:.45;filter:grayscale(1)}.svmon small{color:#666}
+.svleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute,#666);margin:6px 0}.svleg .lg{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.svleg .lg.st{background:#5a3380}.svleg .lg.st2{box-shadow:inset 0 0 0 2px #b46ad9;background:var(--bg,#eee)}
+.svteam{display:flex;flex-direction:column;gap:6px}.svmon{display:flex;gap:8px;align-items:center;background:var(--panel,#fff);color:var(--ink);border-radius:12px;padding:4px 8px;border:1px solid var(--line,#e4e1ef)}
+.svmon>div{flex:1;min-width:0}.svmon.ko{opacity:.45;filter:grayscale(1)}.svmon small{color:var(--mute,#666)}
 .svinv{display:flex;gap:10px;font-size:14px;padding:2px 4px}
-.svacts{background:#fff;border-radius:14px;padding:10px;border:1px solid #e4e1ef;margin:8px 0}.svnow{margin:0 0 4px}
-.svab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.svab button{background:#f3f0fb;color:#2a2340;box-shadow:none;border:2px solid transparent}
-.svab button.on{border-color:#1b8a4b;background:#e3f6ea}.svwarn{color:#8a2cc0;font-weight:700;margin:0 0 6px}
-.svmsg{margin:6px 0;padding-left:18px;font-size:14px}.svlog{background:#faf9fe;border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.svlog>div{padding:2px 0;border-bottom:1px dashed #eee}
-.svpod{background:#fff;border-radius:14px;padding:10px;margin:8px 0;border:1px solid #eee}.svpr{display:flex;gap:8px;align-items:center;padding:3px 0}.svpr span{width:34px;text-align:center}.svpr b{flex:1}.svpr.w{font-size:17px}
+.svacts{background:var(--panel,#fff);color:var(--ink);border-radius:14px;padding:10px;border:1px solid var(--line,#e4e1ef);margin:8px 0}.svnow{margin:0 0 4px}
+.svab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.svab button{background:color-mix(in srgb,#7a4ae0 12%,var(--panel,#fff));color:var(--ink);box-shadow:none;border:2px solid transparent}
+.svab button.on{border-color:#1b8a4b;background:color-mix(in srgb,#1b8a4b 20%,var(--panel,#fff))}.svwarn{color:color-mix(in srgb,#8a2cc0 70%,var(--ink));font-weight:700;margin:0 0 6px}
+.svmsg{margin:6px 0;padding-left:18px;font-size:14px}.svlog{background:color-mix(in srgb,#7a4ae0 5%,var(--panel,#fff));color:var(--ink);border-radius:12px;padding:8px 10px;margin:8px 0;font-size:13px}.svlog>div{padding:2px 0;border-bottom:1px dashed var(--line,#e4e1ef)}
+.svpod{background:var(--panel,#fff);color:var(--ink);border-radius:14px;padding:10px;margin:8px 0;border:1px solid var(--line,#e4e1ef)}.svpr{display:flex;gap:8px;align-items:center;padding:3px 0}.svpr span{width:34px;text-align:center}.svpr b{flex:1}.svpr.w{font-size:17px}
 .svhelp{margin-top:12px}.svhelp li{margin:4px 0}
 @media(max-width:720px){.svgrid{grid-template-columns:1fr}.svmap{max-width:none}}
 #mbA{padding:6px}#mbA #arena{margin:0}.mbres0 .mbres{margin:0 0 6px}.mbres0{grid-column:1/-1;width:100%}
-.mbt{font-weight:800;font-variant-numeric:tabular-nums;background:#f1eefb;border-radius:10px;padding:4px 10px}.mbt.low{background:#fde2e2;color:#c22}
+.mbt{font-weight:800;font-variant-numeric:tabular-nums;background:color-mix(in srgb,#7a4ae0 16%,var(--panel,#fff));color:color-mix(in srgb,#5b21b6 60%,var(--ink));border-radius:10px;padding:4px 10px}.mbt.low{background:color-mix(in srgb,#e33 18%,var(--panel,#fff));color:color-mix(in srgb,#c22 70%,var(--ink))}
 @media(max-width:600px){#mbM{padding:0}.mbw{border-radius:0;border-width:0;height:100%}}
 #mbA .bspd{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
 @media(max-width:600px){#mbA .bspd small{display:none}#mbA .bspd #bigW,#mbA .bspd #bigF{display:none}}
@@ -4338,7 +4338,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.52</small>
+    <small class="pcver">Versión 9.52.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9146,8 +9146,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.52";
+const GAME_VER="9.52.1";
 const NEWS=[
+{v:"2026-12-17-9.52.1",ver:"9.52.1",at:"2026-12-17T11:56",t:"🔧 Arreglos",l:["Supervivencia: con el tema oscuro ya se leen bien los textos de la sala de espera, las horas, las acciones, el equipo y la clasificación.","Combates de Guerra de Gremios y Supervivencia: el contador, el resultado y los botones también se adaptan al tema oscuro."]},
 {v:"2026-12-17-952",ver:"9.52",at:"2026-12-17T10:13",t:"👑 ¡Llega la Supervivencia de 50 entrenadores!",tt:"Un battle royale en directo: el último en pie gana",l:["Nueva sección Online → 👑 Supervivencia. Hay partidas todos los días a las 13:00, 17:00, 20:00 y 22:00.","Media hora antes se abre la inscripción, que cuesta tickets (según tu pueblo). Si no se llega a 50 entrenadores, el resto de plazas son bots 🤖, así que siempre se juega.","Todos empezáis con 1 Pokémon al azar a nivel 50 en un mapa de 11×11 zonas de distintos tipos.","Cada ronda dura 25 segundos: muévete a una zona vecina, explora (Pokémon salvajes para tu equipo de hasta 3, Pociones, Revivir, Éter…), cúrate o escóndete.","Si coincides en una zona con otro entrenador, combatís en la arena de siempre. Tienes 25 segundos para elegir cada turno; si no, se elige solo. Quien pierde queda eliminado.","La tormenta 🌪️ va cerrando el mapa hacia el centro y hace daño a quien se queda fuera.","Premios para los 10 primeros y por cada eliminación. Del 11.º al 25.º recuperas la entrada. El ganador se lleva Master Ball y una 👑 junto a su nombre en el chat durante una semana.","Todo lo decide el servidor: nadie puede hacer trampas. Si te eliminan, puedes seguir viendo la partida hasta el final.","Ya está en la Guía (Menú → Más → 📖 Guía)."]},
 {v:"2026-12-17-9511",ver:"9.51.1",at:"2026-12-17T10:06",t:"🔧 Arreglos/Mejoras",l:["Los combates de la Guerra de Gremios ahora son iguales que los combates normales: la misma arena, con el entrenador rival, la Poké Ball, las animaciones de cada ataque, las barras de PS y el menú de movimientos y de equipo de siempre.","Los Guardianes salen como un entrenador veterano y los defensores de otros gremios, con su nombre.","Cuando cae un Pokémon del rival, saca el siguiente en el mismo turno: ya no hace falta pulsar otra vez.","El combate lo sigue decidiendo el servidor, así que nadie puede hacer trampas."]},
 {v:"2026-12-17-951",ver:"9.51",at:"2026-12-17T09:36",t:"⚔️ ¡Llega la Guerra de Gremios!",tt:"Cada semana, los gremios se disputan el mapa a base de combates",l:["Nueva sección Social → ⚔️ Guerra: un mapa con 12 territorios, cada uno de su tipo. Cada lunes el mapa vuelve a ser neutral y empieza una semana nueva.","Tienes 5 ataques al día. Eliges 3 de tus Pokémon (como mucho 1 legendario o singular) y luchas contra los Guardianes de la zona o contra el equipo que dejó un defensor del gremio rival.","Cada victoria baja el control del territorio. Cuando llega a 0, ¡pasa a ser de tu gremio!","Deja tu equipo defendiendo un territorio de tu gremio: lucha por ti aunque no estés conectado y suma control.","Combates por turnos nuevos, todos a nivel 50 y decididos por el servidor: nadie puede hacer trampas. Eliges ataque o cambio en cada turno, y puedes rendirte.","Al acabar la semana, cobra el premio: tickets y caramelos por cada territorio de tu gremio, y extra si tu gremio queda campeón.","La Isla Eclipse vale más y la vigilan legendarios. ¡Coordinaos en el chat del gremio!","Ya está en la Guía (Menú → Más → 📖 Guía)."]},
@@ -9724,7 +9725,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797498796";
+const GAME_B="1797505019";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -29855,7 +29856,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.52";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.52.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

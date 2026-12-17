@@ -297,8 +297,9 @@ NEWS = '''// ================= novedades =================
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.50";
+const GAME_VER="9.51";
 const NEWS=[
+{v:"2026-12-17-951",ver:"9.51",at:"2026-12-17T09:36",t:"⚔️ ¡Llega la Guerra de Gremios!",tt:"Cada semana, los gremios se disputan el mapa a base de combates",l:["Nueva sección Social → ⚔️ Guerra: un mapa con 12 territorios, cada uno de su tipo. Cada lunes el mapa vuelve a ser neutral y empieza una semana nueva.","Tienes 5 ataques al día. Eliges 3 de tus Pokémon (como mucho 1 legendario o singular) y luchas contra los Guardianes de la zona o contra el equipo que dejó un defensor del gremio rival.","Cada victoria baja el control del territorio. Cuando llega a 0, ¡pasa a ser de tu gremio!","Deja tu equipo defendiendo un territorio de tu gremio: lucha por ti aunque no estés conectado y suma control.","Combates por turnos nuevos, todos a nivel 50 y decididos por el servidor: nadie puede hacer trampas. Eliges ataque o cambio en cada turno, y puedes rendirte.","Al acabar la semana, cobra el premio: tickets y caramelos por cada territorio de tu gremio, y extra si tu gremio queda campeón.","La Isla Eclipse vale más y la vigilan legendarios. ¡Coordinaos en el chat del gremio!","Ya está en la Guía (Menú → Más → 📖 Guía)."]},
 {v:"2026-12-17-9.50",ver:"9.50",at:"2026-12-17T08:49",t:"🎁 Códigos personales por el chat",l:["Si el equipo del juego tiene un código de regalo personal para ti, ahora te lo puede mandar por mensaje privado en el chat, aunque no seáis amigos.","Te llega como una tarjeta con el botón 🎁 Canjear: un toque y el premio es tuyo. Sigue siendo solo para tu cuenta.","Las conversaciones con el equipo salen en tus mensajes privados con el escudo 🛡️, y puedes contestar."]},
 {v:"2026-12-16-9.49",ver:"9.49",at:"2026-12-16T12:00",t:"🔒 Códigos de regalo personales",l:["Ahora hay códigos de regalo personales: van a nombre de uno o varios jugadores, y solo esas cuentas los pueden canjear.","Si otra persona se entera del código y lo intenta canjear, no le funciona: el servidor comprueba que el código sea para su cuenta.","Los códigos personales no salen en la lista pública de códigos."]},
 {v:"2026-12-16-9.48.1",ver:"9.48.1",at:"2026-12-16T10:06",t:"🎫 Más experiencia del pase por combatir",l:["Los combates dan mucha más experiencia para el pase de temporada: +30 por combate ganado (antes +12) y +20 extra si es contra un entrenador (antes +6).","PVP: +25 por jugar y +25 extra si ganas (antes +15 y +10). Derrotar al jefe de la semana da +50.","Para que no se pueda completar el pase en una tarde, los combates dan como máximo 1.500 XP al día (en el pase ves cuánto llevas hoy). Lo demás no cambia."]},
@@ -1019,6 +1020,14 @@ FB_API = '''
     async bingoMine(id){const s=await S.getDoc(S.doc(db,"bingo",id,"p",uid));return s.exists()?s.data():null},
     // (9.31) chat temporal de cada partida del Bingo: bingo/{sala_ronda}/ch
     bchWatch:(id,cb)=>S.onSnapshot(S.query(S.collection(db,"bingo",id,"ch"),S.orderBy("at","desc"),S.limit(30)),sn=>{const L=[];sn.forEach(d=>{const v=d.data({serverTimestamps:"estimate"});L.push({id:d.id,u:String(v.u||""),n:String(v.n||""),t:String(v.t||""),at:v.at&&v.at.toMillis?v.at.toMillis():Date.now()})});cb(L)},()=>cb(null)),
+    // (9.51) Guerra de Gremios y Supervivencia: acciones en el servidor (juego) y lectura de su estado
+    juego:d=>Fn.httpsCallable(Fn.getFunctions(app,"europe-west1"),"juego",{timeout:30000})(d).then(r=>r.data).catch(e=>({ok:false,why:"red",e:String(e&&e.code||"")})),
+    ggWatch:(w,cb)=>S.onSnapshot(S.doc(db,"gg",w),s=>cb(s.exists()?s.data():{t:{}}),()=>cb(null)),
+    async ggGet(w){const s=await S.getDoc(S.doc(db,"gg",w));return s.exists()?s.data():{t:{}}},
+    gguWatch:cb=>S.onSnapshot(S.doc(db,"ggu",uid),s=>cb(s.exists()?s.data():null),()=>cb(null)),
+    async ggbGet(){const s=await S.getDoc(S.doc(db,"ggb",uid));return s.exists()?s.data():null},
+    async ggdMine(w){const s=await S.getDoc(S.doc(db,"ggd",w,"d",uid));return s.exists()?s.data():null},
+    async ggdList(w,t,g){const sn=await S.getDocs(S.query(S.collection(db,"ggd",w,"d"),S.where("t","==",t),S.where("g","==",g),S.limit(40)));return sn.docs.map(d=>Object.assign({u:d.id},d.data()))},
     dminWatch:cb=>S.onSnapshot(S.query(S.collection(db,"dmin",uid,"f"),S.orderBy("at","desc"),S.limit(10)),sn=>{const L=[];sn.forEach(d=>{const v=d.data();L.push({u:d.id,n:String(v.n||"").slice(0,30),at:+v.at||0})});cb(L)},()=>cb(null)),
     dminSet:(to,n)=>S.setDoc(S.doc(db,"dmin",String(to),"f",uid),{n:String(n||"").slice(0,30),at:Date.now()}),
     bchSend:(id,n,t)=>S.addDoc(S.collection(db,"bingo",id,"ch"),{u:uid,n:String(n||"").slice(0,20),t:String(t||"").slice(0,80),at:S.serverTimestamp()}),

@@ -478,7 +478,6 @@ function fstatHTML(n){const p=PM[n];if(!p)return "";const l=lvd(n).l,N=NAT[natOf
 // en firestore.rules (roadOk).
 const ROADMAP=[
  ["jefe","🐉","Jefe Mundial","Un legendario gigante en 3D aparece sobre el pueblo de todos los jugadores a la vez. Tiene una sola barra de vida, compartida y en directo, y todos lo atacan durante un fin de semana. Ganas premios según el daño que hagas, y si cae en menos de 24 horas, ¡todos reciben su versión variocolor!"],
- ["gremios","⚔️","Guerra de Gremios","Un mapa de la región dividido en territorios. Cada semana los gremios combaten para conquistarlos. El gremio que domina una zona gana producción extra y su emblema aparece en el mapa que ven todos."],
  ["abismo","🕳️","El Abismo Infinito","Una mazmorra en 3D con pisos que cambian en cada partida. Bajas con un equipo de 3 Pokémon y sin curarte salvo con lo que encuentres. Cuanto más bajas, más raros son los Pokémon, y en el piso 50 espera un legendario. Con clasificación semanal de quién llega más hondo."],
  ["eclipse","🌑","Pokémon Eclipsados","Pokémon con aura oscura, más fuertes y con ataques especiales, que siguen la historia de la Isla Eclipse. Al capturarlos hay que purificarlos poco a poco, y al final quedan con un color único que no se consigue de otra forma."],
  ["vuelo","🦅","Vuelo libre","Monta en un Pokémon volador y sobrevuela toda la región en 3D, con nubes, atardeceres y lugares secretos a los que solo se llega por el aire. Y carreras aéreas contra otros jugadores."],

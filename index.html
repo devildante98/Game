@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.50"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.51"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797494460">
+<meta name="game-build" content="1797496576">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4160,6 +4160,83 @@ body.calm #tutSpot.gd{animation:none}
 .bngpv.on small{display:block;margin:2px 0 6px}
 .bngpvin{display:flex;gap:6px;margin-top:8px}
 .bngpvin input{flex:1;min-width:0;max-width:220px;text-transform:uppercase;letter-spacing:.12em;font-weight:700;padding:6px 10px;border-radius:10px;border:2px solid var(--line,#ddd6fe)}
+/* (9.51) pantalla de combate del servidor (Guerra de Gremios y Supervivencia) */
+#mbM{position:fixed;inset:0;z-index:2147482500;background:rgba(10,8,30,.72);display:flex;align-items:center;justify-content:center;padding:10px}
+#mbM[hidden]{display:none}
+.mbw{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--panel,#fff);border-radius:20px;border:3px solid #7c3aed;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.mbh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:2px solid var(--line,#ddd6fe)}
+.mbh>div{flex:1;min-width:0}.mbh b{display:block}.mbh small{color:var(--mut,#777)}
+.mbt{font-weight:800;font-variant-numeric:tabular-nums;padding:3px 10px;border-radius:10px;background:#ede9fe;color:#5b21b6}
+.mbt.low{background:#fee2e2;color:#b91c1c;animation:mbpulse .5s infinite alternate}
+@keyframes mbpulse{to{transform:scale(1.08)}}
+.mbf{position:relative;height:300px;background:linear-gradient(180deg,#bfe6ff 0%,#e6f7ff 45%,#b6e3a0 46%,#8fcf7a 100%);overflow:hidden}
+.mbs{position:absolute;display:flex;gap:10px;align-items:flex-end}
+.mbs.foe{top:14px;right:14px;flex-direction:row}
+.mbs.me{bottom:10px;left:14px;flex-direction:row-reverse}
+.mbinfo{background:rgba(255,255,255,.92);border-radius:12px;padding:6px 10px;min-width:170px;box-shadow:0 2px 8px rgba(0,0,0,.15);color:#222}
+.mbs.foe .mbinfo{align-self:flex-start}
+.mbhp{height:9px;border-radius:6px;background:#e5e7eb;overflow:hidden;margin-top:4px}
+.mbhp i{display:block;height:100%;transition:width .45s ease;border-radius:6px}
+.mbhp i.g{background:#22c55e}.mbhp i.y{background:#eab308}.mbhp i.r{background:#ef4444}
+.mbhpn{font-variant-numeric:tabular-nums;color:#555}
+.mbsts{font-size:.7em;font-weight:800;padding:1px 5px;border-radius:5px;color:#fff;background:#888}
+.mbsts.par{background:#d4a800}.mbsts.brn{background:#e2552b}.mbsts.psn,.mbsts.tox{background:#9b4dc4}.mbsts.slp{background:#6b7280}.mbsts.frz{background:#38bdf8}
+.mbballs{display:flex;gap:3px;margin-top:4px}.mbballs i{width:9px;height:9px;border-radius:50%;background:#ef4444;border:1px solid #0003}.mbballs i.ko{background:#9ca3af}.mbballs i.on{outline:2px solid #7c3aed}
+.mbspr{transition:opacity .4s,transform .4s}.mbspr.ko{opacity:.15;transform:translateY(20px)}
+.mbspr img,.mbspr canvas{image-rendering:auto}
+.mbq{font-size:60px}
+.mbs.hitfx .mbspr{animation:mbhit .45s}
+@keyframes mbhit{0%,100%{transform:none;filter:none}20%{transform:translateX(-8px);filter:brightness(2.2)}40%{transform:translateX(8px)}60%{transform:translateX(-5px);filter:brightness(1.6)}}
+.mblog{min-height:46px;padding:10px 14px;font-weight:700;border-bottom:2px solid var(--line,#ddd6fe);cursor:pointer}
+.mbc{padding:10px 12px 14px;display:flex;flex-direction:column;gap:8px}
+.mbmvs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mbmv{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 12px;border-radius:12px;border:2px solid var(--tc,#888);background:color-mix(in srgb,var(--tc,#888) 14%,var(--panel,#fff));color:inherit;text-align:left;cursor:pointer}
+.mbmv small{opacity:.8;font-size:.78em}
+.mbmv:disabled{opacity:.45;cursor:default}
+.mbsws{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mbsw{display:flex;align-items:center;gap:4px;padding:3px 8px 3px 3px}.mbsw span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}.mbsw small{opacity:.7;font-size:.75em}
+.mbff{align-self:flex-end}
+.mbres{margin:0;padding:10px 12px;border-radius:12px;background:#fee2e2}.mbres.win{background:#dcfce7}
+.mbq2{display:block}
+@media (max-width:520px){.mbf{height:250px}.mbinfo{min-width:130px;font-size:.9em}.mbmvs{grid-template-columns:1fr 1fr}.mbmv{padding:7px 8px}}
+/* (9.51) Guerra de Gremios */
+.ggtop{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ggtop small{display:block;color:var(--mut,#777)}
+.ggme{display:flex;flex-wrap:wrap;gap:6px}.ggme span{padding:4px 10px;border-radius:10px;background:var(--panel,#fff);border:2px solid var(--line,#ddd6fe);font-size:.9em}
+.ggprize{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#fef3c7,#fde68a);margin-bottom:10px;color:#713f12;font-weight:700}
+.ggmap{position:relative;width:100%;aspect-ratio:16/10;min-height:300px;border-radius:18px;overflow:hidden;border:3px solid #a78bfa;
+  background:radial-gradient(circle at 57% 70%,#312e81 0 9%,transparent 10%),radial-gradient(ellipse at 30% 30%,#86efac,transparent 55%),radial-gradient(ellipse at 75% 30%,#fdba74,transparent 50%),radial-gradient(ellipse at 80% 70%,#fde68a,transparent 50%),radial-gradient(ellipse at 20% 75%,#a5b4fc,transparent 55%),linear-gradient(135deg,#7dd3fc,#38bdf8)}
+.ggln{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ggln line{stroke:rgba(255,255,255,.75);stroke-width:.5;stroke-dasharray:1.4 1}
+.ggn{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:86px;max-width:120px;padding:5px 8px 6px;border-radius:14px;border:3px solid #9ca3af;background:rgba(255,255,255,.93);color:#1f2937;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);line-height:1.1;transition:transform .15s}
+.ggn:hover{transform:translate(-50%,-50%) scale(1.06)}
+.ggn b{font-size:.72em;text-align:center}.ggn small{font-size:.66em;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ggn .ggi{font-size:1.4em}
+.ggn.foe{border-color:hsl(var(--gh) 70% 45%);background:hsl(var(--gh) 85% 94%)}
+.ggn.mine{border-color:#16a34a;background:#dcfce7;box-shadow:0 0 0 3px rgba(22,163,74,.35),0 4px 12px rgba(0,0,0,.2)}
+.ggn.sel{outline:3px solid #7c3aed;outline-offset:2px}
+.ggn.isla{border-style:double;border-width:4px}
+.ggbar{display:block;width:100%;height:6px;border-radius:4px;background:#e5e7eb;overflow:hidden}.ggbar i{display:block;height:100%;background:#7c3aed}
+.ggn.mine .ggbar i{background:#16a34a}.ggn.foe .ggbar i{background:hsl(var(--gh) 70% 45%)}
+.ggtip{margin:10px 0}
+.ggdet{margin:12px 0;padding:12px 14px;border-radius:16px;border:2px solid var(--line,#ddd6fe);background:var(--panel,#fff);display:flex;flex-direction:column;gap:8px}
+.ggdh{display:flex;gap:10px;align-items:center}.ggdh .ggi{font-size:2em}.ggdh small{display:block;color:var(--mut,#777)}
+.ggown{display:inline-flex;align-self:flex-start;gap:4px;padding:3px 10px;border-radius:10px;font-weight:700;background:hsl(var(--gh,260) 80% 92%);color:hsl(var(--gh,260) 60% 28%)}
+.ggown.neu{background:#f3f4f6;color:#4b5563}
+.ggpc{display:flex;align-items:center;gap:8px}.ggpc .ggbar{flex:1;height:10px}
+.ggdfs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ggdfs span{padding:2px 8px;border-radius:8px;background:#ede9fe;font-size:.85em}
+.ggact{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ggrk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.ggrk ol,.ggrk ul{margin:4px 0;padding-left:20px}.ggrk li{margin:3px 0;display:list-item}.ggrk li b{margin-left:6px}.ggrk li.me{font-weight:800}
+@media (max-width:640px){.ggrk{grid-template-columns:1fr}.ggn{min-width:64px;padding:3px 5px 4px;border-width:2px}.ggn b{font-size:.6em}.ggn small{display:none}.ggn .ggi{font-size:1.1em}.ggmap{min-height:260px;aspect-ratio:4/5}}
+.ggpk{position:fixed;inset:0;z-index:2147482400;background:rgba(10,8,30,.6);display:flex;align-items:center;justify-content:center;padding:10px}
+.ggpk .nxmw{width:min(680px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.ggsel{display:flex;gap:8px;justify-content:center}
+.ggslot{width:84px;height:84px;border-radius:14px;border:2px dashed #a78bfa;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7em;text-align:center}
+.ggslot i{font-style:normal;font-size:2em;opacity:.4}
+.pkpc.on{outline:3px solid #16a34a;background:#dcfce7}.pkpc.lk{opacity:.4}
+#mbM #mbX{min-width:34px;height:34px;padding:0;border-radius:50%;background:#eef0f6;color:#333;border:1px solid #d5d8e3;box-shadow:none;font-size:16px;line-height:1}
+#mbM .mbff{background:#fff;color:#a33;border:1px solid #e3b4b4;box-shadow:none;padding:6px 12px;font-size:13px;border-radius:10px}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -4226,7 +4303,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.50</small>
+    <small class="pcver">Versión 9.51</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9034,8 +9111,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.50";
+const GAME_VER="9.51";
 const NEWS=[
+{v:"2026-12-17-951",ver:"9.51",at:"2026-12-17T09:36",t:"⚔️ ¡Llega la Guerra de Gremios!",tt:"Cada semana, los gremios se disputan el mapa a base de combates",l:["Nueva sección Social → ⚔️ Guerra: un mapa con 12 territorios, cada uno de su tipo. Cada lunes el mapa vuelve a ser neutral y empieza una semana nueva.","Tienes 5 ataques al día. Eliges 3 de tus Pokémon (como mucho 1 legendario o singular) y luchas contra los Guardianes de la zona o contra el equipo que dejó un defensor del gremio rival.","Cada victoria baja el control del territorio. Cuando llega a 0, ¡pasa a ser de tu gremio!","Deja tu equipo defendiendo un territorio de tu gremio: lucha por ti aunque no estés conectado y suma control.","Combates por turnos nuevos, todos a nivel 50 y decididos por el servidor: nadie puede hacer trampas. Eliges ataque o cambio en cada turno, y puedes rendirte.","Al acabar la semana, cobra el premio: tickets y caramelos por cada territorio de tu gremio, y extra si tu gremio queda campeón.","La Isla Eclipse vale más y la vigilan legendarios. ¡Coordinaos en el chat del gremio!","Ya está en la Guía (Menú → Más → 📖 Guía)."]},
 {v:"2026-12-17-9.50",ver:"9.50",at:"2026-12-17T08:49",t:"🎁 Códigos personales por el chat",l:["Si el equipo del juego tiene un código de regalo personal para ti, ahora te lo puede mandar por mensaje privado en el chat, aunque no seáis amigos.","Te llega como una tarjeta con el botón 🎁 Canjear: un toque y el premio es tuyo. Sigue siendo solo para tu cuenta.","Las conversaciones con el equipo salen en tus mensajes privados con el escudo 🛡️, y puedes contestar."]},
 {v:"2026-12-16-9.49",ver:"9.49",at:"2026-12-16T12:00",t:"🔒 Códigos de regalo personales",l:["Ahora hay códigos de regalo personales: van a nombre de uno o varios jugadores, y solo esas cuentas los pueden canjear.","Si otra persona se entera del código y lo intenta canjear, no le funciona: el servidor comprueba que el código sea para su cuenta.","Los códigos personales no salen en la lista pública de códigos."]},
 {v:"2026-12-16-9.48.1",ver:"9.48.1",at:"2026-12-16T10:06",t:"🎫 Más experiencia del pase por combatir",l:["Los combates dan mucha más experiencia para el pase de temporada: +30 por combate ganado (antes +12) y +20 extra si es contra un entrenador (antes +6).","PVP: +25 por jugar y +25 extra si ganas (antes +15 y +10). Derrotar al jefe de la semana da +50.","Para que no se pueda completar el pase en una tarde, los combates dan como máximo 1.500 XP al día (en el pase ves cuánto llevas hoy). Lo demás no cambia."]},
@@ -9609,7 +9687,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797494460";
+const GAME_B="1797496576";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -13048,7 +13126,6 @@ function fstatHTML(n){const p=PM[n];if(!p)return "";const l=lvd(n).l,N=NAT[natOf
 // en firestore.rules (roadOk).
 const ROADMAP=[
  ["jefe","🐉","Jefe Mundial","Un legendario gigante en 3D aparece sobre el pueblo de todos los jugadores a la vez. Tiene una sola barra de vida, compartida y en directo, y todos lo atacan durante un fin de semana. Ganas premios según el daño que hagas, y si cae en menos de 24 horas, ¡todos reciben su versión variocolor!"],
- ["gremios","⚔️","Guerra de Gremios","Un mapa de la región dividido en territorios. Cada semana los gremios combaten para conquistarlos. El gremio que domina una zona gana producción extra y su emblema aparece en el mapa que ven todos."],
  ["abismo","🕳️","El Abismo Infinito","Una mazmorra en 3D con pisos que cambian en cada partida. Bajas con un equipo de 3 Pokémon y sin curarte salvo con lo que encuentres. Cuanto más bajas, más raros son los Pokémon, y en el piso 50 espera un legendario. Con clasificación semanal de quién llega más hondo."],
  ["eclipse","🌑","Pokémon Eclipsados","Pokémon con aura oscura, más fuertes y con ataques especiales, que siguen la historia de la Isla Eclipse. Al capturarlos hay que purificarlos poco a poco, y al final quedan con un color único que no se consigue de otra forma."],
  ["vuelo","🦅","Vuelo libre","Monta en un Pokémon volador y sobrevuela toda la región en 3D, con nubes, atardeceres y lugares secretos a los que solo se llega por el aire. Y carreras aéreas contra otros jugadores."],
@@ -28703,6 +28780,222 @@ document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;cons
 // avisos (la insignia del Progreso cuenta también los cofres listos)
 {const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{const n=(dmxChestReady()?1:0)+dmxWeekReady();if(n)o.prg=(o.prg|0)+n}catch(e){}return o}}
 
+// ================= COMBATES DEL SERVIDOR (9.51): pantalla de combate de la Guerra de Gremios y la Supervivencia =================
+// El combate lo decide el servidor (_server/motor.js): aquí solo se enseña lo que ha pasado (la lista de sucesos de
+// cada turno, uno detrás de otro) y se mandan tus elecciones. Todos a nivel 50, sin habilidades ni objetos.
+const MB={v:null,o:null,d:null,q:[],play:false,wait:false,tm:null,fast:false};
+const MB_ST={atk:"Ataque",def:"Defensa",spa:"At. Esp.",spd:"Def. Esp.",spe:"Velocidad",acc:"Precisión",eva:"Evasión"};
+const MB_AIL={par:"está paralizado",brn:"se ha quemado",psn:"ha sido envenenado",tox:"ha sido gravemente envenenado",slp:"se ha dormido",frz:"se ha congelado",cnf:"está confuso"};
+const MB_STS={par:"PAR",brn:"QUE",psn:"ENV",tox:"ENV",slp:"DOR",frz:"CON"};
+// estado que se ve (activo y PS de cada lado), para ir moviendo las barras suceso a suceso
+const mbDisp=v=>({a:[v.s[0].a,v.s[1].a],hp:v.s.map(sd=>sd.t.map(x=>x.hp)),sts:v.s.map(sd=>sd.t.map(x=>x.sts||""))});
+function mbWho(i,n){const d=MB.d,v=MB.v;n=n||(v&&v.s[i].t[d?d.a[i]:v.s[i].a]||{}).n||"";return i===0?"tu "+n:n+(MB.o&&MB.o.foeTag?" "+MB.o.foeTag:" rival")}
+function mbOpen(o){MB.o=o||{};MB.v=null;MB.d=null;MB.q=[];MB.play=false;MB.wait=false;
+  let m=$("mbM");if(!m){m=document.createElement("div");m.id="mbM";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m)}
+  m.hidden=false;document.body.classList.add("mbon");
+  m.innerHTML='<div class="mbw"><div class="mbh"><div><b id="mbTi"></b><small id="mbSu"></small></div><span class="mbt" id="mbT" hidden></span><button type="button" class="alt mini" id="mbX" aria-label="Cerrar">✕</button></div>'+
+    '<div class="mbf"><div class="mbs foe" id="mbS1"></div><div class="mbs me" id="mbS0"></div></div><div class="mblog" id="mbL" title="Toca para ir más rápido"></div><div class="mbc" id="mbC"></div></div>';
+  $("mbTi").textContent=MB.o.title||"Combate";$("mbSu").textContent=MB.o.sub||"";
+  $("mbX").onclick=()=>{if(MB.v&&MB.v.over<0&&MB.o.noClose){toast(MB.o.noClose);return}mbClose()};
+  $("mbL").onclick=()=>{MB.fast=true};
+  if(o&&o.v)mbUpdate(o.v);
+  clearInterval(MB.tm);MB.tm=setInterval(mbTick,250)}
+function mbClose(){const m=$("mbM");if(m)m.hidden=true;document.body.classList.remove("mbon");clearInterval(MB.tm);const f=MB.o&&MB.o.onClose;MB.o=null;MB.v=null;if(f)try{f()}catch(e){}}
+const mbIsOpen=()=>{const m=$("mbM");return !!(m&&!m.hidden&&MB.o)};
+// llega un estado nuevo del servidor: se reproducen sus sucesos y después se enseña tal cual
+function mbUpdate(v){if(!v)return;const old=MB.v;MB.v=v;MB.wait=false;
+  const nuevo=!old||old.turn!==v.turn||old.over!==v.over||JSON.stringify(old.ev)!==JSON.stringify(v.ev);
+  if(!old||!v.ev||!v.ev.length||!nuevo){MB.d=mbDisp(v);mbDraw();return}
+  if(!MB.d)MB.d=mbDisp(old);
+  MB.q=v.ev.slice();MB.fast=false;if(!MB.play)mbStep()}
+function mbStep(){const e=MB.q.shift();if(!e){MB.play=false;MB.d=mbDisp(MB.v);mbDraw();mbMsg(mbEnd());return}
+  MB.play=true;const t=mbEv(e);mbDraw();if(t)mbMsg(t);const fx=e.k==="hit"?"hit":"";if(fx){const el=$("mbS"+e.tg);if(el){el.classList.remove("hitfx");void el.offsetWidth;el.classList.add("hitfx")}try{snd(e.e>1?"pop":"click")}catch(x){}}
+  setTimeout(mbStep,t?(MB.fast?120:720):(MB.fast?20:60))}
+function mbEnd(){const v=MB.v;if(!v)return "";if(v.over>=0)return v.over===0?"🏆 ¡Has ganado el combate!":v.over===2?"Empate":"💥 Has perdido el combate…";
+  if(v.s[0].need)return "¿Qué Pokémon sacas?";return "¿Qué hará "+(v.s[0].t[v.s[0].a]||{}).n+"?"}
+// cada suceso: cambia lo que se ve y devuelve el texto
+function mbEv(e){const d=MB.d,s=e.s,W=i=>mbWho(i);
+  const sh=(i,hp)=>{if(hp!=null)d.hp[i][d.a[i]]=hp};
+  switch(e.k){
+    case "use":return "¡"+cap(W(s))+" usa "+e.n+"!";
+    case "hit":sh(e.tg,e.hp);return (e.cr?"¡Golpe crítico! ":"")+(e.e>1?"¡Es muy eficaz!":e.e<1?"No es muy eficaz…":"");
+    case "hits":return "¡Ha golpeado "+e.n+" veces!";
+    case "miss":return "¡Pero ha fallado!";case "fail":return "¡Pero ha fallado!";case "noeff":return "No ha tenido ningún efecto.";
+    case "noaff":return "No afecta a "+W(s)+"…";case "blocked":return cap(W(s))+" se ha protegido.";case "prot":return cap(W(s))+" se protege.";
+    case "none":return "¡No hay a quién atacar!";
+    case "heal":case "drain":sh(s,e.hp);return cap(W(s))+" recupera PS.";
+    case "rest":sh(s,e.hp);d.sts[s][d.a[s]]="slp";return cap(W(s))+" se echa a dormir y recupera todos sus PS.";
+    case "recoil":sh(s,e.hp);return cap(W(s))+" también se hace daño.";
+    case "cnfhit":sh(s,e.hp);return "¡Está tan confuso que se hiere a sí mismo!";
+    case "kami":sh(s,0);return "";
+    case "res":sh(s,e.hp);return cap(W(s))+(e.a==="brn"?" sufre por la quemadura.":" sufre por el veneno.");
+    case "ail":if(e.a!=="cnf")d.sts[s][d.a[s]]=e.a;return cap(W(s))+" "+(MB_AIL[e.a]||"")+".";
+    case "ailfail":return "¡Pero no le afecta!";
+    case "stat":return (MB_ST[e.st]||e.st)+" de "+W(s)+(e.c>0?(e.c>1?" sube mucho":" sube"):(e.c<-1?" baja mucho":" baja"))+".";
+    case "statmax":return (MB_ST[e.st]||e.st)+" de "+W(s)+" no puede "+(e.up?"subir":"bajar")+" más.";
+    case "send":d.a[s]=e.i;if(e.hp!=null)d.hp[s][e.i]=e.hp;return s===0?"¡Adelante, "+e.n+"!":(MB.o&&MB.o.foeName?MB.o.foeName:"El rival")+" saca a "+e.n+".";
+    case "faint":sh(s,0);try{snd("bad")}catch(x){}return "¡"+cap(W(s))+" se ha debilitado!";
+    case "rech":return cap(W(s))+" necesita recuperarse.";case "slp":return cap(W(s))+" está dormido.";case "wake":d.sts[s][d.a[s]]="";return "¡"+cap(W(s))+" se ha despertado!";
+    case "frz":return cap(W(s))+" está congelado.";case "thaw":d.sts[s][d.a[s]]="";return "¡"+cap(W(s))+" se ha descongelado!";
+    case "flinch":return cap(W(s))+" se ha amedrentado y no se mueve.";case "par":return "¡"+cap(W(s))+" está paralizado y no se puede mover!";
+    case "cnf":return cap(W(s))+" está confuso…";case "cnfend":return cap(W(s))+" ya no está confuso.";
+    case "ff":return s===0?"Te has retirado del combate.":"El rival se ha retirado.";
+    case "timeout":return "⏱️ Se acabó el tiempo: se elige solo.";
+    case "over":return "";
+  }return ""}
+const cap=t=>t?t[0].toUpperCase()+t.slice(1):t;
+function mbMsg(t){const l=$("mbL");if(l&&t!=null)l.textContent=t}
+function mbSide(i){const v=MB.v,d=MB.d||mbDisp(v),sd=v.s[i],k=d.a[i],x=sd.t[k]||sd.t[0],hp=d.hp[i][k],pc=Math.max(0,Math.min(100,hp/x.mx*100)),p=PM[x.n],sts=d.sts[i][k];
+  const balls=sd.t.map((y,j)=>'<i class="'+(d.hp[i][j]>0?'ok':'ko')+(j===k?' on':'')+'"></i>').join("");
+  return '<div class="mbinfo"><b>'+esc(x.n)+'</b> <small>Nv '+x.l+'</small>'+(sts&&MB_STS[sts]?' <span class="mbsts '+sts+'">'+MB_STS[sts]+'</span>':'')+
+    '<div class="mbhp"><i style="width:'+pc+'%" class="'+(pc>50?'g':pc>20?'y':'r')+'"></i></div>'+(i===0?'<small class="mbhpn">'+Math.max(0,hp)+' / '+x.mx+' PS</small>':'')+'<span class="mbballs">'+balls+'</span></div>'+
+    '<div class="mbspr'+(hp<=0?' ko':'')+'">'+(p?ico(p,i===0?150:130,i===0):'<span class="mbq">❔</span>')+'</div>'}
+function mbDraw(){const v=MB.v;if(!v||!$("mbM"))return;$("mbS0").innerHTML=mbSide(0);$("mbS1").innerHTML=mbSide(1);mbCtl()}
+function mbCtl(){const v=MB.v,c=$("mbC");if(!c)return;
+  if(MB.play){c.innerHTML='<small class="mut">…</small>';return}
+  if(v.over>=0){c.innerHTML=(MB.o&&MB.o.result?MB.o.result(v):'')+'<button type="button" class="red" id="mbOk">Continuar</button>';$("mbOk").onclick=mbClose;return}
+  const off=MB.wait||(MB.o.dl&&srvNowMB()>MB.o.dl);
+  const me=v.s[0],x=me.t[me.a],sw=me.t.map((y,j)=>v.op.includes("s"+j)?'<button type="button" class="alt mbsw" data-mba="s'+j+'"'+(off?' disabled':'')+'>'+(PM[y.n]?ico(PM[y.n],34):'')+'<span>'+esc(y.n)+'<small>'+y.hp+'/'+y.mx+'</small></span></button>':'').join("");
+  if(me.need||!v.op.some(a=>a[0]==="m"||a==="st"||a==="x")){c.innerHTML='<b class="mbq2">¿Qué Pokémon sacas?</b><div class="mbsws">'+sw+'</div>';return}
+  const mv=x.m.map((m,k)=>{const ok=v.op.includes("m"+k);return '<button type="button" class="mbmv" style="--tc:'+((typeof N4T!=="undefined"&&N4T[m[2]])||"#888")+'" data-mba="m'+k+'"'+(ok&&!off?'':' disabled')+'><b>'+esc(m[1])+'</b><small>'+((typeof TYN!=="undefined"&&TYN[m[2]])||m[2])+' · '+(m[6]?(m[5]?m[5]+' pot.':'—'):'estado')+' · PP '+m[3]+'/'+m[4]+'</small></button>'}).join("");
+  c.innerHTML='<div class="mbmvs">'+mv+(v.op.includes("st")?'<button type="button" class="mbmv" data-mba="st"'+(off?' disabled':'')+'><b>Forcejeo</b><small>sin PP</small></button>':'')+(v.op.includes("x")?'<button type="button" class="mbmv" data-mba="x"'+(off?' disabled':'')+'><b>Recuperarse</b><small>tras un ataque muy potente</small></button>':'')+'</div>'+
+    (sw?'<div class="mbsws"><small class="mut">Cambiar:</small>'+sw+'</div>':'')+(MB.o.surrender?'<button type="button" class="alt mini mbff" data-mba="ff">🏳️ Rendirse</button>':'')}
+const srvNowMB=()=>{const t=typeof cmuNow==="function"?+cmuNow():NaN;return isFinite(t)&&t>0?t:Date.now()};
+function mbTick(){if(!mbIsOpen())return;const t=$("mbT");if(!t)return;const dl=MB.o.dl;
+  if(!dl||!MB.v||MB.v.over>=0){t.hidden=true;return}const left=Math.ceil((dl-srvNowMB())/1000);t.hidden=false;t.textContent="⏱️ "+Math.max(0,left);t.classList.toggle("low",left<=5);
+  if(left<=0&&!MB.play)mbCtl();if(MB.o.onTick)try{MB.o.onTick()}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#mbM [data-mba]");if(!b||b.disabled||!MB.o)return;const a=b.dataset.mba;
+  if(a==="ff"){askOk("¿Seguro que quieres rendirte? Contará como derrota.").then(ok=>{if(ok&&MB.o&&MB.o.onAct){MB.wait=true;mbCtl();MB.o.onAct("ff")}});return}
+  MB.wait=true;mbCtl();mbMsg("Esperando…");try{snd("ui")}catch(x){}if(MB.o.onAct)MB.o.onAct(a)});
+
+// ================= GUERRA DE GREMIOS (9.51): Social › ⚔️ Guerra de Gremios =================
+// Un mapa con 12 territorios que los gremios se disputan cada semana a base de combates (_server/guerra.js).
+// Atacas con un equipo de 3 Pokémon tuyos contra los Guardianes o contra los equipos que han dejado los miembros del
+// gremio dueño; cada victoria le quita control y, al llegar a 0, el territorio es de tu gremio. Los combates los
+// decide el servidor (todos a nivel 50, sin habilidades ni objetos) y se ven en la pantalla de combate (p_motor.js).
+const GG_T=[["Bosque Verdel","🌲",14,24],["Lago Espejo","💧",37,13],["Volcán Ceniza","🌋",63,11],["Cumbre Helada","❄️",87,22],["Desierto Ámbar","🏜️",86,55],["Ciénaga Bruma","🍄",12,58],
+  ["Central Voltio","⚡",37,42],["Templo Lunar","🌙",63,40],["Picos del Dragón","🐉",80,85],["Ruinas Sombra","🏛️",33,83],["Pradera Brisa","🌾",10,88],["Isla Eclipse","🌑",57,70]];
+const GG_TY=[["grass","bug"],["water"],["fire"],["ice"],["ground","rock"],["poison","ghost"],["electric","steel"],["psychic","fairy"],["dragon","flying"],["dark","fighting"],["normal","flying"],["dragon","psychic","dark"]];
+const GG_E=[[0,1],[1,2],[2,3],[3,4],[0,5],[0,6],[1,6],[2,7],[6,7],[7,4],[5,10],[5,9],[6,9],[9,11],[7,11],[4,8],[11,8],[10,9]];
+const GG_ATQ=5,GG_PCN=6,GG_PCI=10;
+const GG={w:"",W:null,u:null,un:null,uu:null,sel:-1,dfs:{},mine:null,busy:false,last:"",pw:null};
+const GG_TXT={"sin-gremio":"Tienes que estar en un gremio para participar.","gg-nuevo":"Acabas de entrar en el gremio: podrás atacar 12 horas después de unirte.","gg-terr":"Ese territorio no existe.",
+  "gg-no-tuyo":"Solo puedes defender territorios de tu gremio.","gg-ya-tuyo":"Ese territorio ya es de tu gremio: ¡defiéndelo!","gg-sin-ataques":"Ya has hecho tus "+GG_ATQ+" ataques de hoy. ¡Mañana más!",
+  "gg-en-combate":"Ya tienes un combate en marcha.","gg-sin-combate":"No tienes ningún combate en marcha.","gg-accion":"Esa acción no vale ahora.","gg-nada":"No tienes premio de la Guerra de la semana pasada.",
+  "equipo-3":"Elige 3 Pokémon.","equipo-repe":"Los 3 Pokémon tienen que ser distintos.","equipo-no":"Uno de esos Pokémon no se puede usar.","equipo-tuyo":"Solo puedes usar Pokémon que tengas.",
+  "equipo-ataque":"Cada Pokémon necesita algún ataque que haga daño a nivel 50.","equipo-leg":"Como mucho 1 legendario o singular por equipo.","red":"No hay conexión con el servidor. Inténtalo en un momento.","error":"Algo ha fallado en el servidor. Inténtalo en un momento."};
+const ggErr=r=>(r&&GG_TXT[r.why])||(r&&typeof srvErr==="function"&&srvErr(r))||"No se ha podido. Inténtalo en un momento.";
+// semana y día de Madrid (como el servidor)
+const _ggMF=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Madrid",year:"numeric",month:"2-digit",day:"2-digit"});
+const ggNow=()=>{const t=typeof cmuNow==="function"?+cmuNow():NaN;return isFinite(t)&&t>0?t:Date.now()};
+function ggWeekOf(t){const[y,m,d0]=_ggMF.format(new Date(t)).split("-").map(Number);const d=new Date(Date.UTC(y,m-1,d0)),n=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-n);const y1=new Date(Date.UTC(d.getUTCFullYear(),0,1));return d.getUTCFullYear()+"-W"+String(Math.ceil(((d-y1)/864e5+1)/7)).padStart(2,"0")}
+const ggDay=()=>_ggMF.format(new Date(ggNow()));
+// cuánto falta para el domingo a las 23:59 (hora de Madrid)
+function ggLeft(){const now=ggNow();let t=now,w=ggWeekOf(now),step=36e5;while(ggWeekOf(t+step)===w&&t-now<8*864e5)t+=step;let lo=t,hi=t+step;while(hi-lo>6e4){const mid=(lo+hi)/2;if(ggWeekOf(mid)===w)lo=mid;else hi=mid}return hi-now}
+const ggFmtLeft=ms=>{const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?d+" d "+h+" h":h?h+" h "+m+" min":m+" min"};
+const ggTerr=t=>(GG.W&&GG.W.t&&GG.W.t[t])||{g:"",pc:t===11?GG_PCI:GG_PCN,mx:t===11?GG_PCI:GG_PCN};
+const ggHue=g=>{let h=0;for(const c of String(g))h=(h*31+c.charCodeAt(0))%360;return h};
+const ggMyG=()=>typeof GS!=="undefined"&&GS.gid?GS.gid:"";
+const ggLeft5=()=>{const u=GG.u;return GG_ATQ-(u&&u.w===GG.w&&u.d===ggDay()?(u.n|0):0)};
+const ggCan=n=>{const p=PM[n];if(!p)return false;try{return defMoves(n,50).some(id=>MVD[id]&&MVD[id].cl)}catch(e){return true}};
+const ggLeg=n=>{const p=PM[n];return !!(p&&(p[2]==="L"||p[2]==="M"))};
+
+// escuchar el mapa y lo tuyo mientras el panel está abierto
+function ggSync(){const F=window.FB,open=nxOpen("ggP")||mbIsOpen();
+  if(!F||!F.ggWatch||!(F.uid&&F.uid())||!open){if(GG.un){try{GG.un()}catch(e){}GG.un=null}if(GG.uu){try{GG.uu()}catch(e){}GG.uu=null}return}
+  const w=ggWeekOf(ggNow());if(w!==GG.w){if(GG.un){try{GG.un()}catch(e){}GG.un=null}GG.w=w;GG.W=null;GG.dfs={};GG.mine=null;GG.pw=null}
+  if(!GG.un)GG.un=F.ggWatch(w,d=>{if(d){GG.W=d;ggUI()}});
+  if(!GG.uu)GG.uu=F.gguWatch(d=>{GG.u=d;ggUI()});
+  if(!GG.mine&&F.ggdMine){GG.mine={};F.ggdMine(w).then(d=>{GG.mine=d||{};ggUI()}).catch(()=>{})}
+  if(!GG.pw&&F.ggGet){GG.pw={};const pw=ggWeekOf(ggNow()-7*864e5);F.ggGet(pw).then(d=>{GG.pw=Object.assign({w:pw},d||{});ggUI()}).catch(()=>{})}}
+setInterval(()=>{try{ggSync();if(nxOpen("ggP")){const e=$("ggLeft");if(e)e.textContent=ggFmtLeft(ggLeft())}}catch(e){}},2000);
+
+function ggCounts(W){const c={};for(let t=0;t<12;t++){const T=(W&&W.t&&W.t[t])||{};if(T.g){c[T.g]=c[T.g]||{n:0,gn:T.gn,tag:T.tag,ic:T.ic};c[T.g].n++}}return Object.entries(c).sort((a,b)=>b[1].n-a[1].n)}
+function ggPrize(){const u=GG.u,pw=ggWeekOf(ggNow()-7*864e5);if(!u)return null;if(u.w===pw&&u.x&&!u.cl)return pw;if(u.p&&u.p.w===pw&&!u.p.cl)return pw;return null}
+function ggUI(){const b=$("ggPB");if(!b)return;const F=window.FB;
+  if(!(F&&F.uid&&F.uid())){b.innerHTML='<p class="mut">Inicia sesión con tu cuenta para participar en la Guerra de Gremios.</p>';return}
+  const g=ggMyG(),W=GG.W,sig=JSON.stringify([W,GG.u,GG.sel,g,GG.mine,GG.dfs[GG.sel],GG.busy,!!GG.pw]);if(sig===GG.last&&$("ggMap"))return;GG.last=sig;
+  if(!W){b.innerHTML='<p class="mut">⏳ Cargando el mapa…</p>';return}
+  const u=GG.u&&GG.u.w===GG.w?GG.u:null,left=ggLeft5();
+  const head='<div class="ggtop"><div><b>⚔️ Semana '+esc(GG.w.split("-W")[1]||"")+'</b><small>Termina en <b id="ggLeft">'+ggFmtLeft(ggLeft())+'</b> · cada lunes el mapa vuelve a ser neutral</small></div>'+
+    (g?'<div class="ggme"><span>⚔️ Ataques hoy: <b>'+left+'/'+GG_ATQ+'</b></span><span>🏆 Victorias: <b>'+(u?u.a|0:0)+'</b></span><span>🛡️ Defensas ganadas: <b>'+(u?u.df|0:0)+'</b></span></div>':'<div class="ggme"><span>👥 Únete a un gremio en Social › Gremio para participar.</span></div>')+'</div>';
+  const pz=ggPrize(),prize=pz?'<div class="ggprize">🎁 Tienes premio de la Guerra de la semana pasada.<button type="button" class="red" id="ggCob">Cobrar</button></div>':'';
+  const svg='<svg class="ggln" viewBox="0 0 100 100" preserveAspectRatio="none">'+GG_E.map(e=>'<line x1="'+GG_T[e[0]][2]+'" y1="'+GG_T[e[0]][3]+'" x2="'+GG_T[e[1]][2]+'" y2="'+GG_T[e[1]][3]+'"/>').join("")+'</svg>';
+  const nodes=GG_T.map((x,t)=>{const T=ggTerr(t),mine=g&&T.g===g,pc=Math.max(0,Math.min(100,(T.pc||0)/(T.mx||1)*100));
+    return '<button type="button" class="ggn'+(T.g?(mine?' mine':' foe'):' neu')+(GG.sel===t?' sel':'')+(t===11?' isla':'')+'" data-ggt="'+t+'" style="left:'+x[2]+'%;top:'+x[3]+'%;'+(T.g?'--gh:'+ggHue(T.g):'')+'"><span class="ggi">'+x[1]+'</span><b>'+esc(x[0])+'</b><small>'+(T.g?(esc(T.ic||"🛡️")+' '+esc(T.tag||T.gn||"")):'Neutral')+'</small><span class="ggbar"><i style="width:'+pc+'%"></i></span></button>'}).join("");
+  const map='<div class="ggmap" id="ggMap">'+svg+nodes+'</div>';
+  b.innerHTML=head+prize+map+ggDetail()+ggRank()+'<details class="bnghow"><summary>❓ Cómo funciona la Guerra de Gremios</summary>'+
+    '<p>Cada semana, de lunes a domingo, los gremios se disputan los 12 territorios del mapa. Al empezar la semana todos son neutrales y los vigilan unos <b>Guardianes</b> del tipo de la zona.</p>'+
+    '<p>⚔️ <b>Atacar:</b> eliges 3 Pokémon tuyos (como mucho 1 legendario o singular) y combates contra uno de los equipos que defienden el territorio. Cada victoria le quita 1 punto de control y, cuando llega a 0, el territorio pasa a ser de tu gremio. Tienes '+GG_ATQ+' ataques al día.</p>'+
+    '<p>🛡️ <b>Defender:</b> en los territorios de tu gremio puedes dejar un equipo de 3 Pokémon. Quien ataque luchará contra uno de esos equipos aunque no estés conectado, y cada defensor nuevo le suma 1 punto de control (hasta 20).</p>'+
+    '<p>⚖️ Todos los Pokémon luchan a nivel 50, con sus movimientos de nivel 50 y sin habilidades ni objetos. El combate lo decide el servidor, así que nadie puede hacer trampas.</p>'+
+    '<p>🎁 <b>Premio:</b> al acabar la semana, cada jugador que haya participado cobra tickets y objetos por cada territorio que tenga su gremio. El gremio con más territorios gana además un premio extra. Para atacar tienes que llevar al menos 12 horas en el gremio.</p></details>';
+  const cb=$("ggCob");if(cb)cb.onclick=ggCobrar}
+function ggDetail(){const t=GG.sel;if(t<0)return '<p class="mut ggtip">👆 Toca un territorio para ver quién lo controla, atacarlo o defenderlo.</p>';
+  const x=GG_T[t],T=ggTerr(t),g=ggMyG(),mine=g&&T.g===g,ty=GG_TY[t].map(y=>(typeof TYN!=="undefined"&&TYN[y])||y).join(", ");
+  const dfs=GG.dfs[t],md=GG.mine&&GG.mine.t===t&&GG.mine.g===g;
+  let act='';
+  if(!g)act='<small class="mut">Únete a un gremio para atacar o defender.</small>';
+  else if(mine)act='<button type="button" class="red" data-gg="def">'+(md?'🔁 Cambiar mi equipo defensor':'🛡️ Poner mi equipo defensor aquí')+'</button>'+(GG.mine&&GG.mine.t!=null&&GG.mine.g===g&&GG.mine.t!==t?'<small class="mut">Ahora defiendes '+esc(GG_T[GG.mine.t][0])+': si lo pones aquí, dejarás de defender aquel.</small>':'');
+  else act='<button type="button" class="red" data-gg="atk"'+(ggLeft5()>0&&!GG.busy?'':' disabled')+'>⚔️ Atacar ('+ggLeft5()+' ataques hoy)</button>';
+  const own=T.g?'<span class="ggown" style="--gh:'+ggHue(T.g)+'">'+esc(T.ic||"🛡️")+' '+esc(T.gn||"")+(T.tag?' ['+esc(T.tag)+']':'')+'</span>':'<span class="ggown neu">Neutral · lo vigilan los Guardianes</span>';
+  const dl=T.g?(dfs?(dfs.length?'<div class="ggdfs"><small class="mut">🛡️ Defensores ('+dfs.length+'):</small> '+dfs.map(d=>'<span title="'+esc((d.tm||[]).join(", "))+'">'+esc(d.n||"?")+(d.v?' · '+d.v+'🛡️':'')+'</span>').join("")+'</div>':'<small class="mut">Nadie lo defiende todavía: atacarás a los Guardianes de su gremio.</small>'):'<small class="mut">Cargando defensores…</small>'):'';
+  return '<div class="ggdet"><div class="ggdh"><span class="ggi">'+x[1]+'</span><div><b>'+esc(x[0])+'</b><small>Tipos de la zona: '+esc(ty)+(t===11?' · ¡la zona más dura!':'')+'</small></div></div>'+own+
+    '<div class="ggpc"><span>Control</span><span class="ggbar"><i style="width:'+Math.max(0,Math.min(100,(T.pc||0)/(T.mx||1)*100))+'%"></i></span><b>'+(T.pc|0)+'/'+(T.mx|0)+'</b></div>'+dl+'<div class="ggact">'+act+'</div></div>'}
+function ggRank(){const L=ggCounts(GG.W),pw=GG.pw&&GG.pw.t?ggCounts(GG.pw):[],log=(GG.W&&GG.W.log)||[];
+  return '<div class="ggrk"><div><h3 class="shh">🏆 Gremios esta semana</h3>'+(L.length?'<ol>'+L.map(([gid,x])=>'<li'+(gid===ggMyG()?' class="me"':'')+'><span class="ggown" style="--gh:'+ggHue(gid)+'">'+esc(x.ic||"🛡️")+' '+esc(x.gn||"")+'</span><b>'+x.n+' territorio'+(x.n>1?'s':'')+'</b></li>').join("")+'</ol>':'<small class="mut">Todavía no hay ningún territorio conquistado. ¡Sé el primero!</small>')+
+    (pw.length?'<small class="mut">👑 Campeón de la semana pasada: '+esc(pw[0][1].ic||"")+' '+esc(pw[0][1].gn||"")+' ('+pw[0][1].n+')</small>':'')+'</div>'+
+    '<div><h3 class="shh">📜 Últimas conquistas</h3>'+(log.length?'<ul>'+log.slice(0,8).map(e=>'<li>'+esc(e.ic||"🛡️")+' <b>'+esc(e.gn||"")+'</b> conquista '+esc((GG_T[e.t]||[""])[0])+' <small class="mut">'+new Date(e.at).toLocaleString("es-ES",{weekday:"short",hour:"2-digit",minute:"2-digit"})+'</small></li>').join("")+'</ul>':'<small class="mut">Ninguna todavía.</small>')+'</div></div>'}
+
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#ggPB"))return;
+  const n=t.closest("[data-ggt]");if(n){GG.sel=+n.dataset.ggt;snd("ui");const T=ggTerr(GG.sel);if(T.g&&window.FB&&FB.ggdList&&!GG.dfs[GG.sel]){const s=GG.sel;FB.ggdList(GG.w,s,T.g).then(L=>{GG.dfs[s]=L;ggUI()}).catch(()=>{GG.dfs[s]=[];ggUI()})}ggUI();return}
+  const a=t.closest("[data-gg]");if(!a)return;
+  if(a.dataset.gg==="atk")ggPick("atk");else if(a.dataset.gg==="def")ggPick("def")});
+
+// elegir equipo: 3 Pokémon tuyos
+const GGP={k:"",sel:[],q:""};
+function ggPick(k){GGP.k=k;GGP.sel=(S.ggTm||[]).filter(n=>S.owned&&S.owned[n]>0&&ggCan(n)).slice(0,3);GGP.q="";let m=$("ggPk");if(m)m.remove();m=document.createElement("div");m.id="ggPk";m.className="ggpk";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+  m.innerHTML='<div class="nxmw"><div class="pkph"><h3>'+(k==="atk"?'⚔️ Equipo para atacar '+esc(GG_T[GG.sel][0]):'🛡️ Equipo defensor de '+esc(GG_T[GG.sel][0]))+'</h3><button type="button" class="alt pkpxb" data-ggx="1" aria-label="Cerrar">✕</button></div>'+
+    '<small class="mut">Elige 3 Pokémon tuyos (como mucho 1 legendario o singular). Todos lucharán a nivel 50.</small><div class="ggsel" id="ggSel"></div><div class="tfil"><input id="ggQ" placeholder="🔍 Buscar Pokémon…" autocomplete="off"></div><div class="pkpg" id="ggG"></div>'+
+    '<button type="button" class="red" id="ggGo" disabled>'+(k==="atk"?'⚔️ ¡Al ataque!':'🛡️ Guardar defensa')+'</button></div>';
+  document.body.appendChild(m);ggPickDraw()}
+function ggPickDraw(){const g=$("ggG");if(!g)return;const q=nrm(GGP.q||""),own=Object.keys(S.owned||{}).filter(n=>S.owned[n]>0&&PM[n]);
+  const pw=n=>{const p=PM[n];return ({C:0,R:1,E:2,M:3,L:4})[p[2]]||0};
+  const L=own.filter(n=>!q||nrm(n).includes(q)).sort((a,b)=>pw(b)-pw(a)||a.localeCompare(b)).slice(0,240);
+  const legN=GGP.sel.filter(ggLeg).length;
+  g.innerHTML=L.map(n=>{const on=GGP.sel.includes(n),bad=!ggCan(n),lk=!on&&(GGP.sel.length>=3||(ggLeg(n)&&legN>=1)||bad);return '<button type="button" class="pkpc r'+PM[n][2]+(on?' on':'')+(lk?' lk':'')+'" data-ggpn="'+esc(n)+'"'+(bad?' title="Sin ataques a nivel 50"':'')+'><span class="pkpci">'+ico(PM[n],56)+'</span><small>'+esc(n)+'</small></button>'}).join("")||'<small class="mut">No tienes Pokémon que coincidan.</small>';
+  $("ggSel").innerHTML=[0,1,2].map(i=>{const n=GGP.sel[i];return '<span class="ggslot">'+(n?ico(PM[n],48)+'<small>'+esc(n)+'</small>':'<i>?</i>')+'</span>'}).join("");
+  $("ggGo").disabled=GGP.sel.length!==3}
+document.addEventListener("click",e=>{const M2=$("ggPk");if(!M2||!M2.contains(e.target))return;const t=e.target;
+  if(t===M2||t.closest("[data-ggx]")){M2.remove();return}
+  const c=t.closest("[data-ggpn]");if(c){const n=c.dataset.ggpn,i=GGP.sel.indexOf(n);if(i>=0)GGP.sel.splice(i,1);else{if(!ggCan(n)){toast("Ese Pokémon no tiene ataques que hagan daño a nivel 50.");return}if(GGP.sel.length>=3){toast("Ya tienes 3. Quita uno antes.");return}if(ggLeg(n)&&GGP.sel.some(ggLeg)){toast("Como mucho 1 legendario o singular por equipo.");return}GGP.sel.push(n)}snd("ui");ggPickDraw();return}
+  if(t.closest("#ggGo")){const tm=GGP.sel.slice();S.ggTm=tm;save();M2.remove();if(GGP.k==="atk")ggAttack(GG.sel,tm);else ggDefend(GG.sel,tm)}});
+document.addEventListener("input",e=>{if(e.target&&e.target.id==="ggQ"){GGP.q=e.target.value;ggPickDraw()}});
+
+async function ggDefend(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=await FB.juego({m:"gg",op:"defender",t,g:ggMyG(),tm});GG.busy=false;
+  if(!r||!r.ok){toast(ggErr(r));ggUI();return}GG.mine={t,g:ggMyG(),tm,n:pvNick()};GG.dfs[t]=null;snd("win");toast("🛡️ ¡Tu equipo defiende "+GG_T[t][0]+"! Control: "+r.pc);
+  const T=ggTerr(t);if(FB.ggdList)FB.ggdList(GG.w,t,T.g).then(L=>{GG.dfs[t]=L;ggUI()}).catch(()=>{});ggUI()}
+async function ggAttack(t,tm){if(GG.busy)return;GG.busy=true;ggUI();const r=await FB.juego({m:"gg",op:"atacar",t,g:ggMyG(),tm});GG.busy=false;ggUI();
+  if(!r||!r.ok){if(r&&r.why==="gg-en-combate"&&r.b){ggBattle(r.b);return}toast(ggErr(r));return}
+  ggBattle(r.b)}
+function ggBattle(v){mbOpen({v,title:"⚔️ "+v.tn,sub:"contra "+v.dfn,foeName:v.dfn,surrender:true,noClose:"Termina el combate o ríndete antes de salir.",
+  onAct:async a=>{const r=await FB.juego({m:"gg",op:a==="ff"?"rendirse":"turno",a});if(!r||!r.ok){toast(ggErr(r));if(r&&r.b)mbUpdate(r.b);else{MB.wait=false;mbCtl()}return}mbUpdate(r.b);if(r.b.over===0)try{qEv("win")}catch(e){}},
+  result:v=>{const x=v.res||{};if(v.over!==0)return '<p class="mbres">💥 Esta vez no ha podido ser. '+(ggLeft5()>0?(ggLeft5()===1?'Te queda 1 ataque hoy.':'Te quedan '+ggLeft5()+' ataques hoy.'):'Mañana tendrás '+GG_ATQ+' ataques más.')+'</p>';
+    if(x.conq)return '<p class="mbres win">🚩 <b>¡'+esc(v.tn)+' es de tu gremio!</b> Pon tu equipo defensor para protegerlo.</p>';
+    if(x.g===ggMyG())return '<p class="mbres win">🏆 ¡Victoria! Este territorio ya era de tu gremio.</p>';
+    return '<p class="mbres win">🏆 ¡Victoria! Control de '+esc(v.tn)+': <b>'+(x.pc|0)+'</b>. ¡Sigue así para conquistarlo!</p>'},
+  onClose:()=>{GG.last="";ggUI()}})}
+async function ggCobrar(){const b=$("ggCob");if(b)b.disabled=true;
+  try{const r=await window.srvAccion({k:"gg"},srvJ,x=>{const p=x&&x.gg;if(!p)return;S.t=(S.t||0)+(p.t||0);S.bag=S.bag||{};Object.keys(p.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+p.it[k]});save();try{render()}catch(e){}
+    const its=Object.keys(p.it||{}).map(k=>p.it[k]+" "+IN2(k)).join(" + ");
+    nxModal('<div class="tourwin big"><div class="tourrays"></div><div class="hofb">⚔️</div></div><h3>'+(p.campeon?'👑 ¡Tu gremio ganó la Guerra!':'Premio de la Guerra de Gremios')+'</h3><p>'+(p.n?'Tu gremio terminó la semana con <b>'+p.n+' territorio'+(p.n>1?'s':'')+'</b>.':'Tu gremio no terminó la semana con territorios, pero gracias por luchar.')+'</p><p><b>'+fmt(p.t)+' 🎟️</b>'+(its?' + '+esc(its):'')+'</p>');snd("win")});
+    if(!r||!r.ok)toast(ggErr(r))}catch(e){toast("No hay conexión con el servidor.")}finally{if(b)b.disabled=false}}
+
+nxPanel("ggP","⚔️ Guerra de Gremios","Los gremios se disputan cada semana los territorios del mapa a base de combates. Ataca con tus Pokémon, defiende lo conquistado y gana premios para todo tu gremio.");
+{const g=HUB.find(x=>x.k==="soc");if(g&&!g.tabs.some(t=>t[0]==="ggP")){const i=g.tabs.findIndex(t=>t[0]==="gdP");g.tabs.splice(i>=0?i+1:g.tabs.length,0,["ggP","⚔️ Guerra"])}HUBP.ggP="soc";HUBR.ggP=()=>{GG.last="";ggSync();ggUI();
+  // si dejaste un combate a medias, se puede seguir
+  if(window.FB&&FB.ggbGet&&!mbIsOpen())FB.ggbGet().then(B=>{if(B&&B.E&&B.E.over<0&&B.exp>ggNow()&&!mbIsOpen())FB.juego({m:"gg",op:"ver"}).then(r=>{if(r&&r.ok&&r.b&&r.b.over<0)ggBattle(r.b)})}).catch(()=>{})}}
+
 // =====================================================================================
 // GUÍA COMPLETA DEL JUEGO (9.47)
 // Capítulos con pasos que se enseñan en pantalla (foco amarillo + explicación) y que también se leen
@@ -28804,6 +29097,7 @@ const GUIA=[
   {go:"h:soc/frP",t:"👥 Amigos",d:"Envía solicitudes con el apodo de otro jugador. Verás cuándo están conectados y podrás retarlos o invitarlos a tu sala 2 vs 2."},
   {go:"h:soc/chatP",t:"💬 Chat",d:"Chat general, de gremio y privado con tus amigos, en un panel lateral."},
   {go:"h:soc/gdP",t:"🛡️ Gremios",d:"Únete a uno o funda el tuyo con nombre, siglas, icono y bandera (hasta 30 miembros). Sus siglas salen junto a tu apodo en el PVP."},
+  {go:"h:soc/ggP",since:"9.51",t:"⚔️ Guerra de Gremios",d:"Cada semana (de lunes a domingo) los gremios se disputan 12 territorios del mapa a base de combates. Tienes <b>5 ataques al día</b>: eliges 3 de tus Pokémon (máximo 1 legendario o singular) y luchas contra el equipo que dejó un defensor del gremio dueño, o contra los Guardianes si el territorio es neutral. Cada victoria baja el control de la zona; cuando llega a 0, tu gremio la conquista. Para proteger lo vuestro, deja un equipo <b>defendiendo</b>: lucha por ti aunque no estés conectado. Todos los combates son a nivel 50 y los decide el servidor. El lunes, cobra el premio según los territorios de tu gremio (y extra si quedó campeón)."},
   {go:"h:soc/wonP",t:"✨ Intercambio Milagroso",d:"Manda un Pokémon y recibe al azar el que haya mandado otro entrenador."},
   {go:"h:soc/mktP",t:"🛒 Mercadillo",d:"Compra y vende Pokémon y objetos con otros jugadores por tickets. Al vender cobras solo (con un 5&nbsp;% de comisión)."},
   {go:"h:soc/parP",t:"💞 Pareja",d:"Forma pareja con otro jugador de la Exploración: más experiencia juntos, un regalo al día y los días que lleváis juntos."}]},
@@ -29071,6 +29365,14 @@ async function main(){
     async bingoMine(id){const s=await S.getDoc(S.doc(db,"bingo",id,"p",uid));return s.exists()?s.data():null},
     // (9.31) chat temporal de cada partida del Bingo: bingo/{sala_ronda}/ch
     bchWatch:(id,cb)=>S.onSnapshot(S.query(S.collection(db,"bingo",id,"ch"),S.orderBy("at","desc"),S.limit(30)),sn=>{const L=[];sn.forEach(d=>{const v=d.data({serverTimestamps:"estimate"});L.push({id:d.id,u:String(v.u||""),n:String(v.n||""),t:String(v.t||""),at:v.at&&v.at.toMillis?v.at.toMillis():Date.now()})});cb(L)},()=>cb(null)),
+    // (9.51) Guerra de Gremios y Supervivencia: acciones en el servidor (juego) y lectura de su estado
+    juego:d=>Fn.httpsCallable(Fn.getFunctions(app,"europe-west1"),"juego",{timeout:30000})(d).then(r=>r.data).catch(e=>({ok:false,why:"red",e:String(e&&e.code||"")})),
+    ggWatch:(w,cb)=>S.onSnapshot(S.doc(db,"gg",w),s=>cb(s.exists()?s.data():{t:{}}),()=>cb(null)),
+    async ggGet(w){const s=await S.getDoc(S.doc(db,"gg",w));return s.exists()?s.data():{t:{}}},
+    gguWatch:cb=>S.onSnapshot(S.doc(db,"ggu",uid),s=>cb(s.exists()?s.data():null),()=>cb(null)),
+    async ggbGet(){const s=await S.getDoc(S.doc(db,"ggb",uid));return s.exists()?s.data():null},
+    async ggdMine(w){const s=await S.getDoc(S.doc(db,"ggd",w,"d",uid));return s.exists()?s.data():null},
+    async ggdList(w,t,g){const sn=await S.getDocs(S.query(S.collection(db,"ggd",w,"d"),S.where("t","==",t),S.where("g","==",g),S.limit(40)));return sn.docs.map(d=>Object.assign({u:d.id},d.data()))},
     dminWatch:cb=>S.onSnapshot(S.query(S.collection(db,"dmin",uid,"f"),S.orderBy("at","desc"),S.limit(10)),sn=>{const L=[];sn.forEach(d=>{const v=d.data();L.push({u:d.id,n:String(v.n||"").slice(0,30),at:+v.at||0})});cb(L)},()=>cb(null)),
     dminSet:(to,n)=>S.setDoc(S.doc(db,"dmin",String(to),"f",uid),{n:String(n||"").slice(0,30),at:Date.now()}),
     bchSend:(id,n,t)=>S.addDoc(S.collection(db,"bingo",id,"ch"),{u:uid,n:String(n||"").slice(0,20),t:String(t||"").slice(0,80),at:S.serverTimestamp()}),
@@ -29289,7 +29591,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.50";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.51";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

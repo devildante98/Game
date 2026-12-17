@@ -483,7 +483,6 @@ const ROADMAP=[
  ["vuelo","🦅","Vuelo libre","Monta en un Pokémon volador y sobrevuela toda la región en 3D, con nubes, atardeceres y lugares secretos a los que solo se llega por el aire. Y carreras aéreas contra otros jugadores."],
  ["final","🗳️","El final de la historia lo decides tú","Un Acto IX con varios finales posibles: todos los jugadores votan en los momentos clave y la historia sigue el camino más votado."],
  ["ccaa","🇪🇸","Liga de Comunidades Autónomas","Elige tu comunidad (Andalucía, Madrid, Cataluña…) y tus combates, capturas y tiradas suman puntos para ella. Cada mes gana una comunidad y todos sus jugadores reciben premio."],
- ["super","👑","Supervivencia de 50 entrenadores","Una partida en directo en la que todos empezáis con un Pokémon al azar en un mapa que se va cerrando. Captura, combate y aguanta: el último en pie gana un gran premio y una corona en el chat."],
 ];
 nxPanel("roadP","🚀 Próximas actualizaciones","Lo que estamos preparando para el juego. ¡Atento a las Novedades!");
 {const g=HUB.find(x=>x.k==="mas");if(g&&!g.tabs.some(t=>t[0]==="roadP"))g.tabs.splice(1,0,["roadP","Próximamente"]);HUBP.roadP="mas";HUBR.roadP=()=>{roadUI();roadLoad(true)}}

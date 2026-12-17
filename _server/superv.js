@@ -20,7 +20,7 @@ const M = require("./motor");
 const E = require("./economia");
 
 const HORAS = [13, 17, 20, 22];
-const LOBBY = 30 * 60000, NMAX = 50, W = 11, RD = 25000, TD = 15000, TMAX = 14, RMAX = 30, HIDE = 2;
+const LOBBY = 30 * 60000, NMAX = 50, W = 11, RD = 25000, TD = 25000, TMAX = 14, RMAX = 30, HIDE = 2;
 const BIO = [["grass", "🌿"], ["water", "💧"], ["fire", "🔥"], ["ice", "❄️"], ["ground", "🏜️"], ["ghost", "👻"], ["electric", "⚡"], ["psychic", "🔮"], ["dragon", "🐉"]];
 const D8 = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 const BOTS = ["Lucía", "Mateo", "Sofía", "Hugo", "Martina", "Leo", "Valeria", "Daniel", "Paula", "Álvaro", "Carla", "Pablo", "Irene", "Marcos", "Noa",
@@ -98,7 +98,7 @@ function nuevoCombate(X, a, b, ahora) {
   const A = X.P[a], B = X.P[b], ia = [], ib = [];
   const tA = A.tm.map((x, k) => (x.hp > 0 ? (ia.push(k), limpio(x)) : null)).filter(Boolean);
   const tB = B.tm.map((x, k) => (x.hp > 0 ? (ib.push(k), limpio(x)) : null)).filter(Boolean);
-  return {id: [a, b], n: [A.n, B.n], bo: [A.b ? 1 : 0, B.b ? 1 : 0], ix: [ia, ib], E: M.nuevo(tA, tB), c: {}, ev: [], seed: rnd32(), dl: ahora + TD + 4000, at: ahora};
+  return {id: [a, b], n: [A.n, B.n], bo: [A.b ? 1 : 0, B.b ? 1 : 0], ix: [ia, ib], E: M.nuevo(tA, tB), c: {}, ev: [], seed: rnd32(), dl: ahora + TD + 8000, at: ahora};
 }
 // quién tiene que elegir en este turno (si alguien tiene que sacar otro Pokémon, solo ese)
 const tocan = (Eb) => (Eb.s.some((s) => s.need) ? [0, 1].filter((i) => Eb.s[i].need) : [0, 1]);

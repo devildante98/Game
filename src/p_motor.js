@@ -66,7 +66,7 @@ async function mbStart(v,seq){
   setScene($("bscene"),envOf(beAct(E.sd[1]).p[1]));
   ["osp","msp","oi","mi"].forEach(id=>{$(id).style.opacity=0});
   MB.play=true;
-  try{await introFlash();playerIn();await trainerEnter("i");snd("wild");await say(MB.o.intro||("¡"+fo+" te desafía!"));
+  try{if(!MB.o.quick)await introFlash();playerIn();await trainerEnter("i");snd("wild");await say(MB.o.intro||("¡"+fo+" te desafía!"));
     await trainerSendOut(true,"osp","oi",beAct(E.sd[1]).p[0]);await playerThrow(beAct(E.sd[0]),"msp","mi")}catch(e){}
   if(seq!==MB.seq)return;
   ["osp","msp","oi","mi"].forEach(id=>{$(id).style.opacity=1});bePaint(beSnap(E));

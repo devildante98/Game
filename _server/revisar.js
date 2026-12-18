@@ -17,12 +17,14 @@ const LOGROS0 = new Map(D.logros0.map(([id, ds]) => [id, ds]));
 // Premios de los logros reclamados en este rato (pueden ser de hasta 500 millones cada uno, así que se descuentan aparte
 // del presupuesto diario). Sin prestigio, con la tabla exacta del juego; con prestigio los logros se generan al azar,
 // así que se cuenta el premio más alto posible de cada nivel (12 logros como mucho, de hasta 5 niveles).
-function creditoLogros(prev, next) {
+// (9.53.1) reg: niveles que el servidor ya ha pagado (cred.ach): bajar un logro y volver a subirlo ya no lo paga otra vez
+function creditoLogros(prev, next, reg) {
   const p0 = prev.ach && typeof prev.ach === "object" ? prev.ach : {}, p1 = next.ach && typeof next.ach === "object" ? next.ach : {};
+  const r0 = reg && typeof reg === "object" ? reg : {};
   const prs = E.prs(next), extra = prs >= 3 ? 1 : 0;
   let t = 0, mb = 0, cand = 0, niveles = 0, ids = 0;
   for (const id in p1) {
-    const a = Math.max(0, Math.floor(n(p0[id]))), b = Math.min(prs ? 5 : 10, Math.floor(n(p1[id])));
+    const a = Math.max(0, Math.floor(n(p0[id])), Math.floor(n(r0[id]))), b = Math.min(prs ? 5 : 10, Math.floor(n(p1[id])));
     if (b <= a) continue;
     if (prs && ++ids > 12) break;
     for (let k = a; k < b; k++) {
@@ -41,15 +43,43 @@ function limites(S, hoy) {
   // el 1 de enero (hora de Madrid) llega el regalo de Año Nuevo: hasta 48 horas de producción de una vez
   const anyo = /-01-01$/.test(String(hoy || "")) ? R * (prod * DIA * 2 + 2e8) : 0;
   return {
-    tk: {sos: R * (prod * DIA * 1.5 + 2e8) + anyo, imp: R * (prod * DIA * 3 + 1.5e9) + anyo, txt: "tickets de premios"},
+    // (9.53.1) antes: 1,5 días de producción + 200 M (aviso) y 3 días + 1.500 M (rechazo). Con eso una cuenta recién creada
+    // podía meterse 1.500 millones de tickets al día. Quien juega limpio no pasa de medio día de producción en premios
+    // (los premios grandes fijos — logros, Adviento, jefe del gremio — se cuentan aparte, exactos).
+    tk: {sos: R * (prod * DIA * 0.6 + 2e7) + anyo, imp: R * (prod * DIA * 1.5 + 1e8) + anyo, txt: "tickets de premios"},
     ach: {sos: 40, imp: 150, txt: "niveles de logros reclamados"},
-    pk: {sos: 500, imp: 4000, txt: "Pokémon nuevos (sin contar tiradas)"},
-    leg: {sos: 15, imp: 80, txt: "legendarios y singulares nuevos"},
-    sh: {sos: 40, imp: 400, txt: "variocolores nuevos"},
-    mb: {sos: 15, imp: 100, txt: "Master Ball nuevas"},
+    pk: {sos: 400, imp: 3000, txt: "Pokémon nuevos (sin contar tiradas)"},
+    leg: {sos: 8, imp: 30, txt: "legendarios y singulares nuevos"},
+    sh: {sos: 25, imp: 150, txt: "variocolores nuevos"},
+    mb: {sos: 12, imp: 60, txt: "Master Ball nuevas"},
     cand: {sos: 400, imp: 4000, txt: "Caramelos Raros nuevos"},
     crys: {sos: 25, imp: 200, txt: "Cristales Supremos nuevos"},
   };
+}
+
+// Calendario de Adviento (igual que src/p_advent.js): tickets mínimos y horas de producción de cada casilla
+const ADV_T = [300000, 400000, 500000, 650000, 800000, 1000000, 1200000, 1400000, 1600000, 1800000, 2000000, 2500000, 2800000, 3000000, 3500000, 4000000, 4500000, 5000000, 6000000, 7000000, 8000000, 9000000, 10000000, 15000000];
+const ADV_H = [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 7.5, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 24];
+// lunes (AAAA-MM-DD) de la semana de «hoy», como weekKey() del juego
+const lunes = (hoy) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(hoy || "")); if (!m) return ""; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+// Premios grandes que el servidor paga exactos y una sola vez (registro «cred» en users/{uid}, que el navegador no puede tocar):
+// casillas del Adviento (solo la de hoy; del 25 al 31 de diciembre, las que faltan) y el jefe del gremio (una vez por semana).
+function creditoFijos(prev, next, reg, hoy) {
+  const R = E.RMUL(prev), prod = E.tps(prev), out = {t: 0, mb: 0, cand: 0, adv: [], gbc: ""};
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(hoy || ""));
+  const a1 = next.adv && typeof next.adv === "object" ? next.adv : null, a0 = prev.adv && typeof prev.adv === "object" ? prev.adv : {};
+  if (m && +m[2] === 12 && a1 && +a1.y === +m[1] && a1.o && typeof a1.o === "object") {
+    const ya = new Set((reg.adv && +reg.adv.y === +m[1] && Array.isArray(reg.adv.o) ? reg.adv.o : []).concat(+a0.y === +m[1] && a0.o ? Object.keys(a0.o).map(Number) : []));
+    for (const k of Object.keys(a1.o)) {
+      const d = Math.floor(Number(k));
+      if (!(d >= 1 && d <= 24) || ya.has(d) || !a1.o[k]) continue;
+      if (!(+m[3] === d || (+m[3] >= 25 && +m[3] <= 31))) continue;
+      out.t += Math.max(ADV_T[d - 1], prod * 3600 * ADV_H[d - 1]) * R; out.cand += 3; out.mb += d === 24 ? 3 : 0; out.adv.push(d);
+    }
+  }
+  const lu = lunes(hoy);
+  if (lu && next.gbc === lu && prev.gbc !== lu && reg.gbc !== lu) { out.t += 2 * 25e6 * R; out.mb += 3; out.cand += 10; out.gbc = lu; }
+  return out;
 }
 
 const NUEVA = {t: 3, g: [0, 0, 0, 0, 0, 0, 0], cl: 0, owned: {}, shiny: {}, bag: {}, np: 0, sp: 0, prs: 0, lv: {}};
@@ -132,8 +162,23 @@ function revisar(prevIn, next, dtSeg, extra, op) {
   const bag = next.bag && typeof next.bag === "object" ? next.bag : {};
   const prevBag = prev.bag && typeof prev.bag === "object" ? prev.bag : {};
   const mismoPrs = E.prs(next) === E.prs(prev); // (con prestigio la partida se reinicia y no se compara)
-  const logros = mismoPrs ? creditoLogros(prev, next) : {t: 0, mb: 0, cand: 0, niveles: 0};
+  // registro del servidor (cred): si es nuevo o ha cambiado el prestigio, parte de lo que ya tenía la partida anterior
+  const reg0 = op && op.cred && typeof op.cred === "object" && op.cred.p === E.prs(prev) ? op.cred : {p: E.prs(prev), ach: Object.assign({}, prev.ach && typeof prev.ach === "object" ? prev.ach : {})};
+  const logros = mismoPrs ? creditoLogros(prev, next, reg0.ach) : {t: 0, mb: 0, cand: 0, niveles: 0};
   if (logros.niveles) datos.logros = logros;
+  const fijos = mismoPrs && prevIn ? creditoFijos(prev, next, reg0, op && op.hoy) : {t: 0, mb: 0, cand: 0, adv: [], gbc: ""};
+  if (fijos.t) datos.fijos = Math.round(fijos.t);
+  // registro nuevo: niveles de logros pagados, casillas del Adviento y semana del jefe del gremio
+  const cred = {p: E.prs(next), ach: {}};
+  if (mismoPrs) {
+    const na = next.ach && typeof next.ach === "object" ? next.ach : {};
+    for (const id of new Set(Object.keys(reg0.ach || {}).concat(Object.keys(na)))) { const v = Math.max(Math.floor(n((reg0.ach || {})[id])), Math.min(10, Math.floor(n(na[id])))); if (v > 0 && Object.keys(cred.ach).length < 400) cred.ach[String(id).slice(0, 40)] = v; }
+    const hy = /^(\d{4})/.exec(String(op && op.hoy || "")), y = hy ? +hy[1] : 0;
+    const prevAdv = reg0.adv && +reg0.adv.y === y && Array.isArray(reg0.adv.o) ? reg0.adv.o : [];
+    if (y) cred.adv = {y, o: [...new Set(prevAdv.concat(fijos.adv))].slice(0, 24)};
+    const gb = fijos.gbc || reg0.gbc;
+    if (gb) cred.gbc = gb;
+  }
   // ---- 2. tickets: lo que tienes + lo que has gastado frente a lo que tenías + lo ganado jugando ----
   let gasto = 0, prodGanado = 0, usado = 0, base = 0;
   if (mismoPrs) {
@@ -145,31 +190,27 @@ function revisar(prevIn, next, dtSeg, extra, op) {
     // lo ganado sin premios, según el tiempo: producción (×3 por eventos), toques a 40 por segundo y el regalo automático
     const prod = E.tps(prev);
     prodGanado = E.RMUL(prev) * (prod * dt * 3 + E.cpc(prev) * 40 * dt + E.regaloAuto(prev, dt) * 2);
-    base = n(prev.t) + venta + (prevIn ? logros.t : 0);
+    base = n(prev.t) + venta + (prevIn ? logros.t + fijos.t : 0);
     usado = n(next.t) + gasto;
     Object.assign(datos, {gasto: Math.round(gasto), prodGanado: Math.round(prodGanado), prod: Math.round(prod)});
   }
 
   if (!prevIn) {
-    // primera subida a la nube (puede venir de jugar sin cuenta): se compara con el tiempo que tiene la cuenta
-    const ganado = prodGanado + E.RMUL(prev) * (E.tps(prev) * 2 * DIA + 3e8);
-    if (mismoPrs) {
-      if (usado > base + ganado * 5 + 1e9) marca("imposible", "tickets imposibles: tiene " + f(n(next.t)) + " y ha gastado " + f(gasto) + ", pero como mucho podía llegar a " + f(base + ganado));
-      else if (usado > base + ganado) marca("sospechoso", "más tickets de lo normal: " + f(usado) + " frente a un máximo esperado de " + f(base + ganado));
-    }
-    const maxNuevos = tiradas + dt / 5 + 100;
+    // primera subida a la nube (puede venir de jugar sin cuenta, que el servidor no ha visto). (9.53.1) Antes se aceptaba
+    // siempre, aunque fuera imposible: bastaba con editar la partida sin cuenta y pasarla a una cuenta nueva. Ahora, si se
+    // sale de lo que da una partida sin cuenta normal (unas horas de juego), no se sube y la cuenta empieza de cero
+    // (la partida sin cuenta sigue en el navegador).
+    const lim = (sos, imp, v, txt) => { if (v > imp) marca("imposible", txt + ": " + f(v) + " (máximo " + f(imp) + ")"); else if (v > sos) marca("sospechoso", txt + ": " + f(v)); };
     Object.assign(datos, {tiradas, pokeNuevos: nuevos});
-    if (nuevos > maxNuevos * 5 + 500) marca("imposible", "Pokémon de la nada: +" + f(nuevos) + " con solo " + tiradas + " tiradas");
-    else if (nuevos > maxNuevos) marca("sospechoso", "muchos Pokémon nuevos: +" + nuevos + " con " + tiradas + " tiradas");
-    const maxSh = tiradas * 0.1 + dt / 60 + 30;
-    if (shinies > maxSh * 10 + 300) marca("imposible", "variocolor de la nada: +" + shinies);
-    else if (shinies > maxSh) marca("sospechoso", "muchos variocolor nuevos: +" + shinies);
-    for (const [k, porDia, b0] of [["mb", 40, 50], ["cand", 300, 200], ["crys", 20, 10]]) {
-      const d = n(bag[k]) - n(prevBag[k]), mx = b0 + porDia * dt / DIA;
-      if (d > mx * 20 + 1000) marca("imposible", k + " de la nada: +" + f(d));
-      else if (d > mx) marca("sospechoso", "muchos " + k + " nuevos: +" + d);
-    }
-    return {estado: peor, motivos, datos, eco: null};
+    if (mismoPrs) lim(prodGanado + 3e7, prodGanado + 1.5e8, usado - base, "tickets ganados y gastados sin cuenta");
+    lim(400, 1200, tiradas, "tiradas sin cuenta");
+    lim(tiradas + 60, tiradas + 200 + dt / 60, nuevos, "Pokémon sin cuenta");
+    let legs = 0;
+    if (next.owned && typeof next.owned === "object") for (const k in next.owned) if ((RAR[k] === "L" || RAR[k] === "M") && n(next.owned[k]) > 0) legs++;
+    lim(tiradas * 0.06 + 3, tiradas * 0.08 + 10, legs, "legendarios y singulares sin cuenta");
+    lim(tiradas * 0.008 + 3, tiradas * 0.02 + 10 + dt / 3600, shinies, "variocolores sin cuenta");
+    for (const [k, sos, imp] of [["mb", 8, 25], ["cand", 120, 400], ["crys", 6, 25]]) lim(sos, imp, n(bag[k]) - n(prevBag[k]), k + " sin cuenta");
+    return {estado: peor, motivos, datos, eco: null, cred: {p: E.prs(next), ach: Object.assign({}, next.ach && typeof next.ach === "object" ? next.ach : {})}};
   }
 
   // ---- 3. presupuesto del día (hora de Madrid) ----
@@ -179,13 +220,18 @@ function revisar(prevIn, next, dtSeg, extra, op) {
   eco.f = Object.assign({}, eco.f || {});
   let leg = 0;
   if (next.owned && typeof next.owned === "object") for (const k in next.owned) if (RAR[k] === "L" || RAR[k] === "M") leg += Math.max(0, n(next.owned[k]) - n((prev.owned || {})[k]));
+  // (9.53.1) Pokémon «registrados» en la Pokédex sin tenerlos ahora (cuentan para el perfil): solo pueden ser de los que
+  // ya tenía o tiene; los demás cuentan como Pokémon nuevos de premios
+  let regNuevos = 0;
+  {const r0 = prev.reg && typeof prev.reg === "object" ? prev.reg : {}, r1 = next.reg && typeof next.reg === "object" ? next.reg : {}, o0 = prev.owned || {}, o1 = next.owned || {};
+    for (const k in r1) if (r1[k] && !r0[k] && !(n(o0[k]) > 0) && !(n(o1[k]) > 0)) regNuevos++;}
   const suma = {
     tk: mismoPrs ? Math.max(0, usado - (base + prodGanado)) : 0,
-    pk: Math.max(0, nuevos - tiradas),
+    pk: Math.max(0, nuevos - tiradas) + regNuevos,
     leg: Math.max(0, leg - tiradas * 0.1),
     sh: Math.max(0, shinies - tiradas * 0.01),
-    mb: Math.max(0, n(bag.mb) - n(prevBag.mb) - logros.mb),
-    cand: Math.max(0, n(bag.cand) - n(prevBag.cand) - logros.cand),
+    mb: Math.max(0, n(bag.mb) - n(prevBag.mb) - logros.mb - fijos.mb),
+    cand: Math.max(0, n(bag.cand) - n(prevBag.cand) - logros.cand - fijos.cand),
     ach: logros.niveles,
     crys: Math.max(0, n(bag.crys) - n(prevBag.crys)),
   };
@@ -197,7 +243,7 @@ function revisar(prevIn, next, dtSeg, extra, op) {
   }
   datos.hoy = Object.fromEntries(Object.keys(L).map((k) => [k, Math.round(eco[k])]));
   datos.tiradas = tiradas;
-  return {estado: peor, motivos, datos, eco};
+  return {estado: peor, motivos, datos, eco, cred};
 }
 
-module.exports = {revisar, NUEVA, limites};
+module.exports = {revisar, NUEVA, limites, lunes, creditoFijos};

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.53"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.53.1"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797581678">
+<meta name="game-build" content="1797586140">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4359,7 +4359,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.53</small>
+    <small class="pcver">Versión 9.53.1</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9167,8 +9167,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.53";
+const GAME_VER="9.53.1";
 const NEWS=[
+{v:"2026-12-18-9.53.1",ver:"9.53.1",at:"2026-12-18T10:28",t:"🛡️ Más seguridad contra las trampas",l:["El servidor revisa mucho mejor cada partida que se guarda: ya no deja entrar tickets, Pokémon, legendarios ni variocolores que no se hayan conseguido jugando.","Los premios grandes (logros, calendario de Adviento y jefe del gremio) los cuenta el servidor y solo se pueden cobrar una vez.","Pasar a una cuenta una partida jugada sin cuenta solo funciona si es una partida normal; si tiene progreso imposible, la cuenta empieza de cero.","Los números del perfil público y de las clasificaciones (Pokédex, variocolores, victorias, tiradas, horas y prestigio) los pone ahora el servidor a partir de tu partida guardada.","Si juegas limpio no notarás ningún cambio."]},
 {v:"2026-12-18-9.53",ver:"9.53",at:"2026-12-18T09:14",t:"🤖 Especializaciones en automático",l:["En Mejoras hay dos interruptores nuevos: Recoger premios y Activar ×2 del Estadio.","Con Recoger premios encendido, los premios de especialización (tickets, objetos, huevos) se recogen solos en cuanto están listos.","Con Activar ×2 del Estadio encendido, el ×2 de producción se activa solo cada vez que se recarga.","También puedes encenderlos o apagarlos desde la ventana de cada especialización. Funcionan mientras tengas el juego abierto."]},
 {v:"2026-12-17-9.52.2",ver:"9.52.2",at:"2026-12-17T12:12",t:"🔧 Mejoras",l:["Guerra de Gremios: al elegir tu equipo puedes arrastrar los Pokémon elegidos (con el ratón o con el dedo) para cambiar su orden. El 1.º es el que sale primero al combate.","Toca uno de los elegidos para quitarlo del equipo.","La lista para elegir Pokémon de la Guerra ahora se ve en cuadrícula, igual que en el resto del juego, y se lee bien con el tema oscuro."]},
 {v:"2026-12-17-9.52.1",ver:"9.52.1",at:"2026-12-17T11:56",t:"🔧 Arreglos",l:["Supervivencia: con el tema oscuro ya se leen bien los textos de la sala de espera, las horas, las acciones, el equipo y la clasificación.","Combates de Guerra de Gremios y Supervivencia: el contador, el resultado y los botones también se adaptan al tema oscuro."]},
@@ -9748,7 +9749,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797581678";
+const GAME_B="1797586140";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -16374,7 +16375,7 @@ async function modUI(force){
     '<h3 class="shh">💾 Copias de seguridad</h3><small class="mut">Actívalas en la consola de Firebase → Firestore → <b>Recuperación ante desastres</b> → «Crear programación» (diaria). Así podrás recuperar los datos si algo se borra por error.</small>';
 }
 // guardados que el servidor ha rechazado (progreso imposible) o ha guardado pero le han parecido raros
-const MOD_FL={rechazado:["⛔","Rechazado: no se guardó y volvió a su última partida buena"],sospechoso:["⚠️","Guardado, pero raro"],"primera subida rara":["🆕","Primera subida a la nube, rara (puede venir de jugar sin cuenta)"]};
+const MOD_FL={rechazado:["⛔","Rechazado: no se guardó y volvió a su última partida buena"],sospechoso:["⚠️","Guardado, pero raro"],"primera subida rara":["🆕","Primera subida a la nube, rara (puede venir de jugar sin cuenta)"],"primera subida rechazada":["⛔","Primera subida rechazada: partida sin cuenta imposible; la cuenta empieza de cero"]};
 function modFlagsHTML(){const F=MOD.flags;
   if(!F)return '<h3 class="shh">🛡️ Revisión de guardados</h3><small class="mut">No se han podido cargar (se activa cuando el servidor está publicado).</small>';
   return '<h3 class="shh">🛡️ Revisión de guardados ('+F.length+')</h3><small class="mut">El servidor revisa cada guardado. Aquí aparecen los que tienen progreso imposible o raro.</small>'+(F.length?F.map(f=>{const t=MOD_FL[f.estado]||["❔",String(f.estado||"")],dt=f.datos||{};
@@ -29851,7 +29852,7 @@ async function main(){
       if(L.length===n){const v=L[n-1].sc,T=(await S.getDocs(S.query(C,S.where("sc","==",v),S.limit(300)))).docs.map(mp);L=L.filter(x=>x.sc!==v).concat(T)}
       return L.sort((a,b)=>(b.sc-a.sc)||(a.at-b.at)||(a.id<b.id?-1:1)).slice(0,n)},
     chDel(tp,id,m){return S.deleteDoc(tp==="global"?S.doc(db,"chats","global","msgs",m):tp==="g"?S.doc(db,"gchats",id,"msgs",m):S.doc(db,"dms",id,"msgs",m))},
-    async rankSave(d){if(!d||!uid)return;const j=JSON.stringify(d);if(j===lastRank)return;await S.setDoc(S.doc(db,"ranks",uid),Object.assign({},d,{at:Date.now()}));lastRank=j},
+    async rankSave(d){if(!d||!uid)return;d=Object.assign({},d);["dex","sh","win","pw","prs","pulls","pt"].forEach(k=>delete d[k]);const j=JSON.stringify(d);if(j===lastRank)return;const w=Object.assign({},d,{at:Date.now()});["cr","tro","hft","hfa","hof","tw","cap","g","gi","tit","tk","shw","cbg","cfr","cpo"].forEach(k=>{if(!(k in d))w[k]=S.deleteField()});await S.setDoc(S.doc(db,"ranks",uid),w,{merge:true});lastRank=j},
     async rankTop(f,lim){const sn=await S.getDocs(S.query(S.collection(db,"ranks"),S.orderBy(f,"desc"),S.limit(lim)));return sn.docs.map(d=>Object.assign({id:d.id},d.data()))},
     async rankPos(f,v){const c=await S.getCountFromServer(S.query(S.collection(db,"ranks"),S.where(f,">",v)));return c.data().count+1}
   };
@@ -29912,7 +29913,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.53";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.53.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};
@@ -29949,7 +29950,7 @@ async function main(){
     try{g("sync").textContent="⚠️ Partida no válida"}catch(e){}
     const es=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),m=Array.isArray(r.motivos)?r.motivos.slice(0,3):[];
     const o=document.createElement("div");o.id="sessLock";o.setAttribute("role","alertdialog");o.setAttribute("aria-modal","true");
-    o.innerHTML='<div class="slbox"><div class="slic">🛡️</div><h2>No se ha podido guardar tu partida</h2><p>El servidor ha revisado tu partida y tiene progreso que no se puede conseguir jugando, así que no se ha guardado. Se va a cargar tu última partida guardada en la nube.</p>'+(m.length?'<p class="slm">'+m.map(es).join("<br>")+'</p>':'')+'<p class="slm">Si crees que es un error, cuéntanoslo en Sugerencias.</p><button type="button" id="slGo">▶ Cargar mi partida</button></div>';
+    o.innerHTML='<div class="slbox"><div class="slic">🛡️</div><h2>No se ha podido guardar tu partida</h2><p>'+(r.nuevo?'Tu partida sin cuenta tiene progreso que no se puede conseguir jugando, así que no se puede pasar a la nube. Tu cuenta va a empezar una partida nueva (la partida sin cuenta sigue en este navegador).':'El servidor ha revisado tu partida y tiene progreso que no se puede conseguir jugando, así que no se ha guardado. Se va a cargar tu última partida guardada en la nube.')+'</p>'+(m.length?'<p class="slm">'+m.map(es).join("<br>")+'</p>':'')+'<p class="slm">Si crees que es un error, cuéntanoslo en Sugerencias.</p><button type="button" id="slGo">▶ '+(r.nuevo?'Empezar':'Cargar mi partida')+'</button></div>';
     document.body.appendChild(o);const b=document.getElementById("slGo");b.onclick=()=>{b.disabled=true;b.textContent="Cargando…";location.reload()};try{b.focus()}catch(e){}}
   window.cloudFlush=f=>flush(f===true?true:0);
   // (si se ha seguido con la copia del navegador, el primer guardado sí se sube)

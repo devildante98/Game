@@ -50,7 +50,14 @@ match /bans/{u} {
 match /ranks/{u} {
   allow read: if request.auth != null;
   allow delete: if request.auth != null && (request.auth.uid == u || isAdmin());
-  allow create, update: if request.auth != null && request.auth.uid == u
+  // (9.53.1) Pokédex, variocolor, victorias, tiradas, horas y prestigio los escribe solo el servidor (desde la partida
+  // revisada al guardar): el navegador no puede crearlos ni cambiarlos
+  allow create: if request.auth != null && request.auth.uid == u
+    && !request.resource.data.keys().hasAny(['dex', 'sh', 'win', 'pw', 'prs', 'pulls', 'pt'])
+    && optNum('med', 0, 8) && optNum('ach', 0, 5000) && optNum('bs', 0, 10000000) && optNum('tw', 0, 100000)
+    && optNum('hof', 0, 100000) && optNum('cap', 1, 100);
+  allow update: if request.auth != null && request.auth.uid == u
+    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['dex', 'sh', 'win', 'pw', 'prs', 'pulls', 'pt'])
     && optNum('dex', 0, 1500) && optNum('med', 0, 8) && optNum('prs', 0, 200)
     && optNum('sh', 0, 1000000) && optNum('ach', 0, 5000) && optNum('win', 0, 100000000)
     && optNum('pw', 0, 10000000) && optNum('bs', 0, 10000000) && optNum('tw', 0, 100000)

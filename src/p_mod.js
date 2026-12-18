@@ -40,7 +40,7 @@ async function modUI(force){
     '<h3 class="shh">💾 Copias de seguridad</h3><small class="mut">Actívalas en la consola de Firebase → Firestore → <b>Recuperación ante desastres</b> → «Crear programación» (diaria). Así podrás recuperar los datos si algo se borra por error.</small>';
 }
 // guardados que el servidor ha rechazado (progreso imposible) o ha guardado pero le han parecido raros
-const MOD_FL={rechazado:["⛔","Rechazado: no se guardó y volvió a su última partida buena"],sospechoso:["⚠️","Guardado, pero raro"],"primera subida rara":["🆕","Primera subida a la nube, rara (puede venir de jugar sin cuenta)"]};
+const MOD_FL={rechazado:["⛔","Rechazado: no se guardó y volvió a su última partida buena"],sospechoso:["⚠️","Guardado, pero raro"],"primera subida rara":["🆕","Primera subida a la nube, rara (puede venir de jugar sin cuenta)"],"primera subida rechazada":["⛔","Primera subida rechazada: partida sin cuenta imposible; la cuenta empieza de cero"]};
 function modFlagsHTML(){const F=MOD.flags;
   if(!F)return '<h3 class="shh">🛡️ Revisión de guardados</h3><small class="mut">No se han podido cargar (se activa cuando el servidor está publicado).</small>';
   return '<h3 class="shh">🛡️ Revisión de guardados ('+F.length+')</h3><small class="mut">El servidor revisa cada guardado. Aquí aparecen los que tienen progreso imposible o raro.</small>'+(F.length?F.map(f=>{const t=MOD_FL[f.estado]||["❔",String(f.estado||"")],dt=f.datos||{};

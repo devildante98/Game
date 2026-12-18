@@ -28,6 +28,23 @@ const guerra = require("./guerra");
 const superv = require("./superv");
 
 const MAX = 1000000;
+// (9.53.1) números del perfil público y de las clasificaciones que solo escribe el servidor, sacados de la partida revisada
+const DATOS = require("./datos.json");
+const NOMBRES = DATOS.P.map((p) => p[0]);
+const nn = (v) => (typeof v === "number" && isFinite(v) && v > 0 ? Math.floor(v) : 0);
+function numerosPerfil(S) {
+  const own = S.owned && typeof S.owned === "object" ? S.owned : {}, reg = S.reg && typeof S.reg === "object" ? S.reg : {};
+  const sh = S.shiny && typeof S.shiny === "object" ? Object.values(S.shiny).reduce((a, b) => a + nn(b), 0) : 0;
+  return {
+    dex: Math.min(1500, NOMBRES.filter((k) => nn(own[k]) > 0 || !!reg[k]).length),
+    sh: Math.min(1e6, sh),
+    win: Math.min(1e8, nn(S.st && S.st.win)),
+    pw: Math.min(1e7, nn(S.pvp && S.pvp.w)),
+    prs: Math.min(200, nn(S.prs)),
+    pulls: nn(S.np) + nn(S.sp),
+    pt: Math.min(100000, Math.floor(nn(S.ptime) / 3600)),
+  };
+}
 const VMIN = [7, 2];
 
 function leer(txt) {
@@ -74,10 +91,10 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
   if (!leer(data)) return {ok: false, why: "formato"};
   if (ac && !["tirar", "mejorar", "semana", "diario", "minijuego", "codigo", "sorteo", "bingo", "casino", "pdd", "gg", "br"].includes(ac.k)) return {ok: false, why: "accion"};
 
-  let flags = [];
+  let flags = [], rkNuevo = null;
   const out = await db.runTransaction(async (tx) => {
     // (Firestore repite la transacción si choca con otra petición: cada intento parte de la partida recibida, sin tocar)
-    flags = [];
+    flags = []; rkNuevo = null;
     const next = leer(data);
     // solo guarda el dispositivo que tiene la partida abierta
     const ss = await tx.get(db.doc("sess/" + uid));
@@ -93,14 +110,20 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
     const venta = (await ventas(db, uid, prev, next)) + (await devuelto(db, uid, prev, next));
     // modo estricto cuando la última partida guardada ya venía de la versión 7.2 o posterior
     const estricto = !!prev && verOk(cur && cur.v);
-    const r = revisar(prev, next, dt, venta, {estricto, eco: cur && cur.eco, hoy: diaMadrid(ahora)});
+    const r = revisar(prev, next, dt, venta, {estricto, eco: cur && cur.eco, hoy: diaMadrid(ahora), cred: cur && cur.cred});
     const apunta = (estado) => flags.push({uid, n: String(next.nick || "").slice(0, 40), at: FieldValue.serverTimestamp(), estado,
       motivos: r.motivos.slice(0, 10), datos: r.datos, primera: !prev});
 
-    // una cuenta sin partida en la nube puede estar subiendo la que jugó sin cuenta: se acepta y, si es rara, se apunta
     if (r.estado === "imposible" && prev) {
       apunta("rechazado");
       return {ok: false, why: "rechazado", motivos: r.motivos.slice(0, 5), last: typeof prevTxt === "string" ? prevTxt : null};
+    }
+    // (9.53.1) primera subida imposible (partida sin cuenta editada): no se guarda y la cuenta empieza una partida nueva
+    if (r.estado === "imposible") {
+      apunta("primera subida rechazada");
+      const nueva = {t: 3};
+      if (typeof next.nick === "string") nueva.nick = next.nick.slice(0, 30);
+      return {ok: false, why: "rechazado", nuevo: 1, motivos: r.motivos.slice(0, 5), last: firmar(nueva, uid)};
     }
     let dataOut = data;
     const extra = {};
@@ -184,6 +207,7 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
     }
     const doc = {data: dataOut, updated: Timestamp.fromMillis(ahora), sess: sess || null, v: String(p.v).slice(0, 12), q};
     if (r.eco) doc.eco = r.eco; // lo ganado hoy por premios
+    if (r.cred) doc.cred = r.cred; // (9.53.1) premios grandes ya pagados (logros, Adviento, jefe del gremio)
     const sem = extra.sem || (cur && cur.sem);
     if (sem) doc.sem = sem; // última semana cuyos premios ya se cobraron
     delete extra.sem;
@@ -205,12 +229,17 @@ async function guardar(db, uid, p, ahora, cuentaSeg, rnd) {
     const cas = extra.cas || (cur && cur.cas);
     if (cas) doc.cas = cas; // casino: fichas de hoy, puntos y mano del Veintiuno
     delete extra.cas;
+    // perfil público: solo se escribe si ha cambiado (rk guarda lo último escrito)
+    const S1 = leer(dataOut), rk = S1 ? numerosPerfil(S1) : null;
+    if (rk && JSON.stringify(rk) !== JSON.stringify(cur && cur.rk)) { doc.rk = rk; rkNuevo = rk; } else if (cur && cur.rk) doc.rk = cur.rk;
     tx.set(ref, doc);
     if (r.estado !== "ok") apunta(r.estado === "imposible" ? "primera subida rara" : "sospechoso");
     // at: la hora exacta del guardado, para que el juego sepa al volver a entrar si su copia es la continuación de esta
     return Object.assign({ok: true, estado: r.estado, at: ahora}, extra);
   });
   for (const f of flags) await db.collection("flags").add(f).catch(() => {});
+  // (solo si el jugador ya tiene perfil público: sin apodo registrado no sale en las clasificaciones)
+  if (out && out.ok && rkNuevo) await db.doc("ranks/" + uid).update(rkNuevo).catch(() => {});
   // meta de la comunidad (8.3): cada tirada hecha en el servidor suma en el contador de la semana (y en el tuyo)
   if (out && out.ok && ac && ac.k === "tirar" && out.tirada && [1, 10, 100].includes(ac.n)) {
     const wk = semana.semanaISO(ahora), nk = String((leer(data) || {}).nick || "").replace(/[<>]/g, "").slice(0, 20);

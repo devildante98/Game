@@ -108,7 +108,7 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(e
 rep('trUI();supUI();frUI();gUI(true);', 'trUI();supUI();frUI();gUI(true);rkUI();strkUI();')
 # ---- Firebase: puntuaciones (una escritura como mucho por guardado y solo si cambian) ----
 rep('    gDisband:gid=>S.deleteDoc(S.doc(db,"guilds",gid))\n  };', '''    gDisband:gid=>S.deleteDoc(S.doc(db,"guilds",gid)),
-    async rankSave(d){if(!d||!uid)return;const j=JSON.stringify(d);if(j===lastRank)return;await S.setDoc(S.doc(db,"ranks",uid),Object.assign({},d,{at:Date.now()}));lastRank=j},
+    async rankSave(d){if(!d||!uid)return;d=Object.assign({},d);["dex","sh","win","pw","prs","pulls","pt"].forEach(k=>delete d[k]);const j=JSON.stringify(d);if(j===lastRank)return;const w=Object.assign({},d,{at:Date.now()});["cr","tro","hft","hfa","hof","tw","cap","g","gi","tit","tk","shw","cbg","cfr","cpo"].forEach(k=>{if(!(k in d))w[k]=S.deleteField()});await S.setDoc(S.doc(db,"ranks",uid),w,{merge:true});lastRank=j},
     async rankTop(f,lim){const sn=await S.getDocs(S.query(S.collection(db,"ranks"),S.orderBy(f,"desc"),S.limit(lim)));return sn.docs.map(d=>Object.assign({id:d.id},d.data()))},
     async rankPos(f,v){const c=await S.getCountFromServer(S.query(S.collection(db,"ranks"),S.where(f,">",v)));return c.data().count+1}
   };

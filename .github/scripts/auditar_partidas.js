@@ -66,7 +66,7 @@ async function auditar(db, auth) {
   console.log("Cuentas raras:", raras.length, "· perfiles públicos inflados:", perfilFalso);
   raras.sort((a, b) => b.r.especies - a.r.especies);
   let i = 0;
-  for (const x of raras.slice(0, 40)) {
+  for (const x of raras.filter((y) => y.r.especies >= 400).slice(0, 12)) {
     const et = "Cuenta " + (i < 26 ? String.fromCharCode(65 + i) : "#" + (i + 1)); i++;
     let edad = "?";
     try { const au = await auth.getUser(x.uid); edad = h1((ahora - new Date(au.metadata.creationTime).getTime()) / 36e5) + " h"; } catch (e) {}
@@ -74,6 +74,13 @@ async function auditar(db, auth) {
     console.log("\n== " + et + " ==  (" + x.motivos.join("; ") + ")");
     console.log("  cuenta creada hace", edad, "· último guardado hace", upd, "· versión del juego", String(x.u.v || "?"));
     console.log("  partida:", JSON.stringify(x.r));
+    {const S = leer(x.u.data) || {}, E = require(path.join(SRV, "economia.js"));
+      const tir = E.costeTiradas(0, num(S.np), false, S) + E.costeTiradas(0, num(S.sp), true, S);
+      let edi = 0; (Array.isArray(S.g) ? S.g : []).forEach((n, k) => { if (k < E.G.length) edi += E.costeEdificio(k, 0, num(n), S); });
+      const gua = E.costeGuantes(0, num(S.cl)), inv = E.costeInvest(0, num(S.rs));
+      console.log("  tickets gastados (aprox.): tiradas", Math.round(tir / 1e6), "M · edificios", Math.round(edi / 1e6), "M · guantes", Math.round(gua / 1e6), "M · investigación", Math.round(inv / 1e6), "M · producción actual", Math.round(E.tps(S)), "/s");
+      console.log("  regalo automático (ak):", num(S.ak), "≈", h1(num(S.ak) / 10 * 30 / 3600), "h de juego · códigos canjeados:", S.codes && typeof S.codes === "object" ? Object.keys(S.codes).length : 0, "· prestigio", num(S.prs));
+      console.log("  premios del día en el servidor (eco):", JSON.stringify(x.u.eco || null));}
     console.log("  perfil público: dex", num(x.rk.dex), "· tiradas", num(x.rk.pulls), "· horas", num(x.rk.pt), "· victorias", num(x.rk.win), "· variocolor", num(x.rk.sh));
     const fl = (F.get(x.uid) || []).sort((a, b) => (a.at && a.at.toMillis ? a.at.toMillis() : 0) - (b.at && b.at.toMillis ? b.at.toMillis() : 0));
     console.log("  avisos del servidor:", fl.length);

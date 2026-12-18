@@ -63,6 +63,13 @@ async function auditar(db, auth) {
     if (dexRk > r.especies + 60 || pullsRk > r.tiradas + 200) { motivos.push("perfil público con más de lo que tiene la partida"); perfilFalso++; }
     if (motivos.length) raras.push({uid: d.id, u, r, rk, motivos});
   }
+  // reparto de los tickets de premios del último día con datos (eco.tk) frente a la producción de un día
+  {const E = require(path.join(SRV, "economia.js")), L = [];
+    for (const d of users.docs) { const u = d.data(), S = leer(u.data); if (!S || !u.eco || !(num(u.eco.tk) > 0)) continue;
+      const prod = E.tps(S) * 86400 * E.RMUL(S); L.push({tk: num(u.eco.tk), prod, ex: num(u.eco.tk) - prod * 1.5, h: h1(num(S.ptime) / 3600), d: String(u.eco.d || "")}); }
+    L.sort((a, b) => b.ex - a.ex);
+    console.log("Tickets de premios en su último día con datos (" + L.length + " cuentas): premios M · producción de 1 día M · exceso sobre 1,5 días M · horas jugadas · día");
+    L.slice(0, 45).forEach((x) => console.log("  ", Math.round(x.tk / 1e6), "·", Math.round(x.prod / 1e6), "·", Math.round(x.ex / 1e6), "·", x.h, "h ·", x.d));}
   console.log("Cuentas raras:", raras.length, "· perfiles públicos inflados:", perfilFalso);
   raras.sort((a, b) => b.r.especies - a.r.especies);
   let i = 0;

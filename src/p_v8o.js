@@ -88,6 +88,23 @@ function utClaimAll(act){const K=utReadyKeys(!!act);if(!K.length){toast(act?"No 
   const h1=n1?"🎁 Recoger todo <b>"+n1+"</b>":"",h2=n2?"🎆 Activar todo <b>"+n2+"</b>":"";
   if(b1._h!==h1){b1._h=h1;b1.innerHTML=h1}b1.hidden=!n1;if(b2._h!==h2){b2._h=h2;b2.innerHTML=h2}b2.hidden=!n2}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll(b.dataset.utall==="act")},true);
+// (9.53) modo automático: recoge los premios y/o activa el ×2 del Estadio en cuanto estén listos (con el juego abierto)
+const utAuto=()=>{const o=S.uta&&typeof S.uta==="object"&&!Array.isArray(S.uta)?S.uta:{};return {r:!!o.r,a:!!o.a}};
+const utHasR=()=>Object.keys(UTD).some(k=>k!=="cl"&&!utIsAct(k)&&utLv(k)[2]>0),utHasA=()=>utLv("5")[2]>0;
+function utAutoSet(w){const o=utAuto();o[w]=!o[w];S.uta=o;save();try{snd("ui")}catch(e){}
+  toast(w==="a"?(o.a?"🤖 El ×2 del Estadio se activará solo en cuanto esté listo.":"El ×2 del Estadio ya no se activa solo."):(o.r?"🤖 Los premios de especialización se recogerán solos en cuanto estén listos.":"Los premios de especialización ya no se recogen solos."));
+  utAutoRun();try{upgDraw()}catch(e){}try{utDraw()}catch(e){}}
+function utAutoRun(){try{if(!S||!S.owned)return;const o=utAuto();if(!o.r&&!o.a)return;const K=[];if(o.r)K.push(...utReadyKeys(false));if(o.a)K.push(...utReadyKeys(true));if(!K.length)return;
+  const L=K.map(k=>utClaim(k,true)).filter(Boolean);if(!L.length)return;save();try{snd("lvl")}catch(e){}try{render()}catch(e){}try{utDraw()}catch(e){}try{upgDraw()}catch(e){}
+  toast("🤖 "+L.join(" · "))}catch(e){}}
+setInterval(utAutoRun,5000);
+// interruptores en la ventana de Mejoras (solo si ya tienes algún premio de la rama 3)
+{const _d=upgDraw;upgDraw=function(){const r=_d.apply(this,arguments);try{const M=document.getElementById("upgM");if(!M)return r;const q=M.querySelector(".upgq");if(!q)return r;
+  let w=M.querySelector(".utauto");if(!w){w=document.createElement("div");w.className="utauto";q.insertAdjacentElement("afterend",w)}
+  const o=utAuto(),hr=utHasR(),ha=utHasA(),sw=(k,on,t)=>'<button type="button" class="utsw'+(on?' on':'')+'" data-utauto="'+k+'" role="switch" aria-checked="'+on+'"><i></i>'+t+'</button>';
+  const h=hr||ha?'<small>🤖 Automático:</small>'+(hr?sw("r",o.r,"Recoger premios"):"")+(ha?sw("a",o.a,"Activar ×2 del Estadio"):""):"";
+  if(w._h!==h){w._h=h;w.innerHTML=h}w.hidden=!h}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utauto]");if(!b)return;e.stopPropagation();utAutoSet(b.dataset.utauto)},true);
 
 // ---------- toques: crítico, combo y doble ----------
 const UTC={n:0,last:0};
@@ -119,7 +136,7 @@ function utDraw(){const M=$("utM");if(!M||M.hidden||!UTK)return;const k=UTK,D=UT
   const col=(br,j)=>{const l=L[j];let h='<div class="utcol k'+br.k+'"><div class="utbh"><span>'+br.ic+'</span><b>'+esc(br.n)+'</b><small>'+UT_KD[br.k]+'</small></div>';
     for(let q=0;q<3;q++){const own=l>q,next=l===q,can=next&&fr>0;
       h+=(q?'<i class="utln'+(own?' on':'')+'"></i>':'')+'<button type="button" class="utn'+(own?' own':next?' nx':' lk')+'" data-utn="'+j+'"'+(can?'':' disabled')+'><b>'+esc(br.nd[q])+'</b><small>'+utEff(br,q+1)+'</small>'+(own?'<em>✓</em>':can?'<em class="utp">+1 punto</em>':next?'<em>🔒 sin puntos</em>':'<em>🔒</em>')+'</button>'}
-    if(j===2&&br.v&&l){const w=utWait(k),bo=br.k==="boost"&&utBoost()>1;h+='<div class="utrw">'+(bo?'🎆 ¡×2 activo! Quedan '+utTime(S.utb-Date.now()):w===0?'<button type="button" class="utcl" data-utc="1">'+(br.k==="boost"?"🎆 Activar ×2":"🎁 Recoger")+'</button>':'⏳ Próximo en '+utTime(w))+'</div>'}
+    if(j===2&&br.v&&l){const w=utWait(k),bo=br.k==="boost"&&utBoost()>1;h+='<div class="utrw">'+(bo?'🎆 ¡×2 activo! Quedan '+utTime(S.utb-Date.now()):w===0?'<button type="button" class="utcl" data-utc="1">'+(br.k==="boost"?"🎆 Activar ×2":"🎁 Recoger")+'</button>':'⏳ Próximo en '+utTime(w))+(function(){const o=utAuto(),on=br.k==="boost"?o.a:o.r;return '<button type="button" class="utsw sm'+(on?' on':'')+'" data-utauto="'+(br.k==="boost"?"a":"r")+'" role="switch" aria-checked="'+on+'"><i></i>🤖 '+(br.k==="boost"?"Activar solo":"Recoger solo")+'</button>'})()+'</div>'}
     return h+'</div>'};
   const h='<div class="utw"><div class="uth"><span class="uti">'+ic+'</span><div><b>Especialización · '+esc(nm)+'</b><small>'+(gl?"1 punto en los niveles 1, 5, 10, 20 y 30 de los guantes":"1 punto por cada estrella del edificio (niveles 1, 10, 25, 50 y 100)")+'</small></div><button class="utx" aria-label="Cerrar">✕</button></div>'+
     '<div class="utpts"><span>Puntos: <b>'+fr+'</b> libres · '+utUsed(k)+' / '+pts+' usados</span>'+(nx?'<small>Siguiente punto en el nivel '+nx+'</small>':'<small>¡Todos los puntos conseguidos!</small>')+(utUsed(k)?'<button type="button" class="utrs" data-utr="1">↺ Reiniciar</button>':'')+'</div>'+

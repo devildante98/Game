@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.52.2"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.53"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797505952">
+<meta name="game-build" content="1797581678">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -3861,6 +3861,12 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 }
 /* (9.12.2) «Activar todo» (×2 del Estadio): morado, para distinguirlo de «Recoger todo» */
 #upgM .upgq .utall-a{border-color:#3b1d77;background:linear-gradient(#a066ff,#6c3bd6);box-shadow:0 2px 0 #3b1d77}
+#upgM .utauto{display:flex;align-items:center;gap:6px;padding:6px 14px;background:#161e3e;color:#c9d3ff;flex-wrap:wrap;font-size:13px}#upgM .utauto[hidden]{display:none}
+.utsw{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px;border-radius:999px;border:2px solid #3a4680;background:#232d5c;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:none;margin:0}
+.utsw i{position:relative;width:30px;height:17px;border-radius:9px;background:#56608f;flex:none;transition:background .2s}
+.utsw i::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .2s}
+.utsw.on{border-color:#1b8a4b;background:#1d4a34}.utsw.on i{background:#2fd07a}.utsw.on i::after{left:15px}
+#utM .utrw .utsw.sm{display:flex;margin:6px auto 0;font-size:12px;padding:3px 8px 3px 4px;width:auto;min-width:0;height:auto}
 /* (9.14) tiempo por turno en los duelos PVP */
 .pvtmr{position:relative;margin:6px 0 2px;padding:6px 12px;border-radius:10px;background:#1d2547;color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:.9em;overflow:hidden;font-variant-numeric:tabular-nums}
 .pvtmr span{position:relative;z-index:1}
@@ -4353,7 +4359,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.52.2</small>
+    <small class="pcver">Versión 9.53</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9161,8 +9167,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.52.2";
+const GAME_VER="9.53";
 const NEWS=[
+{v:"2026-12-18-9.53",ver:"9.53",at:"2026-12-18T09:14",t:"🤖 Especializaciones en automático",l:["En Mejoras hay dos interruptores nuevos: Recoger premios y Activar ×2 del Estadio.","Con Recoger premios encendido, los premios de especialización (tickets, objetos, huevos) se recogen solos en cuanto están listos.","Con Activar ×2 del Estadio encendido, el ×2 de producción se activa solo cada vez que se recarga.","También puedes encenderlos o apagarlos desde la ventana de cada especialización. Funcionan mientras tengas el juego abierto."]},
 {v:"2026-12-17-9.52.2",ver:"9.52.2",at:"2026-12-17T12:12",t:"🔧 Mejoras",l:["Guerra de Gremios: al elegir tu equipo puedes arrastrar los Pokémon elegidos (con el ratón o con el dedo) para cambiar su orden. El 1.º es el que sale primero al combate.","Toca uno de los elegidos para quitarlo del equipo.","La lista para elegir Pokémon de la Guerra ahora se ve en cuadrícula, igual que en el resto del juego, y se lee bien con el tema oscuro."]},
 {v:"2026-12-17-9.52.1",ver:"9.52.1",at:"2026-12-17T11:56",t:"🔧 Arreglos",l:["Supervivencia: con el tema oscuro ya se leen bien los textos de la sala de espera, las horas, las acciones, el equipo y la clasificación.","Combates de Guerra de Gremios y Supervivencia: el contador, el resultado y los botones también se adaptan al tema oscuro."]},
 {v:"2026-12-17-952",ver:"9.52",at:"2026-12-17T10:13",t:"👑 ¡Llega la Supervivencia de 50 entrenadores!",tt:"Un battle royale en directo: el último en pie gana",l:["Nueva sección Online → 👑 Supervivencia. Hay partidas todos los días a las 13:00, 17:00, 20:00 y 22:00.","Media hora antes se abre la inscripción, que cuesta tickets (según tu pueblo). Si no se llega a 50 entrenadores, el resto de plazas son bots 🤖, así que siempre se juega.","Todos empezáis con 1 Pokémon al azar a nivel 50 en un mapa de 11×11 zonas de distintos tipos.","Cada ronda dura 25 segundos: muévete a una zona vecina, explora (Pokémon salvajes para tu equipo de hasta 3, Pociones, Revivir, Éter…), cúrate o escóndete.","Si coincides en una zona con otro entrenador, combatís en la arena de siempre. Tienes 25 segundos para elegir cada turno; si no, se elige solo. Quien pierde queda eliminado.","La tormenta 🌪️ va cerrando el mapa hacia el centro y hace daño a quien se queda fuera.","Premios para los 10 primeros y por cada eliminación. Del 11.º al 25.º recuperas la entrada. El ganador se lleva Master Ball y una 👑 junto a su nombre en el chat durante una semana.","Todo lo decide el servidor: nadie puede hacer trampas. Si te eliminan, puedes seguir viendo la partida hasta el final.","Ya está en la Guía (Menú → Más → 📖 Guía)."]},
@@ -9741,7 +9748,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797505952";
+const GAME_B="1797581678";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -27596,6 +27603,23 @@ function utClaimAll(act){const K=utReadyKeys(!!act);if(!K.length){toast(act?"No 
   const h1=n1?"🎁 Recoger todo <b>"+n1+"</b>":"",h2=n2?"🎆 Activar todo <b>"+n2+"</b>":"";
   if(b1._h!==h1){b1._h=h1;b1.innerHTML=h1}b1.hidden=!n1;if(b2._h!==h2){b2._h=h2;b2.innerHTML=h2}b2.hidden=!n2}catch(e){}return r}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utall]");if(!b)return;e.stopPropagation();utClaimAll(b.dataset.utall==="act")},true);
+// (9.53) modo automático: recoge los premios y/o activa el ×2 del Estadio en cuanto estén listos (con el juego abierto)
+const utAuto=()=>{const o=S.uta&&typeof S.uta==="object"&&!Array.isArray(S.uta)?S.uta:{};return {r:!!o.r,a:!!o.a}};
+const utHasR=()=>Object.keys(UTD).some(k=>k!=="cl"&&!utIsAct(k)&&utLv(k)[2]>0),utHasA=()=>utLv("5")[2]>0;
+function utAutoSet(w){const o=utAuto();o[w]=!o[w];S.uta=o;save();try{snd("ui")}catch(e){}
+  toast(w==="a"?(o.a?"🤖 El ×2 del Estadio se activará solo en cuanto esté listo.":"El ×2 del Estadio ya no se activa solo."):(o.r?"🤖 Los premios de especialización se recogerán solos en cuanto estén listos.":"Los premios de especialización ya no se recogen solos."));
+  utAutoRun();try{upgDraw()}catch(e){}try{utDraw()}catch(e){}}
+function utAutoRun(){try{if(!S||!S.owned)return;const o=utAuto();if(!o.r&&!o.a)return;const K=[];if(o.r)K.push(...utReadyKeys(false));if(o.a)K.push(...utReadyKeys(true));if(!K.length)return;
+  const L=K.map(k=>utClaim(k,true)).filter(Boolean);if(!L.length)return;save();try{snd("lvl")}catch(e){}try{render()}catch(e){}try{utDraw()}catch(e){}try{upgDraw()}catch(e){}
+  toast("🤖 "+L.join(" · "))}catch(e){}}
+setInterval(utAutoRun,5000);
+// interruptores en la ventana de Mejoras (solo si ya tienes algún premio de la rama 3)
+{const _d=upgDraw;upgDraw=function(){const r=_d.apply(this,arguments);try{const M=document.getElementById("upgM");if(!M)return r;const q=M.querySelector(".upgq");if(!q)return r;
+  let w=M.querySelector(".utauto");if(!w){w=document.createElement("div");w.className="utauto";q.insertAdjacentElement("afterend",w)}
+  const o=utAuto(),hr=utHasR(),ha=utHasA(),sw=(k,on,t)=>'<button type="button" class="utsw'+(on?' on':'')+'" data-utauto="'+k+'" role="switch" aria-checked="'+on+'"><i></i>'+t+'</button>';
+  const h=hr||ha?'<small>🤖 Automático:</small>'+(hr?sw("r",o.r,"Recoger premios"):"")+(ha?sw("a",o.a,"Activar ×2 del Estadio"):""):"";
+  if(w._h!==h){w._h=h;w.innerHTML=h}w.hidden=!h}catch(e){}return r}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-utauto]");if(!b)return;e.stopPropagation();utAutoSet(b.dataset.utauto)},true);
 
 // ---------- toques: crítico, combo y doble ----------
 const UTC={n:0,last:0};
@@ -27627,7 +27651,7 @@ function utDraw(){const M=$("utM");if(!M||M.hidden||!UTK)return;const k=UTK,D=UT
   const col=(br,j)=>{const l=L[j];let h='<div class="utcol k'+br.k+'"><div class="utbh"><span>'+br.ic+'</span><b>'+esc(br.n)+'</b><small>'+UT_KD[br.k]+'</small></div>';
     for(let q=0;q<3;q++){const own=l>q,next=l===q,can=next&&fr>0;
       h+=(q?'<i class="utln'+(own?' on':'')+'"></i>':'')+'<button type="button" class="utn'+(own?' own':next?' nx':' lk')+'" data-utn="'+j+'"'+(can?'':' disabled')+'><b>'+esc(br.nd[q])+'</b><small>'+utEff(br,q+1)+'</small>'+(own?'<em>✓</em>':can?'<em class="utp">+1 punto</em>':next?'<em>🔒 sin puntos</em>':'<em>🔒</em>')+'</button>'}
-    if(j===2&&br.v&&l){const w=utWait(k),bo=br.k==="boost"&&utBoost()>1;h+='<div class="utrw">'+(bo?'🎆 ¡×2 activo! Quedan '+utTime(S.utb-Date.now()):w===0?'<button type="button" class="utcl" data-utc="1">'+(br.k==="boost"?"🎆 Activar ×2":"🎁 Recoger")+'</button>':'⏳ Próximo en '+utTime(w))+'</div>'}
+    if(j===2&&br.v&&l){const w=utWait(k),bo=br.k==="boost"&&utBoost()>1;h+='<div class="utrw">'+(bo?'🎆 ¡×2 activo! Quedan '+utTime(S.utb-Date.now()):w===0?'<button type="button" class="utcl" data-utc="1">'+(br.k==="boost"?"🎆 Activar ×2":"🎁 Recoger")+'</button>':'⏳ Próximo en '+utTime(w))+(function(){const o=utAuto(),on=br.k==="boost"?o.a:o.r;return '<button type="button" class="utsw sm'+(on?' on':'')+'" data-utauto="'+(br.k==="boost"?"a":"r")+'" role="switch" aria-checked="'+on+'"><i></i>🤖 '+(br.k==="boost"?"Activar solo":"Recoger solo")+'</button>'})()+'</div>'}
     return h+'</div>'};
   const h='<div class="utw"><div class="uth"><span class="uti">'+ic+'</span><div><b>Especialización · '+esc(nm)+'</b><small>'+(gl?"1 punto en los niveles 1, 5, 10, 20 y 30 de los guantes":"1 punto por cada estrella del edificio (niveles 1, 10, 25, 50 y 100)")+'</small></div><button class="utx" aria-label="Cerrar">✕</button></div>'+
     '<div class="utpts"><span>Puntos: <b>'+fr+'</b> libres · '+utUsed(k)+' / '+pts+' usados</span>'+(nx?'<small>Siguiente punto en el nivel '+nx+'</small>':'<small>¡Todos los puntos conseguidos!</small>')+(utUsed(k)?'<button type="button" class="utrs" data-utr="1">↺ Reiniciar</button>':'')+'</div>'+
@@ -29314,6 +29338,7 @@ const GUIA=[
   {go:"home",el:"#gSideL",t:"⬅️ Botones de la izquierda",d:"<b>Premios</b> (regalo diario, racha y ticket automático), <b>Minijuegos</b>, <b>Pase</b> de temporada y <b>Evento</b> (la hora feliz o el evento que haya). Un globo rojo te avisa de lo que tienes pendiente."},
   {go:"home",el:"#gSideR",t:"➡️ Botones de la derecha",d:"<b>Misiones</b> diarias, <b>Mochila</b>, <b>Novedades</b> (todo lo que cambia en cada versión) y la <b>Web</b> del juego."},
   {go:"home",el:["#gTown","#gLand3","#gTown3"],t:"🏘️ Tu pueblo",d:"Los edificios que compras en <b>Mejoras</b> aparecen aquí y generan tickets solos, aunque no toques nada. Desliza o usa las flechas ‹ › para verlo entero, y toca un edificio para mejorarlo."},
+  {go:"home",el:["#gTown","#gLand3","#gTown3"],since:"9.53",t:"🌳 Especializaciones y modo automático",d:"En <b>Mejoras</b>, cada edificio con estrellas tiene su botón <b>🌳 Especialización</b>: cada estrella da 1 punto para repartir entre más producción, mejoras más baratas o un premio cada pocas horas (tickets, objetos, huevos o el ×2 del Estadio). Arriba de Mejoras tienes los interruptores <b>🤖 Automático</b>: <b>Recoger premios</b> recoge solos todos los premios en cuanto estén listos y <b>Activar ×2 del Estadio</b> lo enciende solo cada vez que se recarga. Funcionan mientras tengas el juego abierto."},
   {go:"home",el:"#gNav",t:"🧭 La barra de abajo",d:"<b>Pokédex</b>, <b>Combate</b>, <b>Explorar</b>, <b>Gacha</b> (el botón grande del centro), <b>Mejoras</b>, <b>Social</b> y <b>Menú</b>, donde está todo lo demás. Pulsa otra vez un botón encendido para volver aquí."},
   {go:"home",el:"#chb",t:"💬 El chat",d:"Habla con todos los jugadores, con tu gremio o en privado con tus amigos. Se abre en un lado de la pantalla, así que puedes seguir jugando. Necesita la cuenta iniciada."},
   {go:"home",el:["#dcb","#wab"],t:"💬 Discord y WhatsApp",d:"Únete a la comunidad: avisos del Mercader, la pista del tesoro del día siguiente por adelantado, sorteos, eventos y ayuda de otros jugadores."},
@@ -29887,7 +29912,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.52.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.53";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

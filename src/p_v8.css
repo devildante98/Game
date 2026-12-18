@@ -470,6 +470,12 @@ body.utboost #gNav [data-gn="shop"] .gni{box-shadow:0 0 0 3px #ffd23f,0 0 16px r
 }
 /* (9.12.2) «Activar todo» (×2 del Estadio): morado, para distinguirlo de «Recoger todo» */
 #upgM .upgq .utall-a{border-color:#3b1d77;background:linear-gradient(#a066ff,#6c3bd6);box-shadow:0 2px 0 #3b1d77}
+#upgM .utauto{display:flex;align-items:center;gap:6px;padding:6px 14px;background:#161e3e;color:#c9d3ff;flex-wrap:wrap;font-size:13px}#upgM .utauto[hidden]{display:none}
+.utsw{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px;border-radius:999px;border:2px solid #3a4680;background:#232d5c;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:none;margin:0}
+.utsw i{position:relative;width:30px;height:17px;border-radius:9px;background:#56608f;flex:none;transition:background .2s}
+.utsw i::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#fff;transition:left .2s}
+.utsw.on{border-color:#1b8a4b;background:#1d4a34}.utsw.on i{background:#2fd07a}.utsw.on i::after{left:15px}
+#utM .utrw .utsw.sm{display:flex;margin:6px auto 0;font-size:12px;padding:3px 8px 3px 4px;width:auto;min-width:0;height:auto}
 /* (9.14) tiempo por turno en los duelos PVP */
 .pvtmr{position:relative;margin:6px 0 2px;padding:6px 12px;border-radius:10px;background:#1d2547;color:#fff;border:1px solid rgba(255,255,255,.14);font-weight:800;font-size:.9em;overflow:hidden;font-variant-numeric:tabular-nums}
 .pvtmr span{position:relative;z-index:1}

@@ -124,7 +124,7 @@ function beUse(E,i,a,rng,push,acted,faint){
     else if(tm.ab===5&&!axMB(me)&&tm.mh>=tm.mx&&tm.mh>1&&d>=tm.mh){d=tm.mh-1;sash=3}
     else if(tm.bud&&!tm.bud2&&tm.mh>1&&d>=tm.mh&&rng()<.25){d=tm.mh-1;tm.bud2=1;sash=2}
     else if(tm.it==="fband"&&tm.mh>1&&d>=tm.mh&&rng()<.1){d=tm.mh-1;sash=4}
-    tm.mh=Math.max(0,tm.mh-d);tot+=d;nh++;
+    tot+=Math.max(0,Math.min(d,tm.mh));tm.mh=Math.max(0,tm.mh-d);nh++;
     push({k:"hit",s:i,tg:tg,e:e,d:d,cr:cr?1:0});if(d>0&&tg!==i&&beIll(E.sd[tg],tm)){tm.illOff=1;push({k:"illoff",s:tg,n:tm.p[0]})}if(sash===3)push({k:"abil",s:tg,n:tm.p[0],ab:5});else if(sash)push({k:"item",s:tg,n:tm.p[0],it:sash===4?"fband":sash===2?"bud":"sash"});
   }
   push(Object.assign({k:"after",s:i,tg:tg,e:e,crit:crit,nh:nh},mv.spr?{tn:tm.p[0]}:{}));
@@ -162,16 +162,29 @@ function beTurn(E,acts,rng){
   E.sd.forEach((s,i)=>{if(s.out)return;const m=beAct(s);if(m&&m.it==="qclaw"&&m.mh>0&&/^m\d|^st/.test(String(acts[i]||""))&&rng()<.2){sp[i]+=1e4;qc.push(i)}});
   qc.forEach(i=>push({k:"item",s:i,n:beAct(E.sd[i]).p[0],it:"qclaw"}));
   const PR=E.sd.map((s,i)=>s.out?0:pri(i)+axPri(E,i,acts[i],rng,push)),order=E.sd.map((s,i)=>i).filter(i=>!E.sd[i].out).sort((a,b)=>PR[b]-PR[a]||sp[b]-sp[a]||a-b);
-  const faint=i=>{const m=beAct(E.sd[i]);if(m.mh<=0&&!m.fd){m.mh=0;m.fd=1;push({k:"faint",s:i,n:m.p[0]})}};
-  for(const i of order){
-    const sd=E.sd[i],a=acts[i]||"x";if(sd.out)continue;
-    if(a==="ff"){sd.t.forEach(x=>{x.mh=0;x.fd=1});sd.out=1;sd.need=0;push({k:"ff",s:i});acted[i]=1;continue}
-    if(/^s\d$/.test(a)){const k=+a[1];if(sd.t[k]&&sd.t[k].mh>0&&k!==sd.ai&&beAct(sd).mh>0){const old=beAct(sd);if(old.sts==="tox")old.tox=0;if(old.ab===144&&old.mh>0)old.mh=Math.min(old.mx,old.mh+Math.round(old.mx/3));if(old.ab===30)old.sts="";axLeave(E,i,old);sd.ai=k;sd.v=beVol();sd.v.nw=1;sd.t[k].played=1;push({k:"send",s:i,n:sd.t[k].p[0],old:old.p[0]});beEnter(E,i,push)}acted[i]=1;continue}
-    if(a==="h"){const m=beAct(sd);if(m.mh>0){const b0=m.mh;m.mh=Math.min(m.mx,m.mh+Math.round(m.mx*.5));push({k:"theal",s:i,n:m.p[0],h:m.mh-b0})}acted[i]=1;continue}
-    if(a==="x"||beAct(sd).mh<=0){acted[i]=1;continue}
-    if(a==="d"){sd.v.g=1;push({k:"guard",s:i,n:beAct(sd).p[0]});acted[i]=1;continue}
+  E.pend=null;return beRun(E,{o:order,k:0,acts:acts,rng:rng,acted:acted,n:0},ev);
+}
+// un paso de la ronda (una accion de un lado)
+function beStep(E,i,acts,rng,push,acted,faint){
+    const sd=E.sd[i],a=acts[i]||"x";if(sd.out)return;
+    if(a==="ff"){sd.t.forEach(x=>{x.mh=0;x.fd=1});sd.out=1;sd.need=0;push({k:"ff",s:i});acted[i]=1;return}
+    if(/^s\d$/.test(a)){const k=+a[1];if(sd.t[k]&&sd.t[k].mh>0&&k!==sd.ai&&beAct(sd).mh>0){const old=beAct(sd);if(old.sts==="tox")old.tox=0;if(old.ab===144&&old.mh>0)old.mh=Math.min(old.mx,old.mh+Math.round(old.mx/3));if(old.ab===30)old.sts="";axLeave(E,i,old);sd.ai=k;sd.v=beVol();sd.v.nw=1;sd.t[k].played=1;push({k:"send",s:i,n:sd.t[k].p[0],old:old.p[0]});beEnter(E,i,push)}acted[i]=1;return}
+    if(a==="h"){const m=beAct(sd);if(m.mh>0){const b0=m.mh;m.mh=Math.min(m.mx,m.mh+Math.round(m.mx*.5));push({k:"theal",s:i,n:m.p[0],h:m.mh-b0})}acted[i]=1;return}
+    if(a==="x"||beAct(sd).mh<=0){acted[i]=1;return}
+    if(a==="d"){sd.v.g=1;push({k:"guard",s:i,n:beAct(sd).p[0]});acted[i]=1;return}
     beUse(E,i,a,rng,push,acted,faint);acted[i]=1;
-  }
+}
+// Ida y vuelta / Voltiocambio / Viraje / Última palabra: el cambio se hace justo despues del golpe, antes de que actuen los demas
+function bePivNow(E,i){const s=E.sd[i];if(!s.piv)return 0;s.piv=0;
+  if(E.over!=null||s.out||s.need||beAct(s).mh<=0||!s.t.some((x,k)=>k!==s.ai&&x.mh>0))return 0;
+  if(!beFoes(E,i).some(j=>!E.sd[j].out&&E.sd[j].t.some(x=>x.mh>0)))return 0;s.need=1;return 1}
+// ejecuta lo que queda de la ronda (puede pausarse por un cambio inmediato) y despues el final del turno
+function beRun(E,P,ev){
+  const push=o=>{o.snap=beSnap(E);ev.push(o)},N=E.sd.length,rng=P.rng,acted=P.acted;E._acts=P.acts;
+  const faint=i=>{const m=beAct(E.sd[i]);if(m.mh<=0&&!m.fd){m.mh=0;m.fd=1;push({k:"faint",s:i,n:m.p[0]})}};
+  while(P.k<P.o.length){const i=P.o[P.k++];beStep(E,i,P.acts,rng,push,acted,faint);acted[i]=1;
+    if(bePivNow(E,i)){P.n++;E.pend=P;return ev}}
+  E.pend=null;
   for(let i=0;i<N;i++){const sd=E.sd[i];if(sd.out)continue;const m=beAct(sd);sd.v.prot=0;sd.v.g=0;sd.v.fl=0;if(m.mh<=0)continue;
     let d=0;if(m.sts==="psn")d=m.mx/8;else if(m.sts==="tox"){m.tox=Math.min(15,(m.tox||0)+1);d=m.mx*m.tox/16}else if(m.sts==="brn")d=m.mx/16;
     if(d&&m.ab===90&&(m.sts==="psn"||m.sts==="tox")){if(m.mh<m.mx){axHeal(m,1/8);axSay(push,i,m,"¡{w} se cura con el veneno gracias a {a}!",null,{hl:1})}}else if(d&&m.ab!==98){if(m.ab===85&&m.sts==="brn")d/=2;m.mh=Math.max(0,m.mh-Math.max(1,Math.floor(d)));push({k:"res",s:i,n:m.p[0],a:m.sts});faint(i)}
@@ -182,7 +195,7 @@ function beTurn(E,acts,rng){
     if(m.mh>0&&!m.sts&&m.it==="forb"&&!tys(m.p).includes("fire")){m.sts="brn";push({k:"item",s:i,n:m.p[0],it:"forb"})}
     axEnd(E,i,push,rng,faint);beBerry(E,i,push)}
   axField(E,push);
-  E.sd.forEach(s2=>{if(s2.piv){s2.piv=0;if(!s2.out&&!s2.need&&beAct(s2).mh>0&&s2.t.some((x,k)=>k!==s2.ai&&x.mh>0))s2.need=1}});
+  E.sd.forEach(s2=>{s2.piv=0});
   for(let i=0;i<N;i++){const sd=E.sd[i];if(sd.out||sd.need)continue;if(beAct(sd).mh<=0){faint(i);if(sd.t.some(x=>x.mh>0))sd.need=1;else{sd.out=1;push({k:"out",s:i})}}}
   beOver(E,push);E.turn++;return ev;
 }
@@ -192,8 +205,11 @@ function beSwap(E,acts){
     if(a==="ff"){sd.t.forEach(x=>{x.mh=0;x.fd=1});sd.out=1;sd.need=0;push({k:"ff",s:i});return}
     const cur=beAct(sd).mh>0;let k=/^s\d$/.test(a)?+a[1]:-1;if(!(sd.t[k]&&sd.t[k].mh>0&&!(cur&&k===sd.ai)))k=sd.t.findIndex((x,j)=>x.mh>0&&!(cur&&j===sd.ai));if(k<0){sd.need=0;return}
     const om=beAct(sd),old=om.p[0];axLeave(E,i,om);sd.ai=k;sd.v=beVol();sd.need=0;sd.t[k].played=1;sd.t[k].illOff=0;sd.t[k].illP=undefined;push({k:"send",s:i,n:sd.t[k].p[0],old:old,forced:cur?0:1});beEnter(E,i,push);if(!cur)axRecv(E,i,om,push)});
+  if(E.pend){const P=E.pend;E.pend=null;return beRun(E,P,ev)}
   beOver(E,push);return ev;
 }
+// clave de cada paso para los combates en linea (los cambios a mitad de turno llevan numero)
+const beKey=E=>E.turn+":"+(E.sd.some(s=>s.need)?"swap"+(E.pend?"."+E.pend.n:""):"act");
 // IA de los rivales: prefiere los movimientos mas utiles, con algo de azar
 function aiPick(E,i){
   const sd=E.sd[i],m=beAct(sd);if(!m||m.mh<=0)return "x";
@@ -582,8 +598,8 @@ async function sAfter(){
   if(E.sd[1].need)acts[1]="s"+E.sd[1].t.findIndex((x,k)=>x.mh>0&&k!==E.sd[1].ai);
   if(E.sd[0].need)acts[0]=await askSwitch(0);
   // estilo «Cambio» (como en los juegos): al debilitar a un Pokémon del entrenador, te dice cuál sacará y puedes cambiar antes
-  else if(acts[1]&&B.trainer&&O.bshift!==false){const k=await askShift(+acts[1].slice(1));if(k>=0){E.sd[0].need=1;acts[0]="s"+k}}
-  if(acts[0]||acts[1]){await bePlay(beSwap(E,acts));if(E.over!=null)return finish(E.over===0?"win":"lose")}
+  else if(acts[1]&&!E.pend&&B.trainer&&O.bshift!==false){const k=await askShift(+acts[1].slice(1));if(k>=0){E.sd[0].need=1;acts[0]="s"+k}}
+  if(acts[0]||acts[1]){await bePlay(beSwap(E,acts));if(!B||B.E!==E)return;if(E.over!=null||E.sd.some(x=>x.need))return sAfter()}
   B.busy=false;setMenu(true);
 }
 async function useItem(idx,mi){

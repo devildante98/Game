@@ -172,7 +172,7 @@ function usar(E, i, a, rng, push, acted, faint) {
       d = Math.max(1, Math.round(ma * (phy ? 1 : (b[3] + 30) / (b[1] + 30)) * 100 / (tb[phy ? 2 : 4] + 30) * M[2] / 45 * e * stab * (0.85 + rng() * 0.15) * (cr ? 1.5 : 1) * am / dm * (me.sts === "brn" && phy ? 0.5 : 1)));
     }
     if (cr) crit++;
-    tm.hp = Math.max(0, tm.hp - d); tot += d; nh++;
+    tot += Math.max(0, Math.min(d, tm.hp)); tm.hp = Math.max(0, tm.hp - d); nh++;
     push({k: "hit", s: i, tg, d, e: special ? 1 : e, cr: cr ? 1 : 0, hp: tm.hp});
   }
   if (hits > 1 || nh > 1) push({k: "hits", s: i, n: nh});

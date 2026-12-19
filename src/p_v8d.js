@@ -103,7 +103,7 @@ function spxStep(){const X=SPX;if(!X||!X.A||!X.Bv)return;
   if(!X.E){if(!pvOkTeam(X.A.team)||!pvOkTeam(X.Bv.team))return;try{X.E=beNew([beSide(pvMk(X.A.team)),beSide(pvMk(X.Bv.team))],[[0],[1]],X.d.seed);X.E.pvp=1;X.E.free=X.A.md==="l"&&X.Bv.md==="l"?1:0;
     [X.A.team,X.Bv.team].forEach((tm,i)=>{X.E.sd[i].fo=tm.map(x=>Array.isArray(x.f)?x.f.filter(f=>typeof f==="string"&&PM[f]):[])});X.log.push("¡Empieza el duelo entre "+pvClean(X.A.n)+" y "+pvClean(X.Bv.n)+"!")}catch(e){return}}
   const E=X.E;let guard=0;
-  while(E.over==null&&guard++<400){const swap=E.sd.some(s=>s.need),key=E.turn+":"+(swap?"swap":"act"),ra=swap?E.sd[0].need:true,rb=swap?E.sd[1].need:true;
+  while(E.over==null&&guard++<400){const swap=E.sd.some(s=>s.need),key=beKey(E),ra=swap?E.sd[0].need:true,rb=swap?E.sd[1].need:true;
     const a=ra?(X.A.h||{})[key]:"-",b=rb?(X.Bv.h||{})[key]:"-";if(a==null||b==null)break;
     let ev=[];try{ev=swap?beSwap(E,[a,b].map(x=>x==="-"?"":x)):beTurn(E,[a,b],rngS(pvHash(X.d.seed+":"+E.turn)))}catch(e){X.err=1;break}
     ev.forEach(e=>{const f=SPXK[e.k];if(f){const t=f(e);if(t)X.log.push((e.s===1&&e.k==="use"?"🔵 ":e.s===0&&e.k==="use"?"🔴 ":"")+t)}})}

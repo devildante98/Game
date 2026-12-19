@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.53.1"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.53.2"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797586140">
+<meta name="game-build" content="1797688921">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4359,7 +4359,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.53.1</small>
+    <small class="pcver">Versión 9.53.2</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -6226,7 +6226,7 @@ function beUse(E,i,a,rng,push,acted,faint){
     else if(tm.ab===5&&!axMB(me)&&tm.mh>=tm.mx&&tm.mh>1&&d>=tm.mh){d=tm.mh-1;sash=3}
     else if(tm.bud&&!tm.bud2&&tm.mh>1&&d>=tm.mh&&rng()<.25){d=tm.mh-1;tm.bud2=1;sash=2}
     else if(tm.it==="fband"&&tm.mh>1&&d>=tm.mh&&rng()<.1){d=tm.mh-1;sash=4}
-    tm.mh=Math.max(0,tm.mh-d);tot+=d;nh++;
+    tot+=Math.max(0,Math.min(d,tm.mh));tm.mh=Math.max(0,tm.mh-d);nh++;
     push({k:"hit",s:i,tg:tg,e:e,d:d,cr:cr?1:0});if(d>0&&tg!==i&&beIll(E.sd[tg],tm)){tm.illOff=1;push({k:"illoff",s:tg,n:tm.p[0]})}if(sash===3)push({k:"abil",s:tg,n:tm.p[0],ab:5});else if(sash)push({k:"item",s:tg,n:tm.p[0],it:sash===4?"fband":sash===2?"bud":"sash"});
   }
   push(Object.assign({k:"after",s:i,tg:tg,e:e,crit:crit,nh:nh},mv.spr?{tn:tm.p[0]}:{}));
@@ -6264,16 +6264,29 @@ function beTurn(E,acts,rng){
   E.sd.forEach((s,i)=>{if(s.out)return;const m=beAct(s);if(m&&m.it==="qclaw"&&m.mh>0&&/^m\d|^st/.test(String(acts[i]||""))&&rng()<.2){sp[i]+=1e4;qc.push(i)}});
   qc.forEach(i=>push({k:"item",s:i,n:beAct(E.sd[i]).p[0],it:"qclaw"}));
   const PR=E.sd.map((s,i)=>s.out?0:pri(i)+axPri(E,i,acts[i],rng,push)),order=E.sd.map((s,i)=>i).filter(i=>!E.sd[i].out).sort((a,b)=>PR[b]-PR[a]||sp[b]-sp[a]||a-b);
-  const faint=i=>{const m=beAct(E.sd[i]);if(m.mh<=0&&!m.fd){m.mh=0;m.fd=1;push({k:"faint",s:i,n:m.p[0]})}};
-  for(const i of order){
-    const sd=E.sd[i],a=acts[i]||"x";if(sd.out)continue;
-    if(a==="ff"){sd.t.forEach(x=>{x.mh=0;x.fd=1});sd.out=1;sd.need=0;push({k:"ff",s:i});acted[i]=1;continue}
-    if(/^s\d$/.test(a)){const k=+a[1];if(sd.t[k]&&sd.t[k].mh>0&&k!==sd.ai&&beAct(sd).mh>0){const old=beAct(sd);if(old.sts==="tox")old.tox=0;if(old.ab===144&&old.mh>0)old.mh=Math.min(old.mx,old.mh+Math.round(old.mx/3));if(old.ab===30)old.sts="";axLeave(E,i,old);sd.ai=k;sd.v=beVol();sd.v.nw=1;sd.t[k].played=1;push({k:"send",s:i,n:sd.t[k].p[0],old:old.p[0]});beEnter(E,i,push)}acted[i]=1;continue}
-    if(a==="h"){const m=beAct(sd);if(m.mh>0){const b0=m.mh;m.mh=Math.min(m.mx,m.mh+Math.round(m.mx*.5));push({k:"theal",s:i,n:m.p[0],h:m.mh-b0})}acted[i]=1;continue}
-    if(a==="x"||beAct(sd).mh<=0){acted[i]=1;continue}
-    if(a==="d"){sd.v.g=1;push({k:"guard",s:i,n:beAct(sd).p[0]});acted[i]=1;continue}
+  E.pend=null;return beRun(E,{o:order,k:0,acts:acts,rng:rng,acted:acted,n:0},ev);
+}
+// un paso de la ronda (una accion de un lado)
+function beStep(E,i,acts,rng,push,acted,faint){
+    const sd=E.sd[i],a=acts[i]||"x";if(sd.out)return;
+    if(a==="ff"){sd.t.forEach(x=>{x.mh=0;x.fd=1});sd.out=1;sd.need=0;push({k:"ff",s:i});acted[i]=1;return}
+    if(/^s\d$/.test(a)){const k=+a[1];if(sd.t[k]&&sd.t[k].mh>0&&k!==sd.ai&&beAct(sd).mh>0){const old=beAct(sd);if(old.sts==="tox")old.tox=0;if(old.ab===144&&old.mh>0)old.mh=Math.min(old.mx,old.mh+Math.round(old.mx/3));if(old.ab===30)old.sts="";axLeave(E,i,old);sd.ai=k;sd.v=beVol();sd.v.nw=1;sd.t[k].played=1;push({k:"send",s:i,n:sd.t[k].p[0],old:old.p[0]});beEnter(E,i,push)}acted[i]=1;return}
+    if(a==="h"){const m=beAct(sd);if(m.mh>0){const b0=m.mh;m.mh=Math.min(m.mx,m.mh+Math.round(m.mx*.5));push({k:"theal",s:i,n:m.p[0],h:m.mh-b0})}acted[i]=1;return}
+    if(a==="x"||beAct(sd).mh<=0){acted[i]=1;return}
+    if(a==="d"){sd.v.g=1;push({k:"guard",s:i,n:beAct(sd).p[0]});acted[i]=1;return}
     beUse(E,i,a,rng,push,acted,faint);acted[i]=1;
-  }
+}
+// Ida y vuelta / Voltiocambio / Viraje / Última palabra: el cambio se hace justo despues del golpe, antes de que actuen los demas
+function bePivNow(E,i){const s=E.sd[i];if(!s.piv)return 0;s.piv=0;
+  if(E.over!=null||s.out||s.need||beAct(s).mh<=0||!s.t.some((x,k)=>k!==s.ai&&x.mh>0))return 0;
+  if(!beFoes(E,i).some(j=>!E.sd[j].out&&E.sd[j].t.some(x=>x.mh>0)))return 0;s.need=1;return 1}
+// ejecuta lo que queda de la ronda (puede pausarse por un cambio inmediato) y despues el final del turno
+function beRun(E,P,ev){
+  const push=o=>{o.snap=beSnap(E);ev.push(o)},N=E.sd.length,rng=P.rng,acted=P.acted;E._acts=P.acts;
+  const faint=i=>{const m=beAct(E.sd[i]);if(m.mh<=0&&!m.fd){m.mh=0;m.fd=1;push({k:"faint",s:i,n:m.p[0]})}};
+  while(P.k<P.o.length){const i=P.o[P.k++];beStep(E,i,P.acts,rng,push,acted,faint);acted[i]=1;
+    if(bePivNow(E,i)){P.n++;E.pend=P;return ev}}
+  E.pend=null;
   for(let i=0;i<N;i++){const sd=E.sd[i];if(sd.out)continue;const m=beAct(sd);sd.v.prot=0;sd.v.g=0;sd.v.fl=0;if(m.mh<=0)continue;
     let d=0;if(m.sts==="psn")d=m.mx/8;else if(m.sts==="tox"){m.tox=Math.min(15,(m.tox||0)+1);d=m.mx*m.tox/16}else if(m.sts==="brn")d=m.mx/16;
     if(d&&m.ab===90&&(m.sts==="psn"||m.sts==="tox")){if(m.mh<m.mx){axHeal(m,1/8);axSay(push,i,m,"¡{w} se cura con el veneno gracias a {a}!",null,{hl:1})}}else if(d&&m.ab!==98){if(m.ab===85&&m.sts==="brn")d/=2;m.mh=Math.max(0,m.mh-Math.max(1,Math.floor(d)));push({k:"res",s:i,n:m.p[0],a:m.sts});faint(i)}
@@ -6284,7 +6297,7 @@ function beTurn(E,acts,rng){
     if(m.mh>0&&!m.sts&&m.it==="forb"&&!tys(m.p).includes("fire")){m.sts="brn";push({k:"item",s:i,n:m.p[0],it:"forb"})}
     axEnd(E,i,push,rng,faint);beBerry(E,i,push)}
   axField(E,push);
-  E.sd.forEach(s2=>{if(s2.piv){s2.piv=0;if(!s2.out&&!s2.need&&beAct(s2).mh>0&&s2.t.some((x,k)=>k!==s2.ai&&x.mh>0))s2.need=1}});
+  E.sd.forEach(s2=>{s2.piv=0});
   for(let i=0;i<N;i++){const sd=E.sd[i];if(sd.out||sd.need)continue;if(beAct(sd).mh<=0){faint(i);if(sd.t.some(x=>x.mh>0))sd.need=1;else{sd.out=1;push({k:"out",s:i})}}}
   beOver(E,push);E.turn++;return ev;
 }
@@ -6294,8 +6307,11 @@ function beSwap(E,acts){
     if(a==="ff"){sd.t.forEach(x=>{x.mh=0;x.fd=1});sd.out=1;sd.need=0;push({k:"ff",s:i});return}
     const cur=beAct(sd).mh>0;let k=/^s\d$/.test(a)?+a[1]:-1;if(!(sd.t[k]&&sd.t[k].mh>0&&!(cur&&k===sd.ai)))k=sd.t.findIndex((x,j)=>x.mh>0&&!(cur&&j===sd.ai));if(k<0){sd.need=0;return}
     const om=beAct(sd),old=om.p[0];axLeave(E,i,om);sd.ai=k;sd.v=beVol();sd.need=0;sd.t[k].played=1;sd.t[k].illOff=0;sd.t[k].illP=undefined;push({k:"send",s:i,n:sd.t[k].p[0],old:old,forced:cur?0:1});beEnter(E,i,push);if(!cur)axRecv(E,i,om,push)});
+  if(E.pend){const P=E.pend;E.pend=null;return beRun(E,P,ev)}
   beOver(E,push);return ev;
 }
+// clave de cada paso para los combates en linea (los cambios a mitad de turno llevan numero)
+const beKey=E=>E.turn+":"+(E.sd.some(s=>s.need)?"swap"+(E.pend?"."+E.pend.n:""):"act");
 // IA de los rivales: prefiere los movimientos mas utiles, con algo de azar
 function aiPick(E,i){
   const sd=E.sd[i],m=beAct(sd);if(!m||m.mh<=0)return "x";
@@ -6684,8 +6700,8 @@ async function sAfter(){
   if(E.sd[1].need)acts[1]="s"+E.sd[1].t.findIndex((x,k)=>x.mh>0&&k!==E.sd[1].ai);
   if(E.sd[0].need)acts[0]=await askSwitch(0);
   // estilo «Cambio» (como en los juegos): al debilitar a un Pokémon del entrenador, te dice cuál sacará y puedes cambiar antes
-  else if(acts[1]&&B.trainer&&O.bshift!==false){const k=await askShift(+acts[1].slice(1));if(k>=0){E.sd[0].need=1;acts[0]="s"+k}}
-  if(acts[0]||acts[1]){await bePlay(beSwap(E,acts));if(E.over!=null)return finish(E.over===0?"win":"lose")}
+  else if(acts[1]&&!E.pend&&B.trainer&&O.bshift!==false){const k=await askShift(+acts[1].slice(1));if(k>=0){E.sd[0].need=1;acts[0]="s"+k}}
+  if(acts[0]||acts[1]){await bePlay(beSwap(E,acts));if(!B||B.E!==E)return;if(E.over!=null||E.sd.some(x=>x.need))return sAfter()}
   B.busy=false;setMenu(true);
 }
 async function useItem(idx,mi){
@@ -7938,9 +7954,9 @@ const pvMk=team=>team.map(x=>{const m=beMon(PM[x.n],x.l,null,x.m);m.sh=x.sh?1:0;
 const gdBadge=g=>g&&typeof g==="object"&&g.t?'<span class="gtag" title="Gremio '+esc(g.t)+'">'+esc(String(g.i||"🛡️").slice(0,4))+' '+esc(String(g.t).slice(0,4))+'</span>':"";
 // ---- lobby ----
 const pvMe=()=>PR&&PR.peers().find(p=>p.sameTab);
-const pvOthers=()=>PR?PR.peers().filter(p=>!p.isMe&&p.kind==="viewer"&&p.presence&&p.presence.pvp&&p.presence.pvp.v===3):[];
+const pvOthers=()=>PR?PR.peers().filter(p=>!p.isMe&&p.kind==="viewer"&&p.presence&&p.presence.pvp&&p.presence.pvp.v===4):[];
 function pvPub(){if(!PR)return;if(!nickOk()){PR.presence({pvp:null}).catch(()=>{});return}
-  PR.presence({pvp:{v:3,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null}}).catch(()=>{})}
+  PR.presence({pvp:{v:4,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null}}).catch(()=>{})}
 function pvMsg(t){$("pvIn").innerHTML='<small class="mut">'+esc(t)+'</small>'}
 const _seenInv={};
 function pvIncoming(){
@@ -7990,14 +8006,14 @@ function pvAccept(peer){
 }
 function pvDecline(peer){const o0=pvOthers().find(p=>p.peer===peer),rm=o0&&o0.presence.pvp.ch?o0.presence.pvp.ch.room:"";PV.no={from:peer,room:rm,t:pvT()};pvPub();setTimeout(()=>{PV.no=null;pvPub()},8000);pvRender()}
 // ---- duelo 1 vs 1 (misma arena, motor y animaciones que los combates normales) ----
-const pvOpp=()=>{if(!D)return null;const p=D.DR.peers().find(x=>!x.isMe&&x.kind==="viewer"&&x.presence&&x.presence.pv&&x.presence.pv.v===3);return p?p.presence.pv:null};
+const pvOpp=()=>{if(!D)return null;const p=D.DR.peers().find(x=>!x.isMe&&x.kind==="viewer"&&x.presence&&x.presence.pv&&x.presence.pv.v===4);return p?p.presence.pv:null};
 // (8.0) se publica todo el historial del duelo: así el modo espectador puede seguirlo desde el principio
 function pvDPub(){const h={};Object.keys(D.hist).slice(-400).forEach(k=>{h[k]=D.hist[k]});D.DR.presence({pv:Object.assign({},D.base,{h:h})}).catch(()=>{})}
 const pvMy=()=>D.role==="A"?0:1;
 async function pvStart(role,room,seed){
   PV.st="duel";pvPub();
   let DR;try{DR=await PR.join(room)}catch(e){PV.st="idle";PV.ch=null;PV.ok=null;pvPub();pvMsg("No se pudo entrar en la sala del duelo.");return}
-  D={role:role,room:room,DR:DR,seed:seed,hist:{},E:null,playing:false,ready:false,over:false,t0:Date.now(),lastSeen:Date.now(),sw:false,waitSince:0,base:{v:3,md:PV.dmd||"c",n:pvClean(pvNick()),r:role,tr:trEnc(myLook()),team:pvTeamData()}};
+  D={role:role,room:room,DR:DR,seed:seed,hist:{},E:null,playing:false,ready:false,over:false,t0:Date.now(),lastSeen:Date.now(),sw:false,waitSince:0,base:{v:4,md:PV.dmd||"c",n:pvClean(pvNick()),r:role,tr:trEnc(myLook()),team:pvTeamData()}};
   fcd=true;updTeam();
   const a=$("arena");$("pvDuel").appendChild(a);a.hidden=false;arenaReset();
   $("pvLobby").hidden=true;$("pvDuel").hidden=false;$("pvVs").textContent="Duelo online";
@@ -8030,7 +8046,7 @@ function pvTmr(ms,lim,mine,lbl){
   if(t.dataset.h!==h){t.dataset.h=h;t.firstChild.textContent=h;t.classList.toggle("low",!!mine&&sec<=10);t.classList.toggle("op",!mine)}
   t.style.setProperty("--p",Math.max(0,Math.min(1,ms/lim)).toFixed(3));
 }
-const pvKey=()=>D.E.turn+":"+(D.E.sd.some(s=>s.need)?"swap":"act");
+const pvKey=()=>beKey(D.E);
 function pvTick(){
   if(!D||D.over)return;
   const op=pvOpp(),me=pvMy(),other=1-me;
@@ -8189,13 +8205,13 @@ $("pvNick").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();nickSave()}};
 // Asientos 0 y 1 = Equipo A, 2 y 3 = Equipo B. Cada jugador controla su propio equipo y tiene 1 Pokémon en el campo.
 let R2=null;
 const dvFoes=i=>i<2?[2,3]:[0,1];
-const dvKey=()=>R2.E.turn+":"+(R2.E.sd.some(s=>s.need)?"swap":"act");
+const dvKey=()=>beKey(R2.E);
 const dvReq=()=>{const E=R2.E,sw=E.sd.some(s=>s.need);return [0,1,2,3].filter(i=>sw?E.sd[i].need:!E.sd[i].out)};
 const r2Msg=t=>{$("r2Msg").textContent=t};
 const r2NewCode=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
 const r2MyId=()=>{const p=R2&&R2.room.peers().find(x=>x.isMe);return p?p.peer:null};
-const r2Peers=()=>R2?R2.room.peers().filter(p=>p.presence&&p.presence.r2&&p.presence.r2.v===3&&(p.isMe||Date.now()-(p.updatedAt||0)<60000)):[];
-function r2Pub(){if(!R2)return;const h={};Object.keys(R2.hist).slice(-8).forEach(k=>{h[k]=R2.hist[k]});R2.room.presence({r2:{v:3,n:pvClean(pvNick()),tr:trEnc(myLook()),prs:PRS(),host:R2.host?1:0,seat:R2.seat,seatT:R2.seatT,team:pvTeamData(),start:R2.host&&R2.start?R2.start:null,h:h}}).catch(()=>{})}
+const r2Peers=()=>R2?R2.room.peers().filter(p=>p.presence&&p.presence.r2&&p.presence.r2.v===4&&(p.isMe||Date.now()-(p.updatedAt||0)<60000)):[];
+function r2Pub(){if(!R2)return;const h={};Object.keys(R2.hist).slice(-8).forEach(k=>{h[k]=R2.hist[k]});R2.room.presence({r2:{v:4,n:pvClean(pvNick()),tr:trEnc(myLook()),prs:PRS(),host:R2.host?1:0,seat:R2.seat,seatT:R2.seatT,team:pvTeamData(),start:R2.host&&R2.start?R2.start:null,h:h}}).catch(()=>{})}
 function r2Seats(){
   const own=[null,null,null,null];
   r2Peers().forEach(p=>{const v=p.presence.r2,s=v.seat;if(!(s>=0&&s<4)||!pvOkTeam(v.team))return;const c=own[s];if(!c||(v.seatT||0)<(c.presence.r2.seatT||0)||((v.seatT||0)===(c.presence.r2.seatT||0)&&p.peer<c.peer))own[s]=p});
@@ -9167,8 +9183,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.53.1";
+const GAME_VER="9.53.2";
 const NEWS=[
+{v:"2026-12-19-9.53.2",ver:"9.53.2",at:"2026-12-19T15:01",t:"🔧 Arreglos en los combates",l:["Movimientos con retroceso (Doble Filo, Envite Ígneo, Pájaro Osado…): ahora el retroceso se calcula con el daño que de verdad haces. Si al rival le quedaba 1 PS, apenas pierdes vida.","Ida y Vuelta, Voltiocambio, Viraje y Última Palabra: el cambio se hace justo después del golpe, como en los juegos. Si eres más rápido, el ataque del rival lo recibe el Pokémon que entra.","El cambio inmediato también funciona en los duelos en línea y en los combates dobles, y el retroceso corregido también se aplica en la Guerra de Gremios y la Supervivencia. Gracias a Lexik por avisar."]},
 {v:"2026-12-18-9.53.1",ver:"9.53.1",at:"2026-12-18T10:28",t:"🛡️ Más seguridad contra las trampas",l:["El servidor revisa mucho mejor cada partida que se guarda: ya no deja entrar tickets, Pokémon, legendarios ni variocolores que no se hayan conseguido jugando.","Los premios grandes (logros, calendario de Adviento y jefe del gremio) los cuenta el servidor y solo se pueden cobrar una vez.","Pasar a una cuenta una partida jugada sin cuenta solo funciona si es una partida normal; si tiene progreso imposible, la cuenta empieza de cero.","Los números del perfil público y de las clasificaciones (Pokédex, variocolores, victorias, tiradas, horas y prestigio) los pone ahora el servidor a partir de tu partida guardada.","Si juegas limpio no notarás ningún cambio."]},
 {v:"2026-12-18-9.53",ver:"9.53",at:"2026-12-18T09:14",t:"🤖 Especializaciones en automático",l:["En Mejoras hay dos interruptores nuevos: Recoger premios y Activar ×2 del Estadio.","Con Recoger premios encendido, los premios de especialización (tickets, objetos, huevos) se recogen solos en cuanto están listos.","Con Activar ×2 del Estadio encendido, el ×2 de producción se activa solo cada vez que se recarga.","También puedes encenderlos o apagarlos desde la ventana de cada especialización. Funcionan mientras tengas el juego abierto."]},
 {v:"2026-12-17-9.52.2",ver:"9.52.2",at:"2026-12-17T12:12",t:"🔧 Mejoras",l:["Guerra de Gremios: al elegir tu equipo puedes arrastrar los Pokémon elegidos (con el ratón o con el dedo) para cambiar su orden. El 1.º es el que sale primero al combate.","Toca uno de los elegidos para quitarlo del equipo.","La lista para elegir Pokémon de la Guerra ahora se ve en cuadrícula, igual que en el resto del juego, y se lee bien con el tema oscuro."]},
@@ -9749,7 +9766,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797586140";
+const GAME_B="1797688921";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -25541,7 +25558,7 @@ function spxStep(){const X=SPX;if(!X||!X.A||!X.Bv)return;
   if(!X.E){if(!pvOkTeam(X.A.team)||!pvOkTeam(X.Bv.team))return;try{X.E=beNew([beSide(pvMk(X.A.team)),beSide(pvMk(X.Bv.team))],[[0],[1]],X.d.seed);X.E.pvp=1;X.E.free=X.A.md==="l"&&X.Bv.md==="l"?1:0;
     [X.A.team,X.Bv.team].forEach((tm,i)=>{X.E.sd[i].fo=tm.map(x=>Array.isArray(x.f)?x.f.filter(f=>typeof f==="string"&&PM[f]):[])});X.log.push("¡Empieza el duelo entre "+pvClean(X.A.n)+" y "+pvClean(X.Bv.n)+"!")}catch(e){return}}
   const E=X.E;let guard=0;
-  while(E.over==null&&guard++<400){const swap=E.sd.some(s=>s.need),key=E.turn+":"+(swap?"swap":"act"),ra=swap?E.sd[0].need:true,rb=swap?E.sd[1].need:true;
+  while(E.over==null&&guard++<400){const swap=E.sd.some(s=>s.need),key=beKey(E),ra=swap?E.sd[0].need:true,rb=swap?E.sd[1].need:true;
     const a=ra?(X.A.h||{})[key]:"-",b=rb?(X.Bv.h||{})[key]:"-";if(a==null||b==null)break;
     let ev=[];try{ev=swap?beSwap(E,[a,b].map(x=>x==="-"?"":x)):beTurn(E,[a,b],rngS(pvHash(X.d.seed+":"+E.turn)))}catch(e){X.err=1;break}
     ev.forEach(e=>{const f=SPXK[e.k];if(f){const t=f(e);if(t)X.log.push((e.s===1&&e.k==="use"?"🔵 ":e.s===0&&e.k==="use"?"🔴 ":"")+t)}})}
@@ -26987,7 +27004,7 @@ function cmqResult(win){
 seasonRes=function(win){if(RKQ.cur&&RKQ.cur.k==="r")cmqResult(win)};
 // ---- vestíbulo: se publica la búsqueda y el rango ----
 pvPub=function(){if(!PR)return;if(!nickOk()){PR.presence({pvp:null}).catch(()=>{});return}
-  PR.presence({pvp:{v:3,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null,
+  PR.presence({pvp:{v:4,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null,
     q:RKQ.q,rk:{p:cmqMyP(),b:S.cmqBest|0}}}).catch(()=>{})};
 // en la Clasificatoria todos los Pokémon (los tuyos y los del rival) van a Nv50
 // (los dos equipos pasan por pvOkTeam justo antes de crear el combate: ahí se igualan, igual en los dos navegadores)
@@ -29913,7 +29930,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.53.1";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.53.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

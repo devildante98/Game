@@ -111,7 +111,7 @@ async function srvSemana(){
   let o=null,r=null;
   try{r=await window.srvAccion({k:"semana"},srvJ,x=>{o=srvSemApply(x.semana)})}catch(e){r=null}
   if(!r||!r.ok){SRVSEM=0;if(!r||!["version","sesion","rechazado","pausa"].includes(r.why))setTimeout(srvSemana,60000);return}
-  if(o&&(o.tr||o.won.length))srvSemShow(o);
+  SRVSEM=0;if(o&&(o.tr||o.won.length))srvSemShow(o);
 }
 // con cuenta, el cobro siempre va por el servidor (aunque en ese momento no se pueda: se reintenta solo)
 {const _tc=tourClaim;tourClaim=function(){if(window.FB&&window.FB.uid&&window.FB.uid())return srvSemana();return _tc.apply(this,arguments)}}
@@ -180,3 +180,16 @@ setInterval(()=>{try{
   let xb=0,ch=0;try{const f=stSt().f;for(let i=0;i<8;i++)if(f["xb"+i])xb++;ch=f.champ?1:0}catch(e){}
   const k=[medCount(),xb,ch,Object.keys(S.lgDone||{}).length,(S.hof||[]).length,S.prs|0].join(",");
   if(_hito!==null&&k!==_hito){save();window.cloudFlush(true);setTimeout(()=>{try{window.cloudFlush(true)}catch(e){}},6000)}_hito=k}catch(e){}},2000);
+
+// (9.54) A las 00:00 (hora de España), si estás conectado, no hace falta recargar: salta solo el regalo diario y, al
+// empezar la semana, los premios del Torneo semanal y de las clasificaciones. Con unos segundos de margen al azar
+// para que el servidor tenga cerrada la semana y no lleguen todos los jugadores a la vez.
+{let dia=today(),sem=tourPrevWeek();
+  const libre=()=>(typeof popFree!=="function"||popFree())&&!(typeof fcd!=="undefined"&&fcd);
+  const cuando=(fn,ms)=>setTimeout(()=>{const iv=setInterval(()=>{try{if(fn())clearInterval(iv)}catch(e){clearInterval(iv)}},1500)},ms);
+  setInterval(()=>{try{
+    const d=today(),w=tourPrevWeek();
+    if(d!==dia){dia=d;cuando(()=>{if(S.daily===today())return true;if(!$("strkM").hidden)return true;if(!libre())return false;strkOpen();return true},4000+Math.random()*16000)}
+    if(w!==sem){sem=w;SRVSEM=0;cuando(()=>{if(!libre())return false;
+      if(window.FB&&window.FB.uid&&window.FB.uid())srvSemana();else{try{tourClaim()}catch(e){}try{mgrClaim()}catch(e){}}return true},20000+Math.random()*40000)}
+  }catch(e){}},10000)}

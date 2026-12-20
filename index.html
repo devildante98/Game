@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.53.2"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.54"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797688921">
+<meta name="game-build" content="1797808768">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4359,7 +4359,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.53.2</small>
+    <small class="pcver">Versión 9.54</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9183,8 +9183,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.53.2";
+const GAME_VER="9.54";
 const NEWS=[
+{v:"2026-12-20-9.54",ver:"9.54",at:"2026-12-21T00:18",t:"🕛 Premios a medianoche sin recargar",l:["Si estás jugando a las 00:00 (hora de España), el regalo diario del nuevo día te salta solo en menos de un minuto, sin recargar la página.","La noche del domingo al lunes también te llegan solos los premios del Torneo semanal y de las clasificaciones de minijuegos y Casino.","Si estás en un combate o con otra ventana abierta, aparecen en cuanto termines.","Con cuenta, los tickets de estos premios se calculan con tu producción normal (el ×2 del Estadio no cuenta), así que cobrarlos antes o después no cambia lo que recibes."]},
 {v:"2026-12-19-9.53.2",ver:"9.53.2",at:"2026-12-19T15:01",t:"🔧 Arreglos en los combates",l:["Movimientos con retroceso (Doble Filo, Envite Ígneo, Pájaro Osado…): ahora el retroceso se calcula con el daño que de verdad haces. Si al rival le quedaba 1 PS, apenas pierdes vida.","Ida y Vuelta, Voltiocambio, Viraje y Última Palabra: el cambio se hace justo después del golpe, como en los juegos. Si eres más rápido, el ataque del rival lo recibe el Pokémon que entra.","El cambio inmediato también funciona en los duelos en línea y en los combates dobles, y el retroceso corregido también se aplica en la Guerra de Gremios y la Supervivencia. Gracias a Lexik por avisar."]},
 {v:"2026-12-18-9.53.1",ver:"9.53.1",at:"2026-12-18T10:28",t:"🛡️ Más seguridad contra las trampas",l:["El servidor revisa mucho mejor cada partida que se guarda: ya no deja entrar tickets, Pokémon, legendarios ni variocolores que no se hayan conseguido jugando.","Los premios grandes (logros, calendario de Adviento y jefe del gremio) los cuenta el servidor y solo se pueden cobrar una vez.","Pasar a una cuenta una partida jugada sin cuenta solo funciona si es una partida normal; si tiene progreso imposible, la cuenta empieza de cero.","Los números del perfil público y de las clasificaciones (Pokédex, variocolores, victorias, tiradas, horas y prestigio) los pone ahora el servidor a partir de tu partida guardada.","Si juegas limpio no notarás ningún cambio."]},
 {v:"2026-12-18-9.53",ver:"9.53",at:"2026-12-18T09:14",t:"🤖 Especializaciones en automático",l:["En Mejoras hay dos interruptores nuevos: Recoger premios y Activar ×2 del Estadio.","Con Recoger premios encendido, los premios de especialización (tickets, objetos, huevos) se recogen solos en cuanto están listos.","Con Activar ×2 del Estadio encendido, el ×2 de producción se activa solo cada vez que se recarga.","También puedes encenderlos o apagarlos desde la ventana de cada especialización. Funcionan mientras tengas el juego abierto."]},
@@ -9766,7 +9767,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797688921";
+const GAME_B="1797808768";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -22744,7 +22745,7 @@ async function srvSemana(){
   let o=null,r=null;
   try{r=await window.srvAccion({k:"semana"},srvJ,x=>{o=srvSemApply(x.semana)})}catch(e){r=null}
   if(!r||!r.ok){SRVSEM=0;if(!r||!["version","sesion","rechazado","pausa"].includes(r.why))setTimeout(srvSemana,60000);return}
-  if(o&&(o.tr||o.won.length))srvSemShow(o);
+  SRVSEM=0;if(o&&(o.tr||o.won.length))srvSemShow(o);
 }
 // con cuenta, el cobro siempre va por el servidor (aunque en ese momento no se pueda: se reintenta solo)
 {const _tc=tourClaim;tourClaim=function(){if(window.FB&&window.FB.uid&&window.FB.uid())return srvSemana();return _tc.apply(this,arguments)}}
@@ -22813,6 +22814,19 @@ setInterval(()=>{try{
   let xb=0,ch=0;try{const f=stSt().f;for(let i=0;i<8;i++)if(f["xb"+i])xb++;ch=f.champ?1:0}catch(e){}
   const k=[medCount(),xb,ch,Object.keys(S.lgDone||{}).length,(S.hof||[]).length,S.prs|0].join(",");
   if(_hito!==null&&k!==_hito){save();window.cloudFlush(true);setTimeout(()=>{try{window.cloudFlush(true)}catch(e){}},6000)}_hito=k}catch(e){}},2000);
+
+// (9.54) A las 00:00 (hora de España), si estás conectado, no hace falta recargar: salta solo el regalo diario y, al
+// empezar la semana, los premios del Torneo semanal y de las clasificaciones. Con unos segundos de margen al azar
+// para que el servidor tenga cerrada la semana y no lleguen todos los jugadores a la vez.
+{let dia=today(),sem=tourPrevWeek();
+  const libre=()=>(typeof popFree!=="function"||popFree())&&!(typeof fcd!=="undefined"&&fcd);
+  const cuando=(fn,ms)=>setTimeout(()=>{const iv=setInterval(()=>{try{if(fn())clearInterval(iv)}catch(e){clearInterval(iv)}},1500)},ms);
+  setInterval(()=>{try{
+    const d=today(),w=tourPrevWeek();
+    if(d!==dia){dia=d;cuando(()=>{if(S.daily===today())return true;if(!$("strkM").hidden)return true;if(!libre())return false;strkOpen();return true},4000+Math.random()*16000)}
+    if(w!==sem){sem=w;SRVSEM=0;cuando(()=>{if(!libre())return false;
+      if(window.FB&&window.FB.uid&&window.FB.uid())srvSemana();else{try{tourClaim()}catch(e){}try{mgrClaim()}catch(e){}}return true},20000+Math.random()*40000)}
+  }catch(e){}},10000)}
 
 // =====================================================================================
 // AYUDA AMPLIADA DEL BOTÓN (?)
@@ -29409,7 +29423,8 @@ const GUIA=[
  {k:"mg",ic:"🎮",n:"Minijuegos",d:"Más de 15 minijuegos, torneo semanal y fósiles.",steps:[
   {go:"h:mg/mgP",t:"🎮 Minijuegos",d:"¿Quién es ese Pokémon?, Memoria, Diglett, Pesca, Carrera de Rapidash, Excavación… Cada uno da premio en sus <b>3 primeras partidas del día</b>. Arriba está el <b>torneo semanal</b>, con Pokémon exclusivos para los mejores."},
   {go:"h:mg/fosP",t:"🧪 Laboratorio de fósiles",d:"Mete un fósil en la máquina y en unos minutos revive el Pokémon que guardaba. Los fósiles salen en Cazafósiles y en la Excavación subterránea."},
-  {go:"h:mg/mgrP",t:"📊 Clasificación de minijuegos",d:"Los mejores de cada minijuego esta semana. Cada lunes, los 25 primeros de cada uno reciben premio."}]},
+  {go:"h:mg/mgrP",t:"📊 Clasificación de minijuegos",d:"Los mejores de cada minijuego esta semana. Cada lunes, los 25 primeros de cada uno reciben premio."},
+  {go:"h:mg/mgP",since:"9.54",t:"🕛 Premios a las 00:00",d:"No hace falta recargar la página: si estás jugando a medianoche (hora de España), en menos de un minuto te salta solo el <b>regalo diario</b> del nuevo día y, la noche del domingo al lunes, los <b>premios del torneo semanal</b> y de las clasificaciones. Si estás en un combate o con otra ventana abierta, aparecen en cuanto termines. Con cuenta, los tickets de estos premios dependen de tu producción normal: el ×2 del Estadio no cambia lo que recibes, así que no pierdes nada por cobrarlos más tarde."}]},
  {k:"onl",ic:"🌐",n:"Online",d:"PVP, incursiones, clasificaciones y torneos.",steps:[
   {go:"h:onl/pvpP",t:"⚔️ PVP",d:"Combate contra otros jugadores con tus equipos. Necesitas cuenta y un apodo. En la <b>Clasificatoria</b> (todos a Nv50) ganas puntos y subes de rango cada temporada mensual; el <b>duelo normal</b> no da puntos. También puedes retar a un amigo o crear salas 2 vs 2 con código."},
   {go:"h:onl/raidP",t:"🔴 Incursiones",d:"Uníos hasta 4 entrenadores contra un jefe gigante que cambia cada 3 horas. Si lo vencéis, cada uno puede intentar capturarlo."},
@@ -29930,7 +29945,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.53.2";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.54";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

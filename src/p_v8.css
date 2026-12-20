@@ -902,3 +902,6 @@ body.calm #tutSpot.gd{animation:none}
 @media(max-width:600px){#mbM{padding:0}.mbw{border-radius:0;border-width:0;height:100%}}
 #mbA .bspd{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
 @media(max-width:600px){#mbA .bspd small{display:none}#mbA .bspd #bigW,#mbA .bspd #bigF{display:none}}
+
+.wchq{width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.wchpick [hidden]{display:none}

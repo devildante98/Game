@@ -19,6 +19,48 @@ const STG=s=>s>=0?(2+s)/2:2/(2-s),STG3=s=>s>=0?(3+s)/3:3/(3-s);
 const STS={par:["PAR","#d4a800"],slp:["DOR","#7d7da0"],psn:["ENV","#a040c0"],tox:["ENV+","#6e1590"],brn:["QUE","#e05020"],frz:["CON","#2ea0d0"]};
 function beMon(p,l,mh,ids,pps){const mx=stH(p,l),m=ids.map(MVI).filter(x=>x);return{p:p,l:l,mx:mx,mh:mh==null?mx:Math.max(0,Math.min(mh,mx)),ma:stA(p,l),m:m,pp:pps&&pps.length===m.length?pps.slice():m.map(x=>x.pp),sts:"",slp:0,tox:0}}
 const beVol=()=>({st:{atk:0,def:0,spa:0,spd:0,spe:0,acc:0,eva:0},cnf:0,prot:0,pc:0,fl:0,g:0,rech:0});
+// ---- (9.56) movimientos con efectos especiales, como en los juegos ----
+// carga de dos turnos: {t: mensaje del primer turno, semi: no le alcanzan casi ningún ataque, st: sube características, sun/rain: sin carga con ese tiempo}
+const MV_CHG={"13":{t:"¡{w} ha provocado un remolino!"},"19":{t:"¡{w} vuela muy alto!",semi:"fly"},"76":{t:"¡{w} absorbe luz solar!",sun:1},"91":{t:"¡{w} se ha ocultado bajo tierra!",semi:"dig"},
+  "130":{t:"¡{w} agacha la cabeza!",st:[["def",1]]},"143":{t:"¡{w} está rodeado de una luz intensa!"},"291":{t:"¡{w} se ha ocultado bajo el agua!",semi:"dive"},"340":{t:"¡{w} ha dado un gran salto!",semi:"fly"},
+  "467":{t:"¡{w} ha desaparecido!",semi:"shd"},"566":{t:"¡{w} ha desaparecido!",semi:"shd"},"553":{t:"¡{w} está rodeado de un aire gélido!"},"554":{t:"¡{w} está rodeado de un aire gélido!"},
+  "669":{t:"¡{w} absorbe luz solar!",sun:1},"800":{t:"¡{w} acumula energía espacial!",st:[["spa",1]]},"905":{t:"¡{w} absorbe electricidad!",st:[["spa",1]],rain:1},"507":{t:"¡{w} se eleva por los aires!",semi:"fly"}};
+const MV_RAMP=new Set(["37","80","200","833"]),MV_FUT=new Set(["248","353"]),MV_THRU=new Set(["467","566"]);
+// protecciones con castigo al que ataca por contacto
+const MV_PRX={"661":1,"596":1,"588":1,"792":1,"852":1,"908":1};
+const beContact=(me,mv)=>mv.cl===1&&"cuil".includes(mv.fx||"")&&me.ab!==203&&me.it!=="ppads";
+function bePrX(E,i,tg,me,tm,mv,push,rng,faint){const p=String(E.sd[tg].v.prot);if(!MV_PRX[p]||!beContact(me,mv)||me.mh<=0)return;
+  if(p==="661")beAil(E,i,"psn",push,rng,false,tg);else if(p==="908")beAil(E,i,"brn",push,rng,false,tg);
+  else if(p==="596"){if(me.ab!==98){me.mh=Math.max(0,me.mh-Math.max(1,Math.floor(me.mx/8)));push({k:"mvmsg",s:i,n:me.p[0],t:"¡{w} se ha pinchado con la Barrera Espinosa!",dm:1});faint(i)}}
+  else beStat(E,i,p==="588"?[["atk",-1]]:p==="792"?[["def",-2]]:[["spe",-1]],push,tg)}
+// quién alcanza a un Pokémon que está en el aire, bajo tierra, bajo el agua o desaparecido
+function beSemiHit(sm,mv,me,tm){if(me.ab===99||tm.ab===99)return true;const id=String(mv.id);
+  if(sm==="fly")return ["87","542","327","16","239","614","479"].includes(id);if(sm==="dig")return ["89","222"].includes(id);if(sm==="dive")return ["57","250"].includes(id);return false}
+// potencia que depende de la situación: Fachada, Giro Bola, Teraexplosión, y golpes dobles a los que están en el aire, bajo tierra o bajo el agua
+function beMvX(E,i,tg,me,tm,mv){const id=String(mv.id),sm=tg!==i?E.sd[tg].v.semi:0;let o=null;const cp=()=>o||(o=Object.assign({},mv));
+  if(id==="263"&&["brn","psn","tox","par"].includes(me.sts)){cp().pw=mv.pw*2;o.fac=1}
+  if(id==="360"){const sa=beSpdR(E,i),sb=beSpdR(E,tg);cp().pw=Math.max(1,Math.min(150,Math.floor(25*sb/Math.max(1,sa))+1))}
+  if(id==="851"&&me.tera){const v=E.sd[i].v,ph=(me.na||1)*STG(v.st.atk)>(me.nsa||1)*bsSR(me.p)*STG(v.st.spa);cp().t=me.tera;o.cl=ph?1:2}
+  if((sm==="fly"&&(id==="16"||id==="239"))||(sm==="dig"&&(id==="89"||id==="222"))||(sm==="dive"&&(id==="57"||id==="250")))cp().pw=(o.pw||mv.pw)*2;
+  return o||mv}
+// velocidad «real» (como la de los juegos, según la estadística base) para Giro Bola
+const beSpdR=(E,j)=>{const s=E.sd[j],m=beAct(s);return (Math.floor((2*bsOf(m.p)[5]+31)*m.l/100)+5)*STG(s.v.st.spe)*(m.sts==="par"?.5:1)*(m.ns||1)*(m.it==="cscarf"?1.5:1)*axSpdK(s,E)};
+// Drenadoras al final de cada turno: quita 1/8 de los PS y se los da al Pokémon que la usó
+function beSeedEnd(E,i,push,faint){const sd=E.sd[i],m=beAct(sd);if(sd.v.seed==null||m.mh<=0||m.ab===98)return;const src=E.sd[sd.v.seed];
+  const d=Math.min(m.mh,Math.max(1,Math.floor(m.mx/8)));m.mh-=d;let h=0;
+  if(src&&!src.out){const sm=beAct(src);if(sm&&sm.mh>0&&sm.mh<sm.mx){const b=sm.mh;sm.mh=Math.min(sm.mx,sm.mh+d);h=sm.mh-b}}
+  push({k:"mvmsg",s:i,n:m.p[0],t:"¡Drenadoras resta salud a {w}!",dm:1});faint(i)}
+// Premonición y Deseo Oculto: el golpe llega al final del segundo turno después de usarlo, a quien esté en ese lado
+function beFutEnd(E,push,rng,faint){if(!E.fut)return;Object.keys(E.fut).forEach(k=>{const F=E.fut[k];if(--F.n>0)return;delete E.fut[k];const tg=+k,ts=E.sd[tg];if(!ts||ts.out)return;const tm=beAct(ts);if(!tm||tm.mh<=0)return;
+  const mv=MVI(F.mv)||{pw:120,n:"Premonición"};push({k:"mvmsg",s:tg,n:tm.p[0],t:"¡{w} recibe el ataque de "+mv.n+"!"});
+  const e=effP(F.ty,tm.p);if(e===0){push({k:"noaff",s:tg,n:tm.p[0]});return}
+  const stab=stabP(F.ty,F.p)||(F.p0&&stabP(F.ty,F.p0))?1.5:1;
+  const d=Math.min(tm.mh,Math.max(1,Math.round(F.ma*F.nsa*bsSR(F.p)*bsDF(tm.p,false)*mv.pw/45*e*stab*(.85+rng()*.15)*STG(F.spa)/STG(ts.v.st.spd)/(tm.nsd||1)*(tm.it==="avest"?2/3:1))));
+  tm.mh-=d;push({k:"hit",s:F.s,tg:tg,e:e,d:d,cr:0});push({k:"after",s:F.s,tg:tg,e:e,crit:0,nh:1});faint(tg)})}
+// Trampa Rocas: daña al entrar según lo eficaz que sea el tipo Roca contra él
+function beHz(E,i,push){const T=beTeamOf(E,i);if(!E.sr||!E.sr[T])return;const m=beAct(E.sd[i]);if(!m||m.mh<=0||m.ab===98||m.it==="hboots")return;
+  const d=Math.max(1,Math.floor(m.mx*effP("rock",m.p)/8));m.mh=Math.max(0,m.mh-d);push({k:"mvmsg",s:i,n:m.p[0],t:"¡Unas piedras puntiagudas hieren a {w}!",dm:1});
+  if(m.mh<=0&&!m.fd){m.fd=1;push({k:"faint",s:i,n:m.p[0]})}}
 function beSide(t){const ai=Math.max(0,t.findIndex(x=>x.mh>0));if(t[ai])t[ai].played=1;return{t:t,ai:ai,v:beVol(),out:t.every(x=>x.mh<=0)?1:0,need:0}}
 const beNew=(sides,teams,seed)=>({sd:sides,tm:teams,turn:1,seed:seed||1,over:null});
 const beAct=sd=>sd.t[sd.ai];
@@ -62,6 +104,9 @@ function beSpread(E,i,mv){if(!mv||mv.tself||E.sd.length<3)return null;const id=S
   const live=j=>!E.sd[j].out&&beAct(E.sd[j]).mh>0,ti=beTeamOf(E,i);let L=beFoes(E,i).filter(live);if(a9)L=L.concat((E.tm[ti]||[]).filter(j=>j!==i&&live(j)));return L}
 function beUse(E,i,a,rng,push,acted,faint){
   const sd=E.sd[i],me=beAct(sd),v=sd.v;
+  const chg=v.chg,ramp=v.ramp;v.chg=null;v.semi=0;v.ramp=null;
+  if(chg&&me.m[chg.k])a="m"+chg.k+(chg.t!=null?"t"+chg.t:"");else if(ramp&&me.m[ramp.k])a="m"+ramp.k+(ramp.t!=null?"t"+ramp.t:"");
+  const fk=chg?chg.k:ramp?ramp.k:-1;
   if(v.rech){v.rech=0;push({k:"rech",s:i,n:me.p[0]});return}
   if(me.ab===54){if(v.tru){v.tru=0;axSay(push,i,me,"¡{w} está holgazaneando!");return}v.tru=1}
   if(me.sts==="slp"){if(me.slp>0){me.slp-=me.ab===48?2:1;push({k:"slp",s:i,n:me.p[0]});return}me.sts="";push({k:"wake",s:i,n:me.p[0]})}
@@ -73,30 +118,43 @@ function beUse(E,i,a,rng,push,acted,faint){
   const q=String(a).match(/^(?:m(\d)|st)(?:t(\d))?$/);if(!q)return;
   let mv,k=-1;const allOut=me.pp.every(x=>x<=0);
   if(q[1]==null){if(!allOut)return;mv=STRUG}
-  else{k=+q[1];mv=me.m[k];if(!mv)return;if(me.pp[k]<=0){if(!allOut)return;mv=STRUG;k=-1}}
+  else{k=+q[1];mv=me.m[k];if(!mv)return;if(me.pp[k]<=0&&k!==fk){if(!allOut)return;mv=STRUG;k=-1}}
   // objetos Elección: solo puede usar el primer movimiento que eligió hasta que se retire
   if(mv!==STRUG&&k>=0&&(me.it==="cband"||me.it==="cspecs"||me.it==="cscarf")&&!me.dmx){if(v.lock!=null&&v.lock!==k&&me.m[v.lock]&&me.pp[v.lock]>0){k=v.lock;mv=me.m[k]}v.lock=k}
   if(me.dmx&&mv&&mv!==STRUG&&typeof dxMove==="function")mv=dxMove(mv,me);
   if(me.it==="avest"&&mv&&mv.cl===0){push({k:"item",s:i,n:me.p[0],it:"avest"});return}
   if(zf&&mv&&mv.cl>0&&typeof zMove==="function"){mv=zf==="x"&&typeof zxMove==="function"?zxMove(me,mv):zMove(mv);push({k:"zpow",s:i,n:me.p[0]})}
-  if(k>=0){me.pp[k]--;if(me.pp[k]>0&&axFoesL(E,i).some(o=>o.m.ab===46))me.pp[k]--}
+  const exec=k>=0&&k===fk&&((chg&&chg.id===mv.id)||(ramp&&ramp.id===mv.id));
+  if(k>=0&&!exec){me.pp[k]--;if(me.pp[k]>0&&axFoesL(E,i).some(o=>o.m.ab===46))me.pp[k]--}
   if(!mv.prot)v.pc=0;
+  // (9.56) Vuelo, Excavar, Rayo Solar…: el primer turno se prepara y ataca en el siguiente
+  {const C=MV_CHG[mv.id];if(C&&!(chg&&chg.id===mv.id)&&!(C.sun&&axWx(E)==="sun")&&!(C.rain&&axWx(E)==="rain")){
+    const tq=String(a).match(/t(\d)$/);v.chg={id:mv.id,k:k,t:tq?+tq[1]:null};if(C.semi)v.semi=C.semi;
+    push({k:"mvmsg",s:i,n:me.p[0],t:C.t});if(C.st)beStat(E,i,C.st,push,i);return}}
+  // (9.56) Enfado, Saña, Danza Pétalo…: 2 o 3 turnos seguidos y después se confunde
+  let rEnd=0;if(MV_RAMP.has(mv.id)&&k>=0){const left=ramp&&ramp.id===mv.id?ramp.n-1:(rng()<.5?1:2);if(left>0){const tq=String(a).match(/t(\d)$/);v.ramp={id:mv.id,k:k,n:left,t:tq?+tq[1]:null}}else rEnd=1}
   push({k:"use",s:i,n:me.p[0],mv:mv.id});
   if((mv.id==="252"||mv.id==="660")&&(sd.v.tn|0)>0){push({k:"fail",s:i});return}
   let tg=i;
   if(!mv.tself){const fo=beFoes(E,i).filter(j=>!E.sd[j].out&&beAct(E.sd[j]).mh>0);tg=q[2]!=null&&fo.includes(+q[2])?+q[2]:fo[0];if(tg==null){push({k:"none",s:i});return}}
+  if(MV_FUT.has(String(mv.id))&&tg!==i){E.fut=E.fut||{};if(E.fut[tg]){push({k:"fail",s:i});return}
+    E.fut[tg]={n:3,s:i,mv:mv.id,ma:me.ma,nsa:me.nsa||1,p:me.p,p0:me.p0,spa:v.st.spa,ty:axTy(me,mv),tera:me.tera,ab:me.ab};
+    push({k:"mvmsg",s:i,n:me.p[0],t:mv.id==="353"?"¡{w} ha elegido Deseo Oculto como destino!":"¡{w} prevé un ataque!"});return}
   // ataques en área (combates dobles): el resto se aplica a cada objetivo por separado
   let lo1=0;const hit=(tg,mv)=>{
-  const ts=E.sd[tg],tm=beAct(ts);
+  const ts=E.sd[tg],tm=beAct(ts);mv=beMvX(E,i,tg,me,tm,mv);
   if(mv.id==="389"&&tg!==i){const q=String((E._acts||{})[tg]||"").match(/^m(\d)/),tmv=q?tm.m[+q[1]]:null;if(acted[tg]||!tmv||tmv.cl===0){push({k:"fail",s:i});return}}
-  if(tg!==i&&ts.v.prot&&!(me.ab===260&&mv.cl===1)&&!(me.gmx&&GMX[me.gmx]&&GMX[me.gmx][2]==="oneblow")){push({k:"blocked",s:tg,n:tm.p[0]});return}
+  if(tg!==i&&ts.v.prot&&!mv.hz&&!MV_THRU.has(String(mv.id))&&!(me.ab===260&&mv.cl===1)&&!(me.gmx&&GMX[me.gmx]&&GMX[me.gmx][2]==="oneblow")){push({k:"blocked",s:tg,n:tm.p[0]});bePrX(E,i,tg,me,tm,mv,push,rng,faint);return}
+  if(tg!==i&&ts.v.semi&&!beSemiHit(ts.v.semi,mv,me,tm)){push({k:"miss",s:i,tg:tg});return}
   const hitOk=()=>{const g=axHitK(E,i,tg,me,tm,mv);if(g===true)return true;return !mv.ac||rng()*100<mv.ac*STG3(v.st.acc)/STG3(axEva(me,ts))*g*(me.it==="wlens"?1.1:1)*(me.it==="zlens"&&acted&&acted[tg]?1.2:1)*(tm.it==="bpow"?.9:1)};
   if(mv.cl===0){
-    if(mv.prot){if(v.pc&&rng()>=1/Math.pow(3,v.pc)){v.pc=0;push({k:"fail",s:i});return}v.prot=1;v.pc++;push({k:"prot",s:i,n:me.p[0]});return}
+    if(mv.prot){if(v.pc&&rng()>=1/Math.pow(3,v.pc)){v.pc=0;push({k:"fail",s:i});return}v.prot=MV_PRX[mv.id]?mv.id:1;v.pc++;push({k:"prot",s:i,n:me.p[0]});return}
     if(mv.rest){if(me.mh>=me.mx||me.sts==="slp"){push({k:"fail",s:i});return}me.mh=me.mx;me.sts="slp";me.slp=2;push({k:"rest",s:i,n:me.p[0]});return}
     if(tg!==i&&axStatusImm(E,i,tg,me,tm,mv,push,rng))return;
     if(tg!==i&&mv.id==="86"&&effP("electric",tm.p)===0){push({k:"noaff",s:tg,n:tm.p[0]});return}
     if(tg!==i&&!hitOk()){push({k:"miss",s:i,tg:tg});return}
+    if(mv.seed){if(tys(tm.p).includes("grass")){push({k:"noaff",s:tg,n:tm.p[0]});return}if(ts.v.seed!=null){push({k:"fail",s:i});return}ts.v.seed=i;push({k:"mvmsg",s:tg,n:tm.p[0],t:"¡{w} ha sido infectado con Drenadoras!"});return}
+    if(mv.hz){const T=beTeamOf(E,tg);E.sr=E.sr||{};if(E.sr[T]){push({k:"fail",s:i});return}E.sr[T]=1;push({k:"mvmsg",s:tg,n:tm.p[0],t:"¡Unas piedras puntiagudas rodean al equipo de {w}!"});return}
     let did=false;
     if(mv.heal){const b=me.mh;me.mh=Math.min(me.mx,me.mh+Math.round(me.mx*mv.heal/100));push({k:"heal",s:i,n:me.p[0],h:me.mh-b});did=true}
     if(mv.ail)did=beAil(E,tg,mv.ail,push,rng,true,i)||did;
@@ -116,7 +174,7 @@ function beUse(E,i,a,rng,push,acted,faint){
     let d;const cr=!special&&!axNoCrit(me,tm)&&rng()<(mv.crit?1/8:1/24)*(me.it==="scope"?2:1)*((me.it==="leek"&&/^(Farfetch|Sirfetch)/.test(me.p[0]))||(me.it==="lpunch"&&/^Chansey/.test(me.p[0]))?4:1)*(me.ab===105?2:1)*axCritK(me,tm);
     if(mv.fixed)d=mv.fixed;else if(mv.flv)d=me.l;else if(mv.half)d=Math.max(1,Math.floor(tm.mh/2));else if(mv.pct)d=Math.max(1,Math.floor(tm.mh*mv.pct/100));
     else{const phy=mv.cl!==2;let am=tm.ab===109&&!axMB(me)?1:STG(phy?v.st.atk:v.st.spa),dm=me.ab===109?1:STG(phy?ts.v.st.def:ts.v.st.spd);if(cr){am=Math.max(1,am);dm=Math.min(1,dm)}
-      d=Math.max(1,Math.round(me.ma*(phy?(me.na||1):(me.nsa||1)*bsSR(me.p))*bsDF(tm.p,phy)*(me.tera&&ty===me.tera&&mv.pw<60&&!mv.hits&&!(mv.pr>0)?60:mv.pw)/45*e*stab*(.85+rng()*.15)*(cr?(me.ab===97?2.25:1.5):1)*am/dm*(ts.v.g&&me.ab!==151&&me.ab!==242?.5:1)*(me.it==="lorb"?1.3:1)*(!phy&&tm.it==="avest"?2/3:1)/((phy?tm.nd:tm.nsd)||1)*(me.sts==="brn"&&mv.cl===1&&me.ab!==62?.5:1)*abAtk(me,mv,ty)*abDef(tm,ty,me)*axDmg(E,i,tg,me,tm,mv,ty,e,acted)*(pb&&h===1?.25:1)*(mv.spr?.75:1)*(typeof itDmg==="function"?itDmg(me,tm,mv,phy,e):1)))}
+      d=Math.max(1,Math.round(me.ma*(phy?(me.na||1):(me.nsa||1)*bsSR(me.p))*bsDF(tm.p,phy)*(me.tera&&ty===me.tera&&mv.pw<60&&!mv.hits&&!(mv.pr>0)?60:mv.pw)/45*e*stab*(.85+rng()*.15)*(cr?(me.ab===97?2.25:1.5):1)*am/dm*(ts.v.g&&me.ab!==151&&me.ab!==242?.5:1)*(me.it==="lorb"?1.3:1)*(!phy&&tm.it==="avest"?2/3:1)/((phy?tm.nd:tm.nsd)||1)*(me.sts==="brn"&&mv.cl===1&&me.ab!==62&&!mv.fac?.5:1)*abAtk(me,mv,ty)*abDef(tm,ty,me)*axDmg(E,i,tg,me,tm,mv,ty,e,acted)*(pb&&h===1?.25:1)*(mv.spr?.75:1)*(typeof itDmg==="function"?itDmg(me,tm,mv,phy,e):1)))}
     if(cr)crit++;
     if(d>0&&axZero(E,tg,tm,mv,me,push))d=0;
     if(mv.id==="206"&&d>=tm.mh&&tm.mh>1)d=tm.mh-1;
@@ -151,8 +209,9 @@ function beUse(E,i,a,rng,push,acted,faint){
     // Terremoto, Surf, Explosión… golpean a todos los que tocan (cada uno con un 75 % del daño); Explosión debilita al que la usa una sola vez
     const m2=Object.assign({},mv,{spr:1,kami:0,rech:0});push({k:"spread",s:i,n:me.p[0],all:beSPR9.has(String(mv.id))?1:0});
     for(const t of SP){if(E.over!=null)break;const s2=E.sd[t];if(s2.out||beAct(s2).mh<=0)continue;hit(t,m2)}
-    if(mv.kami)me.mh=0;if(mv.rech&&me.mh>0)v.rech=1;faint(i);return}
+    if(mv.kami)me.mh=0;if(mv.rech&&me.mh>0)v.rech=1;faint(i);if(rEnd&&me.mh>0)beAil(E,i,"cnf",push,rng,false,i);return}
   hit(tg,mv);
+  if(rEnd&&me.mh>0&&!v.cnf){push({k:"mvmsg",s:i,n:me.p[0],t:"¡{w} está agotado!"});beAil(E,i,"cnf",push,rng,false,i)}
 }
 function beTurn(E,acts,rng){
   const ev=[],push=o=>{o.snap=beSnap(E);ev.push(o)},N=E.sd.length,acted={};E._acts=acts;
@@ -193,7 +252,8 @@ function beRun(E,P,ev){
     if(m.mh>0&&m.it==="bsludge"){if(tys(m.p).includes("poison")){if(m.mh<m.mx){m.mh=Math.min(m.mx,m.mh+Math.max(1,Math.floor(m.mx/16)));push({k:"item",s:i,n:m.p[0],it:"bsludge"})}}else if(m.ab!==98){m.mh=Math.max(0,m.mh-Math.max(1,Math.floor(m.mx/8)));push({k:"item",s:i,n:m.p[0],it:"bsludgeD"})}}
     if(m.mh>0&&!m.sts&&m.it==="torb"&&!tys(m.p).some(t=>t==="poison"||t==="steel")){m.sts="tox";m.tox=0;push({k:"item",s:i,n:m.p[0],it:"torb"})}
     if(m.mh>0&&!m.sts&&m.it==="forb"&&!tys(m.p).includes("fire")){m.sts="brn";push({k:"item",s:i,n:m.p[0],it:"forb"})}
-    axEnd(E,i,push,rng,faint);beBerry(E,i,push)}
+    axEnd(E,i,push,rng,faint);beBerry(E,i,push);beSeedEnd(E,i,push,faint)}
+  beFutEnd(E,push,rng,faint);
   axField(E,push);
   E.sd.forEach(s2=>{s2.piv=0});
   for(let i=0;i<N;i++){const sd=E.sd[i];if(sd.out||sd.need)continue;if(beAct(sd).mh<=0){faint(i);if(sd.t.some(x=>x.mh>0))sd.need=1;else{sd.out=1;push({k:"out",s:i})}}}
@@ -206,6 +266,7 @@ function beSwap(E,acts){
     const cur=beAct(sd).mh>0;let k=/^s\d$/.test(a)?+a[1]:-1;if(!(sd.t[k]&&sd.t[k].mh>0&&!(cur&&k===sd.ai)))k=sd.t.findIndex((x,j)=>x.mh>0&&!(cur&&j===sd.ai));if(k<0){sd.need=0;return}
     const om=beAct(sd),old=om.p[0];axLeave(E,i,om);sd.ai=k;sd.v=beVol();sd.need=0;sd.t[k].played=1;sd.t[k].illOff=0;sd.t[k].illP=undefined;push({k:"send",s:i,n:sd.t[k].p[0],old:old,forced:cur?0:1});beEnter(E,i,push);if(!cur)axRecv(E,i,om,push)});
   if(E.pend){const P=E.pend;E.pend=null;return beRun(E,P,ev)}
+  E.sd.forEach((sd,i)=>{if(sd.out||sd.need||beAct(sd).mh>0)return;const m=beAct(sd);if(!m.fd){m.fd=1;push({k:"faint",s:i,n:m.p[0]})}if(sd.t.some(x=>x.mh>0))sd.need=1;else{sd.out=1;push({k:"out",s:i})}});
   beOver(E,push);return ev;
 }
 // clave de cada paso para los combates en linea (los cambios a mitad de turno llevan numero)
@@ -217,7 +278,7 @@ function aiPick(E,i){
   const tsd=E.sd[fo[0]],t=beAct(tsd),ok=m.m.map((mv,k)=>({mv:mv,k:k})).filter(o=>m.pp[o.k]>0);
   if(!ok.length)return "st";
   const sc=ok.map(o=>{const mv=o.mv;if((mv.id==="252"||mv.id==="660")&&(sd.v.tn|0)>0)return 1;if(mv.cl>0&&!mv.typeless&&effP(axTy(m,mv),t.p)===0)return 1;
-    if(mv.cl===0){if(mv.heal||mv.rest)return m.mh<m.mx*.4?140:3;if(mv.prot)return 14;if(mv.ail)return t.sts||(mv.ail==="cnf"&&tsd.v.cnf)?2:40;if(mv.ch.length){const s=mv.self?sd.v.st[mv.ch[0][0]]:tsd.v.st[mv.ch[0][0]];return Math.abs(s)>=2?3:22}return 4}
+    if(mv.cl===0){if(mv.seed)return tsd.v.seed!=null||tys(t.p).includes("grass")?1:35;if(mv.hz)return E.sr&&E.sr[beTeamOf(E,fo[0])]?1:28;if(mv.heal||mv.rest)return m.mh<m.mx*.4?140:3;if(mv.prot)return 14;if(mv.ail)return t.sts||(mv.ail==="cnf"&&tsd.v.cnf)?2:40;if(mv.ch.length){const s=mv.self?sd.v.st[mv.ch[0][0]]:tsd.v.st[mv.ch[0][0]];return Math.abs(s)>=2?3:22}return 4}
     return (mv.fixed||mv.flv||mv.half?55:mv.pw*(mv.hits?(mv.hits[0]+mv.hits[1])/2:1))*effP(mv.t,t.p)*(stabP(mv.t,m.p)?1.5:1)*(mv.ac?mv.ac/100:1)+8});
   // entrenadores (gimnasios, Liga, Torre…): casi siempre eligen el mejor movimiento, como en los juegos
   if(E.ai==="hard"&&Math.random()<.8){let bi=0;sc.forEach((v,z)=>{if(v>sc[bi])bi=z});return "m"+ok[bi].k}
@@ -293,6 +354,7 @@ async function bePlay(ev){
         else await say("¡"+an+" de "+who+" se ha activado!");
         break}
       case "msg":bePaint(e.snap);await say(e.t);break;
+      case "mvmsg":bePaint(e.snap);if(e.dm){hitFx($(sl.sp),1);snd("hit",1)}await say(String(e.t).replace(/\{w\}/g,who));break;
       case "form":{setSpr(i,e.snap);bePaint(e.snap);const el=$(sl.sp);
         if(e.kind==="mega"){snd("flash");if(!hubCalm()){const g=document.createElement("div");g.className="megafx";$("arena").querySelector(".bt").appendChild(g);await g.animate([{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(1)",offset:.5},{opacity:0,transform:"scale(1.6)"}],{duration:1200,easing:"ease-out"}).finished;g.remove()}snd("lvl");await say("¡"+who+" ha megaevolucionado en "+e.f+"!")}
         else{if(el)el.classList.add("dmax");snd("lvl");await say("¡"+who+" se ha "+(e.kind==="gmax"?"gigamaxizado":"dinamaxizado")+"! Durante 3 turnos tiene el doble de PS.")}break}

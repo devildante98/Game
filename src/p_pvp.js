@@ -13,9 +13,9 @@ const pvMk=team=>team.map(x=>{const m=beMon(PM[x.n],x.l,null,x.m);m.sh=x.sh?1:0;
 const gdBadge=g=>g&&typeof g==="object"&&g.t?'<span class="gtag" title="Gremio '+esc(g.t)+'">'+esc(String(g.i||"🛡️").slice(0,4))+' '+esc(String(g.t).slice(0,4))+'</span>':"";
 // ---- lobby ----
 const pvMe=()=>PR&&PR.peers().find(p=>p.sameTab);
-const pvOthers=()=>PR?PR.peers().filter(p=>!p.isMe&&p.kind==="viewer"&&p.presence&&p.presence.pvp&&p.presence.pvp.v===4):[];
+const pvOthers=()=>PR?PR.peers().filter(p=>!p.isMe&&p.kind==="viewer"&&p.presence&&p.presence.pvp&&p.presence.pvp.v===5):[];
 function pvPub(){if(!PR)return;if(!nickOk()){PR.presence({pvp:null}).catch(()=>{});return}
-  PR.presence({pvp:{v:4,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null}}).catch(()=>{})}
+  PR.presence({pvp:{v:5,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null}}).catch(()=>{})}
 function pvMsg(t){$("pvIn").innerHTML='<small class="mut">'+esc(t)+'</small>'}
 const _seenInv={};
 function pvIncoming(){
@@ -65,14 +65,14 @@ function pvAccept(peer){
 }
 function pvDecline(peer){const o0=pvOthers().find(p=>p.peer===peer),rm=o0&&o0.presence.pvp.ch?o0.presence.pvp.ch.room:"";PV.no={from:peer,room:rm,t:pvT()};pvPub();setTimeout(()=>{PV.no=null;pvPub()},8000);pvRender()}
 // ---- duelo 1 vs 1 (misma arena, motor y animaciones que los combates normales) ----
-const pvOpp=()=>{if(!D)return null;const p=D.DR.peers().find(x=>!x.isMe&&x.kind==="viewer"&&x.presence&&x.presence.pv&&x.presence.pv.v===4);return p?p.presence.pv:null};
+const pvOpp=()=>{if(!D)return null;const p=D.DR.peers().find(x=>!x.isMe&&x.kind==="viewer"&&x.presence&&x.presence.pv&&x.presence.pv.v===5);return p?p.presence.pv:null};
 // (8.0) se publica todo el historial del duelo: así el modo espectador puede seguirlo desde el principio
 function pvDPub(){const h={};Object.keys(D.hist).slice(-400).forEach(k=>{h[k]=D.hist[k]});D.DR.presence({pv:Object.assign({},D.base,{h:h})}).catch(()=>{})}
 const pvMy=()=>D.role==="A"?0:1;
 async function pvStart(role,room,seed){
   PV.st="duel";pvPub();
   let DR;try{DR=await PR.join(room)}catch(e){PV.st="idle";PV.ch=null;PV.ok=null;pvPub();pvMsg("No se pudo entrar en la sala del duelo.");return}
-  D={role:role,room:room,DR:DR,seed:seed,hist:{},E:null,playing:false,ready:false,over:false,t0:Date.now(),lastSeen:Date.now(),sw:false,waitSince:0,base:{v:4,md:PV.dmd||"c",n:pvClean(pvNick()),r:role,tr:trEnc(myLook()),team:pvTeamData()}};
+  D={role:role,room:room,DR:DR,seed:seed,hist:{},E:null,playing:false,ready:false,over:false,t0:Date.now(),lastSeen:Date.now(),sw:false,waitSince:0,base:{v:5,md:PV.dmd||"c",n:pvClean(pvNick()),r:role,tr:trEnc(myLook()),team:pvTeamData()}};
   fcd=true;updTeam();
   const a=$("arena");$("pvDuel").appendChild(a);a.hidden=false;arenaReset();
   $("pvLobby").hidden=true;$("pvDuel").hidden=false;$("pvVs").textContent="Duelo online";
@@ -269,8 +269,8 @@ const dvReq=()=>{const E=R2.E,sw=E.sd.some(s=>s.need);return [0,1,2,3].filter(i=
 const r2Msg=t=>{$("r2Msg").textContent=t};
 const r2NewCode=()=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";for(let i=0;i<5;i++)c+=A[Math.floor(Math.random()*A.length)];return c};
 const r2MyId=()=>{const p=R2&&R2.room.peers().find(x=>x.isMe);return p?p.peer:null};
-const r2Peers=()=>R2?R2.room.peers().filter(p=>p.presence&&p.presence.r2&&p.presence.r2.v===4&&(p.isMe||Date.now()-(p.updatedAt||0)<60000)):[];
-function r2Pub(){if(!R2)return;const h={};Object.keys(R2.hist).slice(-8).forEach(k=>{h[k]=R2.hist[k]});R2.room.presence({r2:{v:4,n:pvClean(pvNick()),tr:trEnc(myLook()),prs:PRS(),host:R2.host?1:0,seat:R2.seat,seatT:R2.seatT,team:pvTeamData(),start:R2.host&&R2.start?R2.start:null,h:h}}).catch(()=>{})}
+const r2Peers=()=>R2?R2.room.peers().filter(p=>p.presence&&p.presence.r2&&p.presence.r2.v===5&&(p.isMe||Date.now()-(p.updatedAt||0)<60000)):[];
+function r2Pub(){if(!R2)return;const h={};Object.keys(R2.hist).slice(-8).forEach(k=>{h[k]=R2.hist[k]});R2.room.presence({r2:{v:5,n:pvClean(pvNick()),tr:trEnc(myLook()),prs:PRS(),host:R2.host?1:0,seat:R2.seat,seatT:R2.seatT,team:pvTeamData(),start:R2.host&&R2.start?R2.start:null,h:h}}).catch(()=>{})}
 function r2Seats(){
   const own=[null,null,null,null];
   r2Peers().forEach(p=>{const v=p.presence.r2,s=v.seat;if(!(s>=0&&s<4)||!pvOkTeam(v.team))return;const c=own[s];if(!c||(v.seatT||0)<(c.presence.r2.seatT||0)||((v.seatT||0)===(c.presence.r2.seatT||0)&&p.peer<c.peer))own[s]=p});

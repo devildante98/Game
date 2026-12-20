@@ -280,7 +280,7 @@ function axEnter(E,i,push,rec){axSafe(()=>{const sd=E.sd[i],m=beAct(sd);if(!m||m
 function axLeave(E,i,old){axSafe(()=>{old.zh=1;if(old.ab0){old.ab=old.ab0;delete old.ab0}if(old.ab===256)axGasOff(E)})}
 function axGasOff(E){E.sd.forEach(s=>s.t.forEach(x=>{if(x.ab0){x.ab=x.ab0;delete x.ab0}}))}
 function axRecv(E,i,prev,push){axSafe(()=>{const m=beAct(E.sd[i]);if(!m||!prev||![222,223].includes(m.ab)||!prev.ab||[222,223,256,150,36].includes(prev.ab))return;m.ab=prev.ab;axSay(push,i,m,"¡{w} ha heredado {a} de "+prev.p[0]+"!");axEnter(E,i,push,1)})}
-function beEnter(E,i,push){axGasIn(E,i);beIntim(E,i,push);axEnter(E,i,push)}
+function beEnter(E,i,push){if(typeof beHz==='function'){beHz(E,i,push);const m=beAct(E.sd[i]);if(m&&m.mh<=0)return}axGasIn(E,i);beIntim(E,i,push);axEnter(E,i,push)}
 // ---------- bayas ----------
 const axNoBerry=(E,j)=>axFoesL(E,j).some(o=>[127,266,267].includes(o.m.ab));
 const axBerryK=m=>{let k=m.ab===82?1/3:.25;if(m.ab===247)k*=2;if(m.ab===167)k+=1/3;if(m.ab===180)k+=1/8;return k};

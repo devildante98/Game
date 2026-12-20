@@ -51,7 +51,7 @@ function cmqResult(win){
 seasonRes=function(win){if(RKQ.cur&&RKQ.cur.k==="r")cmqResult(win)};
 // ---- vestíbulo: se publica la búsqueda y el rango ----
 pvPub=function(){if(!PR)return;if(!nickOk()){PR.presence({pvp:null}).catch(()=>{});return}
-  PR.presence({pvp:{v:4,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null,
+  PR.presence({pvp:{v:5,prs:PRS(),n:pvClean(pvNick()),tr:trEnc(myLook()),gd:myGuildBadge(),tm:pvTeamData().map(x=>({n:x.n,l:x.l})),st:PV.st,ch:PV.ch,ok:PV.ok,no:PV.no,inv:PV.inv,md:pvMd(),lt:PV.lt||null,
     q:RKQ.q,rk:{p:cmqMyP(),b:S.cmqBest|0}}}).catch(()=>{})};
 // en la Clasificatoria todos los Pokémon (los tuyos y los del rival) van a Nv50
 // (los dos equipos pasan por pvOkTeam justo antes de crear el combate: ahí se igualan, igual en los dos navegadores)

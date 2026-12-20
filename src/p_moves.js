@@ -46,6 +46,20 @@ function mvParse(r){
   return m;
 }
 GD.MV.forEach(r=>{const m=mvParse(r);MVD[m.id]=m;MVX.push(m)});
+// (9.56) movimientos que faltaban (se añaden al final de la lista para no mover los demás)
+[[73,"Drenadoras","g",0,90,10,0,0,"s",""],[446,"Trampa Rocas","r",0,0,20,0,0,"s",""],[851,"Teraexplosión","n",80,100,10,0,2,"b",""]].forEach(r=>{if(!MVD[r[0]]){const m=mvParse(r);MVD[m.id]=m;MVX.push(m)}});
+MVD["73"].seed=1;MVD["446"].hz="sr";
+{const D={"73":"Cada turno quita 1/8 de los PS al rival y te los da (no afecta al tipo Planta)","446":"Daña a cada Pokémon rival que salga al combate (más a los débiles a Roca)",
+  "851":"Si tu Pokémon se ha teracristalizado, es de su teratipo y usa su mejor ataque","263":"Doble de potencia si estás quemado, envenenado o paralizado (y la quemadura no le resta)",
+  "360":"Más potencia cuanto más lento seas que el rival (hasta 150)","248":"Golpea dos turnos después","353":"Golpea dos turnos después",
+  "661":"Protege y envenena a quien te ataque por contacto","596":"Protege y hiere a quien te ataque por contacto","588":"Protege y baja el Ataque de quien te ataque por contacto",
+  "792":"Protege y baja mucho la Defensa de quien te ataque por contacto","852":"Protege y baja la Velocidad de quien te ataque por contacto","908":"Protege y quema a quien te ataque por contacto",
+  "467":"Desaparece un turno y ataca al siguiente; atraviesa Protección","566":"Desaparece un turno y ataca al siguiente; atraviesa Protección"};
+  ["37","80","200","833"].forEach(k=>D[k]="Ataca 2 o 3 turnos seguidos y después te confunde");
+  ["13","76","130","143","553","554","669","800","905"].forEach(k=>{if(!D[k])D[k]="Se prepara un turno y ataca en el siguiente"});
+  ["19","340","507"].forEach(k=>D[k]="Vuela un turno (casi nada le alcanza) y ataca en el siguiente");D["91"]="Se oculta bajo tierra un turno y ataca en el siguiente";D["291"]="Bucea un turno y ataca en el siguiente";
+  D["76"]=D["669"]="Se prepara un turno y ataca en el siguiente (sin esperar con sol)";D["905"]="Sube el At. Esp. y ataca al turno siguiente (sin esperar con lluvia)";D["800"]="Sube el At. Esp. y ataca al turno siguiente";D["130"]="Sube la Defensa y ataca al turno siguiente";
+  Object.keys(D).forEach(k=>{if(MVD[k])MVD[k].dsc=D[k]})}
 // Ataque Especial y Defensa Especial separados del Ataque y la Defensa (datos oficiales de PokeAPI)
 {const STCH=__STCH__;Object.keys(STCH).forEach(id=>{const m=MVD[id];if(m&&m.ch.length)m.ch=STCH[id].map(x=>[x[0],x[1]])})}
 const STRUG={id:"forc",n:"Forcejeo",t:"normal",pw:50,ac:0,pp:1,pr:0,cl:1,fx:"c",ch:[],rec:25,typeless:1};
@@ -105,6 +119,7 @@ function mvEff(m){
   const o=[];
   if(m.prot)o.push("Te protege de los ataques este turno");
   if(m.rest)o.push("Recupera todos los PS pero se duerme 2 turnos");
+  if(m.dsc)o.push(m.dsc);
   if(m.heal)o.push("Recupera el "+m.heal+"% de los PS");
   if(m.drain)o.push("Absorbe el "+m.drain+"% del daño causado");
   if(m.rec)o.push("Retroceso del "+m.rec+"%");

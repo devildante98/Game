@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.54"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.55"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797808768">
+<meta name="game-build" content="1797809463">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4359,7 +4359,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.54</small>
+    <small class="pcver">Versión 9.55</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9032,7 +9032,7 @@ const AR=[
 {t:1500000,it:{ub:5,hpot:3,cand:1}},
 {t:15000000,it:{ub:8,mpot:5,cand:3}},
 {t:120000000,it:{mrev:5,cand:8,mb:2}},
-{t:500000000,it:{mrev:8,cand:20,mb:6}}];
+{t:500000000,it:{mrev:8,cand:20,mb:6}}];const AR_H=[.1,.25,.5,1,2,4],achRw=d=>{const r=AR[d]||AR[0];let p=0;try{p=tps()/(window.UTX?UTX.boost():1)}catch(e){}return {t:Math.max(r.t,Math.round(p*3600*(AR_H[d]||0))),it:r.it}};
 const LEGN=P.filter(p=>p[2]==="L").length;
 const maxLv=()=>Object.keys(S.lv||{}).reduce((a,n)=>S.owned[n]?Math.max(a,(S.lv[n]&&S.lv[n].l)||1):a,Object.keys(S.owned).length?1:0);
 // [id, icono, nombre, texto ({g} = objetivo), progreso, niveles [objetivo, dificultad], "x" = extra (no hace falta para el prestigio)]
@@ -9131,7 +9131,7 @@ function qUI(){
     const k=achLv(a),n=a[5].length;tot+=n;got+=k;
     if(k>=n)return '<div class="qc claimed"><div class="qhead"><b>'+a[1]+' '+a[2]+(a[6]==="x"?' <small title="No hace falta para el prestigio">(extra · no cuenta para el prestigio)</small>':'')+'</b><small>Nivel '+n+'/'+n+'</small></div><small>✅ ¡Logro completado del todo!</small></div>';
     const g=a[5][k][0],df=a[5][k][1],v=a[4](),ok=v>=g;
-    return '<div class="qc'+(ok?' ready':'')+'"><div class="qhead"><b>'+a[1]+' '+a[2]+(a[6]==="x"?' <small title="No hace falta para el prestigio">(extra · no cuenta para el prestigio)</small>':'')+'</b><small>Nivel '+(k+1)+'/'+n+'</small></div><small>'+a[3].replace("{g}",fmt(g))+'</small><div class="bar"><i style="width:'+Math.min(100,v/g*100)+'%"></i></div><small>'+fmt(Math.min(v,g))+' / '+fmt(g)+' · Dificultad <span class="qstar">'+"★".repeat(df+1)+'</span></small><small>🎁 '+rwTxt(AR[df])+'</small><div class="qbtn"><button data-ac="'+a[0]+'"'+(ok?'':' disabled')+'>Reclamar</button></div></div>';
+    return '<div class="qc'+(ok?' ready':'')+'"><div class="qhead"><b>'+a[1]+' '+a[2]+(a[6]==="x"?' <small title="No hace falta para el prestigio">(extra · no cuenta para el prestigio)</small>':'')+'</b><small>Nivel '+(k+1)+'/'+n+'</small></div><small>'+a[3].replace("{g}",fmt(g))+'</small><div class="bar"><i style="width:'+Math.min(100,v/g*100)+'%"></i></div><small>'+fmt(Math.min(v,g))+' / '+fmt(g)+' · Dificultad <span class="qstar">'+"★".repeat(df+1)+'</span></small><small>🎁 '+rwTxt(achRw(df))+'</small><div class="qbtn"><button data-ac="'+a[0]+'"'+(ok?'':' disabled')+'>Reclamar</button></div></div>';
   }).join("");
   $("achSum").textContent=got+" / "+tot+" conseguidos";
   prsUI();
@@ -9150,7 +9150,7 @@ $("qList").addEventListener("click",e=>{
 $("achList").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||!b.dataset.ac)return;
   const a=ACHS().find(x=>x[0]===b.dataset.ac);if(!a||!achReady(a))return;
-  const r=AR[a[5][achLv(a)][1]];S.ach=S.ach||{};S.ach[a[0]]=achLv(a)+1;grant(r);snd("lvl");toast("🏅 "+a[2]+": has recibido "+rwTxt(r));save();render();
+  const r=achRw(a[5][achLv(a)][1]);S.ach=S.ach||{};S.ach[a[0]]=achLv(a)+1;grant(r);snd("lvl");toast("🏅 "+a[2]+": has recibido "+rwTxt(r));save();render();
 });
 // ================= prestigio =================
 const fdec=x=>String(Math.round(x*100)/100).replace(".",",");
@@ -9183,8 +9183,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.54";
+const GAME_VER="9.55";
 const NEWS=[
+{v:"2026-12-20-9.55",ver:"9.55",at:"2026-12-21T00:31",t:"🏅 Logros según tu pueblo",l:["Los tickets de los logros ahora crecen con la producción de tu pueblo: cada nivel da su premio fijo o unas horas de producción, lo que sea mayor.","Según las estrellas del nivel: ★ 6 minutos, ★★ 15 minutos, ★★★ 30 minutos, ★★★★ 1 hora, ★★★★★ 2 horas y ★★★★★★ 4 horas de producción.","Se cuenta tu producción normal, sin el ×2 del Estadio. Los objetos de cada nivel no cambian.","En la lista de logros ya ves cuántos tickets te dará cada nivel con tu pueblo de ahora."]},
 {v:"2026-12-20-9.54",ver:"9.54",at:"2026-12-21T00:18",t:"🕛 Premios a medianoche sin recargar",l:["Si estás jugando a las 00:00 (hora de España), el regalo diario del nuevo día te salta solo en menos de un minuto, sin recargar la página.","La noche del domingo al lunes también te llegan solos los premios del Torneo semanal y de las clasificaciones de minijuegos y Casino.","Si estás en un combate o con otra ventana abierta, aparecen en cuanto termines.","Con cuenta, los tickets de estos premios se calculan con tu producción normal (el ×2 del Estadio no cuenta), así que cobrarlos antes o después no cambia lo que recibes."]},
 {v:"2026-12-19-9.53.2",ver:"9.53.2",at:"2026-12-19T15:01",t:"🔧 Arreglos en los combates",l:["Movimientos con retroceso (Doble Filo, Envite Ígneo, Pájaro Osado…): ahora el retroceso se calcula con el daño que de verdad haces. Si al rival le quedaba 1 PS, apenas pierdes vida.","Ida y Vuelta, Voltiocambio, Viraje y Última Palabra: el cambio se hace justo después del golpe, como en los juegos. Si eres más rápido, el ataque del rival lo recibe el Pokémon que entra.","El cambio inmediato también funciona en los duelos en línea y en los combates dobles, y el retroceso corregido también se aplica en la Guerra de Gremios y la Supervivencia. Gracias a Lexik por avisar."]},
 {v:"2026-12-18-9.53.1",ver:"9.53.1",at:"2026-12-18T10:28",t:"🛡️ Más seguridad contra las trampas",l:["El servidor revisa mucho mejor cada partida que se guarda: ya no deja entrar tickets, Pokémon, legendarios ni variocolores que no se hayan conseguido jugando.","Los premios grandes (logros, calendario de Adviento y jefe del gremio) los cuenta el servidor y solo se pueden cobrar una vez.","Pasar a una cuenta una partida jugada sin cuenta solo funciona si es una partida normal; si tiene progreso imposible, la cuenta empieza de cero.","Los números del perfil público y de las clasificaciones (Pokédex, variocolores, victorias, tiradas, horas y prestigio) los pone ahora el servidor a partir de tu partida guardada.","Si juegas limpio no notarás ningún cambio."]},
@@ -9767,7 +9768,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797808768";
+const GAME_B="1797809463";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -13920,7 +13921,7 @@ function claimAllMis(){const dm=dmEnsure();let n=0;
   if(n){snd("win");toast("🎁 Has reclamado "+n+" misi"+(n===1?"ón":"ones")+" de una vez.");save();render()}return n}
 function claimAllAch(){let n=0,guard=0;S.ach=S.ach||{};
   // un logro puede tener varios niveles listos: se reclaman todos
-  for(let again=true;again&&guard<500;guard++){again=false;ACHS().forEach(a=>{if(!achReady(a))return;const r=AR[a[5][achLv(a)][1]];S.ach[a[0]]=achLv(a)+1;grant(r);n++;again=true})}
+  for(let again=true;again&&guard<500;guard++){again=false;ACHS().forEach(a=>{if(!achReady(a))return;const r=achRw(a[5][achLv(a)][1]);S.ach[a[0]]=achLv(a)+1;grant(r);n++;again=true})}
   if(n){snd("lvl");toast("🏅 Has reclamado "+n+" logro"+(n===1?"":"s")+" de una vez.");save();render()}return n}
 function claimAllUI(){
   const add=(listId,id,fn)=>{const L=$(listId);if(!L)return null;let b=$(id);if(!b){b=document.createElement("button");b.id=id;b.type="button";b.className="claimall";b.onclick=()=>{fn();claimAllUI()};L.before(b)}return b};
@@ -29453,7 +29454,7 @@ const GUIA=[
  {k:"prg",ic:"🏅",n:"Progreso",d:"Pase, misiones, logros y prestigio.",steps:[
   {go:"h:prg/passP",since:"9.48.1",t:"🎫 Pase de temporada",d:"Cada mes, un pase con 30 niveles y premios cada vez mejores. En el nivel 30, un legendario variocolor. La experiencia se gana con casi todo, y sobre todo combatiendo: +30 por combate ganado, +20 extra contra entrenadores y hasta +50 en PVP (máximo 1.500 al día por combates)."},
   {go:"h:prg/qP",t:"📅 Misiones diarias",d:"Cada día, una Fácil, una Normal y una Difícil (puedes cambiar 2 al día). Al reclamar las 3 se abre el cofre diario, y las ★ de la semana abren los cofres semanales."},
-  {go:"h:prg/achP",t:"🏅 Logros",d:"Objetivos a largo plazo por niveles. Cuantas más ★ tiene un logro, mejor es su premio. Usa «Reclamar todos»."},
+  {go:"h:prg/achP",since:"9.55",t:"🏅 Logros",d:"Objetivos a largo plazo por niveles. Cuantas más ★ tiene un logro, mejor es su premio. Los tickets crecen con tu pueblo: cada nivel da su premio fijo o unas horas de tu producción (de 6 minutos con ★ a 4 horas con ★★★★★★), lo que sea mayor. El ×2 del Estadio no cuenta. Usa «Reclamar todos»."},
   {go:"h:prg/prsP",t:"🌟 Prestigio",d:"Con todos los logros (los «extra» no hacen falta) puedes reiniciar la partida para subir de prestigio: ventajas para siempre y logros nuevos. ¡Si reinicias sin tenerlos todos, lo pierdes todo!"}]},
  {k:"trn",ic:"🧑",n:"Tu entrenador",d:"Aspecto, tarjeta, vitrina, aspectos de Poké Ball y base secreta.",steps:[
   {go:"h:trn/trP",t:"🧑 Tu entrenador",d:"Personaliza cara, pelo, ropa y accesorios. Sale en tus combates y los demás lo ven en el PVP. Guarda hasta 5 conjuntos."},
@@ -29945,7 +29946,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.54";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.55";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

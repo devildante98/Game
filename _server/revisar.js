@@ -18,10 +18,14 @@ const LOGROS0 = new Map(D.logros0.map(([id, ds]) => [id, ds]));
 // del presupuesto diario). Sin prestigio, con la tabla exacta del juego; con prestigio los logros se generan al azar,
 // así que se cuenta el premio más alto posible de cada nivel (12 logros como mucho, de hasta 5 niveles).
 // (9.53.1) reg: niveles que el servidor ya ha pagado (cred.ach): bajar un logro y volver a subirlo ya no lo paga otra vez
+// horas de producción de cada dificultad de logro (las mismas que el juego, AR_H)
+const AR_H = [0.1, 0.25, 0.5, 1, 2, 4];
 function creditoLogros(prev, next, reg) {
   const p0 = prev.ach && typeof prev.ach === "object" ? prev.ach : {}, p1 = next.ach && typeof next.ach === "object" ? next.ach : {};
   const r0 = reg && typeof reg === "object" ? reg : {};
   const prs = E.prs(next), extra = prs >= 3 ? 1 : 0;
+  // (9.55) cada nivel da lo fijo o unas horas de producción del pueblo (sin el ×2 del Estadio), lo que sea mayor
+  const prod = Math.max(E.tps(prev), E.tps(next));
   let t = 0, mb = 0, cand = 0, niveles = 0, ids = 0;
   for (const id in p1) {
     const a = Math.max(0, Math.floor(n(p0[id])), Math.floor(n(r0[id]))), b = Math.min(prs ? 5 : 10, Math.floor(n(p1[id])));
@@ -31,7 +35,7 @@ function creditoLogros(prev, next, reg) {
       let d;
       if (!prs) { const ds = LOGROS0.get(id); if (!ds || k >= ds.length) continue; d = ds[k]; } else d = k === 0 ? Math.min(5, extra) : Math.min(5, 4 + extra);
       const r = D.AR[d] || {t: 0, it: {}};
-      t += n(r.t); mb += n((r.it || {}).mb); cand += n((r.it || {}).cand); niveles++;
+      t += Math.max(n(r.t), prod * 3600 * (AR_H[d] || 0)); mb += n((r.it || {}).mb); cand += n((r.it || {}).cand); niveles++;
     }
   }
   return {t: Math.round(t * E.RMUL(prev)), mb, cand, niveles};

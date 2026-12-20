@@ -2956,7 +2956,7 @@ function qUI(){
     const k=achLv(a),n=a[5].length;tot+=n;got+=k;
     if(k>=n)return '<div class="qc claimed"><div class="qhead"><b>'+a[1]+' '+a[2]+(a[6]==="x"?' <small>(extra)</small>':'')+'</b><small>Nivel '+n+'/'+n+'</small></div><small>✅ ¡Logro completado del todo!</small></div>';
     const g=a[5][k][0],df=a[5][k][1],v=a[4](),ok=v>=g;
-    return '<div class="qc'+(ok?' ready':'')+'"><div class="qhead"><b>'+a[1]+' '+a[2]+(a[6]==="x"?' <small>(extra)</small>':'')+'</b><small>Nivel '+(k+1)+'/'+n+'</small></div><small>'+a[3].replace("{g}",fmt(g))+'</small><div class="bar"><i style="width:'+Math.min(100,v/g*100)+'%"></i></div><small>'+fmt(Math.min(v,g))+' / '+fmt(g)+' · Dificultad <span class="qstar">'+"★".repeat(df+1)+'</span></small><small>🎁 '+rwTxt(AR[df])+'</small><div class="qbtn"><button data-ac="'+a[0]+'"'+(ok?'':' disabled')+'>Reclamar</button></div></div>';
+    return '<div class="qc'+(ok?' ready':'')+'"><div class="qhead"><b>'+a[1]+' '+a[2]+(a[6]==="x"?' <small>(extra)</small>':'')+'</b><small>Nivel '+(k+1)+'/'+n+'</small></div><small>'+a[3].replace("{g}",fmt(g))+'</small><div class="bar"><i style="width:'+Math.min(100,v/g*100)+'%"></i></div><small>'+fmt(Math.min(v,g))+' / '+fmt(g)+' · Dificultad <span class="qstar">'+"★".repeat(df+1)+'</span></small><small>🎁 '+rwTxt(achRw(df))+'</small><div class="qbtn"><button data-ac="'+a[0]+'"'+(ok?'':' disabled')+'>Reclamar</button></div></div>';
   }).join("");
   $("achSum").textContent=got+" / "+tot+" conseguidos";
   prsUI();
@@ -2975,7 +2975,7 @@ $("qList").addEventListener("click",e=>{
 $("achList").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b||!b.dataset.ac)return;
   const a=ACHS().find(x=>x[0]===b.dataset.ac);if(!a||!achReady(a))return;
-  const r=AR[a[5][achLv(a)][1]];S.ach=S.ach||{};S.ach[a[0]]=achLv(a)+1;grant(r);snd("lvl");toast("🏅 "+a[2]+": has recibido "+rwTxt(r));save();render();
+  const r=achRw(a[5][achLv(a)][1]);S.ach=S.ach||{};S.ach[a[0]]=achLv(a)+1;grant(r);snd("lvl");toast("🏅 "+a[2]+": has recibido "+rwTxt(r));save();render();
 });
 // ================= prestigio =================
 const fdec=x=>String(Math.round(x*100)/100).replace(".",",");

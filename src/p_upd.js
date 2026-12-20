@@ -1190,7 +1190,7 @@ function claimAllMis(){const dm=dmEnsure();let n=0;
   if(n){snd("win");toast("🎁 Has reclamado "+n+" misi"+(n===1?"ón":"ones")+" de una vez.");save();render()}return n}
 function claimAllAch(){let n=0,guard=0;S.ach=S.ach||{};
   // un logro puede tener varios niveles listos: se reclaman todos
-  for(let again=true;again&&guard<500;guard++){again=false;ACHS().forEach(a=>{if(!achReady(a))return;const r=AR[a[5][achLv(a)][1]];S.ach[a[0]]=achLv(a)+1;grant(r);n++;again=true})}
+  for(let again=true;again&&guard<500;guard++){again=false;ACHS().forEach(a=>{if(!achReady(a))return;const r=achRw(a[5][achLv(a)][1]);S.ach[a[0]]=achLv(a)+1;grant(r);n++;again=true})}
   if(n){snd("lvl");toast("🏅 Has reclamado "+n+" logro"+(n===1?"":"s")+" de una vez.");save();render()}return n}
 function claimAllUI(){
   const add=(listId,id,fn)=>{const L=$(listId);if(!L)return null;let b=$(id);if(!b){b=document.createElement("button");b.id=id;b.type="button";b.className="claimall";b.onclick=()=>{fn();claimAllUI()};L.before(b)}return b};

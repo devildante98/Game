@@ -109,7 +109,7 @@ const GUIA=[
  {k:"prg",ic:"🏅",n:"Progreso",d:"Pase, misiones, logros y prestigio.",steps:[
   {go:"h:prg/passP",since:"9.48.1",t:"🎫 Pase de temporada",d:"Cada mes, un pase con 30 niveles y premios cada vez mejores. En el nivel 30, un legendario variocolor. La experiencia se gana con casi todo, y sobre todo combatiendo: +30 por combate ganado, +20 extra contra entrenadores y hasta +50 en PVP (máximo 1.500 al día por combates)."},
   {go:"h:prg/qP",t:"📅 Misiones diarias",d:"Cada día, una Fácil, una Normal y una Difícil (puedes cambiar 2 al día). Al reclamar las 3 se abre el cofre diario, y las ★ de la semana abren los cofres semanales."},
-  {go:"h:prg/achP",t:"🏅 Logros",d:"Objetivos a largo plazo por niveles. Cuantas más ★ tiene un logro, mejor es su premio. Usa «Reclamar todos»."},
+  {go:"h:prg/achP",since:"9.55",t:"🏅 Logros",d:"Objetivos a largo plazo por niveles. Cuantas más ★ tiene un logro, mejor es su premio. Los tickets crecen con tu pueblo: cada nivel da su premio fijo o unas horas de tu producción (de 6 minutos con ★ a 4 horas con ★★★★★★), lo que sea mayor. El ×2 del Estadio no cuenta. Usa «Reclamar todos»."},
   {go:"h:prg/prsP",t:"🌟 Prestigio",d:"Con todos los logros (los «extra» no hacen falta) puedes reiniciar la partida para subir de prestigio: ventajas para siempre y logros nuevos. ¡Si reinicias sin tenerlos todos, lo pierdes todo!"}]},
  {k:"trn",ic:"🧑",n:"Tu entrenador",d:"Aspecto, tarjeta, vitrina, aspectos de Poké Ball y base secreta.",steps:[
   {go:"h:trn/trP",t:"🧑 Tu entrenador",d:"Personaliza cara, pelo, ropa y accesorios. Sale en tus combates y los demás lo ven en el PVP. Guarda hasta 5 conjuntos."},

@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.59"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.60"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797813366">
+<meta name="game-build" content="1797814021">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4381,7 +4381,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.59</small>
+    <small class="pcver">Versión 9.60</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9285,8 +9285,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.59";
+const GAME_VER="9.60";
 const NEWS=[
+{v:"2026-12-21-960",ver:"9.60",at:"2026-12-21T01:46",t:"💻 Mamá te enseña los retos del PC",tt:"Modo Locke y Modo Random explicados al empezar la Exploración",l:["💻 Al empezar una partida de Exploración, mamá sube por la escalera, te lleva al PC de tu habitación y te explica los retos de partida: el Modo Locke y el Modo Random.","🔒 Te recuerda que los retos solo se pueden activar antes de bajar la escalera, y puedes abrir el PC en ese momento. Luego mamá vuelve a bajar y todo sigue como siempre.","📖 La guía también lo explica en la sección de Exploración."]},
 {v:"2026-12-21-959",ver:"9.59",at:"2026-12-21T01:36",t:"🎲 Nuevo modo PVP: Combate aleatorio",tt:"Equipos al azar montados para cada jugador, como en Showdown",l:["🎲 En el PVP hay un tercer botón, Combate aleatorio: buscas rival y, antes de empezar, a cada uno se le monta un equipo de 6 Pokémon al azar, ya preparado.","⚙️ Cada Pokémon lleva ataques de su tipo y de cobertura (a veces uno de apoyo), naturaleza, objeto y habilidad. Los más flojos van a más nivel (de Nv70 a Nv100) para que esté equilibrado.","🔒 Ninguno de los dos puede elegir ni cambiar los equipos: salen de una semilla que ponen los dos jugadores a la vez.","🙌 No da puntos de Clasificatoria y no necesitas tener equipo. Al empezar verás qué te ha tocado."]},
 {v:"2026-12-21-958",ver:"9.58",at:"2026-12-21T01:19",t:"🗂️ Menús más ordenados y prestigio más fácil",tt:"Centro Pokémon con menú propio y prestigio con el 60 % de los logros",l:["🏥 El Centro Pokémon tiene ahora su propio menú, junto a la Guardería, la Zona de entrenamiento y tu compañero. En la pantalla de Combate hay un botón directo para curar (se pone rojo si tu equipo está herido).","🧭 La Exploración tiene su propio menú (o el botón Explorar de abajo), con las Expediciones y la Zona Safari.","🏆 Gimnasios y Liga reúne los Gimnasios, la Liga, la Torre Batalla, los Pokémon dominantes y el Salón de la Fama. El Mercader pasa a Mochila y tiendas.","🌟 Prestigio: ya no hace falta completar todos los logros, basta con el 60 % de los niveles. Al reiniciar conservas tu equipo (hasta 6 Pokémon, a nivel 5) y tu Pokédex, y empiezas con 2.000.000 🎟️ por cada nivel de prestigio.","🛡️ El servidor comprueba que tienes los logros necesarios antes de subir de prestigio.","🔧 Arreglado: la ventana del premio de la Guerra de Gremios no tenía botón y dejaba el juego bloqueado. Ahora cualquier ventana sin botón se puede cerrar."]},
 {v:"2026-12-21-957",ver:"9.57",at:"2026-12-21T00:58",t:"📬 Buzón de objetos",tt:"Envía objetos a otros jugadores",l:["📬 Nuevo en Social: el Buzón. Escribe el apodo de otro jugador, elige objetos de tu Mochila y envíale un paquete.","📦 Solo se pueden enviar objetos (ni Pokémon ni tickets): hasta 8 objetos distintos por paquete y 10 paquetes al día.","📥 Los paquetes llegan al buzón de quien los recibe (te avisamos al momento) y los recoge cuando quiera.","↩️ Si no se recoge en 7 días, el paquete vuelve solo a quien lo envió. Mientras tanto, puedes cancelar el envío.","🛡️ Todo lo hace el servidor, así que nadie puede duplicar ni inventar objetos. Necesitas cuenta (de al menos 1 día) para enviar."]},
@@ -9874,7 +9875,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797813366";
+const GAME_B="1797814021";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -18471,7 +18472,31 @@ STX.intro=()=>{const f=stSt().f;if(f.woke&&EX.map==="casa")return STX.introMama(
   return stRun(async()=>{await sFade("fade",300);exLoad("casa_up",4,3,"d");EX.banner=null;await sFade("fadein",700);await sCard(0);
     await sSay(["…","¡Bip, bip, bip! El despertador suena sin parar.","¡Hoy es el día! La Profesora Vega te ha prometido tu primer Pokémon.","Desde abajo llega el olor del desayuno… y la voz de mamá llamándote."]);
     await sSay(S_("Mamá","¡Venga, dormilón, baja ya! ¡Que se enfría el desayuno!"));
-    f.woke=1;save();await sSay(["(Baja por la escalera de la esquina para ir con mamá.)"])})};
+    f.woke=1;save();await STX.pcMama()})};
+// (9.60) mamá sube por la escalera, te lleva al PC y te explica los retos (Modo Locke y Modo Random); luego vuelve a bajar
+STX.pcMama=async()=>{const f=stSt().f;EX._lkHint=1;
+  if(EX.map!=="casa_up"||f.pcMama||(typeof lkLocked==="function"&&lkLocked())||EX.x!==4||EX.y!==3){await sSay(["(Baja por la escalera de la esquina para ir con mamá.)"]);return}
+  f.pcMama=1;save();
+  await sSay(["Se oyen pasos subiendo la escalera…"]);snd("ui");
+  const m=sAdd("mama_up",1,2,"d","Mamá",STO_L.mama);await sW(250);await sAlert(m);
+  await sWalkN(m,["r","r","d"]);m.f="r";EX.f="l";
+  await sSay(S_("Mamá","¡Ya decía yo que no bajabas! Antes de nada, una cosa importante.","¿Ves el ordenador de tu escritorio? Ven, que te lo enseño."));
+  // vas al PC (mamá te sigue) y te quedas mirándolo
+  for(const d of ["r","r","u"]){const ox=EX.x,oy=EX.y;await Promise.all([sPStep(d),d==="u"?null:sStepN(m,dirTo(m.px,m.py,ox,oy))])}
+  EX.f="r";m.f="r";
+  await sSay(S_("Mamá","En tu PC puedes elegir los «Retos de partida» para esta aventura.","Son opcionales: si no tocas nada, juegas de forma normal."));
+  const i=await sChoice("¿Te explico los retos?",[{t:"¡Sí, cuéntame!"},{t:"Ya lo sé, gracias"}]);
+  if(i===0)await sSay(S_("Mamá","🔒 El Modo Locke es un reto difícil: solo puedes capturar el primer Pokémon de cada zona, tienes que ponerles mote…","…y si uno se debilita, se va para siempre al Cementerio del PC. ¡Para entrenadores con nervios de acero!",
+    "🎲 El Modo Random hace que los Pokémon salvajes y los equipos de los entrenadores salgan al azar, de cualquier generación. ¡Cada partida es distinta!",
+    "Puedes activar los dos a la vez y elegir sus reglas una a una."));
+  await sSay(S_("Mamá","Pero ojo: los retos solo se pueden activar ahora, antes de bajar la escalera.","En cuanto bajes, se quedan fijados para toda la partida. Después solo podrás desactivarlos.","Para usar el PC, ponte delante de él y pulsa para interactuar."));
+  const o=await sChoice("¿Quieres mirar los retos en el PC ahora?",[{t:"Sí, abrir el PC"},{t:"Ahora no"}]);
+  await sSay(S_("Mamá","¡Pues te espero abajo con el desayuno! No tardes, que se enfría."));
+  // mamá vuelve a la escalera y baja
+  await sWalkN(m,["l","l","l","u","l"]);await sFade("fade",250);sDel("mama_up");snd("ui");await sFade("fadein",300);
+  EX.f="r";
+  if(o===0&&typeof lkOpen==="function"){snd("ui");lkOpen()}
+  else await sSay(["(El PC está delante de ti. Cuando quieras, baja por la escalera de la esquina para ir con mamá.)"])};
 STX.introMama=()=>stRun(async()=>{const m=stN("mama");if(m){await sAlert(m);await sApproach(m)}
   await sSay(S_("Mamá","¡Por fin te despiertas! Te he oído bajar la escalera como un Tauros.","¡Hoy es el gran día! La Profesora Vega ha llamado esta mañana. Dice que tiene algo muy importante que pedirte.","Su laboratorio es el edificio blanco de la parte de arriba del pueblo.","Ah, y llévate esto. ¡Quien sale de viaje nunca va sin Pociones!"));
   await sSay(["¡Recibes "+sGive({it:{pot:5}})+"!"]);
@@ -29804,6 +29829,7 @@ const GUIA=[
   {go:"h:adv/hofP",t:"🏛️ Salón de la Fama",d:"Cada Liga que ganas guarda aquí tu equipo para siempre, y los demás pueden verlo en tu perfil."}]},
  {k:"xpl",ic:"🧭",n:"Exploración",d:"La historia de la región de Alba, las expediciones y la Zona Safari.",steps:[
   {go:"h:xpl/explP",since:"9.58",t:"🗺️ Exploración",d:"Tiene su propio menú (🧭 Exploración, o el botón Explorar de abajo) con las Expediciones y la Zona Safari. Vive la historia de la región de Alba: recorre rutas y cuevas, habla con la gente, combate en la hierba alta y contra entrenadores, y busca objetos escondidos que se renuevan cada día. Moverse: flechas o WASD · correr: Mayús o X · hablar: Espacio o Intro · minimapa: M · mapa: N · equipo y mochila: I."},
+  {go:"h:xpl/explP",since:"9.60",t:"🔒🎲 Retos de partida (Modo Locke y Modo Random)",d:"Al empezar una partida de Exploración te despiertas en tu habitación y mamá sube a enseñarte <b>el PC de tu escritorio</b>. Ahí eliges los retos: el <b>Modo Locke</b> (solo el primer Pokémon de cada zona, motes y muerte permanente) y el <b>Modo Random</b> (Pokémon salvajes y entrenadores al azar). Son opcionales y solo se activan <b>antes de bajar la escalera</b>: después quedan fijados para toda la partida. Si ya empezaste, crea una Partida nueva para usarlos."},
   {go:"h:xpl/expP",t:"🧭 Expediciones",d:"Manda a explorar a los Pokémon que no usas (1, 4 u 8 horas). Vuelven con tickets, objetos y experiencia; si su tipo encaja con el lugar, traen más."},
   {go:"h:xpl/safP",t:"🌾 Zona Safari",d:"Una salida gratis al día con 20 Safari Balls. Aquí no se combate: lanza cebo para que no huyan, rocas para que sean más fáciles de atrapar, y apunta bien."}]},
  {k:"act",ic:"🎪",n:"Actividades y eventos",d:"Concursos, Adviento, horas felices y calendario.",steps:[
@@ -30348,7 +30374,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.59";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.60";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

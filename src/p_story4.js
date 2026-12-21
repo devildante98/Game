@@ -82,7 +82,31 @@ STX.intro=()=>{const f=stSt().f;if(f.woke&&EX.map==="casa")return STX.introMama(
   return stRun(async()=>{await sFade("fade",300);exLoad("casa_up",4,3,"d");EX.banner=null;await sFade("fadein",700);await sCard(0);
     await sSay(["…","¡Bip, bip, bip! El despertador suena sin parar.","¡Hoy es el día! La Profesora Vega te ha prometido tu primer Pokémon.","Desde abajo llega el olor del desayuno… y la voz de mamá llamándote."]);
     await sSay(S_("Mamá","¡Venga, dormilón, baja ya! ¡Que se enfría el desayuno!"));
-    f.woke=1;save();await sSay(["(Baja por la escalera de la esquina para ir con mamá.)"])})};
+    f.woke=1;save();await STX.pcMama()})};
+// (9.60) mamá sube por la escalera, te lleva al PC y te explica los retos (Modo Locke y Modo Random); luego vuelve a bajar
+STX.pcMama=async()=>{const f=stSt().f;EX._lkHint=1;
+  if(EX.map!=="casa_up"||f.pcMama||(typeof lkLocked==="function"&&lkLocked())||EX.x!==4||EX.y!==3){await sSay(["(Baja por la escalera de la esquina para ir con mamá.)"]);return}
+  f.pcMama=1;save();
+  await sSay(["Se oyen pasos subiendo la escalera…"]);snd("ui");
+  const m=sAdd("mama_up",1,2,"d","Mamá",STO_L.mama);await sW(250);await sAlert(m);
+  await sWalkN(m,["r","r","d"]);m.f="r";EX.f="l";
+  await sSay(S_("Mamá","¡Ya decía yo que no bajabas! Antes de nada, una cosa importante.","¿Ves el ordenador de tu escritorio? Ven, que te lo enseño."));
+  // vas al PC (mamá te sigue) y te quedas mirándolo
+  for(const d of ["r","r","u"]){const ox=EX.x,oy=EX.y;await Promise.all([sPStep(d),d==="u"?null:sStepN(m,dirTo(m.px,m.py,ox,oy))])}
+  EX.f="r";m.f="r";
+  await sSay(S_("Mamá","En tu PC puedes elegir los «Retos de partida» para esta aventura.","Son opcionales: si no tocas nada, juegas de forma normal."));
+  const i=await sChoice("¿Te explico los retos?",[{t:"¡Sí, cuéntame!"},{t:"Ya lo sé, gracias"}]);
+  if(i===0)await sSay(S_("Mamá","🔒 El Modo Locke es un reto difícil: solo puedes capturar el primer Pokémon de cada zona, tienes que ponerles mote…","…y si uno se debilita, se va para siempre al Cementerio del PC. ¡Para entrenadores con nervios de acero!",
+    "🎲 El Modo Random hace que los Pokémon salvajes y los equipos de los entrenadores salgan al azar, de cualquier generación. ¡Cada partida es distinta!",
+    "Puedes activar los dos a la vez y elegir sus reglas una a una."));
+  await sSay(S_("Mamá","Pero ojo: los retos solo se pueden activar ahora, antes de bajar la escalera.","En cuanto bajes, se quedan fijados para toda la partida. Después solo podrás desactivarlos.","Para usar el PC, ponte delante de él y pulsa para interactuar."));
+  const o=await sChoice("¿Quieres mirar los retos en el PC ahora?",[{t:"Sí, abrir el PC"},{t:"Ahora no"}]);
+  await sSay(S_("Mamá","¡Pues te espero abajo con el desayuno! No tardes, que se enfría."));
+  // mamá vuelve a la escalera y baja
+  await sWalkN(m,["l","l","l","u","l"]);await sFade("fade",250);sDel("mama_up");snd("ui");await sFade("fadein",300);
+  EX.f="r";
+  if(o===0&&typeof lkOpen==="function"){snd("ui");lkOpen()}
+  else await sSay(["(El PC está delante de ti. Cuando quieras, baja por la escalera de la esquina para ir con mamá.)"])};
 STX.introMama=()=>stRun(async()=>{const m=stN("mama");if(m){await sAlert(m);await sApproach(m)}
   await sSay(S_("Mamá","¡Por fin te despiertas! Te he oído bajar la escalera como un Tauros.","¡Hoy es el gran día! La Profesora Vega ha llamado esta mañana. Dice que tiene algo muy importante que pedirte.","Su laboratorio es el edificio blanco de la parte de arriba del pueblo.","Ah, y llévate esto. ¡Quien sale de viaje nunca va sin Pociones!"));
   await sSay(["¡Recibes "+sGive({it:{pot:5}})+"!"]);

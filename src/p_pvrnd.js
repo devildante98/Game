@@ -81,3 +81,13 @@ function rbKey(){if(!D)return null;
 {const _x=pvExit;pvExit=function(){const r=_x.apply(this,arguments);RKQ.rnd=false;return r}}
 // en el duelo: lista de tu equipo aleatorio (para saber qué te ha tocado)
 {const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.rnd&&D&&D.E){const tm=D.base.team;toast("🎲 Tu equipo aleatorio: "+tm.map(x=>x.n+" Nv"+x.l).join(", "))}}catch(e){}return r}}
+
+// =====================================================================================
+// (9.61) PVP: si tu Pokémon está atado a un ataque (Enfado, Vuelo…) o recargando, no se te deja elegir: se usa solo
+// (el motor ya lo impone en los dos navegadores; esto es para que no parezca que puedes cambiar)
+// =====================================================================================
+{const _m=pvMenu;pvMenu=function(){const r=_m.apply(this,arguments);try{
+  if(!D||!D.E||D.over||D.playing||!D.ready||D.E.over!=null)return r;const sd=D.E.sd[pvMy()],m=beAct(sd),v=sd&&sd.v;if(!m||m.mh<=0||sd.need||!v)return r;
+  const lk=v.chg||v.ramp,a=lk&&m.m[lk.k]?"m"+lk.k:v.rech&&m.m[0]?"m0":null;if(!a)return r;const key=pvKey();if(D.hist[key]!=null||D._lkK===key)return r;D._lkK=key;
+  const mn=$("menu");if(mn)mn.querySelectorAll("button").forEach(b=>b.disabled=true);
+  setTimeout(()=>{try{if(D&&D.E&&!D.over&&pvKey()===key&&D.hist[key]==null)pvAct(a)}catch(e){}},450)}catch(e){}return r}}

@@ -214,6 +214,10 @@ function beUse(E,i,a,rng,push,acted,faint){
   if(rEnd&&me.mh>0&&!v.cnf){push({k:"mvmsg",s:i,n:me.p[0],t:"¡{w} está agotado!"});beAil(E,i,"cnf",push,rng,false,i)}
 }
 function beTurn(E,acts,rng){
+  // (9.61) si tu Pokémon está atado a su ataque (Enfado, Saña, Danza Pétalo, Vuelo, Excavar…) o recargando (Hiperrayo), no puede
+  // cambiarse ni hacer otra cosa: se usa ese ataque sí o sí, elija lo que elija (también en PVP y 2 vs 2)
+  acts=(acts||[]).slice();E.sd.forEach((s,i)=>{if(s.out||s.need||acts[i]==="ff")return;const v=s.v,m=beAct(s);if(!v||!m||m.mh<=0||!m.m)return;
+    const lk=v.chg||v.ramp;if(lk&&m.m[lk.k])acts[i]="m"+lk.k+(lk.t!=null?"t"+lk.t:"");else if(v.rech&&m.m[0])acts[i]="m0"});
   const ev=[],push=o=>{o.snap=beSnap(E);ev.push(o)},N=E.sd.length,acted={};E._acts=acts;
   const pri=i=>{const a=acts[i]||"x";if(a==="ff")return 9;if(/^s\d$/.test(a))return 8;if(a==="x"||a==="h")return 7;if(a==="d")return 6;const k=String(a).match(/^m(\d)/),sd=E.sd[i];const mv=k?beAct(sd).m[+k[1]]:null;return mv?mv.pr:0};
   if(!E.abi){E.abi=1;E.fcl=E.sd.reduce((a,s)=>a+s.t.filter(x=>x.mh<=0).length,0);E.sd.forEach((s,i)=>{if(!s.out)beEnter(E,i,push)})}

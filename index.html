@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.60"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.61"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797814021">
+<meta name="game-build" content="1797814334">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4381,7 +4381,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.60</small>
+    <small class="pcver">Versión 9.61</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -6356,6 +6356,10 @@ function beUse(E,i,a,rng,push,acted,faint){
   if(rEnd&&me.mh>0&&!v.cnf){push({k:"mvmsg",s:i,n:me.p[0],t:"¡{w} está agotado!"});beAil(E,i,"cnf",push,rng,false,i)}
 }
 function beTurn(E,acts,rng){
+  // (9.61) si tu Pokémon está atado a su ataque (Enfado, Saña, Danza Pétalo, Vuelo, Excavar…) o recargando (Hiperrayo), no puede
+  // cambiarse ni hacer otra cosa: se usa ese ataque sí o sí, elija lo que elija (también en PVP y 2 vs 2)
+  acts=(acts||[]).slice();E.sd.forEach((s,i)=>{if(s.out||s.need||acts[i]==="ff")return;const v=s.v,m=beAct(s);if(!v||!m||m.mh<=0||!m.m)return;
+    const lk=v.chg||v.ramp;if(lk&&m.m[lk.k])acts[i]="m"+lk.k+(lk.t!=null?"t"+lk.t:"");else if(v.rech&&m.m[0])acts[i]="m0"});
   const ev=[],push=o=>{o.snap=beSnap(E);ev.push(o)},N=E.sd.length,acted={};E._acts=acts;
   const pri=i=>{const a=acts[i]||"x";if(a==="ff")return 9;if(/^s\d$/.test(a))return 8;if(a==="x"||a==="h")return 7;if(a==="d")return 6;const k=String(a).match(/^m(\d)/),sd=E.sd[i];const mv=k?beAct(sd).m[+k[1]]:null;return mv?mv.pr:0};
   if(!E.abi){E.abi=1;E.fcl=E.sd.reduce((a,s)=>a+s.t.filter(x=>x.mh<=0).length,0);E.sd.forEach((s,i)=>{if(!s.out)beEnter(E,i,push)})}
@@ -9285,8 +9289,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.60";
+const GAME_VER="9.61";
 const NEWS=[
+{v:"2026-12-21-961",ver:"9.61",at:"2026-12-21T01:51",t:"🛠️ Arreglo: cambiar de Pokémon en mitad de Enfado",tt:"Los ataques que atan al Pokémon ya no se pueden saltar en PVP",l:["🛠️ En PVP y en 2 vs 2 se podía cambiar de Pokémon mientras usaba Enfado, Saña, Danza Pétalo o Erupción de Ira, o mientras cargaba Vuelo o Excavar. Ya no: el ataque se usa sí o sí, como en los juegos.","⏳ Lo mismo al recargar tras Hiperrayo y parecidos: ese turno no puede hacer nada más.","⚔️ En el duelo, cuando tu Pokémon está atado a su ataque, se elige solo."]},
 {v:"2026-12-21-960",ver:"9.60",at:"2026-12-21T01:46",t:"💻 Mamá te enseña los retos del PC",tt:"Modo Locke y Modo Random explicados al empezar la Exploración",l:["💻 Al empezar una partida de Exploración, mamá sube por la escalera, te lleva al PC de tu habitación y te explica los retos de partida: el Modo Locke y el Modo Random.","🔒 Te recuerda que los retos solo se pueden activar antes de bajar la escalera, y puedes abrir el PC en ese momento. Luego mamá vuelve a bajar y todo sigue como siempre.","📖 La guía también lo explica en la sección de Exploración."]},
 {v:"2026-12-21-959",ver:"9.59",at:"2026-12-21T01:36",t:"🎲 Nuevo modo PVP: Combate aleatorio",tt:"Equipos al azar montados para cada jugador, como en Showdown",l:["🎲 En el PVP hay un tercer botón, Combate aleatorio: buscas rival y, antes de empezar, a cada uno se le monta un equipo de 6 Pokémon al azar, ya preparado.","⚙️ Cada Pokémon lleva ataques de su tipo y de cobertura (a veces uno de apoyo), naturaleza, objeto y habilidad. Los más flojos van a más nivel (de Nv70 a Nv100) para que esté equilibrado.","🔒 Ninguno de los dos puede elegir ni cambiar los equipos: salen de una semilla que ponen los dos jugadores a la vez.","🙌 No da puntos de Clasificatoria y no necesitas tener equipo. Al empezar verás qué te ha tocado."]},
 {v:"2026-12-21-958",ver:"9.58",at:"2026-12-21T01:19",t:"🗂️ Menús más ordenados y prestigio más fácil",tt:"Centro Pokémon con menú propio y prestigio con el 60 % de los logros",l:["🏥 El Centro Pokémon tiene ahora su propio menú, junto a la Guardería, la Zona de entrenamiento y tu compañero. En la pantalla de Combate hay un botón directo para curar (se pone rojo si tu equipo está herido).","🧭 La Exploración tiene su propio menú (o el botón Explorar de abajo), con las Expediciones y la Zona Safari.","🏆 Gimnasios y Liga reúne los Gimnasios, la Liga, la Torre Batalla, los Pokémon dominantes y el Salón de la Fama. El Mercader pasa a Mochila y tiendas.","🌟 Prestigio: ya no hace falta completar todos los logros, basta con el 60 % de los niveles. Al reiniciar conservas tu equipo (hasta 6 Pokémon, a nivel 5) y tu Pokédex, y empiezas con 2.000.000 🎟️ por cada nivel de prestigio.","🛡️ El servidor comprueba que tienes los logros necesarios antes de subir de prestigio.","🔧 Arreglado: la ventana del premio de la Guerra de Gremios no tenía botón y dejaba el juego bloqueado. Ahora cualquier ventana sin botón se puede cerrar."]},
@@ -9875,7 +9880,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797814021";
+const GAME_B="1797814334";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -29762,6 +29767,16 @@ function rbKey(){if(!D)return null;
 {const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.rnd&&D&&D.E){const tm=D.base.team;toast("🎲 Tu equipo aleatorio: "+tm.map(x=>x.n+" Nv"+x.l).join(", "))}}catch(e){}return r}}
 
 // =====================================================================================
+// (9.61) PVP: si tu Pokémon está atado a un ataque (Enfado, Vuelo…) o recargando, no se te deja elegir: se usa solo
+// (el motor ya lo impone en los dos navegadores; esto es para que no parezca que puedes cambiar)
+// =====================================================================================
+{const _m=pvMenu;pvMenu=function(){const r=_m.apply(this,arguments);try{
+  if(!D||!D.E||D.over||D.playing||!D.ready||D.E.over!=null)return r;const sd=D.E.sd[pvMy()],m=beAct(sd),v=sd&&sd.v;if(!m||m.mh<=0||sd.need||!v)return r;
+  const lk=v.chg||v.ramp,a=lk&&m.m[lk.k]?"m"+lk.k:v.rech&&m.m[0]?"m0":null;if(!a)return r;const key=pvKey();if(D.hist[key]!=null||D._lkK===key)return r;D._lkK=key;
+  const mn=$("menu");if(mn)mn.querySelectorAll("button").forEach(b=>b.disabled=true);
+  setTimeout(()=>{try{if(D&&D.E&&!D.over&&pvKey()===key&&D.hist[key]==null)pvAct(a)}catch(e){}},450)}catch(e){}return r}}
+
+// =====================================================================================
 // GUÍA COMPLETA DEL JUEGO (9.47)
 // Capítulos con pasos que se enseñan en pantalla (foco amarillo + explicación) y que también se leen
 // enteros en Menú → Más → 📖 Guía. El tutorial básico (p_tut.js) enlaza aquí al terminar.
@@ -30374,7 +30389,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.60";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.61";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

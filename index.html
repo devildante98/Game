@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.56"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.57"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797810500">
+<meta name="game-build" content="1797811304">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4296,6 +4296,24 @@ body.calm #tutSpot.gd{animation:none}
 
 .wchq{width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 .wchpick [hidden]{display:none}
+/* ---- (9.57) Buzón ---- */
+.bzh{margin:14px 0 8px;font-size:1rem;display:flex;align-items:center;gap:6px}
+.bzn{font-style:normal;background:#e63950;color:#fff;border-radius:999px;padding:1px 8px;font-size:.75rem}
+.bzl{display:grid;gap:8px;margin:8px 0}
+.bzc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(120,110,200,.08)}
+.bzct{display:flex;flex-direction:column;min-width:110px}
+.bzits{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.bzit{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:999px;background:rgba(127,127,127,.12);font-size:.82rem}
+.bzit b{font-weight:600}
+.bzpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-height:340px;overflow:auto;padding:2px}
+.bzrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.bzrow.on{border-color:#e63950;background:rgba(230,57,80,.08)}
+.bzii{flex:none;display:inline-flex}
+.bzin{display:flex;flex-direction:column;flex:1;min-width:0}
+.bzin b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bzrow input[type=number]{width:72px!important;min-width:0!important;max-width:72px!important;margin:0!important;flex:none;font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bzsend{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bznote{margin-top:14px;font-size:.82rem}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -4362,7 +4380,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.56</small>
+    <small class="pcver">Versión 9.57</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9266,8 +9284,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.56";
+const GAME_VER="9.57";
 const NEWS=[
+{v:"2026-12-21-957",ver:"9.57",at:"2026-12-21T00:58",t:"📬 Buzón de objetos",tt:"Envía objetos a otros jugadores",l:["📬 Nuevo en Social: el Buzón. Escribe el apodo de otro jugador, elige objetos de tu Mochila y envíale un paquete.","📦 Solo se pueden enviar objetos (ni Pokémon ni tickets): hasta 8 objetos distintos por paquete y 10 paquetes al día.","📥 Los paquetes llegan al buzón de quien los recibe (te avisamos al momento) y los recoge cuando quiera.","↩️ Si no se recoge en 7 días, el paquete vuelve solo a quien lo envió. Mientras tanto, puedes cancelar el envío.","🛡️ Todo lo hace el servidor, así que nadie puede duplicar ni inventar objetos. Necesitas cuenta (de al menos 1 día) para enviar."]},
 {v:"2026-12-21-9.56",ver:"9.56",at:"2026-12-21T00:48",t:"⚔️ Movimientos como en los juegos",l:["Vuelo, Excavar, Buceo, Bote, Golpe Umbrío y Golpe Fantasma: el primer turno te escondes (casi ningún ataque te alcanza) y golpeas en el siguiente. Rayo Solar, Cuchilla Solar, Ataque Aéreo, Cabezazo y Electrorrayo también se preparan un turno. Mientras cargas, el turno sigue solo.","Premonición y Deseo Oculto golpean dos turnos después de usarlos.","Enfado, Saña, Danza Pétalo y Erupción de Ira atacan 2 o 3 turnos seguidos y después te confunden.","Búnker envenena a quien te ataca por contacto. Barrera Espinosa hiere, Escudo Real baja el Ataque, Obstrucción baja la Defensa, Telatrampa baja la Velocidad y Llama Protectora quema.","Fachada pega el doble si estás quemado, envenenado o paralizado, y la quemadura no le resta fuerza.","Giro Bola pega más cuanto más lento seas que el rival (hasta 150 de potencia).","Movimientos nuevos: Drenadoras, Trampa Rocas (MT y huevo; Ferrothorn las aprende con el Recordador) y Teraexplosión (MT para casi todos, como Regieleki; toma tu teratipo).","Reto semanal: ahora puedes elegir entre todos tus Pokémon que cumplen la regla, no solo 80, y hay un buscador.","Los duelos en línea necesitan esta versión: si tu rival no aparece, que recargue la página."]},
 {v:"2026-12-20-9.55",ver:"9.55",at:"2026-12-21T00:31",t:"🏅 Logros según tu pueblo",l:["Los tickets de los logros ahora crecen con la producción de tu pueblo: cada nivel da su premio fijo o unas horas de producción, lo que sea mayor.","Según las estrellas del nivel: ★ 6 minutos, ★★ 15 minutos, ★★★ 30 minutos, ★★★★ 1 hora, ★★★★★ 2 horas y ★★★★★★ 4 horas de producción.","Se cuenta tu producción normal, sin el ×2 del Estadio. Los objetos de cada nivel no cambian.","En la lista de logros ya ves cuántos tickets te dará cada nivel con tu pueblo de ahora."]},
 {v:"2026-12-20-9.54",ver:"9.54",at:"2026-12-21T00:18",t:"🕛 Premios a medianoche sin recargar",l:["Si estás jugando a las 00:00 (hora de España), el regalo diario del nuevo día te salta solo en menos de un minuto, sin recargar la página.","La noche del domingo al lunes también te llegan solos los premios del Torneo semanal y de las clasificaciones de minijuegos y Casino.","Si estás en un combate o con otra ventana abierta, aparecen en cuanto termines.","Con cuenta, los tickets de estos premios se calculan con tu producción normal (el ×2 del Estadio no cuenta), así que cobrarlos antes o después no cambia lo que recibes."]},
@@ -9852,7 +9871,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797810500";
+const GAME_B="1797811304";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -29440,6 +29459,139 @@ setInterval(()=>{try{const g=S.svReg;if(!g||nxOpen("svP"))return;if(!SV.info){sv
   if(d<90000&&d>-300000&&!SV.seen["av"+g]){SV.seen["av"+g]=1;toast("👑 ¡Tu partida de Supervivencia empieza ya! Online → Supervivencia")}}catch(e){}},15000);
 
 // =====================================================================================
+// (9.57) BUZÓN: envía objetos de tu Mochila a otro jugador escribiendo su apodo (solo objetos: ni Pokémon ni tickets).
+// El paquete le llega a su buzón (Social → 📬 Buzón) y lo recoge cuando quiera. Si no lo recoge en 7 días, vuelve solo
+// a quien lo envió. Todo lo hace el servidor (_server/buzon.js): quita los objetos, crea el paquete, lo entrega o lo
+// devuelve, así que no se pueden duplicar ni inventar objetos. Aquí solo se enseña y se aplica lo mismo que guardó él.
+// =====================================================================================
+const BZ_DIAS=7,BZ_DIA=10,BZ_TIPOS=8,BZ_MAX=999;
+const BZ={in:[],out:[],sel:{},q:"",nick:"",busy:false,unsub:null,seen:null,outAt:0,watchUid:""};
+const BZ_TXT={"bz-limite":"Hoy ya has enviado "+BZ_DIA+" paquetes. ¡Vuelve mañana!","bz-nuevo":"Tu cuenta tiene que tener al menos 1 día para poder enviar paquetes.",
+  "bz-nick":"Escribe el apodo de quien va a recibir el paquete.","bz-no-existe":"No hay ningún jugador con ese apodo.","bz-tu-mismo":"No puedes enviarte un paquete a ti.",
+  "bz-objetos":"Elige entre 1 y "+BZ_TIPOS+" objetos distintos (máximo "+BZ_MAX+" de cada uno).",
+  "bz-faltan":"No tienes tantos objetos guardados. Si acabas de conseguirlos, espera a que se guarde la partida (☁️) y vuelve a intentarlo.",
+  "bz-caducado":"Ese paquete ha caducado y vuelve a quien lo envió.","bz-nada":"Ese paquete ya no está (lo han recogido, cancelado o devuelto)."};
+const bzOn=()=>typeof srvOn==="function"&&srvOn()&&!!(window.FB&&window.FB.bzIn);
+// la Mochila de tu partida normal (aunque estés en la Exploración)
+const bzBag=()=>{const sw=typeof XGSW!=="undefined"&&XGSW?XGSW:null;return (sw?sw.bag:S.bag)||{}};
+const bzName=k=>{try{return IN(k)}catch(e){return k}};
+const bzIt=it=>Object.keys(it||{}).map(k=>'<span class="bzit" title="'+esc(bzName(k))+'">'+(typeof itemIco==="function"?itemIco(k,26):"")+'<b>'+esc(bzName(k))+'</b> ×'+(it[k]|0)+'</span>').join("");
+const bzTxtIt=it=>Object.keys(it||{}).map(k=>bzName(k)+" ×"+(it[k]|0)).join(", ");
+const bzLeft=exp=>{const ms=exp-(window.srvNow?window.srvNow():Date.now());if(ms<=0)return "caducado";const d=Math.floor(ms/864e5),h=Math.ceil(ms%864e5/36e5);return d>0?d+" d "+(h<24?h+" h":""):h+" h"};
+const bzLive=()=>{const t=window.srvNow?window.srvNow():Date.now();return BZ.in.filter(x=>x.exp>t)};
+// aplica en tu partida lo mismo que ha hecho el servidor (en la Mochila normal, aunque estés en la Exploración)
+function bzApply(o,sign){
+  const xg=typeof XGSW!=="undefined"&&XGSW&&typeof xgOut==="function";if(xg)xgOut();
+  try{S.bag=S.bag||{};for(const k in o.it||{})S.bag[k]=(S.bag[k]||0)+sign*(o.it[k]|0)}
+  finally{if(xg&&typeof xgIn==="function")xgIn()}
+  save();try{render()}catch(e){}
+}
+function bzAct(ac){return window.srvAccion({k:"buzon",...ac},srvJ,r=>{const o=r.buzon;if(!o)return;bzApply(o,o.op==="env"?-1:1)})}
+const bzErr=r=>(r&&BZ_TXT[r.why])||srvErr(r);
+
+// ---- escuchar lo que te llega y devolver solo lo caducado que enviaste ----
+function bzWatch(){
+  if(!bzOn())return;const u=window.FB.uid();if(BZ.watchUid===u)return;
+  if(BZ.unsub){try{BZ.unsub()}catch(e){}}BZ.unsub=null;BZ.watchUid=u;BZ.seen=null;
+  const un=window.FB.bzIn(l=>{
+    BZ.in=l.sort((a,b)=>b.at-a.at);
+    const ids=new Set(l.map(x=>x.id));
+    if(BZ.seen){const nw=l.filter(x=>!BZ.seen.has(x.id));if(nw.length){snd("lvl");toast("📬 ¡Te ha llegado "+(nw.length>1?nw.length+" paquetes":"un paquete de "+pvClean(nw[0].dn))+"! Recógelo en Social → 📬 Buzón.")}}
+    BZ.seen=ids;
+    try{if($("bzP")&&$("bzP").closest("#hubB"))bzUI()}catch(e){}
+    try{if(typeof tabBadgeUI==="function")tabBadgeUI()}catch(e){}
+  });
+  if(BZ.watchUid===u)BZ.unsub=un;else try{un()}catch(e){}
+  bzReturn();
+}
+async function bzLoadOut(){if(!bzOn())return BZ.out;try{BZ.out=(await window.FB.bzOut()).sort((a,b)=>b.at-a.at);BZ.outAt=Date.now()}catch(e){}return BZ.out}
+// los paquetes tuyos que nadie ha recogido en 7 días vuelven a tu Mochila
+async function bzReturn(){
+  if(!bzOn()||BZ.busy)return;await bzLoadOut();
+  const t=window.srvNow?window.srvNow():Date.now(),old=BZ.out.filter(x=>x.exp<t);if(!old.length)return;
+  BZ.busy=true;
+  try{const r=await bzAct({op:"vol",ids:old.slice(0,20).map(x=>x.id)});
+    if(r&&r.ok&&r.buzon){const o=r.buzon;BZ.out=BZ.out.filter(x=>!o.l.some(y=>y.id===x.id));
+      toast("📬 "+(o.l.length>1?o.l.length+" paquetes que enviaste no se han recogido":"Tu paquete para "+pvClean(o.l[0].pn)+" no se ha recogido")+" en "+BZ_DIAS+" días: vuelven a tu Mochila ("+bzTxtIt(o.it)+").")}}
+  catch(e){}finally{BZ.busy=false;try{if($("bzP")&&$("bzP").closest("#hubB"))bzUI()}catch(e){}}
+}
+setInterval(()=>{try{bzWatch()}catch(e){}},5000);
+setInterval(()=>{try{bzReturn()}catch(e){}},15*60*1000);
+
+// ---- pantalla ----
+function bzUI(fresh){
+  const box=$("bzPB");if(!box)return;
+  if(!bzOn()){box.innerHTML='<p class="mut">Inicia sesión con tu cuenta para usar el buzón.</p>';return}
+  bzWatch();
+  if(fresh&&Date.now()-BZ.outAt>20000)bzLoadOut().then(()=>bzUI());
+  const live=bzLive(),bag=bzBag(),q=nrm(BZ.q||"");
+  const keys=Object.keys(bag).filter(k=>(bag[k]|0)>0&&(!q||nrm(bzName(k)).includes(q))).sort((a,b)=>bzName(a).localeCompare(bzName(b),"es"));
+  for(const k in BZ.sel)if(!((bag[k]|0)>0))delete BZ.sel[k];
+  const nSel=Object.keys(BZ.sel).length;
+  box.innerHTML=
+    '<h3 class="bzh">📥 Recibidos'+(live.length?' <i class="bzn">'+live.length+'</i>':'')+'</h3>'+
+    (live.length?(live.length>1?'<button type="button" class="red" data-bz="all"'+(BZ.busy?' disabled':'')+'>📥 Recogerlo todo</button>':'')+
+      '<div class="bzl">'+live.map(x=>'<div class="bzc"><div class="bzct"><b>De '+esc(pvClean(x.dn))+'</b><small class="mut">⏳ '+bzLeft(x.exp)+'</small></div><div class="bzits">'+bzIt(x.it)+'</div><button type="button" data-bz="rec" data-id="'+esc(x.id)+'"'+(BZ.busy?' disabled':'')+'>📥 Recoger</button></div>').join("")+'</div>'
+      :'<p class="mut">No tienes paquetes. Cuando alguien te envíe objetos, aparecerán aquí.</p>')+
+    '<h3 class="bzh">📤 Enviar un paquete</h3>'+
+    '<input id="bzNick" class="wchq" maxlength="16" placeholder="Apodo de quien lo recibe" aria-label="Apodo de quien recibe el paquete" value="'+esc(BZ.nick)+'">'+
+    '<input id="bzQ" class="wchq" placeholder="🔎 Buscar objeto…" aria-label="Buscar objeto" value="'+esc(BZ.q)+'">'+
+    '<div class="bzpick">'+(keys.length?keys.map(k=>{const v=BZ.sel[k]|0;return '<label class="bzrow'+(v?' on':'')+'"><span class="bzii">'+(typeof itemIco==="function"?itemIco(k,32):"")+'</span><span class="bzin"><b>'+esc(bzName(k))+'</b><small class="mut">Tienes ×'+(bag[k]|0)+'</small></span><input type="number" min="0" max="'+Math.min(BZ_MAX,bag[k]|0)+'" value="'+v+'" data-bzq="'+esc(k)+'" aria-label="Cantidad de '+esc(bzName(k))+'"></label>'}).join(""):'<p class="mut">'+(q?'Ningún objeto con ese nombre.':'Tu Mochila está vacía.')+'</p>')+'</div>'+
+    '<div class="bzsend"><small class="mut">'+(nSel?'En el paquete: '+esc(bzTxtIt(BZ.sel)):'Elige la cantidad de cada objeto (hasta '+BZ_TIPOS+' distintos).')+'</small><button type="button" class="red" data-bz="env"'+(BZ.busy||!nSel?' disabled':'')+'>📤 Enviar</button></div>'+
+    '<h3 class="bzh">📦 Enviados sin recoger</h3>'+
+    (BZ.out.length?'<div class="bzl">'+BZ.out.map(x=>'<div class="bzc"><div class="bzct"><b>Para '+esc(pvClean(x.pn))+'</b><small class="mut">⏳ '+bzLeft(x.exp)+'</small></div><div class="bzits">'+bzIt(x.it)+'</div><button type="button" class="alt" data-bz="can" data-id="'+esc(x.id)+'"'+(BZ.busy?' disabled':'')+'>↩️ Cancelar</button></div>').join("")+'</div>'
+      :'<p class="mut">No tienes paquetes pendientes de recoger.</p>')+
+    '<p class="mut bznote">📌 Solo se pueden enviar objetos (ni Pokémon ni tickets). Si no se recoge en '+BZ_DIAS+' días, el paquete vuelve solo a quien lo envió. Puedes enviar '+BZ_DIA+' paquetes al día.</p>';
+}
+document.addEventListener("input",e=>{const t=e.target;if(!t||!t.closest||!t.closest("#bzP"))return;
+  if(t.id==="bzNick"){BZ.nick=t.value;return}
+  if(t.id==="bzQ"){BZ.q=t.value;const p=t.selectionStart;bzUI();const n=$("bzQ");if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}return}
+  const k=t.dataset&&t.dataset.bzq;if(k==null)return;const bag=bzBag();let v=Math.max(0,Math.min(BZ_MAX,bag[k]|0,Math.floor(+t.value)||0));
+  if(v&&!BZ.sel[k]&&Object.keys(BZ.sel).length>=BZ_TIPOS){v=0;t.value=0;toast("Un paquete lleva como mucho "+BZ_TIPOS+" objetos distintos.")}
+  if(v)BZ.sel[k]=v;else delete BZ.sel[k];
+  const row=t.closest(".bzrow");if(row)row.classList.toggle("on",!!v);
+  const n=Object.keys(BZ.sel).length,s=$("bzP").querySelector(".bzsend");if(s){s.querySelector("small").textContent=n?"En el paquete: "+bzTxtIt(BZ.sel):"Elige la cantidad de cada objeto (hasta "+BZ_TIPOS+" distintos).";s.querySelector("button").disabled=BZ.busy||!n}});
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("#bzP [data-bz]");if(!b||b.disabled||BZ.busy)return;
+  if(!bzOn()){toast("Inicia sesión con tu cuenta para usar el buzón.");return}
+  if(typeof fcd!=="undefined"&&fcd){toast("Termina el combate primero.");return}
+  const a=b.dataset.bz;
+  if(a==="env"){
+    const nick=String(BZ.nick||"").trim(),it=Object.assign({},BZ.sel);
+    if(!nick){toast(BZ_TXT["bz-nick"]);try{$("bzNick").focus()}catch(x){}return}
+    if(!Object.keys(it).length){toast(BZ_TXT["bz-objetos"]);return}
+    if(pvClean(nick).toLowerCase()===pvClean(S.nick||"").toLowerCase()){toast(BZ_TXT["bz-tu-mismo"]);return}
+    if(!await askOk("¿Enviar a "+pvClean(nick)+" este paquete? "+bzTxtIt(it)+". Si no lo recoge en "+BZ_DIAS+" días, volverá a tu Mochila.",{yes:"📤 Enviar"}))return;
+    BZ.busy=true;bzUI();
+    try{if(window.cloudFlush)await window.cloudFlush(true)}catch(x){}
+    try{const r=await bzAct({op:"env",nick:nick,it:it});
+      if(r&&r.ok&&r.buzon){const o=r.buzon;BZ.sel={};BZ.out.unshift({id:o.id,pn:o.pn,it:o.it,exp:o.exp,at:Date.now()});snd("throw");toast("📤 Paquete enviado a "+pvClean(o.pn)+". Hoy te quedan "+Math.max(0,o.max-o.n)+" envíos.")}
+      else{const m=bzErr(r);if(m)toast(m)}}
+    catch(x){toast(SRV_RED)}finally{BZ.busy=false;bzUI()}
+    return}
+  if(a==="rec"||a==="all"){
+    const t=window.srvNow?window.srvNow():Date.now(),ids=a==="all"?bzLive().slice(0,20).map(x=>x.id):[b.dataset.id];
+    BZ.busy=true;bzUI();
+    try{const r=await bzAct({op:"rec",ids:ids});
+      if(r&&r.ok&&r.buzon){const o=r.buzon;BZ.in=BZ.in.filter(x=>!o.l.some(y=>y.id===x.id));snd("lvl");toast("📥 Has recogido: "+bzTxtIt(o.it)+".")}
+      else{const m=bzErr(r);if(m)toast(m)}}
+    catch(x){toast(SRV_RED)}finally{BZ.busy=false;bzUI()}
+    return}
+  if(a==="can"){
+    const x=BZ.out.find(y=>y.id===b.dataset.id);if(!x)return;
+    if(!await askOk("¿Cancelar el paquete para "+pvClean(x.pn)+"? Los objetos vuelven a tu Mochila."))return;
+    BZ.busy=true;bzUI();
+    try{const r=await bzAct({op:"vol",ids:[x.id],c:1});
+      if(r&&r.ok&&r.buzon){const o=r.buzon;BZ.out=BZ.out.filter(y=>!o.l.some(z=>z.id===y.id));toast("↩️ Paquete cancelado: "+bzTxtIt(o.it)+" vuelve a tu Mochila.")}
+      else{const m=bzErr(r);if(m)toast(m);if(r&&r.why==="bz-nada")BZ.out=BZ.out.filter(y=>y.id!==x.id)}}
+    catch(y){toast(SRV_RED)}finally{BZ.busy=false;bzUI()}
+  }});
+// pestaña en Social (después de Amigos) y avisos
+v8Tab("soc","bzP","📬 Buzón","📬 Buzón","Envía objetos de tu Mochila a otros jugadores con su apodo. Les llegan aquí, a su buzón, y si no los recogen en "+BZ_DIAS+" días vuelven a ti.",()=>bzUI(true));
+{const g=HUB.find(x=>x.k==="soc");if(g){g.d="Amigos, buzón, chat, intercambios y gremio";const i=g.tabs.findIndex(t=>t[0]==="bzP"),j=g.tabs.findIndex(t=>t[0]==="frP");if(i>=0&&j>=0&&i!==j+1){const t=g.tabs.splice(i,1)[0];g.tabs.splice(g.tabs.findIndex(t=>t[0]==="frP")+1,0,t)}}}
+{const _tb=tabBadges;tabBadges=function(){const o=_tb.apply(this,arguments);try{const n=bzLive().length;if(n)o.bzP=n}catch(e){}return o}}
+{const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{const n=bzLive().length;if(n)o.soc=(typeof o.soc==="number"?o.soc:0)+n}catch(e){}return o}}
+
+// =====================================================================================
 // GUÍA COMPLETA DEL JUEGO (9.47)
 // Capítulos con pasos que se enseñan en pantalla (foco amarillo + explicación) y que también se leen
 // enteros en Menú → Más → 📖 Guía. El tutorial básico (p_tut.js) enlaza aquí al terminar.
@@ -29540,8 +29692,9 @@ const GUIA=[
   {go:"h:cas/casBjP",t:"🃏 Veintiuno",d:"Acércate a 21 sin pasarte y gana a la crupier."},
   {go:"h:cas/casRkP",t:"🏆 Clasificación del Casino",d:"Quién ha ganado más Puntos del Casino esta semana."},
   {go:"h:cas/casPzP",t:"🎁 Mostrador de premios",d:"Canjea tus Puntos del Casino por objetos y Pokémon."}]},
- {k:"soc",ic:"👥",n:"Social",d:"Amigos, chat, gremios, intercambios y mercadillo.",steps:[
+ {k:"soc",ic:"👥",n:"Social",d:"Amigos, buzón, chat, gremios, intercambios y mercadillo.",steps:[
   {go:"h:soc/frP",t:"👥 Amigos",d:"Envía solicitudes con el apodo de otro jugador. Verás cuándo están conectados y podrás retarlos o invitarlos a tu sala 2 vs 2."},
+  {go:"h:soc/bzP",since:"9.57",t:"📬 Buzón",d:"Envía <b>objetos</b> de tu Mochila a otro jugador escribiendo su apodo (solo objetos: ni Pokémon ni tickets; hasta 8 objetos distintos por paquete y 10 paquetes al día). Le llegan a su buzón y los recoge cuando quiera. Si no los recoge en <b>7 días</b>, vuelven solos a tu Mochila; mientras tanto puedes cancelar el envío. Necesitas cuenta (de al menos 1 día)."},
   {go:"h:soc/chatP",t:"💬 Chat",d:"Chat general, de gremio y privado con tus amigos, en un panel lateral."},
   {go:"h:soc/gdP",t:"🛡️ Gremios",d:"Únete a uno o funda el tuyo con nombre, siglas, icono y bandera (hasta 30 miembros). Sus siglas salen junto a tu apodo en el PVP."},
   {go:"h:soc/ggP",since:"9.51",t:"⚔️ Guerra de Gremios",d:"Cada semana (de lunes a domingo) los gremios se disputan 12 territorios del mapa a base de combates. Tienes <b>5 ataques al día</b>: eliges 3 de tus Pokémon (máximo 1 legendario o singular; arrastra las casillas de arriba para cambiar el orden, el 1.º sale primero) y luchas contra el equipo que dejó un defensor del gremio dueño, o contra los Guardianes si el territorio es neutral. Cada victoria baja el control de la zona; cuando llega a 0, tu gremio la conquista. Para proteger lo vuestro, deja un equipo <b>defendiendo</b>: lucha por ti aunque no estés conectado. Todos los combates son a nivel 50 y los decide el servidor. El lunes, cobra el premio según los territorios de tu gremio (y extra si quedó campeón)."},
@@ -29934,6 +30087,9 @@ async function main(){
     gfWatch(cb){S.onSnapshot(S.query(S.collection(db,"gifts"),S.where("to","==",uid)),sn=>cb(sn.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{})},
     gfSend:(to,fn,d)=>S.setDoc(S.doc(db,"gifts",uid+"_"+to+"_"+d),{from:uid,to:to,fn:String(fn||"").slice(0,30),d:String(d),at:Date.now()}),
     gfDel:id=>S.deleteDoc(S.doc(db,"gifts",id)),
+    // (9.57) buzón: paquetes que te han enviado (al momento) y los que has enviado sin recoger (solo el servidor los escribe)
+    bzIn:cb=>S.onSnapshot(S.query(S.collection(db,"buzon"),S.where("para","==",uid),S.limit(60)),sn=>cb(sn.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{}),
+    async bzOut(){const sn=await S.getDocs(S.query(S.collection(db,"buzon"),S.where("de","==",uid),S.limit(60)));return sn.docs.map(d=>Object.assign({id:d.id},d.data()))},
     chWatch(tp,id,cb,lim){const c=tp==="global"?S.collection(db,"chats","global","msgs"):tp==="g"?S.collection(db,"gchats",id,"msgs"):S.collection(db,"dms",id,"msgs");return S.onSnapshot(S.query(c,S.orderBy("at","desc"),S.limit(lim||(tp==="global"?40:tp==="g"?30:8))),sn=>cb(sn.docs.map(d=>Object.assign({id:d.id},d.data()))),()=>{})},
     chSend(tp,id,d){const c=tp==="global"?S.collection(db,"chats","global","msgs"):tp==="g"?S.collection(db,"gchats",id,"msgs"):S.collection(db,"dms",id,"msgs");return S.addDoc(c,d)},
     del:()=>S.deleteField(),
@@ -30043,7 +30199,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.56";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.57";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

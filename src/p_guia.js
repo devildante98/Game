@@ -99,8 +99,9 @@ const GUIA=[
   {go:"h:cas/casBjP",t:"🃏 Veintiuno",d:"Acércate a 21 sin pasarte y gana a la crupier."},
   {go:"h:cas/casRkP",t:"🏆 Clasificación del Casino",d:"Quién ha ganado más Puntos del Casino esta semana."},
   {go:"h:cas/casPzP",t:"🎁 Mostrador de premios",d:"Canjea tus Puntos del Casino por objetos y Pokémon."}]},
- {k:"soc",ic:"👥",n:"Social",d:"Amigos, chat, gremios, intercambios y mercadillo.",steps:[
+ {k:"soc",ic:"👥",n:"Social",d:"Amigos, buzón, chat, gremios, intercambios y mercadillo.",steps:[
   {go:"h:soc/frP",t:"👥 Amigos",d:"Envía solicitudes con el apodo de otro jugador. Verás cuándo están conectados y podrás retarlos o invitarlos a tu sala 2 vs 2."},
+  {go:"h:soc/bzP",since:"9.57",t:"📬 Buzón",d:"Envía <b>objetos</b> de tu Mochila a otro jugador escribiendo su apodo (solo objetos: ni Pokémon ni tickets; hasta 8 objetos distintos por paquete y 10 paquetes al día). Le llegan a su buzón y los recoge cuando quiera. Si no los recoge en <b>7 días</b>, vuelven solos a tu Mochila; mientras tanto puedes cancelar el envío. Necesitas cuenta (de al menos 1 día)."},
   {go:"h:soc/chatP",t:"💬 Chat",d:"Chat general, de gremio y privado con tus amigos, en un panel lateral."},
   {go:"h:soc/gdP",t:"🛡️ Gremios",d:"Únete a uno o funda el tuyo con nombre, siglas, icono y bandera (hasta 30 miembros). Sus siglas salen junto a tu apodo en el PVP."},
   {go:"h:soc/ggP",since:"9.51",t:"⚔️ Guerra de Gremios",d:"Cada semana (de lunes a domingo) los gremios se disputan 12 territorios del mapa a base de combates. Tienes <b>5 ataques al día</b>: eliges 3 de tus Pokémon (máximo 1 legendario o singular; arrastra las casillas de arriba para cambiar el orden, el 1.º sale primero) y luchas contra el equipo que dejó un defensor del gremio dueño, o contra los Guardianes si el territorio es neutral. Cada victoria baja el control de la zona; cuando llega a 0, tu gremio la conquista. Para proteger lo vuestro, deja un equipo <b>defendiendo</b>: lucha por ti aunque no estés conectado. Todos los combates son a nivel 50 y los decide el servidor. El lunes, cobra el premio según los territorios de tu gremio (y extra si quedó campeón)."},

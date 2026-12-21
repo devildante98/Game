@@ -905,3 +905,21 @@ body.calm #tutSpot.gd{animation:none}
 
 .wchq{width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 .wchpick [hidden]{display:none}
+/* ---- (9.57) Buzón ---- */
+.bzh{margin:14px 0 8px;font-size:1rem;display:flex;align-items:center;gap:6px}
+.bzn{font-style:normal;background:#e63950;color:#fff;border-radius:999px;padding:1px 8px;font-size:.75rem}
+.bzl{display:grid;gap:8px;margin:8px 0}
+.bzc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(120,110,200,.08)}
+.bzct{display:flex;flex-direction:column;min-width:110px}
+.bzits{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.bzit{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 2px;border-radius:999px;background:rgba(127,127,127,.12);font-size:.82rem}
+.bzit b{font-weight:600}
+.bzpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-height:340px;overflow:auto;padding:2px}
+.bzrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:1px solid var(--line);cursor:pointer}
+.bzrow.on{border-color:#e63950;background:rgba(230,57,80,.08)}
+.bzii{flex:none;display:inline-flex}
+.bzin{display:flex;flex-direction:column;flex:1;min-width:0}
+.bzin b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bzrow input[type=number]{width:72px!important;min-width:0!important;max-width:72px!important;margin:0!important;flex:none;font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bzsend{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.bznote{margin-top:14px;font-size:.82rem}

@@ -58,8 +58,8 @@ pvPub=function(){if(!PR)return;if(!nickOk()){PR.presence({pvp:null}).catch(()=>{
 {const _o=pvOkTeam;pvOkTeam=function(t){const ok=_o.apply(this,arguments);if(ok&&RKQ.lv50)t.forEach(x=>{x.l=50});return ok}}
 // los retos automáticos del buscador no salen como «X te reta»: se aceptan solos
 {const _i=pvIncoming;pvIncoming=function(){const r=_i.apply(this,arguments);r.ch=r.ch.filter(p=>!(p.presence.pvp.ch&&p.presence.pvp.ch.auto));return r}}
-const cmqOkQ=q=>q&&(q.k==="r"||q.k==="n")&&typeof q.t0==="number"&&typeof q.hb==="number"&&Number.isFinite(+q.p)&&Number.isFinite(+q.lv)&&q.ti>=0&&q.ti<TIERS.length;
-function cmqCompat(a,b,now){if(a.k!==b.k)return false;const w=Math.min(now-a.t0,now-b.t0);
+const cmqOkQ=q=>q&&(q.k==="r"||q.k==="n"||q.k==="a")&&typeof q.t0==="number"&&typeof q.hb==="number"&&Number.isFinite(+q.p)&&Number.isFinite(+q.lv)&&q.ti>=0&&q.ti<TIERS.length;
+function cmqCompat(a,b,now){if(a.k!==b.k)return false;if(a.k==="a")return true;const w=Math.min(now-a.t0,now-b.t0);
   if(a.k==="r"){const d=Math.abs(a.ti-b.ti);return d===0||(d===1&&w>=30000)}
   if(a.md!==b.md)return false;return w>=60000||Math.abs(a.lv-b.lv)<=10+w/3000}
 const cmqScore=(a,b)=>a.k==="r"?Math.abs(a.p-b.p):Math.abs(a.lv-b.lv);
@@ -76,9 +76,9 @@ function cmqSearch(k){
   if(fcd){toast("Termina tu combate actual para buscar rival.");return}
   if(typeof capBlock==="function"&&capBlock())return;
   const tm=pvTeamData();if(k==="r"&&tm.length<3){toast("Para la Clasificatoria necesitas al menos 3 Pokémon en tu equipo de combate.");return}
-  if(!tm.length){toast("Elige un equipo de combate para buscar rival.");return}
+  if(!tm.length&&k!=="a"){toast("Elige un equipo de combate para buscar rival.");return}
   const now=pvT(),p=cmqMyP();
-  RKQ.q={k:k,md:k==="r"?"c":pvMd(),p:p,ti:tierIdx(p),lv:Math.round(tm.reduce((a,x)=>a+x.l,0)/tm.length),t0:now,hb:now};RKQ.bad={};
+  RKQ.q={k:k,md:k==="r"||k==="a"?"c":pvMd(),p:p,ti:tierIdx(p),lv:tm.length?Math.round(tm.reduce((a,x)=>a+x.l,0)/tm.length):50,t0:now,hb:now};RKQ.bad={};
   PV.st="queue";PV.ch=null;PV.ok=null;pvPub();snd("ui");
   clearInterval(RKQ.iv);RKQ.iv=setInterval(cmqTick,1000);cmqUI(true);
 }
@@ -93,13 +93,13 @@ function cmqTick(){
   if(PV.st==="queue"){// ¿me ha retado el buscador de otro jugador? → aceptar
     const inc=pvOthers().find(p=>{const v=p.presence.pvp,c=v.ch;return v.st==="wait"&&c&&c.auto&&c.to===me.peer&&c.q===RKQ.q.k&&now-(c.t||0)<12000&&cmqOkQ(v.q)&&cmqCompat(RKQ.q,v.q,now)});
     if(inc){const v=inc.presence.pvp;RKQ.pend={k:RKQ.q.k,op:{u:inc.peer,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};cmqFoundFx();PV.st="idle";pvAccept(inc.peer);if(PV.st==="idle"){PV.st="queue";RKQ.pend=null}return}}
-  if(PV.st==="wait"&&PV.ch&&PV.ch.auto){const ch=PV.ch,acc=pvOthers().find(p=>{const o=p.presence.pvp.ok;return o&&o.from===me.peer&&o.room===ch.room});if(acc){pvStart("A",ch.room,ch.seed);return}if(now-PV.ch.t>9000){RKQ.bad[PV.ch.to]=now;RKQ.pend=null;PV.st="queue";PV.ch=null;pvPub()}return}
+  if(PV.st==="wait"&&PV.ch&&PV.ch.auto){const ch=PV.ch,acc=pvOthers().find(p=>{const o=p.presence.pvp.ok;return o&&o.from===me.peer&&o.room===ch.room});if(acc){RKQ.rnOp=ch.q==="a"&&typeof acc.presence.pvp.ok.rn==="string"?acc.presence.pvp.ok.rn.slice(0,40):null;pvStart("A",ch.room,ch.seed);return}if(now-PV.ch.t>9000){RKQ.bad[PV.ch.to]=now;RKQ.pend=null;PV.st="queue";PV.ch=null;pvPub()}return}
   if(PV.st!=="queue")return;
   const list=[{peer:me.peer,q:RKQ.q}].concat(cmqQueued(now).map(p=>({peer:p.peer,q:p.presence.pvp.q,v:p.presence.pvp}))).sort((a,b)=>a.q.t0-b.q.t0||(a.peer<b.peer?-1:1));
   const mate=cmqPairs(list,now)[me.peer];
   if(mate&&me.peer<mate&&!(RKQ.bad[mate]&&now-RKQ.bad[mate]<30000)){const o=list.find(x=>x.peer===mate),v=o.v;
     RKQ.pend={k:RKQ.q.k,op:{u:mate,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};
-    PV.st="wait";PV.t0=Date.now();PV.dmd=RKQ.q.md;PV.ch={md:PV.dmd,to:mate,room:"d"+Math.floor(Math.random()*1e9).toString(36)+Date.now().toString(36),seed:Math.floor(Math.random()*2147483647),t:pvT(),auto:1,q:RKQ.q.k};PV.ok=null;pvPub()}
+    PV.st="wait";PV.t0=Date.now();PV.dmd=RKQ.q.md;PV.ch={md:PV.dmd,to:mate,room:"d"+Math.floor(Math.random()*1e9).toString(36)+Date.now().toString(36),seed:Math.floor(Math.random()*2147483647),t:pvT(),auto:1,q:RKQ.q.k};if(RKQ.q.k==="a"){RKQ.rs=rbSecret();RKQ.rnOp=null;PV.ch.rc=rbCommit(RKQ.rs)}PV.ok=null;pvPub()}
   cmqUI();
 }
 // al empezar el duelo se fija si es clasificatorio (Nv50) y se abre el PVP si estabas en otro sitio
@@ -109,7 +109,7 @@ function cmqTick(){
   if(RKQ.q){RKQ.q=null;clearInterval(RKQ.iv);RKQ.iv=0}cmqFloat();
   if(auto){try{const p=$("pvpP");if(p&&p.offsetParent===null&&typeof hubOpen==="function")hubOpen("onl","pvpP")}catch(e){}if(role==="A")cmqFoundFx()}
   const out=_s.apply(this,arguments);cmqUI(true);return out}}
-{const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.cur){const v=$("pvVs");v.textContent=(RKQ.cur.k==="r"?"🏆 Clasificatoria · ":"⚔️ Duelo normal · ")+v.textContent}}catch(e){}return r}}
+{const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.cur){const v=$("pvVs");v.textContent=(RKQ.cur.k==="r"?"🏆 Clasificatoria · ":RKQ.cur.k==="a"?"🎲 Combate aleatorio · ":"⚔️ Duelo normal · ")+v.textContent}}catch(e){}return r}}
 {const _e=pvEnd;pvEnd=function(r){const cur=RKQ.cur;RKQ.last=null;const out=_e.apply(this,arguments);
   try{if(cur&&cur.k==="r"&&RKQ.last){const L=RKQ.last,m=$("fmsg");
       let t=" · 🏆 "+(L.cuenta?(L.dp>=0?"+":"")+L.dp+" puntos":"sin puntos (ya habéis jugado 3 veces hoy)")+" → "+cmqName(L.p);
@@ -124,16 +124,16 @@ const cmqClock=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/
 let _rkk="";
 function cmqUI(force){
   const b=$("ssnBox");if(!b)return;b.hidden=!!D;if(D)return;seasonCheck();const s=S.ssn,p=s.p|0,ti=tierIdx(p),nx=TIERS[ti+1],d=new Date(),end=new Date(d.getFullYear(),d.getMonth()+1,1),left=Math.ceil((end-d)/864e5);
-  const now=pvT(),qd=PR?cmqQueued(now):[],nr=qd.filter(x=>x.presence.pvp.q.k==="r").length,nn=qd.length-nr;
-  const key=JSON.stringify([s,left,!!RKQ.q,RKQ.q&&RKQ.q.k,PV.st,nr,nn,pvMd(),!!PR,S.cmqBest|0]);if(!force&&key===_rkk)return;_rkk=key;
+  const now=pvT(),qd=PR?cmqQueued(now):[],nr=qd.filter(x=>x.presence.pvp.q.k==="r").length,na=qd.filter(x=>x.presence.pvp.q.k==="a").length,nn=qd.length-nr-na;
+  const key=JSON.stringify([s,left,!!RKQ.q,RKQ.q&&RKQ.q.k,PV.st,nr,nn,na,pvMd(),!!PR,S.cmqBest|0]);if(!force&&key===_rkk)return;_rkk=key;
   const a=TIERS[ti][0],span=nx?nx[0]-a:1,pct=nx?Math.min(100,(p-a)/span*100):100,dw=s.dw&&s.dw.d===today()?s.dw.n:0;
   let q;
   if(RKQ.q){const r=RKQ.q.k==="r",w=now-RKQ.q.t0;
-    q='<div class="cmqsearch'+(r?' cmqr':'')+'"><div class="cmqradar"><i></i><i></i><span>'+(r?cmqTierEm(ti):"⚔️")+'</span></div><div class="cmqsi"><b>'+(PV.st==="wait"?"¡Rival encontrado! Conectando…":"Buscando rival "+(r?"clasificatorio":"normal")+"…")+'</b><span class="cmqtime" id="cmqTime">'+cmqClock(w)+'</span>'+
-      '<small>'+(r?(w>=30000?"Rivales de "+cmqTierNm(ti)+(ti>0?", "+cmqTierNm(ti-1):"")+(nx?" o "+cmqTierNm(ti+1):""):"Solo rivales de tu rango: "+cmqTierNm(ti))+" · Nv50 · reglas Clásicas":"Rivales con un equipo de nivel parecido (Nv"+RKQ.q.lv+") · modo "+(RKQ.q.md==="l"?"Libre":"Clásico"))+'</small>'+
-      '<small class="mut">👥 '+(r?nr:nn)+' buscando ahora contigo · puedes seguir jugando: te avisamos al encontrarlo</small></div><button class="alt" data-cmqx="1">Cancelar</button></div>'}
+    q='<div class="cmqsearch'+(r?' cmqr':'')+'"><div class="cmqradar"><i></i><i></i><span>'+(r?cmqTierEm(ti):RKQ.q.k==="a"?"🎲":"⚔️")+'</span></div><div class="cmqsi"><b>'+(PV.st==="wait"?"¡Rival encontrado! Conectando…":"Buscando rival "+(r?"clasificatorio":RKQ.q.k==="a"?"para un combate aleatorio":"normal")+"…")+'</b><span class="cmqtime" id="cmqTime">'+cmqClock(w)+'</span>'+
+      '<small>'+(r?(w>=30000?"Rivales de "+cmqTierNm(ti)+(ti>0?", "+cmqTierNm(ti-1):"")+(nx?" o "+cmqTierNm(ti+1):""):"Solo rivales de tu rango: "+cmqTierNm(ti))+" · Nv50 · reglas Clásicas":RKQ.q.k==="a"?"Cualquier rival · equipos al azar montados para cada uno · reglas Clásicas":"Rivales con un equipo de nivel parecido (Nv"+RKQ.q.lv+") · modo "+(RKQ.q.md==="l"?"Libre":"Clásico"))+'</small>'+
+      '<small class="mut">👥 '+(r?nr:RKQ.q.k==="a"?na:nn)+' buscando ahora contigo · puedes seguir jugando: te avisamos al encontrarlo</small></div><button class="alt" data-cmqx="1">Cancelar</button></div>'}
   else q='<div class="cmqbtns"><button class="cmqbtn cmqbr" data-cmqq="r"'+(PR?'':' disabled')+'><b>🏆 Buscar Clasificatoria</b><small>Da puntos y premios · todos a Nv50 · reglas Clásicas</small><em>'+nr+' buscando</em></button>'+
-    '<button class="cmqbtn cmqbn" data-cmqq="n"'+(PR?'':' disabled')+'><b>⚔️ Buscar duelo normal</b><small>Sin puntos · rivales de nivel parecido · modo '+(pvMd()==="l"?"Libre":"Clásico")+'</small><em>'+nn+' buscando</em></button></div>'+
+    '<button class="cmqbtn cmqbn" data-cmqq="n"'+(PR?'':' disabled')+'><b>⚔️ Buscar duelo normal</b><small>Sin puntos · rivales de nivel parecido · modo '+(pvMd()==="l"?"Libre":"Clásico")+'</small><em>'+nn+' buscando</em></button><button class="cmqbtn cmqba" data-cmqq="a"'+(PR?'':' disabled')+'><b>🎲 Combate aleatorio</b><small>Como en Showdown: a cada uno se le monta un equipo de 6 al azar · no necesitas equipo · sin puntos</small><em>'+na+' buscando</em></button></div>'+
     (PR?'':'<small class="mut">El buscador necesita una cuenta iniciada.</small>');
   const rows=TIERS.map((t,i)=>{const got=i<=(s.pr|0)&&i>0,cur=i===ti;return '<div class="cmqrow'+(cur?' cur':'')+(i<ti?' past':'')+'"><span class="cmqre t'+i+'">'+cmqTierEm(i)+'</span><div><b>'+cmqTierNm(i)+'</b> <small class="mut">desde '+t[0]+' pts</small>'+
     (i?'<small>⬆️ Al ascender: '+esc(cmqRwTxt(RK_PROMO[i]))+(got?' <b class="ok">✅</b>':'')+'</small>':'')+'<small>🏁 Fin de temporada: '+esc(cmqRwTxt(RK_END[i]))+'</small><small class="mut">⚔️ Cada victoria: '+fmt(cmqTk(RK_WIN[i]))+' 🎟️</small></div></div>'}).join("");
@@ -148,9 +148,9 @@ seasonUI=function(){cmqUI()};
 function cmqFloat(){let f=$("cmqFloat");const pv=$("pvpP"),show=!!RKQ.q&&!(pv&&pv.offsetParent!==null);
   if(!show){if(f)f.hidden=true;return}
   if(!f){f=document.createElement("div");f.id="cmqFloat";f.innerHTML='<span class="cmqfdot"></span><b></b><button type="button" data-cmqgo="1">Ver</button><button type="button" class="alt" data-cmqx="1" aria-label="Cancelar búsqueda">✕</button>';document.body.appendChild(f)}
-  f.hidden=false;f.querySelector("b").textContent=(PV.st==="wait"?"¡Rival encontrado!":"🔍 Buscando rival"+(RKQ.q.k==="r"?" clasificatorio":""))+" · "+cmqClock(pvT()-RKQ.q.t0)}
+  f.hidden=false;f.querySelector("b").textContent=(PV.st==="wait"?"¡Rival encontrado!":"🔍 Buscando rival"+(RKQ.q.k==="r"?" clasificatorio":RKQ.q.k==="a"?" (aleatorio)":""))+" · "+cmqClock(pvT()-RKQ.q.t0)}
 function cmqFoundFx(){try{snd("lvl");const o=RKQ.pend||RKQ.cur;if(!o)return;const r=o.k==="r",op=o.op||{};const el=document.createElement("div");el.className="cmqfound";
-  el.innerHTML='<div class="cmqfbox'+(r?' cmqr':'')+'"><small>'+(r?"🏆 Clasificatoria":"⚔️ Duelo normal")+'</small><b>¡Rival encontrado!</b><div class="cmqvs"><div>'+trImg(myLook(),"f","i")+'<span>'+esc(pvClean(pvNick()))+'</span>'+(r?'<em>'+esc(cmqName(cmqMyP()))+'</em>':'')+'</div><i>VS</i><div>'+(op.tr?trImg(trDec(op.tr),"f","i"):"")+'<span>'+esc(op.n||"Rival")+'</span>'+(r?'<em>'+esc(cmqName(op.p|0))+'</em>':'')+'</div></div></div>';
+  el.innerHTML='<div class="cmqfbox'+(r?' cmqr':'')+'"><small>'+(r?"🏆 Clasificatoria":o.k==="a"?"🎲 Combate aleatorio":"⚔️ Duelo normal")+'</small><b>¡Rival encontrado!</b><div class="cmqvs"><div>'+trImg(myLook(),"f","i")+'<span>'+esc(pvClean(pvNick()))+'</span>'+(r?'<em>'+esc(cmqName(cmqMyP()))+'</em>':'')+'</div><i>VS</i><div>'+(op.tr?trImg(trDec(op.tr),"f","i"):"")+'<span>'+esc(op.n||"Rival")+'</span>'+(r?'<em>'+esc(cmqName(op.p|0))+'</em>':'')+'</div></div></div>';
   document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),2300);setTimeout(()=>el.remove(),2800)}catch(e){}}
 function cmqFx(title,sub,rw,ti){const el=document.createElement("div");el.className="cmqfound cmqpromo";
   el.innerHTML='<div class="cmqfbox t'+ti+'"><small>'+title+'</small><div class="cmqbig">'+cmqTierEm(ti)+'</div><b>'+sub+'</b><small>🎁 '+esc(rw)+'</small><button type="button">¡Genial!</button></div>';

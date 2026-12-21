@@ -61,7 +61,7 @@ function pvChallenge(peer){
 function pvAccept(peer){
   const o=pvOthers().find(p=>p.peer===peer);if(!o||PV.st!=="idle"||fcd)return;
   const c=o.presence.pvp.ch;if(!c||typeof c.room!=="string"||!/^[a-z0-9][a-z0-9_.-]{0,47}$/.test(c.room))return;
-  PV.dmd=c.md==="l"?"l":"c";PV.st="duel";PV.ok={from:peer,room:c.room};PV.no=null;pvPub();pvStart("B",c.room,c.seed|0);
+  PV.dmd=c.md==="l"?"l":"c";PV.st="duel";PV.ok={from:peer,room:c.room,rn:window.__rbRn||null};PV.no=null;pvPub();pvStart("B",c.room,c.seed|0);
 }
 function pvDecline(peer){const o0=pvOthers().find(p=>p.peer===peer),rm=o0&&o0.presence.pvp.ch?o0.presence.pvp.ch.room:"";PV.no={from:peer,room:rm,t:pvT()};pvPub();setTimeout(()=>{PV.no=null;pvPub()},8000);pvRender()}
 // ---- duelo 1 vs 1 (misma arena, motor y animaciones que los combates normales) ----

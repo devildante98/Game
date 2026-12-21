@@ -923,3 +923,4 @@ body.calm #tutSpot.gd{animation:none}
 .bzrow input[type=number]{width:72px!important;min-width:0!important;max-width:72px!important;margin:0!important;flex:none;font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .bzsend{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
 .bznote{margin-top:14px;font-size:.82rem}
+.cmqba{background:linear-gradient(135deg,#17a589,#2f7fd8);grid-column:1/-1}

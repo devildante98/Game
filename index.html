@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.58"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.59"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797812354">
+<meta name="game-build" content="1797813366">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4314,6 +4314,7 @@ body.calm #tutSpot.gd{animation:none}
 .bzrow input[type=number]{width:72px!important;min-width:0!important;max-width:72px!important;margin:0!important;flex:none;font:inherit;padding:6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .bzsend{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
 .bznote{margin-top:14px;font-size:.82rem}
+.cmqba{background:linear-gradient(135deg,#17a589,#2f7fd8);grid-column:1/-1}
 
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
@@ -4380,7 +4381,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.58</small>
+    <small class="pcver">Versión 9.59</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -8103,7 +8104,7 @@ function pvChallenge(peer){
 function pvAccept(peer){
   const o=pvOthers().find(p=>p.peer===peer);if(!o||PV.st!=="idle"||fcd)return;
   const c=o.presence.pvp.ch;if(!c||typeof c.room!=="string"||!/^[a-z0-9][a-z0-9_.-]{0,47}$/.test(c.room))return;
-  PV.dmd=c.md==="l"?"l":"c";PV.st="duel";PV.ok={from:peer,room:c.room};PV.no=null;pvPub();pvStart("B",c.room,c.seed|0);
+  PV.dmd=c.md==="l"?"l":"c";PV.st="duel";PV.ok={from:peer,room:c.room,rn:window.__rbRn||null};PV.no=null;pvPub();pvStart("B",c.room,c.seed|0);
 }
 function pvDecline(peer){const o0=pvOthers().find(p=>p.peer===peer),rm=o0&&o0.presence.pvp.ch?o0.presence.pvp.ch.room:"";PV.no={from:peer,room:rm,t:pvT()};pvPub();setTimeout(()=>{PV.no=null;pvPub()},8000);pvRender()}
 // ---- duelo 1 vs 1 (misma arena, motor y animaciones que los combates normales) ----
@@ -9284,8 +9285,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.58";
+const GAME_VER="9.59";
 const NEWS=[
+{v:"2026-12-21-959",ver:"9.59",at:"2026-12-21T01:36",t:"🎲 Nuevo modo PVP: Combate aleatorio",tt:"Equipos al azar montados para cada jugador, como en Showdown",l:["🎲 En el PVP hay un tercer botón, Combate aleatorio: buscas rival y, antes de empezar, a cada uno se le monta un equipo de 6 Pokémon al azar, ya preparado.","⚙️ Cada Pokémon lleva ataques de su tipo y de cobertura (a veces uno de apoyo), naturaleza, objeto y habilidad. Los más flojos van a más nivel (de Nv70 a Nv100) para que esté equilibrado.","🔒 Ninguno de los dos puede elegir ni cambiar los equipos: salen de una semilla que ponen los dos jugadores a la vez.","🙌 No da puntos de Clasificatoria y no necesitas tener equipo. Al empezar verás qué te ha tocado."]},
 {v:"2026-12-21-958",ver:"9.58",at:"2026-12-21T01:19",t:"🗂️ Menús más ordenados y prestigio más fácil",tt:"Centro Pokémon con menú propio y prestigio con el 60 % de los logros",l:["🏥 El Centro Pokémon tiene ahora su propio menú, junto a la Guardería, la Zona de entrenamiento y tu compañero. En la pantalla de Combate hay un botón directo para curar (se pone rojo si tu equipo está herido).","🧭 La Exploración tiene su propio menú (o el botón Explorar de abajo), con las Expediciones y la Zona Safari.","🏆 Gimnasios y Liga reúne los Gimnasios, la Liga, la Torre Batalla, los Pokémon dominantes y el Salón de la Fama. El Mercader pasa a Mochila y tiendas.","🌟 Prestigio: ya no hace falta completar todos los logros, basta con el 60 % de los niveles. Al reiniciar conservas tu equipo (hasta 6 Pokémon, a nivel 5) y tu Pokédex, y empiezas con 2.000.000 🎟️ por cada nivel de prestigio.","🛡️ El servidor comprueba que tienes los logros necesarios antes de subir de prestigio.","🔧 Arreglado: la ventana del premio de la Guerra de Gremios no tenía botón y dejaba el juego bloqueado. Ahora cualquier ventana sin botón se puede cerrar."]},
 {v:"2026-12-21-957",ver:"9.57",at:"2026-12-21T00:58",t:"📬 Buzón de objetos",tt:"Envía objetos a otros jugadores",l:["📬 Nuevo en Social: el Buzón. Escribe el apodo de otro jugador, elige objetos de tu Mochila y envíale un paquete.","📦 Solo se pueden enviar objetos (ni Pokémon ni tickets): hasta 8 objetos distintos por paquete y 10 paquetes al día.","📥 Los paquetes llegan al buzón de quien los recibe (te avisamos al momento) y los recoge cuando quiera.","↩️ Si no se recoge en 7 días, el paquete vuelve solo a quien lo envió. Mientras tanto, puedes cancelar el envío.","🛡️ Todo lo hace el servidor, así que nadie puede duplicar ni inventar objetos. Necesitas cuenta (de al menos 1 día) para enviar."]},
 {v:"2026-12-21-9.56",ver:"9.56",at:"2026-12-21T00:48",t:"⚔️ Movimientos como en los juegos",l:["Vuelo, Excavar, Buceo, Bote, Golpe Umbrío y Golpe Fantasma: el primer turno te escondes (casi ningún ataque te alcanza) y golpeas en el siguiente. Rayo Solar, Cuchilla Solar, Ataque Aéreo, Cabezazo y Electrorrayo también se preparan un turno. Mientras cargas, el turno sigue solo.","Premonición y Deseo Oculto golpean dos turnos después de usarlos.","Enfado, Saña, Danza Pétalo y Erupción de Ira atacan 2 o 3 turnos seguidos y después te confunden.","Búnker envenena a quien te ataca por contacto. Barrera Espinosa hiere, Escudo Real baja el Ataque, Obstrucción baja la Defensa, Telatrampa baja la Velocidad y Llama Protectora quema.","Fachada pega el doble si estás quemado, envenenado o paralizado, y la quemadura no le resta fuerza.","Giro Bola pega más cuanto más lento seas que el rival (hasta 150 de potencia).","Movimientos nuevos: Drenadoras, Trampa Rocas (MT y huevo; Ferrothorn las aprende con el Recordador) y Teraexplosión (MT para casi todos, como Regieleki; toma tu teratipo).","Reto semanal: ahora puedes elegir entre todos tus Pokémon que cumplen la regla, no solo 80, y hay un buscador.","Los duelos en línea necesitan esta versión: si tu rival no aparece, que recargue la página."]},
@@ -9872,7 +9874,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797812354";
+const GAME_B="1797813366";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -27147,8 +27149,8 @@ pvPub=function(){if(!PR)return;if(!nickOk()){PR.presence({pvp:null}).catch(()=>{
 {const _o=pvOkTeam;pvOkTeam=function(t){const ok=_o.apply(this,arguments);if(ok&&RKQ.lv50)t.forEach(x=>{x.l=50});return ok}}
 // los retos automáticos del buscador no salen como «X te reta»: se aceptan solos
 {const _i=pvIncoming;pvIncoming=function(){const r=_i.apply(this,arguments);r.ch=r.ch.filter(p=>!(p.presence.pvp.ch&&p.presence.pvp.ch.auto));return r}}
-const cmqOkQ=q=>q&&(q.k==="r"||q.k==="n")&&typeof q.t0==="number"&&typeof q.hb==="number"&&Number.isFinite(+q.p)&&Number.isFinite(+q.lv)&&q.ti>=0&&q.ti<TIERS.length;
-function cmqCompat(a,b,now){if(a.k!==b.k)return false;const w=Math.min(now-a.t0,now-b.t0);
+const cmqOkQ=q=>q&&(q.k==="r"||q.k==="n"||q.k==="a")&&typeof q.t0==="number"&&typeof q.hb==="number"&&Number.isFinite(+q.p)&&Number.isFinite(+q.lv)&&q.ti>=0&&q.ti<TIERS.length;
+function cmqCompat(a,b,now){if(a.k!==b.k)return false;if(a.k==="a")return true;const w=Math.min(now-a.t0,now-b.t0);
   if(a.k==="r"){const d=Math.abs(a.ti-b.ti);return d===0||(d===1&&w>=30000)}
   if(a.md!==b.md)return false;return w>=60000||Math.abs(a.lv-b.lv)<=10+w/3000}
 const cmqScore=(a,b)=>a.k==="r"?Math.abs(a.p-b.p):Math.abs(a.lv-b.lv);
@@ -27165,9 +27167,9 @@ function cmqSearch(k){
   if(fcd){toast("Termina tu combate actual para buscar rival.");return}
   if(typeof capBlock==="function"&&capBlock())return;
   const tm=pvTeamData();if(k==="r"&&tm.length<3){toast("Para la Clasificatoria necesitas al menos 3 Pokémon en tu equipo de combate.");return}
-  if(!tm.length){toast("Elige un equipo de combate para buscar rival.");return}
+  if(!tm.length&&k!=="a"){toast("Elige un equipo de combate para buscar rival.");return}
   const now=pvT(),p=cmqMyP();
-  RKQ.q={k:k,md:k==="r"?"c":pvMd(),p:p,ti:tierIdx(p),lv:Math.round(tm.reduce((a,x)=>a+x.l,0)/tm.length),t0:now,hb:now};RKQ.bad={};
+  RKQ.q={k:k,md:k==="r"||k==="a"?"c":pvMd(),p:p,ti:tierIdx(p),lv:tm.length?Math.round(tm.reduce((a,x)=>a+x.l,0)/tm.length):50,t0:now,hb:now};RKQ.bad={};
   PV.st="queue";PV.ch=null;PV.ok=null;pvPub();snd("ui");
   clearInterval(RKQ.iv);RKQ.iv=setInterval(cmqTick,1000);cmqUI(true);
 }
@@ -27182,13 +27184,13 @@ function cmqTick(){
   if(PV.st==="queue"){// ¿me ha retado el buscador de otro jugador? → aceptar
     const inc=pvOthers().find(p=>{const v=p.presence.pvp,c=v.ch;return v.st==="wait"&&c&&c.auto&&c.to===me.peer&&c.q===RKQ.q.k&&now-(c.t||0)<12000&&cmqOkQ(v.q)&&cmqCompat(RKQ.q,v.q,now)});
     if(inc){const v=inc.presence.pvp;RKQ.pend={k:RKQ.q.k,op:{u:inc.peer,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};cmqFoundFx();PV.st="idle";pvAccept(inc.peer);if(PV.st==="idle"){PV.st="queue";RKQ.pend=null}return}}
-  if(PV.st==="wait"&&PV.ch&&PV.ch.auto){const ch=PV.ch,acc=pvOthers().find(p=>{const o=p.presence.pvp.ok;return o&&o.from===me.peer&&o.room===ch.room});if(acc){pvStart("A",ch.room,ch.seed);return}if(now-PV.ch.t>9000){RKQ.bad[PV.ch.to]=now;RKQ.pend=null;PV.st="queue";PV.ch=null;pvPub()}return}
+  if(PV.st==="wait"&&PV.ch&&PV.ch.auto){const ch=PV.ch,acc=pvOthers().find(p=>{const o=p.presence.pvp.ok;return o&&o.from===me.peer&&o.room===ch.room});if(acc){RKQ.rnOp=ch.q==="a"&&typeof acc.presence.pvp.ok.rn==="string"?acc.presence.pvp.ok.rn.slice(0,40):null;pvStart("A",ch.room,ch.seed);return}if(now-PV.ch.t>9000){RKQ.bad[PV.ch.to]=now;RKQ.pend=null;PV.st="queue";PV.ch=null;pvPub()}return}
   if(PV.st!=="queue")return;
   const list=[{peer:me.peer,q:RKQ.q}].concat(cmqQueued(now).map(p=>({peer:p.peer,q:p.presence.pvp.q,v:p.presence.pvp}))).sort((a,b)=>a.q.t0-b.q.t0||(a.peer<b.peer?-1:1));
   const mate=cmqPairs(list,now)[me.peer];
   if(mate&&me.peer<mate&&!(RKQ.bad[mate]&&now-RKQ.bad[mate]<30000)){const o=list.find(x=>x.peer===mate),v=o.v;
     RKQ.pend={k:RKQ.q.k,op:{u:mate,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};
-    PV.st="wait";PV.t0=Date.now();PV.dmd=RKQ.q.md;PV.ch={md:PV.dmd,to:mate,room:"d"+Math.floor(Math.random()*1e9).toString(36)+Date.now().toString(36),seed:Math.floor(Math.random()*2147483647),t:pvT(),auto:1,q:RKQ.q.k};PV.ok=null;pvPub()}
+    PV.st="wait";PV.t0=Date.now();PV.dmd=RKQ.q.md;PV.ch={md:PV.dmd,to:mate,room:"d"+Math.floor(Math.random()*1e9).toString(36)+Date.now().toString(36),seed:Math.floor(Math.random()*2147483647),t:pvT(),auto:1,q:RKQ.q.k};if(RKQ.q.k==="a"){RKQ.rs=rbSecret();RKQ.rnOp=null;PV.ch.rc=rbCommit(RKQ.rs)}PV.ok=null;pvPub()}
   cmqUI();
 }
 // al empezar el duelo se fija si es clasificatorio (Nv50) y se abre el PVP si estabas en otro sitio
@@ -27198,7 +27200,7 @@ function cmqTick(){
   if(RKQ.q){RKQ.q=null;clearInterval(RKQ.iv);RKQ.iv=0}cmqFloat();
   if(auto){try{const p=$("pvpP");if(p&&p.offsetParent===null&&typeof hubOpen==="function")hubOpen("onl","pvpP")}catch(e){}if(role==="A")cmqFoundFx()}
   const out=_s.apply(this,arguments);cmqUI(true);return out}}
-{const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.cur){const v=$("pvVs");v.textContent=(RKQ.cur.k==="r"?"🏆 Clasificatoria · ":"⚔️ Duelo normal · ")+v.textContent}}catch(e){}return r}}
+{const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.cur){const v=$("pvVs");v.textContent=(RKQ.cur.k==="r"?"🏆 Clasificatoria · ":RKQ.cur.k==="a"?"🎲 Combate aleatorio · ":"⚔️ Duelo normal · ")+v.textContent}}catch(e){}return r}}
 {const _e=pvEnd;pvEnd=function(r){const cur=RKQ.cur;RKQ.last=null;const out=_e.apply(this,arguments);
   try{if(cur&&cur.k==="r"&&RKQ.last){const L=RKQ.last,m=$("fmsg");
       let t=" · 🏆 "+(L.cuenta?(L.dp>=0?"+":"")+L.dp+" puntos":"sin puntos (ya habéis jugado 3 veces hoy)")+" → "+cmqName(L.p);
@@ -27213,16 +27215,16 @@ const cmqClock=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/
 let _rkk="";
 function cmqUI(force){
   const b=$("ssnBox");if(!b)return;b.hidden=!!D;if(D)return;seasonCheck();const s=S.ssn,p=s.p|0,ti=tierIdx(p),nx=TIERS[ti+1],d=new Date(),end=new Date(d.getFullYear(),d.getMonth()+1,1),left=Math.ceil((end-d)/864e5);
-  const now=pvT(),qd=PR?cmqQueued(now):[],nr=qd.filter(x=>x.presence.pvp.q.k==="r").length,nn=qd.length-nr;
-  const key=JSON.stringify([s,left,!!RKQ.q,RKQ.q&&RKQ.q.k,PV.st,nr,nn,pvMd(),!!PR,S.cmqBest|0]);if(!force&&key===_rkk)return;_rkk=key;
+  const now=pvT(),qd=PR?cmqQueued(now):[],nr=qd.filter(x=>x.presence.pvp.q.k==="r").length,na=qd.filter(x=>x.presence.pvp.q.k==="a").length,nn=qd.length-nr-na;
+  const key=JSON.stringify([s,left,!!RKQ.q,RKQ.q&&RKQ.q.k,PV.st,nr,nn,na,pvMd(),!!PR,S.cmqBest|0]);if(!force&&key===_rkk)return;_rkk=key;
   const a=TIERS[ti][0],span=nx?nx[0]-a:1,pct=nx?Math.min(100,(p-a)/span*100):100,dw=s.dw&&s.dw.d===today()?s.dw.n:0;
   let q;
   if(RKQ.q){const r=RKQ.q.k==="r",w=now-RKQ.q.t0;
-    q='<div class="cmqsearch'+(r?' cmqr':'')+'"><div class="cmqradar"><i></i><i></i><span>'+(r?cmqTierEm(ti):"⚔️")+'</span></div><div class="cmqsi"><b>'+(PV.st==="wait"?"¡Rival encontrado! Conectando…":"Buscando rival "+(r?"clasificatorio":"normal")+"…")+'</b><span class="cmqtime" id="cmqTime">'+cmqClock(w)+'</span>'+
-      '<small>'+(r?(w>=30000?"Rivales de "+cmqTierNm(ti)+(ti>0?", "+cmqTierNm(ti-1):"")+(nx?" o "+cmqTierNm(ti+1):""):"Solo rivales de tu rango: "+cmqTierNm(ti))+" · Nv50 · reglas Clásicas":"Rivales con un equipo de nivel parecido (Nv"+RKQ.q.lv+") · modo "+(RKQ.q.md==="l"?"Libre":"Clásico"))+'</small>'+
-      '<small class="mut">👥 '+(r?nr:nn)+' buscando ahora contigo · puedes seguir jugando: te avisamos al encontrarlo</small></div><button class="alt" data-cmqx="1">Cancelar</button></div>'}
+    q='<div class="cmqsearch'+(r?' cmqr':'')+'"><div class="cmqradar"><i></i><i></i><span>'+(r?cmqTierEm(ti):RKQ.q.k==="a"?"🎲":"⚔️")+'</span></div><div class="cmqsi"><b>'+(PV.st==="wait"?"¡Rival encontrado! Conectando…":"Buscando rival "+(r?"clasificatorio":RKQ.q.k==="a"?"para un combate aleatorio":"normal")+"…")+'</b><span class="cmqtime" id="cmqTime">'+cmqClock(w)+'</span>'+
+      '<small>'+(r?(w>=30000?"Rivales de "+cmqTierNm(ti)+(ti>0?", "+cmqTierNm(ti-1):"")+(nx?" o "+cmqTierNm(ti+1):""):"Solo rivales de tu rango: "+cmqTierNm(ti))+" · Nv50 · reglas Clásicas":RKQ.q.k==="a"?"Cualquier rival · equipos al azar montados para cada uno · reglas Clásicas":"Rivales con un equipo de nivel parecido (Nv"+RKQ.q.lv+") · modo "+(RKQ.q.md==="l"?"Libre":"Clásico"))+'</small>'+
+      '<small class="mut">👥 '+(r?nr:RKQ.q.k==="a"?na:nn)+' buscando ahora contigo · puedes seguir jugando: te avisamos al encontrarlo</small></div><button class="alt" data-cmqx="1">Cancelar</button></div>'}
   else q='<div class="cmqbtns"><button class="cmqbtn cmqbr" data-cmqq="r"'+(PR?'':' disabled')+'><b>🏆 Buscar Clasificatoria</b><small>Da puntos y premios · todos a Nv50 · reglas Clásicas</small><em>'+nr+' buscando</em></button>'+
-    '<button class="cmqbtn cmqbn" data-cmqq="n"'+(PR?'':' disabled')+'><b>⚔️ Buscar duelo normal</b><small>Sin puntos · rivales de nivel parecido · modo '+(pvMd()==="l"?"Libre":"Clásico")+'</small><em>'+nn+' buscando</em></button></div>'+
+    '<button class="cmqbtn cmqbn" data-cmqq="n"'+(PR?'':' disabled')+'><b>⚔️ Buscar duelo normal</b><small>Sin puntos · rivales de nivel parecido · modo '+(pvMd()==="l"?"Libre":"Clásico")+'</small><em>'+nn+' buscando</em></button><button class="cmqbtn cmqba" data-cmqq="a"'+(PR?'':' disabled')+'><b>🎲 Combate aleatorio</b><small>Como en Showdown: a cada uno se le monta un equipo de 6 al azar · no necesitas equipo · sin puntos</small><em>'+na+' buscando</em></button></div>'+
     (PR?'':'<small class="mut">El buscador necesita una cuenta iniciada.</small>');
   const rows=TIERS.map((t,i)=>{const got=i<=(s.pr|0)&&i>0,cur=i===ti;return '<div class="cmqrow'+(cur?' cur':'')+(i<ti?' past':'')+'"><span class="cmqre t'+i+'">'+cmqTierEm(i)+'</span><div><b>'+cmqTierNm(i)+'</b> <small class="mut">desde '+t[0]+' pts</small>'+
     (i?'<small>⬆️ Al ascender: '+esc(cmqRwTxt(RK_PROMO[i]))+(got?' <b class="ok">✅</b>':'')+'</small>':'')+'<small>🏁 Fin de temporada: '+esc(cmqRwTxt(RK_END[i]))+'</small><small class="mut">⚔️ Cada victoria: '+fmt(cmqTk(RK_WIN[i]))+' 🎟️</small></div></div>'}).join("");
@@ -27237,9 +27239,9 @@ seasonUI=function(){cmqUI()};
 function cmqFloat(){let f=$("cmqFloat");const pv=$("pvpP"),show=!!RKQ.q&&!(pv&&pv.offsetParent!==null);
   if(!show){if(f)f.hidden=true;return}
   if(!f){f=document.createElement("div");f.id="cmqFloat";f.innerHTML='<span class="cmqfdot"></span><b></b><button type="button" data-cmqgo="1">Ver</button><button type="button" class="alt" data-cmqx="1" aria-label="Cancelar búsqueda">✕</button>';document.body.appendChild(f)}
-  f.hidden=false;f.querySelector("b").textContent=(PV.st==="wait"?"¡Rival encontrado!":"🔍 Buscando rival"+(RKQ.q.k==="r"?" clasificatorio":""))+" · "+cmqClock(pvT()-RKQ.q.t0)}
+  f.hidden=false;f.querySelector("b").textContent=(PV.st==="wait"?"¡Rival encontrado!":"🔍 Buscando rival"+(RKQ.q.k==="r"?" clasificatorio":RKQ.q.k==="a"?" (aleatorio)":""))+" · "+cmqClock(pvT()-RKQ.q.t0)}
 function cmqFoundFx(){try{snd("lvl");const o=RKQ.pend||RKQ.cur;if(!o)return;const r=o.k==="r",op=o.op||{};const el=document.createElement("div");el.className="cmqfound";
-  el.innerHTML='<div class="cmqfbox'+(r?' cmqr':'')+'"><small>'+(r?"🏆 Clasificatoria":"⚔️ Duelo normal")+'</small><b>¡Rival encontrado!</b><div class="cmqvs"><div>'+trImg(myLook(),"f","i")+'<span>'+esc(pvClean(pvNick()))+'</span>'+(r?'<em>'+esc(cmqName(cmqMyP()))+'</em>':'')+'</div><i>VS</i><div>'+(op.tr?trImg(trDec(op.tr),"f","i"):"")+'<span>'+esc(op.n||"Rival")+'</span>'+(r?'<em>'+esc(cmqName(op.p|0))+'</em>':'')+'</div></div></div>';
+  el.innerHTML='<div class="cmqfbox'+(r?' cmqr':'')+'"><small>'+(r?"🏆 Clasificatoria":o.k==="a"?"🎲 Combate aleatorio":"⚔️ Duelo normal")+'</small><b>¡Rival encontrado!</b><div class="cmqvs"><div>'+trImg(myLook(),"f","i")+'<span>'+esc(pvClean(pvNick()))+'</span>'+(r?'<em>'+esc(cmqName(cmqMyP()))+'</em>':'')+'</div><i>VS</i><div>'+(op.tr?trImg(trDec(op.tr),"f","i"):"")+'<span>'+esc(op.n||"Rival")+'</span>'+(r?'<em>'+esc(cmqName(op.p|0))+'</em>':'')+'</div></div></div>';
   document.body.appendChild(el);setTimeout(()=>el.classList.add("out"),2300);setTimeout(()=>el.remove(),2800)}catch(e){}}
 function cmqFx(title,sub,rw,ti){const el=document.createElement("div");el.className="cmqfound cmqpromo";
   el.innerHTML='<div class="cmqfbox t'+ti+'"><small>'+title+'</small><div class="cmqbig">'+cmqTierEm(ti)+'</div><b>'+sub+'</b><small>🎁 '+esc(rw)+'</small><button type="button">¡Genial!</button></div>';
@@ -29651,6 +29653,90 @@ function batHealBtn(){const go=$("fgo");if(!go)return;let b=$("batHeal");
 setInterval(()=>{try{batHealBtn()}catch(e){}},1500);
 
 // =====================================================================================
+// (9.59) PVP · COMBATE ALEATORIO (como los «Random Battle»): nadie usa su equipo. Antes de empezar, a cada jugador se
+// le monta un equipo de 6 Pokémon al azar, ya preparado: niveles equilibrados según lo fuerte que es cada especie
+// (los más flojos suben de nivel), ataques de su tipo y de cobertura sacados de lo que puede aprender, a veces un
+// movimiento de apoyo, naturaleza, objeto y habilidad. Reglas Clásicas (sin megas, Dinamax, Z ni Teracristal).
+// Los dos navegadores calculan los dos equipos con la misma semilla, así que nadie puede cambiar el suyo ni el del
+// rival. La semilla sale de un secreto del que reta (comprometido con su huella antes de saber nada del otro) y un
+// número del que acepta: ninguno de los dos puede buscar una semilla que le dé mejor equipo.
+// =====================================================================================
+const RB_BAD=new Set(["Shedinja","Ditto","Unown","Wobbuffet","Wynaut","Smeargle","Pyukumuku","Cosmog","Cosmoem","Kubfu"]);
+const RB_STAT=new Set(["14","417","347","349","489","92","261","86","105","355","182","73","446","156","234","208","303","235","236","483","540"]);
+let _rbPool=null;
+function rbPool(){if(_rbPool)return _rbPool;const forms=new Set();try{Object.values(FORMS).forEach(L=>L.forEach(f=>forms.add(f[0])))}catch(e){}
+  _rbPool=P.filter(p=>!forms.has(p[0])&&!RB_BAD.has(p[0])&&!EVO(p[0]).length&&BSD[p[0]]&&learn(p[0]).length>=4).map(p=>p[0]);return _rbPool}
+// fuerza de la especie en combate (estadísticas efectivas del juego) → nivel: más débil, más nivel
+const rbPow=n=>bsE(PM[n]).reduce((a,x)=>a+x,0)+180;
+// la especie más fuerte (percentil 97) va a Nv74; el resto, al nivel que iguala su fuerza (entre 70 y 100)
+let _rbK=0;const rbKcal=()=>{if(_rbK)return _rbK;const w=rbPool().map(rbPow).sort((a,c)=>a-c);return _rbK=w[Math.floor(w.length*.97)]*bsK(74)};
+const rbLv=n=>Math.max(70,Math.min(100,Math.round(1+(rbKcal()/rbPow(n)-.174)/.0138)));
+function rbMovePool(n){const ids=new Set();[n].concat(typeof prevos==="function"?prevos(n):[]).forEach(sp=>{learn(sp).forEach(x=>ids.add(x[1]));(typeof EGG!=="undefined"&&EGG[sp]||[]).forEach(id=>ids.add(id));
+    (typeof MVLV!=="undefined"&&MVLV[sp]||[]).forEach(x=>ids.add(x[1]))});
+  return [...ids].filter(id=>MVD[id])}
+const rbHitOk=m=>m.cl>0&&m.pw>0&&!m.rech&&!m.kami&&!(m.ac&&m.ac<70)&&!(typeof MV_CHG!=="undefined"&&MV_CHG[m.id])&&!(typeof MV_FUT!=="undefined"&&MV_FUT[m.id])&&m.id!=="248"&&m.id!=="353"&&m.n!=="Furia Dragón"&&m.n!=="Bomba Sónica";
+const RB_TY=Object.keys(TIPO);
+function rbSet(n,rnd){
+  const p=PM[n],b=bsE(p);let phys=b[1]>=b[3];const mt=tys(p),pool=rbMovePool(n).map(id=>MVD[id]);
+  const att=m=>{const s=m.cl===1?b[1]:b[3],best=Math.max(b[1],b[3]);return Math.pow(s/best,2)};
+  // un poco de azar por ataque (fijado antes de ordenar: mismo resultado en los dos navegadores)
+  const jit={};pool.slice().sort((a,c)=>a.id<c.id?-1:a.id>c.id?1:0).forEach(m=>{jit[m.id]=.9+rnd()*.2});
+  const ePw=m=>m.flv?80:m.pw*(m.hits?(m.hits[0]+m.hits[1])/2:1);
+  const sc=m=>ePw(m)/(m.hits?(m.hits[0]+m.hits[1])/2:1)*((m.ac||100)/100)*(m.hits?(m.hits[0]+m.hits[1])/2:1)*(mt.includes(m.t)?1.5:1)*att(m)*(m.rec?.85:1)*jit[m.id];
+  const hits=pool.filter(rbHitOk).sort((a,c)=>sc(c)-sc(a)),strong=hits.filter(m=>ePw(m)>=55);
+  const pick=[],used=new Set();
+  const cov=()=>{const o={};RB_TY.forEach(t=>{o[t]=Math.max(0,...pick.filter(m=>m.cl>0).map(m=>typeEff(m.t,t)))});return o};
+  // 1) el mejor ataque de cada uno de sus tipos
+  mt.forEach(t=>{const m=(strong.find(x=>x.t===t)?strong:hits).find(x=>x.t===t&&!used.has(x.t));if(m&&pick.length<2){pick.push(m);used.add(m.t)}});
+  // 2) cobertura: el que más tipos nuevos golpea con eficacia, sin repetir tipo de ataque
+  while(pick.length<4){const c=cov();let best=null,bs=0;
+    for(const m of strong.slice(0,40)){if(used.has(m.t))continue;const gain=RB_TY.filter(t=>c[t]<=1&&typeEff(m.t,t)>1).length;const v=sc(m)*(1+.12*gain);if(v>bs){bs=v;best=m}}
+    if(!best)break;pick.push(best);used.add(best.t)}
+  // 3) a veces un movimiento de apoyo (mejorar sus estadísticas, curarse, estados, Trampa Rocas…) en lugar del último
+  const sup=pool.filter(m=>m.cl===0&&RB_STAT.has(m.id)&&!(m.self&&m.ch.some(c=>(c[0]==="atk"&&!phys)||(c[0]==="spa"&&phys))));
+  if(sup.length&&pick.length>=3&&rnd()<.6){const s=sup[Math.floor(rnd()*sup.length)];if(pick.length>=4)pick[3]=s;else pick.push(s)}
+  if(!pick.some(m=>m.cl>0)&&hits[0])pick.unshift(hits[0]);
+  // si le faltan ataques (pocos tipos distintos), completar con los mejores que queden y luego con apoyo
+  for(const L of [strong,sup,hits])for(const m of L){if(pick.length>=4)break;if(!pick.includes(m))pick.push(m)}
+  const ids=[...new Set(pick.map(m=>m.id))].slice(0,4);
+  if(!ids.length)ids.push(...defMoves(n,100).slice(0,4));
+  {const ph=ids.filter(id=>MVD[id].cl===1).length,sp=ids.filter(id=>MVD[id].cl===2).length;if(ph!==sp)phys=ph>sp}
+  const setup=pick.some(m=>m.cl===0&&m.self),status=pick.some(m=>m.cl===0),bulky=b[0]+b[2]+b[4]>b[1]+b[3]+b[5]*1.4;
+  const ntn=phys?(rnd()<.5?"Alegre":"Firme"):(rnd()<.5?"Miedosa":"Modesta"),nat=NAT.findIndex(x=>x[0]===ntn);
+  const it=setup?(rnd()<.5?"lorb":"left"):bulky?(status?"left":"avest"):!status&&rnd()<.55?(phys?(rnd()<.5?"cband":"cscarf"):(rnd()<.5?"cspecs":"cscarf")):(rnd()<.5?"lorb":"sash");
+  let ab=0;try{const L=abList(p);ab=L.length?L[Math.floor(rnd()*L.length)]:abDefault(p)}catch(e){}
+  return {n:n,l:rbLv(n),m:ids,sh:0,nt:nat<0?0:nat,it:HOLDK[it]?it:"",ab:ab,f:[]};
+}
+function rbTeam(key,side){
+  const rnd=v8Rng("rb|"+key+"|"+side),pool=rbPool().slice(),out=[],tyc={};let leg=0;
+  for(let g=0;g<400&&out.length<6;g++){const n=pool[Math.floor(rnd()*pool.length)];if(!n||out.some(x=>x.n===n))continue;const p=PM[n];
+    if((p[2]==="L"||p[2]==="M")&&leg>=1)continue;const ts=tys(p);if(ts.some(t=>(tyc[t]|0)>=2))continue;
+    const s=rbSet(n,v8Rng("rbs|"+key+"|"+side+"|"+n));if(!s.m.length)continue;out.push(s);ts.forEach(t=>tyc[t]=(tyc[t]|0)+1);if(p[2]==="L"||p[2]==="M")leg++}
+  return out}
+// ---- semilla compartida sin trampa (compromiso del que reta + número del que acepta) ----
+const rbSecret=()=>{const a=new Uint32Array(4);crypto.getRandomValues(a);return [...a].map(x=>x.toString(36)).join("")};
+const rbCommit=s=>pvHash("c1|"+s).toString(36)+"."+pvHash("c2|"+s+"|x").toString(36);
+function rbKey(){if(!D)return null;
+  if(D.role==="A")return RKQ.rs&&RKQ.rnOp?RKQ.rs+":"+RKQ.rnOp:null;
+  const op=pvOpp(),rs=op&&typeof op.rs==="string"?op.rs:"";if(!rs||!RKQ.rc||rbCommit(rs)!==RKQ.rc||!RKQ.rn)return null;return rs+":"+RKQ.rn}
+// los equipos se ponen justo antes de crear el combate (los dos navegadores igual); el que traiga cada uno no cuenta
+{const _o=pvOkTeam;pvOkTeam=function(t){
+  if(!(RKQ.rnd&&D))return _o.apply(this,arguments);
+  const op=pvOpp(),mine=t===D.base.team,theirs=!mine&&!!op&&t===op.team;if(!mine&&!theirs)return _o.apply(this,arguments);
+  const k=rbKey();if(!k||!Array.isArray(t))return false;
+  const R=rbTeam(k,(D.role==="A")===mine?0:1);t.splice(0,t.length,...R);return _o.call(this,t)}}
+// en la sala: el que reta enseña su secreto; mientras no hay combate, tu equipo de siempre no se publica
+{const _p=pvDPub;pvDPub=function(){try{if(D&&RKQ.rnd){if(D.role==="A"&&RKQ.rs)D.base.rs=RKQ.rs;if(!D.E)D.base.team=[]}}catch(e){}return _p.apply(this,arguments)}}
+// el que acepta guarda el compromiso del reto y manda su número con la respuesta
+{const _a=pvAccept;pvAccept=function(peer){window.__rbRn=null;RKQ.rc=null;RKQ.rn=null;
+  try{const o=pvOthers().find(p=>p.peer===peer),c=o&&o.presence.pvp.ch;if(c&&c.auto&&c.q==="a"&&typeof c.rc==="string"){RKQ.rc=c.rc.slice(0,40);RKQ.rn=window.__rbRn=rbSecret()}}catch(e){}
+  return _a.apply(this,arguments)}}
+{const _s=pvStart;pvStart=function(){const out=_s.apply(this,arguments);RKQ.rnd=!!(RKQ.cur&&RKQ.cur.k==="a");return out}}
+{const _x=pvExit;pvExit=function(){const r=_x.apply(this,arguments);RKQ.rnd=false;return r}}
+// en el duelo: lista de tu equipo aleatorio (para saber qué te ha tocado)
+{const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.rnd&&D&&D.E){const tm=D.base.team;toast("🎲 Tu equipo aleatorio: "+tm.map(x=>x.n+" Nv"+x.l).join(", "))}}catch(e){}return r}}
+
+// =====================================================================================
 // GUÍA COMPLETA DEL JUEGO (9.47)
 // Capítulos con pasos que se enseñan en pantalla (foco amarillo + explicación) y que también se leen
 // enteros en Menú → Más → 📖 Guía. El tutorial básico (p_tut.js) enlaza aquí al terminar.
@@ -29739,6 +29825,7 @@ const GUIA=[
   {go:"h:mg/mgP",since:"9.54",t:"🕛 Premios a las 00:00",d:"No hace falta recargar la página: si estás jugando a medianoche (hora de España), en menos de un minuto te salta solo el <b>regalo diario</b> del nuevo día y, la noche del domingo al lunes, los <b>premios del torneo semanal</b> y de las clasificaciones. Si estás en un combate o con otra ventana abierta, aparecen en cuanto termines. Con cuenta, los tickets de estos premios dependen de tu producción normal: el ×2 del Estadio no cambia lo que recibes, así que no pierdes nada por cobrarlos más tarde."}]},
  {k:"onl",ic:"🌐",n:"Online",d:"PVP, incursiones, clasificaciones y torneos.",steps:[
   {go:"h:onl/pvpP",t:"⚔️ PVP",d:"Combate contra otros jugadores con tus equipos. Necesitas cuenta y un apodo. En la <b>Clasificatoria</b> (todos a Nv50) ganas puntos y subes de rango cada temporada mensual; el <b>duelo normal</b> no da puntos. También puedes retar a un amigo o crear salas 2 vs 2 con código."},
+  {go:"h:onl/pvpP",since:"9.59",t:"🎲 Combate aleatorio",d:"En el PVP, pulsa <b>Combate aleatorio</b> para buscar rival sin usar tu equipo: antes de empezar, a cada uno se le monta un equipo de 6 Pokémon al azar (como los Random Battle de Showdown), con ataques de su tipo y de cobertura, naturaleza, objeto y habilidad. Los más flojos van a más nivel para que esté equilibrado. No da puntos y no hace falta tener equipo. Al empezar verás qué te ha tocado."},
   {go:"h:onl/raidP",t:"🔴 Incursiones",d:"Uníos hasta 4 entrenadores contra un jefe gigante que cambia cada 3 horas. Si lo vencéis, cada uno puede intentar capturarlo."},
   {go:"h:onl/svP",since:"9.52",t:"👑 Supervivencia",d:"Partidas en directo a horas fijas (13:00, 17:00, 20:00 y 22:00). Media hora antes se abre la inscripción, que cuesta tickets; si no se llega a 50 entrenadores, el resto son bots 🤖. Todos empezáis con 1 Pokémon al azar a nivel 50 en un mapa de 11×11 zonas. Cada ronda (25 s) eliges: <b>moverte</b> a una zona vecina, <b>explorar</b> (Pokémon salvajes para tu equipo, Pociones, Revivir…), <b>curarte</b> o <b>esconderte</b>. Si coincides con otro entrenador, combatís, y quien pierde queda fuera. La 🌪️ tormenta cierra el mapa hacia el centro. Premios del 1.º al 10.º y por cada eliminación; el ganador lleva una 👑 en el chat durante una semana."},
   {go:"h:onl/rkP",t:"📊 Clasificación",d:"Los mejores de todos los jugadores en Pokédex, PVP, combates, variocolores, temporada, prestigio y gremios. Se actualiza al guardar."},
@@ -30261,7 +30348,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.58";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.59";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

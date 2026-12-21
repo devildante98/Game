@@ -20,6 +20,8 @@ const LOGROS0 = new Map(D.logros0.map(([id, ds]) => [id, ds]));
 // (9.53.1) reg: niveles que el servidor ya ha pagado (cred.ach): bajar un logro y volver a subirlo ya no lo paga otra vez
 // horas de producción de cada dificultad de logro (las mismas que el juego, AR_H)
 const AR_H = [0.1, 0.25, 0.5, 1, 2, 4];
+// (9.58) niveles de logro mínimos para subir de prestigio (el juego pide el 60 % de los de tu prestigio, y nunca menos de 20)
+const PRS_MIN = 20;
 function creditoLogros(prev, next, reg) {
   const p0 = prev.ach && typeof prev.ach === "object" ? prev.ach : {}, p1 = next.ach && typeof next.ach === "object" ? next.ach : {};
   const r0 = reg && typeof reg === "object" ? reg : {};
@@ -131,6 +133,19 @@ function revisar(prevIn, next, dtSeg, extra, op) {
     if (o && typeof o === "object") for (const x in o) if (!esEntero(o[x], 0, mx)) { marca("imposible", k + "." + x + " con cantidad no válida (" + o[x] + ")"); break; }
   }
   if (E.prs(next) > E.prs(prev) + 1) marca("imposible", "el prestigio sube más de 1 de golpe (" + E.prs(prev) + " → " + E.prs(next) + ")");
+  // (9.58) subir de prestigio pide niveles de logro ya pagados por el servidor (registro cred), no solo lo que diga la partida,
+  // y la partida nueva empieza con los tickets del prestigio (no se pueden traer tickets de antes)
+  if (E.prs(next) > E.prs(prev)) {
+    const p0 = E.prs(prev), rg = op && op.cred && typeof op.cred === "object" && op.cred.p === p0 && op.cred.ach ? op.cred.ach : (prev.ach && typeof prev.ach === "object" ? prev.ach : {});
+    let nv = 0, ids = 0;
+    for (const id in rg) {
+      const v = Math.max(0, Math.floor(n(rg[id])));
+      if (!v) continue;
+      if (!p0) { const ds = LOGROS0.get(id); if (ds) nv += Math.min(v, ds.length); } else if (++ids <= 12) nv += Math.min(v, 5);
+    }
+    if (nv < PRS_MIN) marca("imposible", "prestigio sin los logros necesarios (" + nv + " niveles de " + PRS_MIN + ")");
+    if (n(next.t) > 3 + 2e6 * E.prs(next) + 5e7) marca("imposible", "tickets al subir de prestigio: " + f(n(next.t)));
+  }
 
   // ---- modo estricto: tiradas, edificios, guantes y garantía de raro solo cambian en el servidor ----
   if (op && op.estricto) {

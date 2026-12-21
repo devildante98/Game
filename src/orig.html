@@ -628,7 +628,7 @@ body.calm .cl{animation:none}
 </section>
 <section class="panel" aria-label="Prestigio" id="prsP">
   <div class="hhead"><h2>🌟 Prestigio</h2><span class="hcost" id="prsLv"></span></div>
-  <p class="rates">Cuando consigas <b>todos los logros</b>, podrás reiniciar la partida desde cero para subir un nivel de prestigio. Cada nivel te da ventajas permanentes y unos logros nuevos, distintos y al azar, para que el juego nunca sea igual. Si reinicias sin tener todos los logros, lo pierdes todo sin ganar prestigio.</p>
+  <p class="rates">Cuando consigas <b>todos los logros</b>, podrás reiniciar la partida desde cero para subir un nivel de prestigio. Cada nivel te da ventajas permanentes y unos logros nuevos, distintos y al azar, para que el juego nunca sea igual. Al reiniciar con prestigio conservas tu equipo (a nivel 5) y tu Pokédex. Si reinicias sin los logros necesarios, lo pierdes todo sin ganar prestigio.</p>
   <div class="qgrid"><div class="qc"><b>Tus ventajas actuales</b><ul id="prsNow" style="margin:0;padding-left:18px"></ul></div><div class="qc"><b id="prsNextT">Próximo nivel</b><ul id="prsNext" style="margin:0;padding-left:18px"></ul></div></div>
   <div class="sets-row" style="margin-top:10px"><button class="red" id="prsGo">🌟 Reiniciar con prestigio</button><small id="prsMsg" class="mut"></small></div>
 </section>
@@ -877,19 +877,19 @@ $("ps10").onclick=()=>pull(10,true);
 let cd=false;
 $("train").onclick=()=>{S.t+=cpc();S.clicks=(S.clicks||0)+1;qEv("click");/* (rendimiento) al tocar muy seguido: guardado como mucho cada 2 s y la interfaz entera ~5 veces por segundo */if(!window._csv)window._csv=setTimeout(()=>{window._csv=0;save()},2000);if(!window._rq){const w=Math.max(0,180-(performance.now()-(window._rqT||0)));window._rq=setTimeout(()=>requestAnimationFrame(()=>{window._rq=0;window._rqT=performance.now();render()}),w)}};
 $("daily").onclick=()=>{if(S.daily===today())return;S.daily=today();const gf=gift();S.t+=gf;S.dg=(S.dg||0)+1;qEv("daily");save();render();$("msg").textContent="¡+"+gf+" 🎟️ de regalo diario! Mañana será mayor."};
-function newGame(prs,seed){
-  const keep={nick:S.nick,prs:prs,prsSeed:seed,welc:S.welc,newsV:S.newsV,pvd:S.pvd,pvp:S.pvp};
-  S={g:[0,0,0,0,0],cl:0,lt:Date.now(),lv:{},ab:{},balls:{},mv:{},hp:{},ofd:{},when:{},team:["","","","","",""],sets:[],lg:null,lgDone:{},bag:{pot:3,spot:0,hpot:0,mpot:0,rev:1,mrev:0,pb:5,sb:0,ub:0,mb:0},t:3+100000*prs,last:Date.now(),owned:{},pity:0,daily:"",pulls:0};
+function newGame(prs,seed,kt){
+  const keep={nick:S.nick,prs:prs,prsSeed:seed,welc:S.welc,newsV:S.newsV,pvd:S.pvd,pvp:S.pvp},old=S;
+  S={g:[0,0,0,0,0],cl:0,lt:Date.now(),lv:{},ab:{},balls:{},mv:{},hp:{},ofd:{},when:{},team:["","","","","",""],sets:[],lg:null,lgDone:{},bag:{pot:3,spot:0,hpot:0,mpot:0,rev:1,mrev:0,pb:5,sb:0,ub:0,mb:0},t:3+2000000*prs,last:Date.now(),owned:{},pity:0,daily:"",pulls:0};
   Object.keys(keep).forEach(k=>{if(keep[k]!==undefined)S[k]=keep[k]});
-  if(prs>=4){S.bag.mb=1;S.bag.cand=5}
+  if(prs>=4){S.bag.mb=1;S.bag.cand=5}if(kt&&old){S.reg=Object.assign({},old.reg||{});Object.keys(old.owned||{}).forEach(n=>{if(old.owned[n]>0)S.reg[n]=1});(old.team||[]).filter((n,i,a)=>n&&PM[n]&&old.owned&&old.owned[n]>0&&a.indexOf(n)===i).slice(0,6).forEach((n,i)=>{giveMon(n,5,!!(old.shiny&&old.shiny[n]>0));S.team[i]=n})}
   buildBag();save();$("out").innerHTML="";$("msg").textContent="";_qk="";_qn=null;window._dk="";render();
 }
 $("reset").onclick=async()=>{
   if(achAllDone()){
-    if(!await askOk("🌟 ¡Has conseguido todos los logros!\n\nSi reinicias ahora empezarás de cero, pero subirás a PRESTIGIO "+(PRS()+1)+" con estas ventajas:\n• "+prsPerks(PRS()+1).join("\n• ")+"\n\nAdemás, tendrás logros nuevos y distintos. ¿Reiniciar con prestigio?"))return;
-    newGame(PRS()+1,Math.floor(Math.random()*2147483646)+1);snd("lvl");toast("🌟 ¡Has alcanzado el Prestigio "+PRS()+"!"+(typeof trPrsItems==="function"&&trPrsItems(PRS()).length?" Nueva ropa en Tu entrenador: "+trPrsItems(PRS()).join(", ")+".":""));
+    if(!await askOk("🌟 ¡Ya tienes los logros necesarios!\n\nSi reinicias ahora empezarás de cero (conservas tu equipo, a nivel 5, y tu Pokédex), pero subirás a PRESTIGIO "+(PRS()+1)+" con estas ventajas:\n• "+prsPerks(PRS()+1).join("\n• ")+"\n\nAdemás, tendrás logros nuevos y distintos. ¿Reiniciar con prestigio?"))return;
+    newGame(PRS()+1,Math.floor(Math.random()*2147483646)+1,true);snd("lvl");toast("🌟 ¡Has alcanzado el Prestigio "+PRS()+"!"+(typeof trPrsItems==="function"&&trPrsItems(PRS()).length?" Nueva ropa en Tu entrenador: "+trPrsItems(PRS()).join(", ")+".":""));
   }else{
-    if(!await askOk("⚠️ ¡ATENCIÓN! Todavía no has conseguido todos los logros (te faltan "+achLeft()+" niveles de logro).\n\nSi reinicias la partida ahora PERDERÁS TODO tu progreso (Pokémon, tickets, niveles, objetos...) y NO conseguirás ningún nivel de prestigio ni ninguna ventaja.\n\n¿Seguro que quieres borrarlo todo?"))return;
+    if(!await askOk("⚠️ ¡ATENCIÓN! Todavía no tienes los logros necesarios para el prestigio (te faltan "+achLeft()+" niveles de logro).\n\nSi reinicias la partida ahora PERDERÁS TODO tu progreso (Pokémon, tickets, niveles, objetos...) y NO conseguirás ningún nivel de prestigio ni ninguna ventaja.\n\n¿Seguro que quieres borrarlo todo?"))return;
     newGame(PRS(),S.prsSeed);
   }
 };
@@ -2932,8 +2932,8 @@ function ACHS(){
   return _achC=out;
 }
 const achNeed=()=>ACHS().filter(a=>a[6]!=="x");
-const achAllDone=()=>achNeed().every(a=>achLv(a)>=a[5].length);
-const achLeft=()=>achNeed().reduce((t,a)=>t+Math.max(0,a[5].length-achLv(a)),0);
+const prsTot=()=>achNeed().reduce((t,a)=>t+a[5].length,0),prsHave=()=>achNeed().reduce((t,a)=>t+Math.min(a[5].length,achLv(a)),0),prsNeedLv=()=>Math.min(prsTot(),Math.max(20,Math.ceil(prsTot()*.6))),achAllDone=()=>prsHave()>=prsNeedLv();
+const achLeft=()=>Math.max(0,prsNeedLv()-prsHave());
 const achLv=a=>(S.ach&&S.ach[a[0]])||0;
 const achReady=a=>{const k=achLv(a);return k<a[5].length&&a[4]()>=a[5][k][0]};
 let _qk="",_qn=null;
@@ -2981,7 +2981,7 @@ $("achList").addEventListener("click",e=>{
 const fdec=x=>String(Math.round(x*100)/100).replace(".",",");
 function prsPerks(l){
   if(!l)return["Aún no tienes ventajas de prestigio"];
-  const a=["Producción de tickets ×"+fdec(1+.5*l)+" (toques, ayudantes y ticket automático)","Recompensas ×"+fdec(1+.25*l)+" (combates, misiones, logros y regalo diario)","Tiradas un "+Math.min(50,5*l)+"% más baratas","Empiezas cada partida con "+fmt(100000*l)+" 🎟️"];
+  const a=["Producción de tickets ×"+fdec(1+.5*l)+" (toques, ayudantes y ticket automático)","Recompensas ×"+fdec(1+.25*l)+" (combates, misiones, logros y regalo diario)","Tiradas un "+Math.min(50,5*l)+"% más baratas","Empiezas cada partida con "+fmt(2000000*l)+" 🎟️","Conservas tu equipo (hasta 6 Pokémon, a nivel 5) y tu Pokédex al reiniciar"];
   if(l>=2)a.push("3 cambios de misión al día");
   if(l>=3)a.push("Épico o mejor garantizado cada "+(l>=6?20:25)+" tiradas","Logros más difíciles con mejores recompensas (+1 ★)");
   if(l>=4)a.push("Empiezas con 1 Master Ball y 5 Caramelos Raros");
@@ -2997,7 +2997,7 @@ function prsUI(){
   $("prsNextT").textContent="Prestigio "+(PRS()+1);
   $("prsNext").innerHTML=prsPerks(PRS()+1).map(x=>'<li>'+esc(x)+'</li>').join("");
   $("prsGo").disabled=!ok;
-  $("prsMsg").textContent=ok?"¡Has completado todos los logros! Ya puedes subir de prestigio.":"Te faltan "+left+" niveles de logro para poder subir de prestigio.";
+  $("prsMsg").textContent=(ok?"¡Ya puedes subir de prestigio! ":"Te faltan "+left+" niveles de logro para poder subir de prestigio. ")+"Llevas "+prsHave()+" de "+prsNeedLv()+" niveles necesarios (el 60 % de "+prsTot()+"; reclama los premios de los logros para que cuenten).";
   $("prsB").hidden=!PRS();$("prsB").textContent="🌟 "+PRS();
 }
 $("prsGo").onclick=()=>$("reset").click();

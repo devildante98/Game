@@ -118,7 +118,7 @@ const HELPX={
   achP:[
     "Cada logro tiene varios niveles. Cuando completas uno, pulsa «Reclamar» (o «Reclamar todos») para recibir su premio y pasar al siguiente nivel.",
     "La dificultad (★) indica lo difícil que es: cuantas más estrellas, mejor premio.",
-    "Para subir de prestigio necesitas todos los logros, menos los marcados como «extra».",
+    "Para subir de prestigio necesitas el 60 % de los niveles de logro (reclamados; los marcados como «extra» no cuentan). Al reiniciar conservas tu equipo (a nivel 5) y tu Pokédex.",
   ],
   trAchP:[
     "Aquí ves los logros que ya has reclamado y cuánto llevas del total.",

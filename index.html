@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.57"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.58"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797811304">
+<meta name="game-build" content="1797812354">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4380,7 +4380,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.57</small>
+    <small class="pcver">Versión 9.58</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -4785,7 +4785,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
 </section>
 <section class="panel" aria-label="Prestigio" id="prsP">
   <div class="hhead"><h2>🌟 Prestigio</h2><span class="hcost" id="prsLv"></span></div>
-  <p class="rates">Cuando consigas <b>todos los logros</b> (los marcados como «extra», como ¡Qué suerte! o Rey del PVP, no hacen falta), podrás reiniciar la partida desde cero para subir un nivel de prestigio. Cada nivel te da ventajas permanentes y unos logros nuevos, distintos y al azar, para que el juego nunca sea igual. Si reinicias sin tener todos los logros, lo pierdes todo sin ganar prestigio.</p>
+  <p class="rates">Cuando consigas <b>el 60 % de los niveles de logro</b> (los marcados como «extra», como ¡Qué suerte! o Rey del PVP, no cuentan), podrás reiniciar la partida desde cero para subir un nivel de prestigio. Cada nivel te da ventajas permanentes y unos logros nuevos, distintos y al azar, para que el juego nunca sea igual. Al reiniciar con prestigio conservas tu equipo (a nivel 5) y tu Pokédex. Si reinicias sin los logros necesarios, lo pierdes todo sin ganar prestigio.</p>
   <div class="qgrid"><div class="qc"><b>Tus ventajas actuales</b><ul id="prsNow" style="margin:0;padding-left:18px"></ul></div><div class="qc"><b id="prsNextT">Próximo nivel</b><ul id="prsNext" style="margin:0;padding-left:18px"></ul></div></div>
   <div class="sets-row" style="margin-top:10px"><button class="red" id="prsGo">🌟 Reiniciar con prestigio</button><small id="prsMsg" class="mut"></small></div>
 </section>
@@ -5146,19 +5146,19 @@ $("daily").onclick=()=>{
   $("msg").textContent="¡+"+fmt(gf)+" 🎟️ de regalo diario! Mañana será mayor.";
   toast("🔥 ¡Racha de "+S.sk.n+" día"+(S.sk.n===1?"":"s")+"! +"+fmt(gf)+" 🎟️ y "+got.join(", "));
 };
-function newGame(prs,seed){
-  const keep={nick:S.nick,prs:prs,prsSeed:seed,welc:S.welc,newsV:S.newsV,pvd:S.pvd,pvp:S.pvp,tr:S.tr,gid:S.gid,sugSeen:S.sugSeen,trOwn:S.trOwn,card:S.card};
-  S={g:[0,0,0,0,0],cl:0,lt:Date.now(),lv:{},ab:{},balls:{},mv:{},hp:{},ofd:{},when:{},team:["","","","","",""],sets:[],lg:null,lgDone:{},bag:{pot:3,spot:0,hpot:0,mpot:0,rev:1,mrev:0,pb:5,sb:0,ub:0,mb:0},t:3+100000*prs,last:Date.now(),owned:{},pity:0,daily:"",pulls:0};
+function newGame(prs,seed,kt){
+  const keep={nick:S.nick,prs:prs,prsSeed:seed,welc:S.welc,newsV:S.newsV,pvd:S.pvd,pvp:S.pvp,tr:S.tr,gid:S.gid,sugSeen:S.sugSeen,trOwn:S.trOwn,card:S.card},old=S;
+  S={g:[0,0,0,0,0],cl:0,lt:Date.now(),lv:{},ab:{},balls:{},mv:{},hp:{},ofd:{},when:{},team:["","","","","",""],sets:[],lg:null,lgDone:{},bag:{pot:3,spot:0,hpot:0,mpot:0,rev:1,mrev:0,pb:5,sb:0,ub:0,mb:0},t:3+2000000*prs,last:Date.now(),owned:{},pity:0,daily:"",pulls:0};
   Object.keys(keep).forEach(k=>{if(keep[k]!==undefined)S[k]=keep[k]});
-  if(prs>=4){S.bag.mb=1;S.bag.cand=5}
+  if(prs>=4){S.bag.mb=1;S.bag.cand=5}if(kt&&old){S.reg=Object.assign({},old.reg||{});Object.keys(old.owned||{}).forEach(n=>{if(old.owned[n]>0)S.reg[n]=1});(old.team||[]).filter((n,i,a)=>n&&PM[n]&&old.owned&&old.owned[n]>0&&a.indexOf(n)===i).slice(0,6).forEach((n,i)=>{giveMon(n,5,!!(old.shiny&&old.shiny[n]>0));S.team[i]=n})}
   buildBag();save();$("out").innerHTML="";$("msg").textContent="";_qk="";_qn=null;window._dk="";render();
 }
 $("reset").onclick=async()=>{
   if(achAllDone()){
-    if(!await askOk("🌟 ¡Has conseguido todos los logros!\n\nSi reinicias ahora empezarás de cero, pero subirás a PRESTIGIO "+(PRS()+1)+" con estas ventajas:\n• "+prsPerks(PRS()+1).join("\n• ")+"\n\nAdemás, tendrás logros nuevos y distintos. ¿Reiniciar con prestigio?"))return;
-    newGame(PRS()+1,Math.floor(Math.random()*2147483646)+1);snd("lvl");toast("🌟 ¡Has alcanzado el Prestigio "+PRS()+"!"+(typeof trPrsItems==="function"&&trPrsItems(PRS()).length?" Nueva ropa en Tu entrenador: "+trPrsItems(PRS()).join(", ")+".":""));
+    if(!await askOk("🌟 ¡Ya tienes los logros necesarios!\n\nSi reinicias ahora empezarás de cero (conservas tu equipo, a nivel 5, y tu Pokédex), pero subirás a PRESTIGIO "+(PRS()+1)+" con estas ventajas:\n• "+prsPerks(PRS()+1).join("\n• ")+"\n\nAdemás, tendrás logros nuevos y distintos. ¿Reiniciar con prestigio?"))return;
+    newGame(PRS()+1,Math.floor(Math.random()*2147483646)+1,true);snd("lvl");toast("🌟 ¡Has alcanzado el Prestigio "+PRS()+"!"+(typeof trPrsItems==="function"&&trPrsItems(PRS()).length?" Nueva ropa en Tu entrenador: "+trPrsItems(PRS()).join(", ")+".":""));
   }else{
-    if(!await askOk("⚠️ ¡ATENCIÓN! Todavía no has conseguido todos los logros (te faltan "+achLeft()+" niveles de logro).\n\nSi reinicias la partida ahora PERDERÁS TODO tu progreso (Pokémon, tickets, niveles, objetos...) y NO conseguirás ningún nivel de prestigio ni ninguna ventaja.\n\n¿Seguro que quieres borrarlo todo?"))return;
+    if(!await askOk("⚠️ ¡ATENCIÓN! Todavía no tienes los logros necesarios para el prestigio (te faltan "+achLeft()+" niveles de logro).\n\nSi reinicias la partida ahora PERDERÁS TODO tu progreso (Pokémon, tickets, niveles, objetos...) y NO conseguirás ningún nivel de prestigio ni ninguna ventaja.\n\n¿Seguro que quieres borrarlo todo?"))return;
     newGame(PRS(),S.prsSeed);
   }
 };
@@ -9208,8 +9208,8 @@ function ACHS(){
   return _achC=out;
 }
 const achNeed=()=>ACHS().filter(a=>a[6]!=="x");
-const achAllDone=()=>achNeed().every(a=>achLv(a)>=a[5].length);
-const achLeft=()=>achNeed().reduce((t,a)=>t+Math.max(0,a[5].length-achLv(a)),0);
+const prsTot=()=>achNeed().reduce((t,a)=>t+a[5].length,0),prsHave=()=>achNeed().reduce((t,a)=>t+Math.min(a[5].length,achLv(a)),0),prsNeedLv=()=>Math.min(prsTot(),Math.max(20,Math.ceil(prsTot()*.6))),achAllDone=()=>prsHave()>=prsNeedLv();
+const achLeft=()=>Math.max(0,prsNeedLv()-prsHave());
 const achLv=a=>(S.ach&&S.ach[a[0]])||0;
 const achReady=a=>{const k=achLv(a);return k<a[5].length&&a[4]()>=a[5][k][0]};
 let _qk="",_qn=null;
@@ -9257,7 +9257,7 @@ $("achList").addEventListener("click",e=>{
 const fdec=x=>String(Math.round(x*100)/100).replace(".",",");
 function prsPerks(l){
   if(!l)return["Aún no tienes ventajas de prestigio"];
-  const a=["Producción de tickets ×"+fdec(1+.5*l)+" (toques, ayudantes y ticket automático)","Recompensas ×"+fdec(1+.25*l)+" (combates, misiones, logros y regalo diario)","Tiradas un "+Math.min(50,5*l)+"% más baratas","Empiezas cada partida con "+fmt(100000*l)+" 🎟️"];
+  const a=["Producción de tickets ×"+fdec(1+.5*l)+" (toques, ayudantes y ticket automático)","Recompensas ×"+fdec(1+.25*l)+" (combates, misiones, logros y regalo diario)","Tiradas un "+Math.min(50,5*l)+"% más baratas","Empiezas cada partida con "+fmt(2000000*l)+" 🎟️","Conservas tu equipo (hasta 6 Pokémon, a nivel 5) y tu Pokédex al reiniciar"];
   if(l>=2)a.push("3 cambios de misión al día");
   if(l>=3)a.push("Épico o mejor garantizado cada "+(l>=6?20:25)+" tiradas","Logros más difíciles con mejores recompensas (+1 ★)");
   if(l>=4)a.push("Empiezas con 1 Master Ball y 5 Caramelos Raros");
@@ -9273,7 +9273,7 @@ function prsUI(){
   $("prsNextT").textContent="Prestigio "+(PRS()+1);
   $("prsNext").innerHTML=prsPerks(PRS()+1).map(x=>'<li>'+esc(x)+'</li>').join("");
   $("prsGo").disabled=!ok;
-  $("prsMsg").textContent=ok?"¡Has completado todos los logros! Ya puedes subir de prestigio.":"Te faltan "+left+" niveles de logro para poder subir de prestigio.";
+  $("prsMsg").textContent=(ok?"¡Ya puedes subir de prestigio! ":"Te faltan "+left+" niveles de logro para poder subir de prestigio. ")+"Llevas "+prsHave()+" de "+prsNeedLv()+" niveles necesarios (el 60 % de "+prsTot()+"; reclama los premios de los logros para que cuenten).";
   $("prsB").hidden=!PRS();$("prsB").textContent="🌟 "+PRS();
 }
 $("prsGo").onclick=()=>$("reset").click();
@@ -9284,8 +9284,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.57";
+const GAME_VER="9.58";
 const NEWS=[
+{v:"2026-12-21-958",ver:"9.58",at:"2026-12-21T01:19",t:"🗂️ Menús más ordenados y prestigio más fácil",tt:"Centro Pokémon con menú propio y prestigio con el 60 % de los logros",l:["🏥 El Centro Pokémon tiene ahora su propio menú, junto a la Guardería, la Zona de entrenamiento y tu compañero. En la pantalla de Combate hay un botón directo para curar (se pone rojo si tu equipo está herido).","🧭 La Exploración tiene su propio menú (o el botón Explorar de abajo), con las Expediciones y la Zona Safari.","🏆 Gimnasios y Liga reúne los Gimnasios, la Liga, la Torre Batalla, los Pokémon dominantes y el Salón de la Fama. El Mercader pasa a Mochila y tiendas.","🌟 Prestigio: ya no hace falta completar todos los logros, basta con el 60 % de los niveles. Al reiniciar conservas tu equipo (hasta 6 Pokémon, a nivel 5) y tu Pokédex, y empiezas con 2.000.000 🎟️ por cada nivel de prestigio.","🛡️ El servidor comprueba que tienes los logros necesarios antes de subir de prestigio.","🔧 Arreglado: la ventana del premio de la Guerra de Gremios no tenía botón y dejaba el juego bloqueado. Ahora cualquier ventana sin botón se puede cerrar."]},
 {v:"2026-12-21-957",ver:"9.57",at:"2026-12-21T00:58",t:"📬 Buzón de objetos",tt:"Envía objetos a otros jugadores",l:["📬 Nuevo en Social: el Buzón. Escribe el apodo de otro jugador, elige objetos de tu Mochila y envíale un paquete.","📦 Solo se pueden enviar objetos (ni Pokémon ni tickets): hasta 8 objetos distintos por paquete y 10 paquetes al día.","📥 Los paquetes llegan al buzón de quien los recibe (te avisamos al momento) y los recoge cuando quiera.","↩️ Si no se recoge en 7 días, el paquete vuelve solo a quien lo envió. Mientras tanto, puedes cancelar el envío.","🛡️ Todo lo hace el servidor, así que nadie puede duplicar ni inventar objetos. Necesitas cuenta (de al menos 1 día) para enviar."]},
 {v:"2026-12-21-9.56",ver:"9.56",at:"2026-12-21T00:48",t:"⚔️ Movimientos como en los juegos",l:["Vuelo, Excavar, Buceo, Bote, Golpe Umbrío y Golpe Fantasma: el primer turno te escondes (casi ningún ataque te alcanza) y golpeas en el siguiente. Rayo Solar, Cuchilla Solar, Ataque Aéreo, Cabezazo y Electrorrayo también se preparan un turno. Mientras cargas, el turno sigue solo.","Premonición y Deseo Oculto golpean dos turnos después de usarlos.","Enfado, Saña, Danza Pétalo y Erupción de Ira atacan 2 o 3 turnos seguidos y después te confunden.","Búnker envenena a quien te ataca por contacto. Barrera Espinosa hiere, Escudo Real baja el Ataque, Obstrucción baja la Defensa, Telatrampa baja la Velocidad y Llama Protectora quema.","Fachada pega el doble si estás quemado, envenenado o paralizado, y la quemadura no le resta fuerza.","Giro Bola pega más cuanto más lento seas que el rival (hasta 150 de potencia).","Movimientos nuevos: Drenadoras, Trampa Rocas (MT y huevo; Ferrothorn las aprende con el Recordador) y Teraexplosión (MT para casi todos, como Regieleki; toma tu teratipo).","Reto semanal: ahora puedes elegir entre todos tus Pokémon que cumplen la regla, no solo 80, y hay un buscador.","Los duelos en línea necesitan esta versión: si tu rival no aparece, que recargue la página."]},
 {v:"2026-12-20-9.55",ver:"9.55",at:"2026-12-21T00:31",t:"🏅 Logros según tu pueblo",l:["Los tickets de los logros ahora crecen con la producción de tu pueblo: cada nivel da su premio fijo o unas horas de producción, lo que sea mayor.","Según las estrellas del nivel: ★ 6 minutos, ★★ 15 minutos, ★★★ 30 minutos, ★★★★ 1 hora, ★★★★★ 2 horas y ★★★★★★ 4 horas de producción.","Se cuenta tu producción normal, sin el ×2 del Estadio. Los objetos de cada nivel no cambian.","En la lista de logros ya ves cuántos tickets te dará cada nivel con tu pueblo de ahora."]},
@@ -9871,7 +9872,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797811304";
+const GAME_B="1797812354";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -10815,7 +10816,12 @@ async function eggHatch(i){
   $("hD").innerHTML=(isNew?'<b>¡Nuevo en tu Pokédex!</b> ':'')+(g.sh?'<b>¡Es variocolor!</b> ':'')+'Naturaleza '+NAT[g.nt|0][0]+(had&&g.nt!==natOf(n)?' (como ya lo tenías, puedes elegir esta naturaleza en su ficha)':'')+'.';
   const ok=$("hOk");ok.hidden=false;ok.focus();await new Promise(r=>{ok.onclick=r});nxModalClose();NX.hatching=0;render();dcUI(true);
 }
-function nxModal(html){let m=$("nxM");if(!m){m=document.createElement("div");m.id="nxM";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m)}{const g=$("mgM");m.style.zIndex=g&&!g.hidden?"99":""}m.innerHTML='<div class="nxmw">'+html+'</div>';m.hidden=false;m.querySelector(".nxmw").animate([{transform:"scale(.7)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1.2)"});return m}
+function nxModal(html){let m=$("nxM");if(!m){m=document.createElement("div");m.id="nxM";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m)}{const g=$("mgM");m.style.zIndex=g&&!g.hidden?"99":""}m.innerHTML='<div class="nxmw">'+html+'</div>';m.hidden=false;m.querySelector(".nxmw").animate([{transform:"scale(.7)",opacity:0},{transform:"none",opacity:1}],{duration:260,easing:"cubic-bezier(.2,.9,.3,1.2)"});
+  // (9.57.1) una ventana sin ningún botón dejaba el juego bloqueado: si nadie le pone uno, se le añade «Aceptar» (también se cierra con Esc)
+  setTimeout(()=>{const w=m.querySelector(".nxmw");if(m.hidden||!w||w.querySelector("button,input,select,textarea,a[href]"))return;
+    w.insertAdjacentHTML("beforeend",'<button type="button" class="nxauto">Aceptar</button>');const b=w.querySelector(".nxauto");b.onclick=nxModalClose;try{b.focus()}catch(e){}},0);
+  return m}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"&&e.key!=="Enter")return;const m=$("nxM");if(!m||m.hidden)return;const b=m.querySelector(".nxauto");if(b){e.preventDefault();nxModalClose()}},true);
 function nxModalClose(){const m=$("nxM");if(m)m.hidden=true}
 
 // ================= ZONA SAFARI =================
@@ -23061,7 +23067,7 @@ const HELPX={
   achP:[
     "Cada logro tiene varios niveles. Cuando completas uno, pulsa «Reclamar» (o «Reclamar todos») para recibir su premio y pasar al siguiente nivel.",
     "La dificultad (★) indica lo difícil que es: cuantas más estrellas, mejor premio.",
-    "Para subir de prestigio necesitas todos los logros, menos los marcados como «extra».",
+    "Para subir de prestigio necesitas el 60 % de los niveles de logro (reclamados; los marcados como «extra» no cuentan). Al reiniciar conservas tu equipo (a nivel 5) y tu Pokédex.",
   ],
   trAchP:[
     "Aquí ves los logros que ya has reclamado y cuánto llevas del total.",
@@ -29285,7 +29291,7 @@ function ggBattle(v){const gu=/^Guardianes de /.test(v.dfn||"");
 async function ggCobrar(){const b=$("ggCob");if(b)b.disabled=true;
   try{const r=await window.srvAccion({k:"gg"},srvJ,x=>{const p=x&&x.gg;if(!p)return;S.t=(S.t||0)+(p.t||0);S.bag=S.bag||{};Object.keys(p.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+p.it[k]});save();try{render()}catch(e){}
     const its=Object.keys(p.it||{}).map(k=>p.it[k]+" "+IN2(k)).join(" + ");
-    nxModal('<div class="tourwin big"><div class="tourrays"></div><div class="hofb">⚔️</div></div><h3>'+(p.campeon?'👑 ¡Tu gremio ganó la Guerra!':'Premio de la Guerra de Gremios')+'</h3><p>'+(p.n?'Tu gremio terminó la semana con <b>'+p.n+' territorio'+(p.n>1?'s':'')+'</b>.':'Tu gremio no terminó la semana con territorios, pero gracias por luchar.')+'</p><p><b>'+fmt(p.t)+' 🎟️</b>'+(its?' + '+esc(its):'')+'</p>');snd("win")});
+    nxModal('<div class="tourwin big"><div class="tourrays"></div><div class="hofb">⚔️</div></div><h3>'+(p.campeon?'👑 ¡Tu gremio ganó la Guerra!':'Premio de la Guerra de Gremios')+'</h3><p>'+(p.n?'Tu gremio terminó la semana con <b>'+p.n+' territorio'+(p.n>1?'s':'')+'</b>.':'Tu gremio no terminó la semana con territorios, pero gracias por luchar.')+'</p>'+(p.t||its?'<p><b>'+fmt(p.t)+' 🎟️</b>'+(its?' + '+esc(its):'')+'</p>':'')+'<button type="button" class="red" id="ggCobOk">¡Genial!</button>');try{$("ggCobOk").onclick=nxModalClose;$("ggCobOk").focus()}catch(e){}snd("win")});
     if(!r||!r.ok)toast(ggErr(r))}catch(e){toast("No hay conexión con el servidor.")}finally{if(b)b.disabled=false}}
 
 nxPanel("ggP","⚔️ Guerra de Gremios","Los gremios se disputan cada semana los territorios del mapa a base de combates. Ataca con tus Pokémon, defiende lo conquistado y gana premios para todo tu gremio.");
@@ -29592,6 +29598,59 @@ v8Tab("soc","bzP","📬 Buzón","📬 Buzón","Envía objetos de tu Mochila a ot
 {const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);try{const n=bzLive().length;if(n)o.soc=(typeof o.soc==="number"?o.soc:0)+n}catch(e){}return o}}
 
 // =====================================================================================
+// (9.58) MENÚS MÁS ORDENADOS: cada cosa en el sitio donde la buscarías.
+//   🎒 Mochila y tiendas · 🏥 Centro Pokémon (curar, Guardería, entrenamiento, compañero) · 🏆 Gimnasios y Liga
+//   (con la Torre Batalla) · 🧭 Exploración (historia, expediciones, Safari) · 🎪 Actividades y eventos
+// Se aplica al final, cuando todos los módulos ya han puesto sus pestañas. Los enlaces antiguos (hubOpen("act","dcP"),
+// pasos de la guía, etc.) siguen funcionando: hubOpen busca el menú donde está ahora cada pestaña.
+// =====================================================================================
+const MENU_G={
+  bag:{n:"Mochila y tiendas",ic:"🎒",c:"#d06a00",d:"Tus objetos, tiendas y Mercader",tabs:["bagU","bagP","mtP","merP"]},
+  cen:{n:"Centro Pokémon",ic:"🏥",c:"#d93a4a",d:"Cura a tu equipo, Guardería, entrenamiento y compañero",tabs:["healP","dcP","tzP","budP"]},
+  adv:{n:"Gimnasios y Liga",ic:"🏆",c:"#0e7f63",d:"Gimnasios, Liga, Torre Batalla y Salón de la Fama",tabs:["gymP","lgP","twP","totP","hofP"]},
+  xpl:{n:"Exploración",ic:"🧭",c:"#1f8fb0",d:"La historia de Alba, expediciones y Zona Safari",tabs:["explP","expP","safP"]},
+  act:{n:"Actividades y eventos",ic:"🎪",c:"#e0782a",d:"Concursos, Adviento, horas felices y calendario",tabs:null}
+};
+const MENU_ORDER=["dex","bag","cen","adv","xpl","act"];
+const MENU_LBL={healP:"💊 Curar equipo",dcP:"🥚 Guardería",tzP:"🎯 Entrenamiento",budP:"🤝 Compañero",twP:"🗼 Torre Batalla",expP:"🧭 Expediciones",safP:"🌾 Zona Safari",explP:"🗺️ Exploración"};
+function menuReorg(){
+  // todas las pestañas que existen ahora, con su nombre
+  const all={};HUB.forEach(g=>g.tabs.forEach(t=>{all[t[0]]=t}));
+  for(const k in MENU_G){const m=MENU_G[k];let g=HUB.find(x=>x.k===k);
+    if(!g){g={k,n:m.n,ic:m.ic,c:m.c,d:m.d,tabs:[]};HUB.push(g)}
+    Object.assign(g,{n:m.n,ic:m.ic,c:m.c,d:m.d});
+    if(!m.tabs)continue;
+    // saca estas pestañas de donde estén y ponlas aquí, en este orden
+    HUB.forEach(x=>{if(x!==g)x.tabs=x.tabs.filter(t=>!m.tabs.includes(t[0]))});
+    const extra=g.tabs.filter(t=>!m.tabs.includes(t[0]));
+    g.tabs=m.tabs.filter(id=>all[id]).map(id=>[id,MENU_LBL[id]||all[id][1]]).concat(extra);
+  }
+  // orden de la cuadrícula: los de MENU_ORDER primero y el resto como estaban
+  const first=MENU_ORDER.map(k=>HUB.find(x=>x.k===k)).filter(Boolean),rest=HUB.filter(x=>!MENU_ORDER.includes(x.k));
+  HUB.splice(0,HUB.length,...first,...rest);
+  HUB.forEach(g=>g.tabs.forEach(t=>{HUBP[t[0]]=g.k}));
+}
+menuReorg();setTimeout(menuReorg,3000);
+// los enlaces antiguos abren el menú donde está ahora la pestaña
+{const _ho=hubOpen;hubOpen=function(k,tab){if(tab&&HUBP[tab]&&HUBP[tab]!==k)k=HUBP[tab];return _ho.call(this,k,tab)}}
+// avisos de los menús que han cambiado: la suma de los avisos de sus pestañas
+{const _tb=tabBadges;tabBadges=function(){const o=_tb.apply(this,arguments);try{const w=merNow();if(w){const st=merSt(w);if(Object.keys(st.b).length<merOffers(w).length)o.merP=1}}catch(e){}return o}}
+{const _hb=hubBadges;hubBadges=function(){const o=_hb.apply(this,arguments);let tb={};try{tb=tabBadges()}catch(e){}
+  for(const k in MENU_G){const g=HUB.find(x=>x.k===k);if(!g)continue;let n=0,bang=false;
+    g.tabs.forEach(t=>{const v=tb[t[0]];if(v==="!")bang=true;else if(typeof v==="number")n+=v});
+    if(n)o[k]=n;else if(bang)o[k]="!";else delete o[k]}
+  return o}}
+// la barra de abajo: «Explorar» abre el nuevo menú de Exploración
+{const _gn=typeof gmNav==="function"?gmNav:null;if(_gn)gmNav=function(){_gn.apply(this,arguments);try{const n=document.querySelector('[data-gn="exp"]');if(n&&!$("hubM").hidden&&HB.g==="xpl"){document.querySelectorAll("[data-gn]").forEach(b=>b.classList.toggle("on",b===n))}}catch(e){}}}
+// acceso directo al Centro Pokémon desde la pantalla de Combate (junto a «¡Combatir!»)
+function batHealBtn(){const go=$("fgo");if(!go)return;let b=$("batHeal");
+  if(!b){b=document.createElement("button");b.id="batHeal";b.type="button";b.className="alt";b.textContent="🏥 Centro Pokémon";b.title="Curar a tu equipo";
+    b.onclick=()=>{snd("ui");try{if(typeof GM!=="undefined"&&GM.scr&&typeof gmClose==="function")gmClose(1)}catch(e){}hubOpen("cen","healP")};go.after(b)}
+  let hurt=false;try{hurt=(S.team||[]).some(n=>n&&S.owned[n]&&S.hp&&S.hp[n]!==undefined&&S.hp[n]<stH(PM[n],lvd(n).l))}catch(e){}
+  b.classList.toggle("red",hurt);b.classList.toggle("alt",!hurt)}
+setInterval(()=>{try{batHealBtn()}catch(e){}},1500);
+
+// =====================================================================================
 // GUÍA COMPLETA DEL JUEGO (9.47)
 // Capítulos con pasos que se enseñan en pantalla (foco amarillo + explicación) y que también se leen
 // enteros en Menú → Más → 📖 Guía. El tutorial básico (p_tut.js) enlaza aquí al terminar.
@@ -29633,34 +29692,37 @@ const GUIA=[
   {go:"h:dex/collP",t:"🔍 La ficha de cada Pokémon",d:"Toca cualquier Pokémon para abrir su ficha: ponle mote, márcalo como ⭐ favorito, mira sus estadísticas y ataques, hazlo evolucionar, equípale un objeto o un cristal Z, enséñale MT o cambia su teratipo."},
   {go:"h:dex/albP",t:"📔 Álbum de pegatinas",d:"Cada Pokémon tiene tres pegatinas: normal (al conseguirlo), brillante (con 5 copias) y holográfica (si es variocolor). Completa páginas para ganar premios."},
   {go:"h:dex/tlrP",t:"♻️ Taller de repetidos",d:"Convierte los repetidos en ✨ polvo de estrellas y fabrica con él los Pokémon que te faltan (hasta 10 al día, con 1 legendario y 1 mega por semana). Tu copia principal, tus variocolores y tus favoritos se respetan."}]},
- {k:"bat",ic:"⚔️",n:"Combate, objetos y curación",d:"Equipo, combates, PS y PP, Mochila, tiendas y Centro Pokémon.",steps:[
+ {k:"bat",ic:"⚔️",n:"Combate",d:"Equipo, combates salvajes, captura, PS y PP, teracristal y movimientos Z.",steps:[
   {go:"g:batP",el:"#team",t:"🧩 Tu equipo",d:"Hasta 6 Pokémon. Toca una casilla para elegir; en «Filtros y sets de equipo» puedes guardar varios equipos y cambiar entre ellos de un toque."},
   {go:"g:batP",el:"#fgo",t:"⚔️ Combates salvajes",d:"Elige una zona (se desbloquean más con las medallas) y pulsa «¡Combatir!». Lucha por turnos, cambia de Pokémon en tu turno y usa los tipos a tu favor. Ganar o capturar da tickets, experiencia y a veces objetos. Hay también combates dobles."},
   {go:"g:batP",el:"#fgo",since:"9.56",t:"🌀 Movimientos especiales",d:"Muchos ataques funcionan como en los juegos. <b>Vuelo, Excavar, Buceo, Golpe Umbrío</b>: el primer turno te escondes (casi nada te alcanza) y atacas en el siguiente; <b>Rayo Solar</b> y <b>Cuchilla Solar</b> también cargan un turno, salvo con sol. Mientras cargas, el combate sigue solo. <b>Enfado, Saña y Danza Pétalo</b> atacan 2 o 3 turnos seguidos y después te confunden. <b>Premonición</b> golpea dos turnos más tarde. <b>Fachada</b> pega el doble si tu Pokémon está quemado, envenenado o paralizado. <b>Giro Bola</b> pega más cuanto más lento seas que el rival. <b>Búnker</b> envenena a quien te ataque por contacto mientras te proteges. <b>Drenadoras</b> roba PS cada turno y <b>Trampa Rocas</b> daña a cada rival que salga. <b>Teraexplosión</b> toma el teratipo si te has teracristalizado. Los movimientos huevo se aprenden en el Recordador de la ficha del Pokémon."},
   {go:"g:batP",el:"#dbGo",since:"9.47.1",t:"💥 Combates dobles y ataques en área",d:"En el <b>Combate doble</b> y en las salas 2 vs 2 del PVP luchas con un compañero contra dos rivales. Los ataques en área funcionan como en los juegos: Terremoto, Surf o Explosión golpean a todos los de alrededor (¡también a tu compañero!), y Avalancha o Vozarrón, a los dos rivales. Al golpear a varios, hacen un 75&nbsp;% del daño a cada uno."},
   {go:"g:batP",t:"🔴 Capturar Pokémon",d:"Durante el combate, abre la Bolsa y lanza una Poké Ball. Cuanto menos PS le quede al salvaje y mejor sea la Ball (Super, Ultra, Master), más fácil. Los gimnasios marcan hasta qué nivel puedes capturar."},
   {go:"g:batP",t:"❤️ PS y PP",d:"Los PS (vida) y los PP (usos de cada ataque) <b>no se recuperan solos</b>. Usa pociones, Éter o Elixir de la Mochila, o cura a todo el equipo en el Centro Pokémon."},
-  {go:"g:batP",t:"💎 Teracristal y Movimientos Z",d:"Una vez por combate puedes <b>teracristalizar</b> a un Pokémon (sus ataques de su teratipo pegan más); el Teraorbe se recarga en el Centro Pokémon. Con un <b>cristal Z</b> equipado aparece un ataque Z, muchísimo más fuerte, una vez por combate."},
+  {go:"g:batP",t:"💎 Teracristal y Movimientos Z",d:"Una vez por combate puedes <b>teracristalizar</b> a un Pokémon (sus ataques de su teratipo pegan más); el Teraorbe se recarga en el Centro Pokémon. Con un <b>cristal Z</b> equipado aparece un ataque Z, muchísimo más fuerte, una vez por combate."}]},
+ {k:"cen",ic:"🏥",n:"Centro Pokémon",d:"Curar a tu equipo, Guardería, entrenamiento y compañero (Menú → 🏥 Centro Pokémon).",steps:[
+  {go:"h:cen/healP",since:"9.58",t:"🏥 Centro Pokémon",d:"Ahora tiene su propio menú (Menú → 🏥 Centro Pokémon), junto a la Guardería, la Zona de entrenamiento y tu compañero. Cura del todo a tu equipo: PS, PP y debilitados, y recarga el Teraorbe. Cuesta tickets."},
+  {go:"h:cen/dcP",t:"🥚 Guardería",d:"Deja dos Pokémon compatibles (del mismo tipo, o cualquiera con Ditto) y cada 30 minutos aparece un huevo, que eclosiona con combates o con el tiempo."},
+  {go:"h:cen/tzP",t:"🎯 Zona de entrenamiento",d:"Prueba cualquier Pokémon contra el rival que quieras sin gastar PS, PP ni objetos. Ideal para ver cómo funcionan habilidades y ataques."},
+  {go:"h:cen/budP",t:"🤝 Tu compañero",d:"Un Pokémon que te acompaña. Hazle mimos y dale bayas para subir vuestra amistad: cuanto mayor sea, más regalos encuentra y mejor lucha."}]},
+ {k:"bag",ic:"🎒",n:"Mochila y tiendas",d:"Tus objetos, la Tienda de objetos, la de MT y el Mercader.",steps:[
   {go:"h:bag/bagU",t:"🎒 La Mochila",d:"Tus objetos. Pociones, Revivir, PP, Caramelos Raros, piedras evolutivas y MT se usan desde aquí, fuera de combate. Las Poké Balls se usan en combate."},
   {go:"h:bag/bagP",t:"🛒 Tienda de objetos",d:"Compra con tickets curación, Poké Balls, objetos de PP, Caramelos Raros y objetos evolutivos. Escribe la cantidad y pulsa Enter."},
   {go:"h:bag/mtP",t:"💿 Tienda de MT",d:"Las MT enseñan un ataque nuevo a un Pokémon (solo los que puede aprender en los juegos originales). Filtra por tipo o por los que pueden aprender tus Pokémon."},
-  {go:"h:bag/healP",t:"🏥 Centro Pokémon",d:"Cura del todo a tu equipo: PS, PP y debilitados, y recarga el Teraorbe. Cuesta tickets."}]},
- {k:"adv",ic:"🗺️",n:"Aventura",d:"La historia, los gimnasios y la Liga.",steps:[
-  {go:"h:adv/explP",t:"🗺️ Exploración",d:"Vive la historia de la región de Alba: recorre rutas y cuevas, habla con la gente, combate en la hierba alta y contra entrenadores, y busca objetos escondidos que se renuevan cada día. Moverse: flechas o WASD · correr: Mayús o X · hablar: Espacio o Intro · minimapa: M · mapa: N · equipo y mochila: I."},
+  {go:"h:bag/merP",t:"🧳 Mercader misterioso",d:"Viene 3 veces al día, a horas distintas cada día (míralas aquí, en el Calendario o en Discord), y se queda 30 minutos con 8 ofertas: una ⚡ relámpago a mitad de precio los 10 primeros minutos, Pokémon (a veces variocolor), kits, una caja misteriosa y una exclusiva, como aspectos de Poké Ball que no hay en ningún otro sitio."}]},
+ {k:"adv",ic:"🏆",n:"Gimnasios y Liga",d:"Gimnasios, Liga Pokémon, Torre Batalla, dominantes y Salón de la Fama.",steps:[
   {go:"h:adv/gymP",t:"🏅 Gimnasios",d:"Vence a los 8 Líderes en orden. Cada medalla da premio y abre zonas nuevas. Ojo: cada gimnasio marca un <b>límite de nivel</b>; tus Pokémon no pasan de él (ni puedes capturar salvajes más fuertes) hasta conseguir la medalla."},
   {go:"h:adv/lgP",t:"🏆 Liga Pokémon",d:"Con las 8 medallas, reta a las 9 Ligas: 4 miembros del Alto Mando y el Campeón seguidos, sin curarte entre rondas (usa la Mochila). Si caes, se acaba."},
-  {go:"h:adv/hofP",t:"🏛️ Salón de la Fama",d:"Cada Liga que ganas guarda aquí tu equipo para siempre, y los demás pueden verlo en tu perfil."},
-  {go:"h:adv/totP",t:"🌟 Pokémon dominantes",d:"Pokémon con un aura que los hace más fuertes. Véncelos para conseguir el cristal Z de su tipo."}]},
- {k:"act",ic:"🎪",n:"Actividades",d:"Mercader, concursos, compañero, Guardería, Safari, Torre y más.",steps:[
-  {go:"h:act/merP",t:"🧳 Mercader misterioso",d:"Viene 3 veces al día, a horas distintas cada día (míralas aquí, en el Calendario o en Discord), y se queda 30 minutos con 8 ofertas: una ⚡ relámpago a mitad de precio los 10 primeros minutos, Pokémon (a veces variocolor), kits, una caja misteriosa y una exclusiva, como aspectos de Poké Ball que no hay en ningún otro sitio."},
+  {go:"h:adv/twP",t:"🗼 Torre Batalla",d:"Combates seguidos contra entrenadores cada vez más fuertes; tu equipo se cura antes de cada uno. Cada victoria da Puntos Torre para su tienda. Si pierdes, la racha empieza de nuevo."},
+  {go:"h:adv/totP",t:"🌟 Pokémon dominantes",d:"Pokémon con un aura que los hace más fuertes. Véncelos para conseguir el cristal Z de su tipo."},
+  {go:"h:adv/hofP",t:"🏛️ Salón de la Fama",d:"Cada Liga que ganas guarda aquí tu equipo para siempre, y los demás pueden verlo en tu perfil."}]},
+ {k:"xpl",ic:"🧭",n:"Exploración",d:"La historia de la región de Alba, las expediciones y la Zona Safari.",steps:[
+  {go:"h:xpl/explP",since:"9.58",t:"🗺️ Exploración",d:"Tiene su propio menú (🧭 Exploración, o el botón Explorar de abajo) con las Expediciones y la Zona Safari. Vive la historia de la región de Alba: recorre rutas y cuevas, habla con la gente, combate en la hierba alta y contra entrenadores, y busca objetos escondidos que se renuevan cada día. Moverse: flechas o WASD · correr: Mayús o X · hablar: Espacio o Intro · minimapa: M · mapa: N · equipo y mochila: I."},
+  {go:"h:xpl/expP",t:"🧭 Expediciones",d:"Manda a explorar a los Pokémon que no usas (1, 4 u 8 horas). Vuelven con tickets, objetos y experiencia; si su tipo encaja con el lugar, traen más."},
+  {go:"h:xpl/safP",t:"🌾 Zona Safari",d:"Una salida gratis al día con 20 Safari Balls. Aquí no se combate: lanza cebo para que no huyan, rocas para que sean más fáciles de atrapar, y apunta bien."}]},
+ {k:"act",ic:"🎪",n:"Actividades y eventos",d:"Concursos, Adviento, horas felices y calendario.",steps:[
   {go:"h:act/conP",t:"🎀 Concursos",d:"Luce a tus Pokémon en Belleza, Carisma, Dulzura, Ingenio y Dureza. Elige ataques que encajen con cada categoría para ganarte al público y conseguir cintas."},
   {go:"h:act/advP",t:"🎄 Calendario de Adviento",d:"Del 1 al 24 de diciembre se abre una casilla cada día, con regalos cada vez mayores. Solo se puede abrir la del día."},
-  {go:"h:act/budP",t:"🤝 Tu compañero",d:"Un Pokémon que te acompaña. Hazle mimos y dale bayas para subir vuestra amistad: cuanto mayor sea, más regalos encuentra y mejor lucha."},
-  {go:"h:act/tzP",t:"🎯 Zona de entrenamiento",d:"Prueba cualquier Pokémon contra el rival que quieras sin gastar PS, PP ni objetos. Ideal para ver cómo funcionan habilidades y ataques."},
-  {go:"h:act/dcP",t:"🥚 Guardería",d:"Deja dos Pokémon compatibles (del mismo tipo, o cualquiera con Ditto) y cada 30 minutos aparece un huevo, que eclosiona con combates o con el tiempo."},
-  {go:"h:act/safP",t:"🌾 Zona Safari",d:"Una salida gratis al día con 20 Safari Balls. Aquí no se combate: lanza cebo para que no huyan, rocas para que sean más fáciles de atrapar, y apunta bien."},
-  {go:"h:act/twP",t:"🗼 Torre Batalla",d:"Combates seguidos contra entrenadores cada vez más fuertes; tu equipo se cura antes de cada uno. Cada victoria da Puntos Torre para su tienda. Si pierdes, la racha empieza de nuevo."},
-  {go:"h:act/expP",t:"🧭 Expediciones",d:"Manda a explorar a los Pokémon que no usas (1, 4 u 8 horas). Vuelven con tickets, objetos y experiencia; si su tipo encaja con el lugar, traen más."},
   {go:"h:act/hhP",t:"🎉 Horas felices",d:"Cada día a las 13:00 y a las 20:00 de España hay una hora con un bonus distinto (experiencia, tickets, minijuegos, legendarios o variocolores ×3), y los sábados de 16:00 a 19:00, el Día de la Comunidad."},
   {go:"h:act/calP",t:"📅 Calendario de eventos",d:"Todo lo que va a pasar en los próximos 7 días: jefes de incursión, horas felices, visitas del Mercader, eventos especiales… a la misma hora para todos."}]},
  {k:"ret",ic:"🎯",n:"Retos",d:"Retos diarios y semanales con premio.",steps:[
@@ -29705,7 +29767,7 @@ const GUIA=[
   {go:"h:prg/passP",since:"9.48.1",t:"🎫 Pase de temporada",d:"Cada mes, un pase con 30 niveles y premios cada vez mejores. En el nivel 30, un legendario variocolor. La experiencia se gana con casi todo, y sobre todo combatiendo: +30 por combate ganado, +20 extra contra entrenadores y hasta +50 en PVP (máximo 1.500 al día por combates)."},
   {go:"h:prg/qP",t:"📅 Misiones diarias",d:"Cada día, una Fácil, una Normal y una Difícil (puedes cambiar 2 al día). Al reclamar las 3 se abre el cofre diario, y las ★ de la semana abren los cofres semanales."},
   {go:"h:prg/achP",since:"9.55",t:"🏅 Logros",d:"Objetivos a largo plazo por niveles. Cuantas más ★ tiene un logro, mejor es su premio. Los tickets crecen con tu pueblo: cada nivel da su premio fijo o unas horas de tu producción (de 6 minutos con ★ a 4 horas con ★★★★★★), lo que sea mayor. El ×2 del Estadio no cuenta. Usa «Reclamar todos»."},
-  {go:"h:prg/prsP",t:"🌟 Prestigio",d:"Con todos los logros (los «extra» no hacen falta) puedes reiniciar la partida para subir de prestigio: ventajas para siempre y logros nuevos. ¡Si reinicias sin tenerlos todos, lo pierdes todo!"}]},
+  {go:"h:prg/prsP",since:"9.58",t:"🌟 Prestigio",d:"Con el <b>60 % de los niveles de logro</b> (reclamados; los «extra» no cuentan) puedes reiniciar la partida para subir de prestigio: ventajas para siempre, más tickets al empezar y logros nuevos. <b>Conservas tu equipo</b> (hasta 6 Pokémon, a nivel 5) <b>y tu Pokédex</b>. ¡Si reinicias sin los logros necesarios, lo pierdes todo!"}]},
  {k:"trn",ic:"🧑",n:"Tu entrenador",d:"Aspecto, tarjeta, vitrina, aspectos de Poké Ball y base secreta.",steps:[
   {go:"h:trn/trP",t:"🧑 Tu entrenador",d:"Personaliza cara, pelo, ropa y accesorios. Sale en tus combates y los demás lo ven en el PVP. Guarda hasta 5 conjuntos."},
   {go:"h:trn/myCardP",t:"🪪 Mi tarjeta",d:"Así ven tu perfil los demás. Elige una pose, animada o fija."},
@@ -30199,7 +30261,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.57";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.58";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

@@ -136,7 +136,7 @@ function ggBattle(v){const gu=/^Guardianes de /.test(v.dfn||"");
 async function ggCobrar(){const b=$("ggCob");if(b)b.disabled=true;
   try{const r=await window.srvAccion({k:"gg"},srvJ,x=>{const p=x&&x.gg;if(!p)return;S.t=(S.t||0)+(p.t||0);S.bag=S.bag||{};Object.keys(p.it||{}).forEach(k=>{S.bag[k]=(S.bag[k]||0)+p.it[k]});save();try{render()}catch(e){}
     const its=Object.keys(p.it||{}).map(k=>p.it[k]+" "+IN2(k)).join(" + ");
-    nxModal('<div class="tourwin big"><div class="tourrays"></div><div class="hofb">⚔️</div></div><h3>'+(p.campeon?'👑 ¡Tu gremio ganó la Guerra!':'Premio de la Guerra de Gremios')+'</h3><p>'+(p.n?'Tu gremio terminó la semana con <b>'+p.n+' territorio'+(p.n>1?'s':'')+'</b>.':'Tu gremio no terminó la semana con territorios, pero gracias por luchar.')+'</p><p><b>'+fmt(p.t)+' 🎟️</b>'+(its?' + '+esc(its):'')+'</p>');snd("win")});
+    nxModal('<div class="tourwin big"><div class="tourrays"></div><div class="hofb">⚔️</div></div><h3>'+(p.campeon?'👑 ¡Tu gremio ganó la Guerra!':'Premio de la Guerra de Gremios')+'</h3><p>'+(p.n?'Tu gremio terminó la semana con <b>'+p.n+' territorio'+(p.n>1?'s':'')+'</b>.':'Tu gremio no terminó la semana con territorios, pero gracias por luchar.')+'</p>'+(p.t||its?'<p><b>'+fmt(p.t)+' 🎟️</b>'+(its?' + '+esc(its):'')+'</p>':'')+'<button type="button" class="red" id="ggCobOk">¡Genial!</button>');try{$("ggCobOk").onclick=nxModalClose;$("ggCobOk").focus()}catch(e){}snd("win")});
     if(!r||!r.ok)toast(ggErr(r))}catch(e){toast("No hay conexión con el servidor.")}finally{if(b)b.disabled=false}}
 
 nxPanel("ggP","⚔️ Guerra de Gremios","Los gremios se disputan cada semana los territorios del mapa a base de combates. Ataca con tus Pokémon, defiende lo conquistado y gana premios para todo tu gremio.");

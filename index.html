@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.61"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.62"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797814334">
+<meta name="game-build" content="1797815047">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4381,7 +4381,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.61</small>
+    <small class="pcver">Versión 9.62</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9289,8 +9289,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.61";
+const GAME_VER="9.62";
 const NEWS=[
+{v:"2026-12-21-962",ver:"9.62",at:"2026-12-21T02:04",t:"🛠️ Arreglo: el duelo del buscador ya no se queda tapado",tt:"Si estabas explorando, el duelo se abre solo",l:["🛠️ Si buscabas rival y te ibas a la Exploración, el duelo empezaba escondido detrás del mapa: no lo veías y perdías por abandono. Ahora el mapa se pausa (guardando dónde estabas) y se abre el combate.","⏸️ Mientras juegas a un minijuego o ves una escena de la Exploración, el buscador espera a que termines antes de emparejarte.","🎲 Combate aleatorio: ya no salen formas especiales como Eternatus Eternamax en los equipos al azar."]},
 {v:"2026-12-21-961",ver:"9.61",at:"2026-12-21T01:51",t:"🛠️ Arreglo: cambiar de Pokémon en mitad de Enfado",tt:"Los ataques que atan al Pokémon ya no se pueden saltar en PVP",l:["🛠️ En PVP y en 2 vs 2 se podía cambiar de Pokémon mientras usaba Enfado, Saña, Danza Pétalo o Erupción de Ira, o mientras cargaba Vuelo o Excavar. Ya no: el ataque se usa sí o sí, como en los juegos.","⏳ Lo mismo al recargar tras Hiperrayo y parecidos: ese turno no puede hacer nada más.","⚔️ En el duelo, cuando tu Pokémon está atado a su ataque, se elige solo."]},
 {v:"2026-12-21-960",ver:"9.60",at:"2026-12-21T01:46",t:"💻 Mamá te enseña los retos del PC",tt:"Modo Locke y Modo Random explicados al empezar la Exploración",l:["💻 Al empezar una partida de Exploración, mamá sube por la escalera, te lleva al PC de tu habitación y te explica los retos de partida: el Modo Locke y el Modo Random.","🔒 Te recuerda que los retos solo se pueden activar antes de bajar la escalera, y puedes abrir el PC en ese momento. Luego mamá vuelve a bajar y todo sigue como siempre.","📖 La guía también lo explica en la sección de Exploración."]},
 {v:"2026-12-21-959",ver:"9.59",at:"2026-12-21T01:36",t:"🎲 Nuevo modo PVP: Combate aleatorio",tt:"Equipos al azar montados para cada jugador, como en Showdown",l:["🎲 En el PVP hay un tercer botón, Combate aleatorio: buscas rival y, antes de empezar, a cada uno se le monta un equipo de 6 Pokémon al azar, ya preparado.","⚙️ Cada Pokémon lleva ataques de su tipo y de cobertura (a veces uno de apoyo), naturaleza, objeto y habilidad. Los más flojos van a más nivel (de Nv70 a Nv100) para que esté equilibrado.","🔒 Ninguno de los dos puede elegir ni cambiar los equipos: salen de una semilla que ponen los dos jugadores a la vez.","🙌 No da puntos de Clasificatoria y no necesitas tener equipo. Al empezar verás qué te ha tocado."]},
@@ -9880,7 +9881,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797814334";
+const GAME_B="1797815047";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -27204,13 +27205,15 @@ function cmqSearch(k){
   clearInterval(RKQ.iv);RKQ.iv=setInterval(cmqTick,1000);cmqUI(true);
 }
 function cmqCancel(silent){RKQ.q=null;RKQ.pend=null;clearInterval(RKQ.iv);RKQ.iv=0;if(PV.st==="queue"||(PV.st==="wait"&&PV.ch&&PV.ch.auto)){PV.st="idle";PV.ch=null}pvPub();if(!silent)snd("ui");cmqUI(true)}
+// (9.62) mientras juegas a un minijuego o ves una escena de la Exploración no se empareja (si no, el duelo empezaría sin que lo vieras)
+function cmqBusy(){try{const m=$("mgM");if(m&&!m.hidden)return true;if(typeof EX!=="undefined"&&EX&&EX.on&&(EX.cut||EX.trans))return true}catch(e){}return false}
 function cmqTick(){
   if(!RKQ.q||!PR){if(RKQ.iv){clearInterval(RKQ.iv);RKQ.iv=0}cmqUI();return}
   const me=pvMe(),now=pvT();if(!me)return;
   if(D||PV.st==="duel"){RKQ.q=null;clearInterval(RKQ.iv);RKQ.iv=0;cmqUI(true);return}
   if(now-RKQ.q.hb>15000){RKQ.q.hb=now;pvPub()}
   cmqFloat();const tEl=$("cmqTime");if(tEl)tEl.textContent=cmqClock(now-RKQ.q.t0);
-  if(fcd)return;
+  if(fcd||cmqBusy())return;
   if(PV.st==="queue"){// ¿me ha retado el buscador de otro jugador? → aceptar
     const inc=pvOthers().find(p=>{const v=p.presence.pvp,c=v.ch;return v.st==="wait"&&c&&c.auto&&c.to===me.peer&&c.q===RKQ.q.k&&now-(c.t||0)<12000&&cmqOkQ(v.q)&&cmqCompat(RKQ.q,v.q,now)});
     if(inc){const v=inc.presence.pvp;RKQ.pend={k:RKQ.q.k,op:{u:inc.peer,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};cmqFoundFx();PV.st="idle";pvAccept(inc.peer);if(PV.st==="idle"){PV.st="queue";RKQ.pend=null}return}}
@@ -29695,7 +29698,7 @@ const RB_BAD=new Set(["Shedinja","Ditto","Unown","Wobbuffet","Wynaut","Smeargle"
 const RB_STAT=new Set(["14","417","347","349","489","92","261","86","105","355","182","73","446","156","234","208","303","235","236","483","540"]);
 let _rbPool=null;
 function rbPool(){if(_rbPool)return _rbPool;const forms=new Set();try{Object.values(FORMS).forEach(L=>L.forEach(f=>forms.add(f[0])))}catch(e){}
-  _rbPool=P.filter(p=>!forms.has(p[0])&&!RB_BAD.has(p[0])&&!EVO(p[0]).length&&BSD[p[0]]&&learn(p[0]).length>=4).map(p=>p[0]);return _rbPool}
+  _rbPool=P.filter(p=>!forms.has(p[0])&&!/Mega-|Gigamax|Dinamax|Primigeni|Eternamax|Infinito|\(/.test(p[0])&&!(typeof isSup==="function"&&isSup(p[0]))&&!RB_BAD.has(p[0])&&!EVO(p[0]).length&&BSD[p[0]]&&learn(p[0]).length>=4).map(p=>p[0]);return _rbPool}
 // fuerza de la especie en combate (estadísticas efectivas del juego) → nivel: más débil, más nivel
 const rbPow=n=>bsE(PM[n]).reduce((a,x)=>a+x,0)+180;
 // la especie más fuerte (percentil 97) va a Nv74; el resto, al nivel que iguala su fuerza (entre 70 y 100)
@@ -29761,7 +29764,10 @@ function rbKey(){if(!D)return null;
 {const _a=pvAccept;pvAccept=function(peer){window.__rbRn=null;RKQ.rc=null;RKQ.rn=null;
   try{const o=pvOthers().find(p=>p.peer===peer),c=o&&o.presence.pvp.ch;if(c&&c.auto&&c.q==="a"&&typeof c.rc==="string"){RKQ.rc=c.rc.slice(0,40);RKQ.rn=window.__rbRn=rbSecret()}}catch(e){}
   return _a.apply(this,arguments)}}
-{const _s=pvStart;pvStart=function(){const out=_s.apply(this,arguments);RKQ.rnd=!!(RKQ.cur&&RKQ.cur.k==="a");return out}}
+// (9.62) al empezar un duelo, si estabas explorando (aunque sea a pantalla completa), el mapa se pausa y se te lleva al duelo:
+// antes el combate quedaba tapado por la Exploración, no lo veías y perdías por tiempo
+function pvFront(){try{if(typeof EX!=="undefined"&&EX){if(EX.fs)exFsExit(true);if(EX.on){exStop();EX.title=true;try{exTitleUI()}catch(e){}}}}catch(e){}}
+{const _s=pvStart;pvStart=function(){pvFront();const out=_s.apply(this,arguments);RKQ.rnd=!!(RKQ.cur&&RKQ.cur.k==="a");return out}}
 {const _x=pvExit;pvExit=function(){const r=_x.apply(this,arguments);RKQ.rnd=false;return r}}
 // en el duelo: lista de tu equipo aleatorio (para saber qué te ha tocado)
 {const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.rnd&&D&&D.E){const tm=D.base.team;toast("🎲 Tu equipo aleatorio: "+tm.map(x=>x.n+" Nv"+x.l).join(", "))}}catch(e){}return r}}
@@ -30389,7 +30395,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.61";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.62";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

@@ -11,7 +11,7 @@ const RB_BAD=new Set(["Shedinja","Ditto","Unown","Wobbuffet","Wynaut","Smeargle"
 const RB_STAT=new Set(["14","417","347","349","489","92","261","86","105","355","182","73","446","156","234","208","303","235","236","483","540"]);
 let _rbPool=null;
 function rbPool(){if(_rbPool)return _rbPool;const forms=new Set();try{Object.values(FORMS).forEach(L=>L.forEach(f=>forms.add(f[0])))}catch(e){}
-  _rbPool=P.filter(p=>!forms.has(p[0])&&!RB_BAD.has(p[0])&&!EVO(p[0]).length&&BSD[p[0]]&&learn(p[0]).length>=4).map(p=>p[0]);return _rbPool}
+  _rbPool=P.filter(p=>!forms.has(p[0])&&!/Mega-|Gigamax|Dinamax|Primigeni|Eternamax|Infinito|\(/.test(p[0])&&!(typeof isSup==="function"&&isSup(p[0]))&&!RB_BAD.has(p[0])&&!EVO(p[0]).length&&BSD[p[0]]&&learn(p[0]).length>=4).map(p=>p[0]);return _rbPool}
 // fuerza de la especie en combate (estadísticas efectivas del juego) → nivel: más débil, más nivel
 const rbPow=n=>bsE(PM[n]).reduce((a,x)=>a+x,0)+180;
 // la especie más fuerte (percentil 97) va a Nv74; el resto, al nivel que iguala su fuerza (entre 70 y 100)
@@ -77,7 +77,10 @@ function rbKey(){if(!D)return null;
 {const _a=pvAccept;pvAccept=function(peer){window.__rbRn=null;RKQ.rc=null;RKQ.rn=null;
   try{const o=pvOthers().find(p=>p.peer===peer),c=o&&o.presence.pvp.ch;if(c&&c.auto&&c.q==="a"&&typeof c.rc==="string"){RKQ.rc=c.rc.slice(0,40);RKQ.rn=window.__rbRn=rbSecret()}}catch(e){}
   return _a.apply(this,arguments)}}
-{const _s=pvStart;pvStart=function(){const out=_s.apply(this,arguments);RKQ.rnd=!!(RKQ.cur&&RKQ.cur.k==="a");return out}}
+// (9.62) al empezar un duelo, si estabas explorando (aunque sea a pantalla completa), el mapa se pausa y se te lleva al duelo:
+// antes el combate quedaba tapado por la Exploración, no lo veías y perdías por tiempo
+function pvFront(){try{if(typeof EX!=="undefined"&&EX){if(EX.fs)exFsExit(true);if(EX.on){exStop();EX.title=true;try{exTitleUI()}catch(e){}}}}catch(e){}}
+{const _s=pvStart;pvStart=function(){pvFront();const out=_s.apply(this,arguments);RKQ.rnd=!!(RKQ.cur&&RKQ.cur.k==="a");return out}}
 {const _x=pvExit;pvExit=function(){const r=_x.apply(this,arguments);RKQ.rnd=false;return r}}
 // en el duelo: lista de tu equipo aleatorio (para saber qué te ha tocado)
 {const _b=pvBegin;pvBegin=function(){const r=_b.apply(this,arguments);try{if(RKQ.rnd&&D&&D.E){const tm=D.base.team;toast("🎲 Tu equipo aleatorio: "+tm.map(x=>x.n+" Nv"+x.l).join(", "))}}catch(e){}return r}}

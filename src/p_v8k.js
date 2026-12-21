@@ -83,13 +83,15 @@ function cmqSearch(k){
   clearInterval(RKQ.iv);RKQ.iv=setInterval(cmqTick,1000);cmqUI(true);
 }
 function cmqCancel(silent){RKQ.q=null;RKQ.pend=null;clearInterval(RKQ.iv);RKQ.iv=0;if(PV.st==="queue"||(PV.st==="wait"&&PV.ch&&PV.ch.auto)){PV.st="idle";PV.ch=null}pvPub();if(!silent)snd("ui");cmqUI(true)}
+// (9.62) mientras juegas a un minijuego o ves una escena de la Exploración no se empareja (si no, el duelo empezaría sin que lo vieras)
+function cmqBusy(){try{const m=$("mgM");if(m&&!m.hidden)return true;if(typeof EX!=="undefined"&&EX&&EX.on&&(EX.cut||EX.trans))return true}catch(e){}return false}
 function cmqTick(){
   if(!RKQ.q||!PR){if(RKQ.iv){clearInterval(RKQ.iv);RKQ.iv=0}cmqUI();return}
   const me=pvMe(),now=pvT();if(!me)return;
   if(D||PV.st==="duel"){RKQ.q=null;clearInterval(RKQ.iv);RKQ.iv=0;cmqUI(true);return}
   if(now-RKQ.q.hb>15000){RKQ.q.hb=now;pvPub()}
   cmqFloat();const tEl=$("cmqTime");if(tEl)tEl.textContent=cmqClock(now-RKQ.q.t0);
-  if(fcd)return;
+  if(fcd||cmqBusy())return;
   if(PV.st==="queue"){// ¿me ha retado el buscador de otro jugador? → aceptar
     const inc=pvOthers().find(p=>{const v=p.presence.pvp,c=v.ch;return v.st==="wait"&&c&&c.auto&&c.to===me.peer&&c.q===RKQ.q.k&&now-(c.t||0)<12000&&cmqOkQ(v.q)&&cmqCompat(RKQ.q,v.q,now)});
     if(inc){const v=inc.presence.pvp;RKQ.pend={k:RKQ.q.k,op:{u:inc.peer,n:pvClean(v.n),p:+(v.rk&&v.rk.p)||+v.q.p||0,tr:v.tr}};cmqFoundFx();PV.st="idle";pvAccept(inc.peer);if(PV.st==="idle"){PV.st="queue";RKQ.pend=null}return}}

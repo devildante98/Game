@@ -179,7 +179,7 @@ const xInBattle=()=>typeof XGSW!=="undefined"&&!!XGSW&&typeof EX!=="undefined"&&
 {const _fb=formBtns;formBtns=function(){if(!xInBattle())return _fb.apply(this,arguments);
   if(!B||B.mode!=="s"||B.formUsed)return "";const m=beAct(B.E.sd[0]);if(!m||m.mh<=0)return "";const base=(m.p0||m.p)[0],X=xgData(),F=FORMS[base]||[];let h="";
   if(X.megaRing){const mg=F.filter(f=>f[1]==="mega"&&f[0]!=="Mega-Rayquaza");mg.forEach(f=>{h+='<button class="frmb mega" data-k="mega:'+esc(f[0])+'">🧬 Megaevolucionar'+(mg.length>1?' ('+esc(f[0].slice(-1))+')':'')+'</button>'})}
-  if(X.dmxBand&&xBossFight()){const gm=F.filter(f=>f[1]==="gmax");h+=gm.length?'<button class="frmb gmax" data-k="gmax:'+esc(gm[0][0])+'">🔴 Gigamax</button>':'<button class="frmb dmax" data-k="dmax">🔴 Dinamax</button>'}
+  if(X.dmxBand&&xBossFight()&&!m.tera){const gm=F.filter(f=>f[1]==="gmax");h+=gm.length?'<button class="frmb gmax" data-k="gmax:'+esc(gm[0][0])+'">🔴 Gigamax</button>':'<button class="frmb dmax" data-k="dmax">🔴 Dinamax</button>'}
   if((S.bag.crys|0)>0&&typeof supOf==="function")supOf(base).forEach(f=>{h='<button class="frmb sup" data-k="sup:'+esc(f)+'">💠 '+esc(f)+(S.owned[f]>0?'':' 🔓')+' <small>('+(S.bag.crys|0)+' 💎)</small></button>'+h});
   return h}}
 // en Exploración no hace falta tener capturada la forma Mega: basta con el Mega-Aro

@@ -20,7 +20,7 @@ const teraOf=n=>{const t=S.tera&&S.tera[n];if(t&&TERA_T.includes(t))return t;con
 const teraOrb=()=>{if(!S.torb)S.torb={c:1};return S.torb};// c: 1 = cargado
 
 // ---- poner a un Pokémon en combate su teratipo ----
-function teraApply(m,type){if(!m||m.tera)return;m.p0=m.p;const tp=m.p.slice();tp[1]=type;tp.tera=1;m.p=tp;m.tera=type}
+function teraApply(m,type){if(!m||m.tera)return;if(!m.p0)m.p0=m.p;const tp=m.p.slice();tp[1]=type;tp.tera=1;m.p=tp;m.tera=type}
 async function teraShow(i,m){
   const sl=B&&B.SL&&B.SL[i],sp=sl&&$(sl.sp),c=TC[m.tera]||"#9cf";snd("lvl");
   if(sp&&!(typeof hubCalm==="function"&&hubCalm())){const fx=document.createElement("div");fx.className="terafx";fx.style.setProperty("--tc",c);
@@ -29,7 +29,7 @@ async function teraShow(i,m){
   await say("¡"+beWho(i,m.p[0])+" se ha teracristalizado! ¡Ahora es de tipo "+TIPO[m.tera]+"!")}
 
 // ---- botón «Teracristalizar» en el menú de ataques (se activa y luego eliges el ataque) ----
-const teraCan=()=>{try{if(!B||B.mode!=="s"||!B.E||B.teraUsed||B.noTera)return false;if(!teraOrb().c)return false;const m=beAct(B.E.sd[0]);return !!(m&&m.mh>0&&!m.tera)}catch(e){return false}};
+const teraCan=()=>{try{if(!B||B.mode!=="s"||!B.E||B.teraUsed||B.noTera)return false;if(!teraOrb().c)return false;const m=beAct(B.E.sd[0]);return !!(m&&m.mh>0&&!m.tera&&!m.dmx)}catch(e){return false}};
 {const _sm=setMenu;setMenu=function(v){_sm.apply(this,arguments);try{if(v!==true||!B||B.mode!=="s")return;const mn=$("menu");if(!mn)return;
     const m=beAct(B.E.sd[0]);if(teraCan()){const t=teraOf(m.p[0]);if(!mn.querySelector('[data-k="tera"]'))mn.insertAdjacentHTML("afterbegin",'<button data-k="tera" class="terabtn'+(B.teraArm?' on':'')+'" style="--tc:'+(TC[t]||"#9cf")+'">💎 '+(B.teraArm?'¡Teracristalizará! (elige ataque)':'Teracristalizar · '+EM[t]+' '+TIPO[t])+'</button>')}
     else if(B.teraArm)B.teraArm=0}catch(e){}}}

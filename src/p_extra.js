@@ -13,19 +13,22 @@ function formBtns(){
   if(!B||B.mode!=="s"||B.formUsed)return "";const m=beAct(B.E.sd[0]);if(!m||m.mh<=0)return "";const base=(m.p0||m.p)[0];
   const mg=formsOwned(base,"mega",m),gm=formsOwned(base,"gmax");let h="";
   mg.forEach(f=>{h+='<button class="frmb mega" data-k="mega:'+esc(f[0])+'">🧬 Megaevolucionar'+(mg.length>1?' ('+esc(f[0].slice(-1))+')':'')+'</button>'});
+  if(m.tera)return h;
   if(gm.length)h+='<button class="frmb gmax" data-k="gmax:'+esc(gm[0][0])+'">🔴 Gigamax</button>';
   else h+='<button class="frmb dmax" data-k="dmax">🔴 Dinamax</button>';
   return h;
 }
 function formApply(m,np,hpMul,atkMul){
-  if(!m.p0)m.p0=m.p,m.mx0=m.mx,m.ma0=m.ma;
+  if(m.mx0==null)m.fp=m.p,m.mx0=m.mx,m.ma0=m.ma;if(!m.p0)m.p0=m.p;
   const r=m.mx>0?m.mh/m.mx:1,nt=NAT[m.nt|0]||NAT[0],f=nt[1]==="atk"?1.1:nt[2]==="atk"?.9:1;
+  if(m.tera){np=np.slice();np[1]=m.tera;np.tera=1}
   m.p=np;m.mx=Math.round(stH(np,m.l)*hpMul);m.mh=Math.max(1,Math.round(r*m.mx));m.ma=stA(np,m.l)*atkMul;
 }
-function formRevert(m){if(!m||!m.p0)return;const r=m.mx>0?m.mh/m.mx:1;m.p=m.p0;m.mx=m.mx0;m.ma=m.ma0;m.mh=m.mh>0?Math.max(1,Math.round(r*m.mx)):0;delete m.p0;delete m.mx0;delete m.ma0;m.dmx=0;delete m.gmx}
+function formRevert(m){if(!m||!m.p0||m.mx0==null)return;const r=m.mx>0?m.mh/m.mx:1;m.p=m.fp||m.p0;m.mx=m.mx0;m.ma=m.ma0;m.mh=m.mh>0?Math.max(1,Math.round(r*m.mx)):0;
+  if(m.tera){if(m.p[1]!==m.tera){const tp=m.p.slice();tp[1]=m.tera;tp.tera=1;m.p=tp}}else delete m.p0;delete m.fp;delete m.mx0;delete m.ma0;m.dmx=0;delete m.gmx}
 async function formDo(k){
   if(!B||B.mode!=="s"||B.busy||B.formUsed)return;const sd=B.E.sd[0],m=beAct(sd);if(!m||m.mh<=0)return;
-  const [kind,fname]=k.split(":");const base=m.p[0];B.busy=true;setMenu(false);B.formUsed=1;
+  const [kind,fname]=k.split(":");if(kind!=="mega"&&m.tera)return;const base=(m.p0||m.p)[0];B.busy=true;setMenu(false);B.formUsed=1;
   const sp=$("msp");
   if(kind==="mega"){const np=PM[fname];if(!np||!(S.owned[fname]>0||(fname==="Mega-Rayquaza"&&(m.m||[]).some(x=>x&&x.id==="620")))){B.busy=false;setMenu(true);return}
     await say("¡"+nk(base)+" está reaccionando a la Piedra Activadora!");snd("flash");
@@ -41,10 +44,13 @@ async function formDo(k){
   B.busy=false;setMenu(true);
 }
 {const _sm=setMenu;setMenu=function(v){
+  if(v===true&&B&&B.mode==="s"){const sd=B.E.sd[0],a=beAct(sd);sd.t.forEach(t=>{if(t.dmx&&t!==a){formRevert(t);B.dmx=0}});if(a&&a.dmx&&a.mh<=0){formRevert(a);B.dmx=0}}
   if(v===true&&B&&B.mode==="s"&&B.dmx<=0){const m=B.E.sd[0].t.find(t=>t.dmx);if(m){formRevert(m);const sp=$("msp");if(sp)sp.classList.remove("dmax");setSpr(0);bePaint();$("fmsg").textContent="¡La energía Dinamax se ha agotado!"}}
   _sm(v);if(v===true&&B&&B.mode==="s"){const h=formBtns();if(h){const mn=$("menu");if(mn)mn.insertAdjacentHTML("beforeend",h)}}}}
 {const _t=turn;turn=async function(k){if(typeof k==="string"&&/^(mega:|gmax:|dmax)/.test(k))return formDo(k);return _t.apply(this,arguments)}}
-{const _bt=beTurn;beTurn=function(E,acts,rng){const ev=_bt(E,acts,rng);if(B&&B.mode==="s"&&B.E===E&&B.dmx>0)B.dmx--;return ev}}
+{const _bt=beTurn;beTurn=function(E,acts,rng){const ev=_bt(E,acts,rng);if(B&&B.mode==="s"&&B.E===E){if(B.dmx>0)B.dmx--;hpFix(E)}return ev}}
+// red de seguridad: un Pokémon con PS no numéricos se recalcula en vez de bloquear el combate
+function hpFix(E){try{E.sd.forEach(sd=>sd.t.forEach(t=>{if(!Number.isFinite(t.mx)||t.mx<=0){t.mx=Math.round(stH(t.p,t.l)*(t.dmx?2:1))}if(!Number.isFinite(t.ma)||t.ma<=0)t.ma=stA(t.p,t.l);if(!Number.isFinite(t.mh))t.mh=t.fd?0:1;t.mh=Math.max(0,Math.min(t.mh,t.mx))}))}catch(e){}}
 {const _ss=setSpr;setSpr=function(i,sn){_ss(i,sn);try{if(B&&B.mode==="s"&&i===0){const m=snapMon(sn||beSnap(B.E),0),e=$("msp");if(e)e.classList.toggle("dmax",!!m.dmx)}}catch(e){}}}
 {const _f=finish;finish=async function(res){try{B.E.sd[0].t.forEach(formRevert);B.dmx=0;const e=$("msp");if(e)e.classList.remove("dmax")}catch(e){}return _f.apply(this,arguments)}}
 

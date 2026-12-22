@@ -17,7 +17,7 @@ document.addEventListener("keyup",e=>{if(window._sp&&(e.key===" "||e.code==="Spa
 // ======================================================================
 const STG=s=>s>=0?(2+s)/2:2/(2-s),STG3=s=>s>=0?(3+s)/3:3/(3-s);
 const STS={par:["PAR","#d4a800"],slp:["DOR","#7d7da0"],psn:["ENV","#a040c0"],tox:["ENV+","#6e1590"],brn:["QUE","#e05020"],frz:["CON","#2ea0d0"]};
-function beMon(p,l,mh,ids,pps){const mx=stH(p,l),m=ids.map(MVI).filter(x=>x);return{p:p,l:l,mx:mx,mh:mh==null?mx:Math.max(0,Math.min(mh,mx)),ma:stA(p,l),m:m,pp:pps&&pps.length===m.length?pps.slice():m.map(x=>x.pp),sts:"",slp:0,tox:0}}
+function beMon(p,l,mh,ids,pps){const mx=stH(p,l),m=ids.map(MVI).filter(x=>x);return{p:p,l:l,mx:mx,mh:mh==null||!Number.isFinite(+mh)?mx:Math.max(0,Math.min(mh,mx)),ma:stA(p,l),m:m,pp:pps&&pps.length===m.length?pps.slice():m.map(x=>x.pp),sts:"",slp:0,tox:0}}
 const beVol=()=>({st:{atk:0,def:0,spa:0,spd:0,spe:0,acc:0,eva:0},cnf:0,prot:0,pc:0,fl:0,g:0,rech:0});
 // ---- (9.56) movimientos con efectos especiales, como en los juegos ----
 // carga de dos turnos: {t: mensaje del primer turno, semi: no le alcanzan casi ningún ataque, st: sube características, sun/rain: sin carga con ese tiempo}
@@ -392,7 +392,7 @@ async function bePlay(ev){
 function capKeepHp(n,f){f=Math.max(0,Math.min(1,f||0));if(f>=1)return;const xg=typeof XGSW!=="undefined"&&!!XGSW;let t=0;
   const iv=setInterval(()=>{if(++t>400){clearInterval(iv);return}if(fcd||(typeof XGSW!=="undefined"&&!!XGSW!==xg&&!xg)||(xg&&typeof XGSW!=="undefined"&&XGSW))return;clearInterval(iv);
     try{const D=xg?S.xg:S;if(!D)return;const L=(D.lv&&D.lv[n]&&D.lv[n].l)||1;D.hp=D.hp||{};D.hp[n]=Math.max(1,Math.round(f*stH(PM[n],L)));save()}catch(e){}},300)}
-function saveHp(){if(!B||B.mode!=="s")return;B.E.sd[0].t.forEach(t=>{S.hp[(t.p0||t.p)[0]]=Math.max(0,Math.min(t.mh,t.mx))});save()}
+function saveHp(){if(!B||B.mode!=="s")return;B.E.sd[0].t.forEach(t=>{const v=Math.max(0,Math.min(t.mh,t.mx));if(Number.isFinite(v))S.hp[(t.p0||t.p)[0]]=v});save()}
 function syncPP(){if(!B||B.mode!=="s")return;B.E.sd[0].t.forEach(t=>t.m.forEach((mv,k)=>{if(mv.id!=="forc")ppSet((t.p0||t.p)[0],mv.id,t.pp[k])}))}
 const myAct=()=>beAct(B.E.sd[B.me||0]);
 function xpBar(){

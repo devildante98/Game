@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.62"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.63"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797815047">
+<meta name="game-build" content="1797931246">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4381,7 +4381,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.62</small>
+    <small class="pcver">Versión 9.63</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -6159,7 +6159,7 @@ document.addEventListener("keyup",e=>{if(window._sp&&(e.key===" "||e.code==="Spa
 // ======================================================================
 const STG=s=>s>=0?(2+s)/2:2/(2-s),STG3=s=>s>=0?(3+s)/3:3/(3-s);
 const STS={par:["PAR","#d4a800"],slp:["DOR","#7d7da0"],psn:["ENV","#a040c0"],tox:["ENV+","#6e1590"],brn:["QUE","#e05020"],frz:["CON","#2ea0d0"]};
-function beMon(p,l,mh,ids,pps){const mx=stH(p,l),m=ids.map(MVI).filter(x=>x);return{p:p,l:l,mx:mx,mh:mh==null?mx:Math.max(0,Math.min(mh,mx)),ma:stA(p,l),m:m,pp:pps&&pps.length===m.length?pps.slice():m.map(x=>x.pp),sts:"",slp:0,tox:0}}
+function beMon(p,l,mh,ids,pps){const mx=stH(p,l),m=ids.map(MVI).filter(x=>x);return{p:p,l:l,mx:mx,mh:mh==null||!Number.isFinite(+mh)?mx:Math.max(0,Math.min(mh,mx)),ma:stA(p,l),m:m,pp:pps&&pps.length===m.length?pps.slice():m.map(x=>x.pp),sts:"",slp:0,tox:0}}
 const beVol=()=>({st:{atk:0,def:0,spa:0,spd:0,spe:0,acc:0,eva:0},cnf:0,prot:0,pc:0,fl:0,g:0,rech:0});
 // ---- (9.56) movimientos con efectos especiales, como en los juegos ----
 // carga de dos turnos: {t: mensaje del primer turno, semi: no le alcanzan casi ningún ataque, st: sube características, sun/rain: sin carga con ese tiempo}
@@ -6534,7 +6534,7 @@ async function bePlay(ev){
 function capKeepHp(n,f){f=Math.max(0,Math.min(1,f||0));if(f>=1)return;const xg=typeof XGSW!=="undefined"&&!!XGSW;let t=0;
   const iv=setInterval(()=>{if(++t>400){clearInterval(iv);return}if(fcd||(typeof XGSW!=="undefined"&&!!XGSW!==xg&&!xg)||(xg&&typeof XGSW!=="undefined"&&XGSW))return;clearInterval(iv);
     try{const D=xg?S.xg:S;if(!D)return;const L=(D.lv&&D.lv[n]&&D.lv[n].l)||1;D.hp=D.hp||{};D.hp[n]=Math.max(1,Math.round(f*stH(PM[n],L)));save()}catch(e){}},300)}
-function saveHp(){if(!B||B.mode!=="s")return;B.E.sd[0].t.forEach(t=>{S.hp[(t.p0||t.p)[0]]=Math.max(0,Math.min(t.mh,t.mx))});save()}
+function saveHp(){if(!B||B.mode!=="s")return;B.E.sd[0].t.forEach(t=>{const v=Math.max(0,Math.min(t.mh,t.mx));if(Number.isFinite(v))S.hp[(t.p0||t.p)[0]]=v});save()}
 function syncPP(){if(!B||B.mode!=="s")return;B.E.sd[0].t.forEach(t=>t.m.forEach((mv,k)=>{if(mv.id!=="forc")ppSet((t.p0||t.p)[0],mv.id,t.pp[k])}))}
 const myAct=()=>beAct(B.E.sd[B.me||0]);
 function xpBar(){
@@ -9289,8 +9289,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.62";
+const GAME_VER="9.63";
 const NEWS=[
+{v:"2026-12-22-963",ver:"9.63",at:"2026-12-22T10:20",t:"Arreglado el combate atascado con PS «NaN»",tt:"Teracristal y Dinamax ya no rompen los combates",l:["Si teracristalizabas a un Pokémon y luego lo dinamaxizabas, al acabarse la Dinamax se quedaba sin PS ni ataque: sus golpes dejaban al rival con PS «NaN» y el combate se atascaba con «no hay ningún objetivo». Ya no pasa.","Como en los juegos, un Pokémon teracristalizado ya no puede dinamaxizarse, ni uno Dinamax teracristalizarse.","La Dinamax se acaba si el Pokémon se debilita o vuelve al equipo. Antes seguía Dinamax y un Revivir máximo le daba el doble de PS.","Tras un combate en el que teracristalizabas, los PS de ese Pokémon podían guardarse mal hasta recargar la página. Arreglado, y los que ya estuvieran rotos se curan solos.","Gracias a quien lo avisó con todos los detalles."]},
 {v:"2026-12-21-962",ver:"9.62",at:"2026-12-21T02:04",t:"🛠️ Arreglo: el duelo del buscador ya no se queda tapado",tt:"Si estabas explorando, el duelo se abre solo",l:["🛠️ Si buscabas rival y te ibas a la Exploración, el duelo empezaba escondido detrás del mapa: no lo veías y perdías por abandono. Ahora el mapa se pausa (guardando dónde estabas) y se abre el combate.","⏸️ Mientras juegas a un minijuego o ves una escena de la Exploración, el buscador espera a que termines antes de emparejarte.","🎲 Combate aleatorio: ya no salen formas especiales como Eternatus Eternamax en los equipos al azar."]},
 {v:"2026-12-21-961",ver:"9.61",at:"2026-12-21T01:51",t:"🛠️ Arreglo: cambiar de Pokémon en mitad de Enfado",tt:"Los ataques que atan al Pokémon ya no se pueden saltar en PVP",l:["🛠️ En PVP y en 2 vs 2 se podía cambiar de Pokémon mientras usaba Enfado, Saña, Danza Pétalo o Erupción de Ira, o mientras cargaba Vuelo o Excavar. Ya no: el ataque se usa sí o sí, como en los juegos.","⏳ Lo mismo al recargar tras Hiperrayo y parecidos: ese turno no puede hacer nada más.","⚔️ En el duelo, cuando tu Pokémon está atado a su ataque, se elige solo."]},
 {v:"2026-12-21-960",ver:"9.60",at:"2026-12-21T01:46",t:"💻 Mamá te enseña los retos del PC",tt:"Modo Locke y Modo Random explicados al empezar la Exploración",l:["💻 Al empezar una partida de Exploración, mamá sube por la escalera, te lleva al PC de tu habitación y te explica los retos de partida: el Modo Locke y el Modo Random.","🔒 Te recuerda que los retos solo se pueden activar antes de bajar la escalera, y puedes abrir el PC en ese momento. Luego mamá vuelve a bajar y todo sigue como siempre.","📖 La guía también lo explica en la sección de Exploración."]},
@@ -9881,7 +9882,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797815047";
+const GAME_B="1797931246";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -12230,19 +12231,22 @@ function formBtns(){
   if(!B||B.mode!=="s"||B.formUsed)return "";const m=beAct(B.E.sd[0]);if(!m||m.mh<=0)return "";const base=(m.p0||m.p)[0];
   const mg=formsOwned(base,"mega",m),gm=formsOwned(base,"gmax");let h="";
   mg.forEach(f=>{h+='<button class="frmb mega" data-k="mega:'+esc(f[0])+'">🧬 Megaevolucionar'+(mg.length>1?' ('+esc(f[0].slice(-1))+')':'')+'</button>'});
+  if(m.tera)return h;
   if(gm.length)h+='<button class="frmb gmax" data-k="gmax:'+esc(gm[0][0])+'">🔴 Gigamax</button>';
   else h+='<button class="frmb dmax" data-k="dmax">🔴 Dinamax</button>';
   return h;
 }
 function formApply(m,np,hpMul,atkMul){
-  if(!m.p0)m.p0=m.p,m.mx0=m.mx,m.ma0=m.ma;
+  if(m.mx0==null)m.fp=m.p,m.mx0=m.mx,m.ma0=m.ma;if(!m.p0)m.p0=m.p;
   const r=m.mx>0?m.mh/m.mx:1,nt=NAT[m.nt|0]||NAT[0],f=nt[1]==="atk"?1.1:nt[2]==="atk"?.9:1;
+  if(m.tera){np=np.slice();np[1]=m.tera;np.tera=1}
   m.p=np;m.mx=Math.round(stH(np,m.l)*hpMul);m.mh=Math.max(1,Math.round(r*m.mx));m.ma=stA(np,m.l)*atkMul;
 }
-function formRevert(m){if(!m||!m.p0)return;const r=m.mx>0?m.mh/m.mx:1;m.p=m.p0;m.mx=m.mx0;m.ma=m.ma0;m.mh=m.mh>0?Math.max(1,Math.round(r*m.mx)):0;delete m.p0;delete m.mx0;delete m.ma0;m.dmx=0;delete m.gmx}
+function formRevert(m){if(!m||!m.p0||m.mx0==null)return;const r=m.mx>0?m.mh/m.mx:1;m.p=m.fp||m.p0;m.mx=m.mx0;m.ma=m.ma0;m.mh=m.mh>0?Math.max(1,Math.round(r*m.mx)):0;
+  if(m.tera){if(m.p[1]!==m.tera){const tp=m.p.slice();tp[1]=m.tera;tp.tera=1;m.p=tp}}else delete m.p0;delete m.fp;delete m.mx0;delete m.ma0;m.dmx=0;delete m.gmx}
 async function formDo(k){
   if(!B||B.mode!=="s"||B.busy||B.formUsed)return;const sd=B.E.sd[0],m=beAct(sd);if(!m||m.mh<=0)return;
-  const [kind,fname]=k.split(":");const base=m.p[0];B.busy=true;setMenu(false);B.formUsed=1;
+  const [kind,fname]=k.split(":");if(kind!=="mega"&&m.tera)return;const base=(m.p0||m.p)[0];B.busy=true;setMenu(false);B.formUsed=1;
   const sp=$("msp");
   if(kind==="mega"){const np=PM[fname];if(!np||!(S.owned[fname]>0||(fname==="Mega-Rayquaza"&&(m.m||[]).some(x=>x&&x.id==="620")))){B.busy=false;setMenu(true);return}
     await say("¡"+nk(base)+" está reaccionando a la Piedra Activadora!");snd("flash");
@@ -12258,10 +12262,13 @@ async function formDo(k){
   B.busy=false;setMenu(true);
 }
 {const _sm=setMenu;setMenu=function(v){
+  if(v===true&&B&&B.mode==="s"){const sd=B.E.sd[0],a=beAct(sd);sd.t.forEach(t=>{if(t.dmx&&t!==a){formRevert(t);B.dmx=0}});if(a&&a.dmx&&a.mh<=0){formRevert(a);B.dmx=0}}
   if(v===true&&B&&B.mode==="s"&&B.dmx<=0){const m=B.E.sd[0].t.find(t=>t.dmx);if(m){formRevert(m);const sp=$("msp");if(sp)sp.classList.remove("dmax");setSpr(0);bePaint();$("fmsg").textContent="¡La energía Dinamax se ha agotado!"}}
   _sm(v);if(v===true&&B&&B.mode==="s"){const h=formBtns();if(h){const mn=$("menu");if(mn)mn.insertAdjacentHTML("beforeend",h)}}}}
 {const _t=turn;turn=async function(k){if(typeof k==="string"&&/^(mega:|gmax:|dmax)/.test(k))return formDo(k);return _t.apply(this,arguments)}}
-{const _bt=beTurn;beTurn=function(E,acts,rng){const ev=_bt(E,acts,rng);if(B&&B.mode==="s"&&B.E===E&&B.dmx>0)B.dmx--;return ev}}
+{const _bt=beTurn;beTurn=function(E,acts,rng){const ev=_bt(E,acts,rng);if(B&&B.mode==="s"&&B.E===E){if(B.dmx>0)B.dmx--;hpFix(E)}return ev}}
+// red de seguridad: un Pokémon con PS no numéricos se recalcula en vez de bloquear el combate
+function hpFix(E){try{E.sd.forEach(sd=>sd.t.forEach(t=>{if(!Number.isFinite(t.mx)||t.mx<=0){t.mx=Math.round(stH(t.p,t.l)*(t.dmx?2:1))}if(!Number.isFinite(t.ma)||t.ma<=0)t.ma=stA(t.p,t.l);if(!Number.isFinite(t.mh))t.mh=t.fd?0:1;t.mh=Math.max(0,Math.min(t.mh,t.mx))}))}catch(e){}}
 {const _ss=setSpr;setSpr=function(i,sn){_ss(i,sn);try{if(B&&B.mode==="s"&&i===0){const m=snapMon(sn||beSnap(B.E),0),e=$("msp");if(e)e.classList.toggle("dmax",!!m.dmx)}}catch(e){}}}
 {const _f=finish;finish=async function(res){try{B.E.sd[0].t.forEach(formRevert);B.dmx=0;const e=$("msp");if(e)e.classList.remove("dmax")}catch(e){}return _f.apply(this,arguments)}}
 
@@ -19015,7 +19022,7 @@ const xInBattle=()=>typeof XGSW!=="undefined"&&!!XGSW&&typeof EX!=="undefined"&&
 {const _fb=formBtns;formBtns=function(){if(!xInBattle())return _fb.apply(this,arguments);
   if(!B||B.mode!=="s"||B.formUsed)return "";const m=beAct(B.E.sd[0]);if(!m||m.mh<=0)return "";const base=(m.p0||m.p)[0],X=xgData(),F=FORMS[base]||[];let h="";
   if(X.megaRing){const mg=F.filter(f=>f[1]==="mega"&&f[0]!=="Mega-Rayquaza");mg.forEach(f=>{h+='<button class="frmb mega" data-k="mega:'+esc(f[0])+'">🧬 Megaevolucionar'+(mg.length>1?' ('+esc(f[0].slice(-1))+')':'')+'</button>'})}
-  if(X.dmxBand&&xBossFight()){const gm=F.filter(f=>f[1]==="gmax");h+=gm.length?'<button class="frmb gmax" data-k="gmax:'+esc(gm[0][0])+'">🔴 Gigamax</button>':'<button class="frmb dmax" data-k="dmax">🔴 Dinamax</button>'}
+  if(X.dmxBand&&xBossFight()&&!m.tera){const gm=F.filter(f=>f[1]==="gmax");h+=gm.length?'<button class="frmb gmax" data-k="gmax:'+esc(gm[0][0])+'">🔴 Gigamax</button>':'<button class="frmb dmax" data-k="dmax">🔴 Dinamax</button>'}
   if((S.bag.crys|0)>0&&typeof supOf==="function")supOf(base).forEach(f=>{h='<button class="frmb sup" data-k="sup:'+esc(f)+'">💠 '+esc(f)+(S.owned[f]>0?'':' 🔓')+' <small>('+(S.bag.crys|0)+' 💎)</small></button>'+h});
   return h}}
 // en Exploración no hace falta tener capturada la forma Mega: basta con el Mega-Aro
@@ -23553,7 +23560,7 @@ const teraOf=n=>{const t=S.tera&&S.tera[n];if(t&&TERA_T.includes(t))return t;con
 const teraOrb=()=>{if(!S.torb)S.torb={c:1};return S.torb};// c: 1 = cargado
 
 // ---- poner a un Pokémon en combate su teratipo ----
-function teraApply(m,type){if(!m||m.tera)return;m.p0=m.p;const tp=m.p.slice();tp[1]=type;tp.tera=1;m.p=tp;m.tera=type}
+function teraApply(m,type){if(!m||m.tera)return;if(!m.p0)m.p0=m.p;const tp=m.p.slice();tp[1]=type;tp.tera=1;m.p=tp;m.tera=type}
 async function teraShow(i,m){
   const sl=B&&B.SL&&B.SL[i],sp=sl&&$(sl.sp),c=TC[m.tera]||"#9cf";snd("lvl");
   if(sp&&!(typeof hubCalm==="function"&&hubCalm())){const fx=document.createElement("div");fx.className="terafx";fx.style.setProperty("--tc",c);
@@ -23562,7 +23569,7 @@ async function teraShow(i,m){
   await say("¡"+beWho(i,m.p[0])+" se ha teracristalizado! ¡Ahora es de tipo "+TIPO[m.tera]+"!")}
 
 // ---- botón «Teracristalizar» en el menú de ataques (se activa y luego eliges el ataque) ----
-const teraCan=()=>{try{if(!B||B.mode!=="s"||!B.E||B.teraUsed||B.noTera)return false;if(!teraOrb().c)return false;const m=beAct(B.E.sd[0]);return !!(m&&m.mh>0&&!m.tera)}catch(e){return false}};
+const teraCan=()=>{try{if(!B||B.mode!=="s"||!B.E||B.teraUsed||B.noTera)return false;if(!teraOrb().c)return false;const m=beAct(B.E.sd[0]);return !!(m&&m.mh>0&&!m.tera&&!m.dmx)}catch(e){return false}};
 {const _sm=setMenu;setMenu=function(v){_sm.apply(this,arguments);try{if(v!==true||!B||B.mode!=="s")return;const mn=$("menu");if(!mn)return;
     const m=beAct(B.E.sd[0]);if(teraCan()){const t=teraOf(m.p[0]);if(!mn.querySelector('[data-k="tera"]'))mn.insertAdjacentHTML("afterbegin",'<button data-k="tera" class="terabtn'+(B.teraArm?' on':'')+'" style="--tc:'+(TC[t]||"#9cf")+'">💎 '+(B.teraArm?'¡Teracristalizará! (elige ataque)':'Teracristalizar · '+EM[t]+' '+TIPO[t])+'</button>')}
     else if(B.teraArm)B.teraArm=0}catch(e){}}}
@@ -29831,7 +29838,7 @@ const GUIA=[
   {go:"g:batP",el:"#dbGo",since:"9.47.1",t:"💥 Combates dobles y ataques en área",d:"En el <b>Combate doble</b> y en las salas 2 vs 2 del PVP luchas con un compañero contra dos rivales. Los ataques en área funcionan como en los juegos: Terremoto, Surf o Explosión golpean a todos los de alrededor (¡también a tu compañero!), y Avalancha o Vozarrón, a los dos rivales. Al golpear a varios, hacen un 75&nbsp;% del daño a cada uno."},
   {go:"g:batP",t:"🔴 Capturar Pokémon",d:"Durante el combate, abre la Bolsa y lanza una Poké Ball. Cuanto menos PS le quede al salvaje y mejor sea la Ball (Super, Ultra, Master), más fácil. Los gimnasios marcan hasta qué nivel puedes capturar."},
   {go:"g:batP",t:"❤️ PS y PP",d:"Los PS (vida) y los PP (usos de cada ataque) <b>no se recuperan solos</b>. Usa pociones, Éter o Elixir de la Mochila, o cura a todo el equipo en el Centro Pokémon."},
-  {go:"g:batP",t:"💎 Teracristal y Movimientos Z",d:"Una vez por combate puedes <b>teracristalizar</b> a un Pokémon (sus ataques de su teratipo pegan más); el Teraorbe se recarga en el Centro Pokémon. Con un <b>cristal Z</b> equipado aparece un ataque Z, muchísimo más fuerte, una vez por combate."}]},
+  {go:"g:batP",since:"9.63",t:"💎 Teracristal y Movimientos Z",d:"Una vez por combate puedes <b>teracristalizar</b> a un Pokémon (sus ataques de su teratipo pegan más); el Teraorbe se recarga en el Centro Pokémon. Como en los juegos, un Pokémon teracristalizado no puede dinamaxizarse ni uno Dinamax teracristalizarse, y la Dinamax se acaba si el Pokémon se debilita o vuelve al equipo. Con un <b>cristal Z</b> equipado aparece un ataque Z, muchísimo más fuerte, una vez por combate."}]},
  {k:"cen",ic:"🏥",n:"Centro Pokémon",d:"Curar a tu equipo, Guardería, entrenamiento y compañero (Menú → 🏥 Centro Pokémon).",steps:[
   {go:"h:cen/healP",since:"9.58",t:"🏥 Centro Pokémon",d:"Ahora tiene su propio menú (Menú → 🏥 Centro Pokémon), junto a la Guardería, la Zona de entrenamiento y tu compañero. Cura del todo a tu equipo: PS, PP y debilitados, y recarga el Teraorbe. Cuesta tickets."},
   {go:"h:cen/dcP",t:"🥚 Guardería",d:"Deja dos Pokémon compatibles (del mismo tipo, o cualquiera con Ditto) y cada 30 minutos aparece un huevo, que eclosiona con combates o con el tiempo."},
@@ -30395,7 +30402,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.62";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.63";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

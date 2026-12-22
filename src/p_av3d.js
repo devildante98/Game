@@ -53,7 +53,7 @@ function AV3(cv,keep){let gl=null;try{const o={antialias:true,alpha:true,premult
     disc(M,rx,ry,c,n){n=n||14;for(let i=0;i<n;i++){const t0=Math.PI*2*i/n,t1=Math.PI*2*(i+1)/n,P3=(x,y)=>V(M[0]*x+M[4]*y+M[12],M[1]*x+M[5]*y+M[13],M[2]*x+M[6]*y+M[14],0,0,0,c);P3(0,0);P3(Math.cos(t0)*rx,Math.sin(t0)*ry);P3(Math.cos(t1)*rx,Math.sin(t1)*ry)}}};
   return{ok:true,cv,
     draw(L,o){o=o||{};nv=0;const w=cv.width,h=cv.height;gl.viewport(0,0,w,h);const zoom=o.zoom||1,cy=o.cy==null?.97:o.cy,dist=(o.dist||5.15)/zoom;
-      {const PZ=av3Pose(o.pose,o.t||0);R0=PZ?m4RZ(m4T(m4RY(m4I(),o.yaw||0),0,PZ.lift||0,0),PZ.roll||0):m4RY(m4I(),o.yaw||0)}WP=!o.chibi&&!(av3Model.nowarp&&av3Model.nowarp(L,o));av3Model(E,L,o);
+      {const PZ=av3Pose(o.pose,o.t||0);R0=PZ?m4RZ(m4T(m4RY(m4I(),(o.yaw||0)+(PZ.yaw||0)),0,PZ.lift||0,0),PZ.roll||0):m4RY(m4I(),o.yaw||0)}WP=!o.chibi&&!(av3Model.nowarp&&av3Model.nowarp(L,o));av3Model(E,L,o);
       const VP=m4Mul(m4Persp((o.fov||24)*Math.PI/180,w/h,Math.max(.2,dist-1.5),dist+1.8),m4Look([0,cy+(o.elev!=null?o.elev*dist:.25/zoom),dist],[0,cy,0]));
       gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(uM,false,VP);const l=Math.hypot(.38,.5,.78);gl.uniform3f(uL,.38/l,.5/l,.78/l);
       gl.bufferSubData(gl.ARRAY_BUFFER,0,buf.subarray(0,nv*9));gl.drawArrays(gl.TRIANGLES,0,nv);return nv}}}
@@ -74,19 +74,49 @@ const AV3FIJA=[["f_puno","✊","Puño en alto",null,[-2.67,-.602,-.683,-1.308,.8
   ["f_golpe","👊","Puño al frente",JA,[-1.404,-.145,-.13,-1.763,.004],-.03,0,-.04,{R:"fist"}],["f_musc","💪","Sacar músculo",null,[-.685,1.373,-1.888,1.035,.749],-.04,-.06,.02,{R:"fist"}]];
 AV3FIJA.forEach(x=>AV3POSE.push([x[0],x[1],x[2],1]));
 const av3PoseOk=p=>AV3POSE.some(x=>x[0]===p);
+// ---- movimiento natural de las poses animadas ----
+// av3Spl: curva suave (Catmull-Rom) por fotogramas clave K=[[t,[valores]],…], el último en t=P. Si el último valor no es igual
+// al primero (p. ej. el brazo da la vuelta entera al lanzar), la diferencia se suma en cada ciclo, sin saltos.
+function av3Spl(K,P,t){const n=K.length-1,D=K[n][1].map((v,j)=>v-K[0][1][j]),c=Math.floor(t/P);t-=c*P;
+  const T=k=>K[((k%n)+n)%n][0]+Math.floor(k/n)*P,V=k=>{const q=Math.floor(k/n);return K[((k%n)+n)%n][1].map((v,j)=>v+q*D[j])};
+  let i=0;while(i<n-1&&T(i+1)<=t)i++;
+  const t0=T(i-1),t1=T(i),t2=T(i+1),t3=T(i+2),a=V(i-1),b=V(i),d2=V(i+1),d3=V(i+2),h=t2-t1,u=(t-t1)/h,u2=u*u,u3=u2*u;
+  const h00=2*u3-3*u2+1,h10=u3-2*u2+u,h01=-2*u3+3*u2,h11=u3-u2;
+  return b.map((bv,j)=>h00*bv+h10*(d2[j]-a[j])/(t2-t0)*h+h01*d2[j]+h11*(d3[j]-bv)/(t3-t1)*h+c*D[j])}
+// cada pose: fotogramas de [brazo izq.: hombro adelante, separación, codo, giro · brazo dcho.: hombro adelante, separación, codo, giro, giro del antebrazo ·
+// cabeza asentir, cabeza inclinar, bote, balanceo, giro del cuerpo]
+// y cada parte con su retraso (s): el codo y la mano siguen al hombro y la cabeza llega un poco después, como en un cuerpo de verdad.
+const AV3ANI={
+  hola:{P:2.6,hR:"open",K:[[0,[.02,-.05,-.18,0,-2.55,-.45,-.95,-.5,0,-.03,-.07,0,-.02,.05]],[.27,[.03,-.05,-.2,0,-2.6,-.47,-.9,.18,.1,-.05,-.05,0,-.03,.06]],[.54,[.02,-.05,-.18,0,-2.58,-.45,-.95,-.62,-.05,-.02,-.08,0,-.02,.05]],
+    [.81,[.03,-.05,-.2,0,-2.6,-.47,-.9,.18,.1,-.05,-.05,0,-.03,.06]],[1.08,[.02,-.05,-.18,0,-2.58,-.45,-.95,-.62,-.05,-.02,-.08,0,-.02,.05]],[1.35,[.03,-.05,-.2,0,-2.6,-.47,-.9,.12,.08,-.05,-.05,0,-.03,.06]],
+    [1.7,[.03,-.05,-.18,0,-2.5,-.44,-.98,-.42,0,0,-.09,0,-.02,.03]],[2.2,[.04,-.05,-.16,0,-2.42,-.42,-1.02,-.36,0,.02,-.07,0,-.015,.02]],[2.6,[.02,-.05,-.18,0,-2.55,-.45,-.95,-.5,0,-.03,-.07,0,-.02,.05]]],
+    lag:{e:.05,h:.12}},
+  vict:{P:2.1,hL:"fist",hR:"fist",K:[[0,[-2.72,-.62,-.18,0,-2.75,-.62,-.15,0,0,-.1,0,0,0,0]],[.32,[-2.3,-.5,-.95,0,-2.28,-.5,-.95,0,0,-.02,.02,0,0,-.03]],[.58,[-2.86,-.7,-.06,0,-2.88,-.72,-.05,0,0,-.15,-.03,.075,0,.02]],
+    [.8,[-2.6,-.6,-.32,0,-2.62,-.6,-.3,0,0,-.08,0,0,0,0]],[.95,[-2.66,-.62,-.22,0,-2.68,-.62,-.2,0,0,-.1,.02,.012,0,0]],[1.3,[-2.32,-.55,-.85,0,-2.36,-.55,-.88,0,0,-.04,.04,0,.015,.04]],
+    [1.56,[-2.8,-.66,-.1,0,-2.82,-.67,-.1,0,0,-.13,-.02,.03,-.01,-.02]],[1.8,[-2.7,-.62,-.2,0,-2.72,-.62,-.18,0,0,-.1,0,0,0,0]],[2.1,[-2.72,-.62,-.18,0,-2.75,-.62,-.15,0,0,-.1,0,0,0,0]]],
+    lag:{e:.06,h:.1,L:.04}},
+  lanz:{P:2.8,K:[[0,[.03,-.05,-.18,0,.08,-.1,-.25,0,0,0,0,0,0,0]],[.45,[-.9,-.3,-.7,0,.9,-.3,-1.2,0,0,.05,.02,0,.025,-.22]],[.8,[-1.35,-.35,-.5,0,2.3,-.35,-1.7,0,0,.02,.03,0,.04,-.3]],
+    [1.0,[-1.1,-.3,-.6,0,3.3,-.2,-1.0,0,0,-.03,0,0,.01,-.06]],[1.1,[-.6,-.25,-.7,0,4.6,-.12,-.15,0,0,-.07,-.02,0,-.05,.2]],[1.35,[.35,-.2,-.35,0,5.55,.15,-.35,0,0,-.04,-.03,0,-.065,.28]],
+    [1.8,[.1,-.08,-.25,0,6.1,-.05,-.3,0,0,0,-.01,0,-.015,.08]],[2.3,[.03,-.05,-.18,0,6.363,-.1,-.25,0,0,0,0,0,0,0]],[2.8,[.03,-.05,-.18,0,6.363,-.1,-.25,0,0,0,0,0,0,0]]],
+    lag:{e:.05,h:.1}},
+  baile:{P:2.4,K:[[0,[-.7,-.2,-1.3,0,-2.3,-.6,-.7,-.3,0,.04,-.08,0,.05,.12]],[.6,[-2.3,-.6,-.7,-.3,-.7,-.2,-1.3,0,0,.04,.08,0,-.05,-.12]],[1.2,[-1.6,-.9,-1.4,.3,-1.6,-.9,-1.4,.3,0,-.04,-.06,0,.04,.1]],
+    [1.8,[-1.4,-.3,-1.8,-.5,-1.4,-.3,-1.8,-.5,0,-.02,.07,0,-.04,-.1]],[2.4,[-.7,-.2,-1.3,0,-2.3,-.6,-.7,-.3,0,.04,-.08,0,.05,.12]]],
+    lag:{e:.07,h:.12},bounce:[.6,.03]},
+  sena:{P:3.2,hR:"point",K:[[0,[.03,-.05,-.18,0,-1.45,-.42,-.12,0,0,-.04,-.05,0,-.03,0]],[.32,[.03,-.05,-.2,0,-1.6,-.45,0,0,0,-.08,-.05,0,-.04,-.04]],[.6,[.03,-.05,-.18,0,-1.42,-.4,-.15,0,0,-.04,-.05,0,-.03,0]],
+    [.95,[.03,-.05,-.2,0,-1.55,-.44,-.02,0,0,-.07,-.06,0,-.035,-.03]],[1.35,[.03,-.05,-.18,0,-1.45,-.42,-.12,0,0,-.04,-.05,0,-.03,0]],[2.3,[.04,-.05,-.16,0,-1.5,-.62,-.1,0,0,-.03,-.09,0,-.025,.05]],
+    [3.2,[.03,-.05,-.18,0,-1.45,-.42,-.12,0,0,-.04,-.05,0,-.03,0]]],lag:{e:.05,h:.12}},
+  pens:{P:6,K:[[0,[-.6,.35,-1.3,0,-1.2,.18,-2.1,0,0,.1,.08,0,.02,0]],[1.6,[-.62,.35,-1.32,0,-1.22,.18,-2.12,0,0,.13,.1,0,.025,-.03]],[3,[-.58,.34,-1.28,0,-1.18,.19,-2.08,0,0,-.06,-.06,0,-.01,.06]],
+    [4.5,[-.6,.35,-1.3,0,-1.2,.18,-2.1,0,0,.03,.03,0,.01,.03]],[6,[-.6,.35,-1.3,0,-1.2,.18,-2.1,0,0,.1,.08,0,.02,0]]],lag:{e:.08,h:.15},tap:[1.9,.45]}};
+function av3Ani(p,t){const A=AV3ANI[p];if(!A)return null;const g=A.lag||{},at=d=>av3Spl(A.K,A.P,t-d),v=at(0),e=at(g.e||0),h=at(g.h||0),l=g.L?at(g.L):v,le=g.L?at(g.L+(g.e||0)):e,s=Math.sin,br=s(t*1.6)*.012;
+  const L=[l[0]+br,l[1],le[2],le[3]],R=[v[4]+br,v[5],e[6],e[7],e[8]];
+  if(A.tap){const c=(t%A.P)-A.tap[0];if(c>0&&c<A.tap[1])R[2]+=s(c/A.tap[1]*Math.PI*3)*.09*(1-c/A.tap[1])}
+  let lift=v[11];if(A.bounce){const q=(1-Math.cos(t/A.bounce[0]*Math.PI*2))/2;lift+=A.bounce[1]*Math.pow(q,1.6)}
+  return{L,R,hx:h[9]+s(t*1.3)*.008,hz:h[10],lift:Math.max(0,lift),roll:v[12],yaw:v[13],hL:A.hL,hR:A.hR}}
 function av3Pose(p,t){const s=Math.sin,idle=k=>[s(t*1.6+k)*.03,-.03,0];
   if(typeof p==="string"&&p.startsWith("f_")){const F=AV3FIJA.find(x=>x[0]===p);if(F){const br=s(t*1.6)*.015;
     return{L:F[3]?[F[3][0]+br].concat(F[3].slice(1)):idle(0),R:F[4]?[F[4][0]+br].concat(F[4].slice(1)):idle(1),hx:F[5]+s(t*.9)*.01,hz:F[6],lift:0,roll:F[7],hL:F[8]&&F[8].L,hR:F[8]&&F[8].R}}}
-  if(p==="hola")return{L:idle(0),R:[-2.65,-.55+s(t*7)*.3,-.35+s(t*7)*.25],hx:s(t*1.8)*.03,hz:-.07,lift:0,roll:-.02,hR:"open"};
-  if(p==="vict"){const b=Math.abs(s(t*3.4));return{L:[-2.75,-.62-b*.12,-.1-b*.2],R:[-2.75,-.62-b*.12,-.1-b*.2],hx:-.1,hz:0,lift:b*.06,roll:0,hL:"fist",hR:"fist"}}
-  if(p==="lanz"){// ciclo de 2,6 s: coger impulso con la Poké Ball, brazo arriba, lanzar, seguir el gesto y volver
-    const K=[[0,[.05,-.06,-.1],1],[.5,[1.0,-.2,-1.6],1],[1.0,[-2.6,-.15,-.3],1],[1.15,[-1.5,-.1,-.15],0],[1.5,[-.7,-.05,-.4],0],[2.1,[.05,-.06,-.1],0],[2.6,[.05,-.06,-.1],1]],c=t%2.6;
-    let i=0;while(i<K.length-2&&c>=K[i+1][0])i++;const a=K[i],b=K[i+1],f=Math.min(1,(c-a[0])/(b[0]-a[0])),e=f*f*(3-2*f),R=a[1].map((v,j)=>v+(b[1][j]-v)*e);
-    return{L:idle(0),R:R,hx:c>.9&&c<1.4?-.06:0,hz:0,lift:0,roll:c>.9&&c<1.5?-.04:0,ball:!!a[2]&&c<1.1,hR:a[2]&&c<1.1?"grip":c<1.5?"open":null}}
-  if(p==="sena")return{L:idle(0),R:[-1.5+s(t*2.2)*.05,-.4,0],hx:-.04,hz:-.05,lift:0,roll:-.03,hR:"point"};
-  if(p==="baile"){const a=s(t*4.2);return{L:[-1.5+a*1.1,-.5,-.6],R:[-1.5-a*1.1,-.5,-.6],hx:.03*a,hz:a*.09,lift:Math.abs(s(t*8.4))*.04,roll:a*.06}}
-  if(p==="pens")return{L:[-.6,.35,-1.3],R:[-1.2,.18,-2.1],hx:.1+s(t*1.1)*.03,hz:.08,lift:0,roll:.02};
-  return null}
+  if(p==="lanz"){const r=av3Ani(p,t),c=t%2.8;r.ball=c<1.1;r.hR=c<1.1?"grip":c<1.5?"open":null;return r}
+  return av3Ani(p,t)}
 // ---------- peinados: cada uno con su forma (casco, flequillo, melena en mechones, puntas, coletas, trenzas, moños…) ----------
 function av3Hair(E,L,C){const hs=L.hs;if(hs===22)return;
   const{HM,hrx,hry,hrz,hc,sk,hac,hatOn,zs}=C,dk=(c,k)=>av3Mix(c,[0,0,0],k),lt=(c,k)=>av3Mix(c,[1,1,1],k),hd=dk(hc,.2),hl=lt(hc,.16),h2=C.flat?hc:av3Mix(hc,hl,.5),PI=Math.PI,top=!hatOn;

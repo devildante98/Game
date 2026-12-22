@@ -120,7 +120,7 @@ const GUIA=[
   {go:"h:prg/prsP",since:"9.58",t:"🌟 Prestigio",d:"Con el <b>60 % de los niveles de logro</b> (reclamados; los «extra» no cuentan) puedes reiniciar la partida para subir de prestigio: ventajas para siempre, más tickets al empezar y logros nuevos. <b>Conservas tu equipo</b> (hasta 6 Pokémon, a nivel 5) <b>y tu Pokédex</b>. ¡Si reinicias sin los logros necesarios, lo pierdes todo!"}]},
  {k:"trn",ic:"🧑",n:"Tu entrenador",d:"Aspecto, tarjeta, vitrina, aspectos de Poké Ball y base secreta.",steps:[
   {go:"h:trn/trP",t:"🧑 Tu entrenador",d:"Personaliza cara, pelo, ropa y accesorios. Sale en tus combates y los demás lo ven en el PVP. Guarda hasta 5 conjuntos."},
-  {go:"h:trn/myCardP",t:"🪪 Mi tarjeta",d:"Así ven tu perfil los demás. Elige una pose, animada o fija."},
+  {go:"h:trn/myCardP",since:"9.64",t:"🪪 Mi tarjeta",d:"Así ven tu perfil los demás. Elige una pose, animada o fija. Las animadas (Saludar, ¡Victoria!, Lanzar Poké Ball, Señalar, Bailar y Pensativo) se mueven con naturalidad: el codo y la mano siguen al hombro, la cabeza acompaña y el cuerpo gira y bota con el gesto."},
   {go:"h:trn/trShopP",t:"🛍️ Tienda de Evento",d:"Ropa, fondos y marcos animados para tu tarjeta y títulos. Lo de temporada solo se vende durante su evento, y lo que compras es tuyo para siempre."},
   {go:"h:trn/trAchP",t:"🏆 Logros conseguidos",d:"Los logros que ya has reclamado."},
   {go:"h:trn/shwP",t:"🖼️ Vitrina y estadísticas",d:"Elige los 3 Pokémon y el título que verán los demás, y mira todas tus estadísticas."},

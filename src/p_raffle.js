@@ -73,6 +73,7 @@ async function rfCreate(){const m=$("rfMsg"),tt=$("rfT").value.trim().slice(0,80
   try{const ref=await window.FB.rfSave(null,{tt:tt,t:t,it:it,mon:mon||null,sh:mon&&$("rfS").checked?1:0,nw:nw,end:end,st:"open",win:[],wn:[],at:Date.now()});RF.msg="✅ Sorteo «"+tt+"» creado.";if(ref&&ref.id&&typeof dcAviso==="function")dcAviso("sorteo",ref.id);$("rfT").value="";snd("win");rfRefresh()}
   catch(e){m.textContent="No se ha podido crear ("+((e&&e.code)||"error")+")."}}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.closest("#rafPB,#rfWinM,#rfAnnM,#rfEdM"))return;
+  {const P=t.closest("#rfWinM,#rfAnnM");if(P&&Date.now()-(+P.dataset.t0||0)<900)return}
   if(t.closest("#rfSave")){rfCreate();return}
   const ed=t.closest("[data-rfe]");if(ed){rfEdit(ed.dataset.rfe);return}
   if(t.closest("#rfEdOk")){rfEditSave();return}
@@ -127,7 +128,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){const M=$("rfWhoM")
 async function rfWinCheck(){try{if(!rfOn()||$("rfWinM"))return;if(Date.now()-RF.t>120000)await rfLoad();const me=window.FB.uid();
   const r=RF.list.find(x=>x.st==="done"&&Array.isArray(x.win)&&x.win.includes(me)&&RF.got[x.id]===false&&!(S.rfSeen||{})[x.id]);if(!r)return;
   if(typeof evpFree==="function"&&!evpFree())return;(S.rfSeen=S.rfSeen||{})[r.id]=1;
-  const M=document.createElement("div");M.id="rfWinM";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
+  const M=document.createElement("div");M.id="rfWinM";M.dataset.t0=Date.now();M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
   M.innerHTML='<div class="nxmw"><div class="rfbig">🎉</div><h3>¡Has ganado un sorteo!</h3><p>Te ha tocado el sorteo <b>«'+esc(r.tt||"Sorteo")+'»</b>.</p><p class="rfp">🎁 '+esc(rfPrize(r))+'</p><button class="red" data-rfc="'+esc(r.id)+'">🎁 ¡Reclamar mi premio!</button><button class="alt" id="rfWinX">Más tarde</button><small class="mut">También lo puedes reclamar en Más › 🎉 Sorteos.</small></div>';
   document.body.appendChild(M);snd("lvl")}catch(e){}}
 // ---------- aviso de sorteo nuevo ----------
@@ -136,11 +137,11 @@ async function rfAnnCheck(){try{if(!rfOn()||$("rfWinM")||$("rfAnnM"))return;if(D
   const sk=x=>"n_"+x.id+(x.up?"_"+x.up:""),r=RF.list.find(x=>x.st==="open"&&x.end>now+60000&&RF.inn[x.id]===false&&!seen[sk(x)]);if(!r)return;
   if(typeof evpFree==="function"&&!evpFree())return;(S.rfSeen=S.rfSeen||{})[sk(r)]=1;if(r.end-now<=864e5&&typeof avMark==="function"){avMark("rf24_"+r.id);if(r.end-now<=36e5)avMark("rf1_"+r.id)}try{save()}catch(e){}
   const end=new Date(r.end),cnt=RF.cnt[r.id];
-  const M=document.createElement("div");M.id="rfAnnM";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
+  const M=document.createElement("div");M.id="rfAnnM";M.dataset.t0=Date.now();M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
   M.innerHTML='<div class="nxmw"><div class="rfbig">'+(r.up?'✨':'🎉')+'</div><h3>'+(r.up?'¡Premio mejorado!':'¡Nuevo sorteo!')+'</h3><p><b>«'+esc(r.tt||"Sorteo")+'»</b></p><p class="rfp">🎁 '+esc(rfPrize(r))+'</p>'+
     '<small class="mut">'+(r.nw|0)+' ganador'+((r.nw|0)===1?'':'es')+' · cierra el '+end.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})+' a las '+end.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+(cnt?' · ya hay '+cnt+' apuntado'+(cnt===1?'':'s'):'')+'</small>'+
     '<button class="red" data-rfj="'+esc(r.id)+'">🎟️ ¡Apuntarme!</button><button class="alt" id="rfAnnV">Ver sorteos</button><button class="alt" id="rfAnnX">Más tarde</button><small class="mut">Puedes apuntarte cuando quieras en Más › 🎉 Sorteos.</small></div>';
   document.body.appendChild(M);snd("lvl")}catch(e){}}
 document.addEventListener("click",e=>{const M=$("rfAnnM");if(!M||!e.target.closest)return;
-  if(e.target.closest("#rfAnnX")||e.target===M)M.remove();else if(e.target.closest("#rfAnnV")){M.remove();try{hubOpen("mas","rafP")}catch(x){}}});
+  if(Date.now()-(+M.dataset.t0||0)<900){e.stopPropagation();return}if(e.target.closest("#rfAnnX"))M.remove();else if(e.target.closest("#rfAnnV")){M.remove();try{hubOpen("mas","rafP")}catch(x){}}});
 setTimeout(rfWinCheck,8000);setInterval(()=>{rfWinCheck().then(()=>setTimeout(rfAnnCheck,1500))},60000);setTimeout(rfAnnCheck,14000);

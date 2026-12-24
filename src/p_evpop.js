@@ -18,7 +18,8 @@ function evpShow(o){
     '<div class="evpb">'+(o.go?'<button type="button" class="red" data-evp="go">'+esc(o.goT)+'</button>':'')+'<button type="button" class="alt" data-evp="x">¡Entendido!</button></div></div>';
   document.body.appendChild(M);try{snd("lvl")}catch(e){}
   const close=()=>{M.remove();document.removeEventListener("keydown",kd,true)},kd=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};
-  M.addEventListener("click",e=>{const b=e.target.closest("[data-evp]");if(e.target===M||e.target.closest(".evpx")||(b&&b.dataset.evp==="x")){close();return}if(b&&b.dataset.evp==="go"){close();try{o.go()}catch(x){}}});
+  const t0=Date.now();// (no se cierra tocando fuera, y los botones no responden el primer instante: así no se quita sin querer)
+  M.addEventListener("click",e=>{if(Date.now()-t0<900)return;const b=e.target.closest("[data-evp]");if(e.target.closest(".evpx")||(b&&b.dataset.evp==="x")){close();return}if(b&&b.dataset.evp==="go"){close();try{o.go()}catch(x){}}});
   document.addEventListener("keydown",kd,true);
 }
 // lo que está pasando ahora y aún no has visto

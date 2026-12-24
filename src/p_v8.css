@@ -924,3 +924,10 @@ body.calm #tutSpot.gd{animation:none}
 .bzsend{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
 .bznote{margin-top:14px;font-size:.82rem}
 .cmqba{background:linear-gradient(135deg,#17a589,#2f7fd8);grid-column:1/-1}
+
+/* 9.65 avisos cortos arriba (horas felices, Supervivencia) */
+#avMini{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:8px;width:max-content;max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;
+  padding:8px 10px 8px 12px;border-radius:14px;background:#1d2540;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.35);border:2px solid #ffb02e;animation:avIn .35s cubic-bezier(.2,.9,.3,1.2)}
+#avMini .avmi{font-size:22px;line-height:1}#avMini .avmt{flex:1;font-size:14px;line-height:1.3}#avMini button{flex:none}
+#avMini .avmx{background:none;border:0;color:#fff;opacity:.7;font-size:16px;padding:4px 6px;cursor:pointer;box-shadow:none}
+@keyframes avIn{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}

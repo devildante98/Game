@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.64"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.65"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1797932290">
+<meta name="game-build" content="1798105624">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4316,6 +4316,13 @@ body.calm #tutSpot.gd{animation:none}
 .bznote{margin-top:14px;font-size:.82rem}
 .cmqba{background:linear-gradient(135deg,#17a589,#2f7fd8);grid-column:1/-1}
 
+/* 9.65 avisos cortos arriba (horas felices, Supervivencia) */
+#avMini{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:9500;display:flex;align-items:center;gap:8px;width:max-content;max-width:min(560px,calc(100vw - 24px));box-sizing:border-box;
+  padding:8px 10px 8px 12px;border-radius:14px;background:#1d2540;color:#fff;box-shadow:0 6px 22px rgba(0,0,0,.35);border:2px solid #ffb02e;animation:avIn .35s cubic-bezier(.2,.9,.3,1.2)}
+#avMini .avmi{font-size:22px;line-height:1}#avMini .avmt{flex:1;font-size:14px;line-height:1.3}#avMini button{flex:none}
+#avMini .avmx{background:none;border:0;color:#fff;opacity:.7;font-size:16px;padding:4px 6px;cursor:pointer;box-shadow:none}
+@keyframes avIn{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+
 html.gmpre body:not(.gm):has(#auth[hidden])::before{content:"";position:fixed;inset:0;z-index:2147481000;background:radial-gradient(circle at 50% 45%,#4a6ae0,#18235e 70%)}
 html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:hidden}
 .nver{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#2f6fd8;color:#fff;font-style:normal;font-size:.72rem;font-weight:800;vertical-align:middle}
@@ -4381,7 +4388,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.64</small>
+    <small class="pcver">Versión 9.65</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9289,8 +9296,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.64";
+const GAME_VER="9.65";
 const NEWS=[
+{v:"2026-12-24-965",ver:"9.65",at:"2026-12-24T10:47",t:"Avisos en pantalla de sorteos, eventos y códigos",tt:"Ya no te pierdes nada",l:["Sorteos: cuando falta un día o menos para que cierren, te sale un aviso. Si no estás apuntado, te invita a apuntarte con un toque; si ya lo estás, te recuerda cuándo se sortea. Y otro en la última hora.","Códigos de regalo: en cuanto se publica uno nuevo te sale con su premio y un botón para canjearlo, y te avisamos si a uno que no has canjeado le queda poco para caducar.","Día de la Comunidad: aviso el día antes y una hora antes.","Eventos de temporada: aviso el día antes de que empiecen y en su último día.","Último día del Torneo semanal, de la Guerra de Gremios (si estás en un gremio) y del pase de temporada.","Horas felices e inscripción de la Supervivencia: un aviso corto arriba, sin parar el juego. Si te molesta, lo puedes silenciar en Ajustes › Juego.","Los avisos nunca interrumpen un combate y salen de uno en uno, una sola vez cada uno."]},
 {v:"2026-12-22-964",ver:"9.64",at:"2026-12-22T10:37",t:"Poses animadas mucho más naturales",tt:"Tu entrenador se mueve como una persona",l:["Las poses animadas de la tarjeta y de la pantalla principal ya no se mueven en línea recta: usan curvas suaves con aceleración y frenada.","El codo y la mano siguen al hombro con un pequeño retraso, la cabeza acompaña el gesto y el cuerpo gira, se inclina y bota.","Saludar: el antebrazo va y viene desde el codo, con la mano abierta, y después descansa un momento.","¡Victoria!: coge impulso, salta con los puños en alto y vuelve a celebrarlo.","Lanzar Poké Ball: gira el cuerpo para coger impulso, lanza por encima del hombro y sigue el gesto hasta abajo.","Bailar, Señalar y Pensativo también tienen ritmo, pausas y pequeños gestos."]},
 {v:"2026-12-22-963",ver:"9.63",at:"2026-12-22T10:20",t:"Arreglado el combate atascado con PS «NaN»",tt:"Teracristal y Dinamax ya no rompen los combates",l:["Si teracristalizabas a un Pokémon y luego lo dinamaxizabas, al acabarse la Dinamax se quedaba sin PS ni ataque: sus golpes dejaban al rival con PS «NaN» y el combate se atascaba con «no hay ningún objetivo». Ya no pasa.","Como en los juegos, un Pokémon teracristalizado ya no puede dinamaxizarse, ni uno Dinamax teracristalizarse.","La Dinamax se acaba si el Pokémon se debilita o vuelve al equipo. Antes seguía Dinamax y un Revivir máximo le daba el doble de PS.","Tras un combate en el que teracristalizabas, los PS de ese Pokémon podían guardarse mal hasta recargar la página. Arreglado, y los que ya estuvieran rotos se curan solos.","Gracias a quien lo avisó con todos los detalles."]},
 {v:"2026-12-21-962",ver:"9.62",at:"2026-12-21T02:04",t:"🛠️ Arreglo: el duelo del buscador ya no se queda tapado",tt:"Si estabas explorando, el duelo se abre solo",l:["🛠️ Si buscabas rival y te ibas a la Exploración, el duelo empezaba escondido detrás del mapa: no lo veías y perdías por abandono. Ahora el mapa se pausa (guardando dónde estabas) y se abre el combate.","⏸️ Mientras juegas a un minijuego o ves una escena de la Exploración, el buscador espera a que termines antes de emparejarte.","🎲 Combate aleatorio: ya no salen formas especiales como Eternatus Eternamax en los equipos al azar."]},
@@ -9883,7 +9891,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1797932290";
+const GAME_B="1798105624";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -23878,7 +23886,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest||!t.c
   if(t.closest("#cdSave")){codeAdmSave();return}
   const ch=t.closest("[data-cdchat]");if(ch){const c=CODES.find(x=>x.id===ch.dataset.cdchat);if(c)codeChatSend(c,ch);return}
   const on=t.closest("[data-cdon]");if(on){const c=CODES.find(x=>x.id===on.dataset.cdon);if(c)try{await window.FB.codeSet(c.id,{on:c.on===false});if(c.pub)await window.FB.codePubSet(c.id,{on:c.on===false});codeAdmUI()}catch(x){toast("No se ha podido cambiar.")}return}
-  const pb=t.closest("[data-cdpub]");if(pb){const c=CODES.find(x=>x.id===pb.dataset.cdpub);if(c)try{if(c.pub){await window.FB.codePubDel(c.id);await window.FB.codeSet(c.id,{pub:false})}else{await window.FB.codeSet(c.id,{pub:true});await window.FB.codePubSet(c.id,codePubData(c));dcAviso("codigo",c.id)}codeAdmUI()}catch(x){toast("No se ha podido cambiar ("+((x&&x.code)||"error")+").")}return}
+  const pb=t.closest("[data-cdpub]");if(pb){const c=CODES.find(x=>x.id===pb.dataset.cdpub);if(c)try{if(c.pub){await window.FB.codePubDel(c.id);await window.FB.codeSet(c.id,{pub:false})}else{await window.FB.codeSet(c.id,{pub:true});await window.FB.codePubSet(c.id,codePubData(Object.assign({},c,{at:Date.now()})));dcAviso("codigo",c.id)}codeAdmUI()}catch(x){toast("No se ha podido cambiar ("+((x&&x.code)||"error")+").")}return}
   const del=t.closest("[data-cddel]");if(del){if(!(await askOk("¿Borrar el código «"+del.dataset.cddel+"»? Ya no se podrá canjear.")))return;try{const c=CODES.find(x=>x.id===del.dataset.cddel);await window.FB.codeDel(del.dataset.cddel);if(c&&c.pub)await window.FB.codePubDel(del.dataset.cddel);codeAdmUI()}catch(x){toast("No se ha podido borrar.")}}});
 // (9.50) mandar un código personal por mensaje privado a cada jugador al que va dirigido (aunque no seáis amigos: el
 // buzón del equipo, dmin, le abre la conversación). En el chat sale como una tarjeta con su botón «🎁 Canjear».
@@ -24113,7 +24121,7 @@ async function rfWinCheck(){try{if(!rfOn()||$("rfWinM"))return;if(Date.now()-RF.
 // a cada jugador le sale una vez por sorteo abierto al que todavía no se ha apuntado
 async function rfAnnCheck(){try{if(!rfOn()||$("rfWinM")||$("rfAnnM"))return;if(Date.now()-RF.t>120000)await rfLoad();const now=Date.now(),seen=S.rfSeen||{};
   const sk=x=>"n_"+x.id+(x.up?"_"+x.up:""),r=RF.list.find(x=>x.st==="open"&&x.end>now+60000&&RF.inn[x.id]===false&&!seen[sk(x)]);if(!r)return;
-  if(typeof evpFree==="function"&&!evpFree())return;(S.rfSeen=S.rfSeen||{})[sk(r)]=1;try{save()}catch(e){}
+  if(typeof evpFree==="function"&&!evpFree())return;(S.rfSeen=S.rfSeen||{})[sk(r)]=1;if(r.end-now<=864e5&&typeof avMark==="function"){avMark("rf24_"+r.id);if(r.end-now<=36e5)avMark("rf1_"+r.id)}try{save()}catch(e){}
   const end=new Date(r.end),cnt=RF.cnt[r.id];
   const M=document.createElement("div");M.id="rfAnnM";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
   M.innerHTML='<div class="nxmw"><div class="rfbig">'+(r.up?'✨':'🎉')+'</div><h3>'+(r.up?'¡Premio mejorado!':'¡Nuevo sorteo!')+'</h3><p><b>«'+esc(r.tt||"Sorteo")+'»</b></p><p class="rfp">🎁 '+esc(rfPrize(r))+'</p>'+
@@ -29821,6 +29829,110 @@ function pvFront(){try{if(typeof EX!=="undefined"&&EX){if(EX.fs)exFsExit(true);i
   setTimeout(()=>{try{if(D&&D.E&&!D.over&&pvKey()===key&&D.hist[key]==null)pvAct(a)}catch(e){}},450)}catch(e){}return r}}
 
 // =====================================================================================
+// AVISOS EN PANTALLA DE LO QUE ESTÁ A PUNTO DE PASAR (9.65)
+// · Ventana (una vez por cosa y cuenta):
+//   - Sorteos: cuando falta un día o menos para que cierren. A quien no se ha apuntado le invita a apuntarse; a quien ya
+//     está apuntado le recuerda cuándo se sortea. Otro aviso cuando falta menos de una hora.
+//   - Códigos de regalo: cuando se publica uno nuevo y cuando a uno que no has canjeado le queda un día o menos.
+//   - Día de la Comunidad: el día antes y una hora antes. Eventos de temporada: el día antes de empezar y su último día.
+//   - Último día del Torneo semanal (y de la Guerra de Gremios, si estás en un gremio) y del pase de temporada.
+// · Aviso corto arriba (se puede silenciar en Ajustes › Juego): 10 minutos antes de cada hora feliz y cuando se abre la
+//   inscripción de cada partida de Supervivencia.
+// Nunca interrumpen: esperan a que acabes el combate o cierres otras ventanas, y salen de uno en uno.
+// =====================================================================================
+const AV={cd:null,cdAt:0,busy:false,from:Date.now()-7*864e5};
+const AV_DAY=864e5,AV_H=36e5;
+function avSeen(){S.avSeen=S.avSeen||{};return S.avSeen}
+function avMark(k){const s=avSeen(),n=Date.now();s[k]=n;for(const x in s)if(n-s[x]>40*AV_DAY)delete s[x];try{save()}catch(e){}}
+const avHas=k=>!!avSeen()[k];
+const avHora=t=>new Date(t).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Madrid"});
+const avFecha=t=>new Date(t).toLocaleDateString("es-ES",{timeZone:"Europe/Madrid"});
+function avDia(t){const n=AV.now||Date.now();return avFecha(t)===avFecha(n)?"hoy":avFecha(t)===avFecha(n+AV_DAY)?"mañana":"el "+new Date(t).toLocaleDateString("es-ES",{weekday:"long",timeZone:"Europe/Madrid"})}
+const avCuando=t=>avDia(t)+" a las "+avHora(t);
+function avQueda(ms){ms=Math.max(0,ms);const h=Math.floor(ms/AV_H),m=Math.ceil(ms%AV_H/6e4);return h?h+" h"+(m&&h<6?" "+m+" min":""):m+" min"}
+// medianoche de hoy en España (en ms)
+function avMid(t){const o=madridParts(t),d=new Date(t);return t-((+o.hour%24)*AV_H+(+o.minute)*6e4)-(d.getSeconds()*1e3+d.getMilliseconds())}
+const avLogged=()=>{try{return !!(window.FB&&window.FB.uid&&window.FB.uid())}catch(e){return false}};
+const avFree=()=>typeof evpFree==="function"&&evpFree()&&!$("evpM")&&!$("rfAnnM")&&!$("rfWinM")&&!$("rfEdM");
+
+// ---------- lo que toca avisar ahora (en orden de importancia) ----------
+function avRaffles(){const out=[];if(typeof RF==="undefined"||!avLogged())return out;const now=Date.now();
+  RF.list.filter(r=>r.st==="open"&&r.end>now).forEach(r=>{const left=r.end-now,inn=RF.inn[r.id];if(inn==null||left>AV_DAY)return;
+    const last=left<=AV_H,k=(last?"rf1_":"rf24_")+r.id;if(avHas(k))return;
+    const pr=typeof rfPrize==="function"?rfPrize(r):"",tt="«"+(r.tt||"Sorteo")+"»";
+    out.push({k,also:last?["rf24_"+r.id]:[],cls:"rf",ic:inn?"🎟️":"⏰",kind:inn?"🎉 RECORDATORIO DEL SORTEO":"🎉 ¡ÚLTIMA OPORTUNIDAD!",
+      t:inn?(last?"¡Falta menos de una hora para el sorteo!":"¡Ya queda poco para el sorteo!"):(last?"¡Menos de una hora para apuntarte!":"¡Último día para apuntarte al sorteo!"),
+      d:inn?"Ya estás apuntado a "+tt+". Premio: "+pr+". Cuando cierre se sortea entre todos los apuntados: si te toca, te saldrá un aviso para reclamarlo.":
+        tt+": "+pr+". Solo participa quien se apunta, y es gratis. ¡No te quedes fuera!",
+      when:"Cierra "+avCuando(r.end)+" (quedan "+avQueda(left)+")",
+      goT:inn?"Ver sorteos":"🎟️ ¡Apuntarme!",go:inn?()=>hubOpen("mas","rafP"):()=>avJoin(r.id)})});
+  return out}
+async function avJoin(id){try{await window.FB.rfJoin(id,pvClean(pvNick()));RF.inn[id]=true;snd("ui");toast("🎟️ ¡Te has apuntado al sorteo! Mucha suerte.");try{rfRefresh()}catch(e){}}
+  catch(x){toast("No te has podido apuntar ("+((x&&x.code)||"error")+"). Puede que ya haya cerrado.")}}
+function avCodes(){const out=[];if(!AV.cd||!avLogged())return out;const now=Date.now(),mine=S.codes||{};
+  AV.cd.forEach(c=>{if(c.on===false||mine[c.id]||(c.until&&c.until<=now)||(c.max&&(c.n||0)>=c.max))return;
+    const pr=typeof codePrizeTxt==="function"?codePrizeTxt({t:c.t,it:c.it,mon:c.mon,sh:c.sh}):"",soon=c.until&&c.until-now<=AV_DAY;
+    const go=()=>{try{hubOpen(HUBP.codeP||"mas","codeP")}catch(e){}setTimeout(()=>{const i=$("codeIn");if(i&&typeof codeRedeem==="function"){i.value=c.id;codeRedeem()}},450)};
+    const uses=c.max?" Quedan "+Math.max(0,c.max-(c.n||0))+" de "+c.max+" usos: ¡corre!":"";
+    if(soon&&!avHas("cdx_"+c.id))out.push({k:"cdx_"+c.id,also:["cdn_"+c.id],cls:"cd",ic:"⌛",kind:"🎁 CÓDIGO DE REGALO",t:"¡El código "+c.id+" caduca pronto!",d:"Todavía no lo has canjeado. Premio: "+pr+"."+uses,when:"Caduca "+avCuando(c.until)+" (quedan "+avQueda(c.until-now)+")",goT:"🎁 Canjear ahora",go});
+    else if(!soon&&(+c.at||0)>now-7*AV_DAY&&!avHas("cdn_"+c.id))out.push({k:"cdn_"+c.id,cls:"cd",ic:"🎁",kind:"🎁 ¡NUEVO CÓDIGO DE REGALO!",t:c.id,d:"Premio: "+pr+". Cada cuenta lo puede canjear una vez."+uses,when:c.until?"Válido hasta "+avCuando(c.until):"",goT:"🎁 Canjear ahora",go})});
+  return out}
+function avCommunity(now){const out=[];if(typeof hhSlots!=="function")return out;now=now||Date.now();
+  hhSlots(1).filter(s=>s.k==="cd"&&s.a>now&&s.a-now<=AV_DAY).forEach(s=>{const left=s.a-now,last=left<=AV_H,k=(last?"cd1_":"cd24_")+s.a;if(avHas(k))return;const i=hhInfo(s),n=s.mon?s.mon[0]:"";
+    out.push({k,also:last?["cd24_"+s.a]:[],cls:"cd",ic:s.mon?ico(s.mon,96):"🎉",kind:"🎉 DÍA DE LA COMUNIDAD",t:last?"¡En menos de una hora empieza el Día de la Comunidad de "+n+"!":"Día de la Comunidad de "+n+" "+avDia(s.a),
+      d:i[1],when:"De "+avHora(s.a)+" a "+avHora(s.b)+", "+avDia(s.a)+" (empieza en "+avQueda(left)+")",goT:"📅 Ver calendario",go:()=>hubOpen("act","calP")})});
+  return out}
+function avSeasonOn(t){if(typeof EVENTS==="undefined")return null;const o=madridParts(t),v=(+o.month)*100+(+o.day);return EVENTS.find(e=>{const a=e.a[0]*100+e.a[1],b=e.b[0]*100+e.b[1];return a<=b?v>=a&&v<=b:(v>=a||v<=b)})||null}
+function avSeason(now){const out=[];now=now||Date.now();const cur=avSeasonOn(now),nx=avSeasonOn(now+AV_DAY),y=madridParts(now).year,tp=e=>(e.t||[]).map(t=>(EM[t]||"")+" "+(TIPO[t]||t)).join(" y ");
+  const mid=avMid(now)+AV_DAY;
+  if(nx&&nx!==cur&&!avHas("evs_"+nx.n+y))out.push({k:"evs_"+nx.n+y,cls:"ev",ic:(nx.n.match(/^\S+/)||["🎊"])[0],kind:"🎊 EVENTO DE TEMPORADA",t:"Mañana empieza el evento de "+nx.n.replace(/^\S+\s*/,""),
+    d:"Durante el evento salen más Pokémon de tipo "+tp(nx)+" en las tiradas y en los combates.",when:"Empieza a las 00:00 (dentro de "+avQueda(mid-now)+")",goT:"📅 Ver calendario",go:()=>hubOpen("act","calP")});
+  if(cur&&nx!==cur&&!avHas("eve_"+cur.n+y))out.push({k:"eve_"+cur.n+y,cls:"ev",ic:(cur.n.match(/^\S+/)||["🎊"])[0],kind:"🎊 EVENTO DE TEMPORADA",t:"¡Último día del evento de "+cur.n.replace(/^\S+\s*/,"")+"!",
+    d:"Aprovecha hoy: salen más Pokémon de tipo "+tp(cur)+" en las tiradas y en los combates.",when:"Termina a las 23:59 (quedan "+avQueda(mid-now)+")",goT:"🎰 Ir al Gacha",go:()=>{if(typeof gmOpen==="function"&&gmOn())gmOpen("stage")}});
+  return out}
+function avWeek(){const out=[];if(typeof tourEndsIn!=="function")return out;const now=Date.now(),left=tourEndsIn();if(left<=0||left>AV_DAY)return out;const w=tourWeek(),k="tour_"+w;if(avHas(k))return out;
+  const g=typeof tourGameOf==="function"?tourGameOf(w):null,gg=typeof GS!=="undefined"&&GS&&GS.gid;
+  out.push({k,cls:"tour",ic:"🏆",kind:"🏆 ÚLTIMO DÍA DE LA SEMANA",t:"¡Último día del Torneo semanal"+(gg?" y de la Guerra de Gremios":"")+"!",
+    d:"Mejora tu marca en el torneo"+(g?" ("+g.n+")":"")+" antes de que se repartan los premios"+(gg?". Y usa tus ataques de hoy en la Guerra: ¡cada territorio cuenta para tu gremio!":"."),
+    when:"Termina "+avCuando(now+left)+" (quedan "+avQueda(left)+")",goT:gg?"⚔️ Ir a la Guerra":"🏆 Ir al torneo",go:gg?()=>hubOpen("soc","ggP"):()=>hubOpen("mg","mgP")});return out}
+function avPass(t){const out=[];const now=new Date(t||Date.now()),e=new Date(now.getFullYear(),now.getMonth()+1,1).getTime(),left=e-now.getTime(),k="pass_"+now.getFullYear()+"_"+now.getMonth();
+  if(left>0&&left<=AV_DAY&&!avHas(k)&&typeof HUBP!=="undefined"&&HUBP.passP)out.push({k,cls:"pass",ic:"🎫",kind:"🎫 PASE DE TEMPORADA",t:"¡Último día del pase de temporada!",
+    d:"Reclama los premios que te falten antes de que empiece la temporada nueva: después ya no se pueden recoger.",when:"Termina esta noche, a las 23:59 (quedan "+avQueda(left)+")",goT:"🎫 Ver el pase",go:()=>hubOpen("prg","passP")});
+  return out}
+function avNext(){for(const f of [avRaffles,avCodes,avCommunity,avSeason,avWeek,avPass]){try{const L=f();if(L.length)return L[0]}catch(e){}}return null}
+
+// ---------- avisos cortos (arriba, sin parar el juego) ----------
+function avMini(o){if(typeof O!=="undefined"&&O.avQuiet)return;let b=$("avMini");if(b)b.remove();b=document.createElement("div");b.id="avMini";b.setAttribute("role","status");
+  b.innerHTML='<span class="avmi">'+o.ic+'</span><span class="avmt">'+esc(o.t)+'</span>'+(o.go?'<button type="button" class="red mini" data-avm="go">'+esc(o.goT)+'</button>':'')+'<button type="button" class="avmx" data-avm="x" aria-label="Cerrar">✕</button>';
+  document.body.appendChild(b);try{snd("ui")}catch(e){}
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-avm]");if(!x)return;b.remove();if(x.dataset.avm==="go")try{o.go()}catch(y){}});
+  setTimeout(()=>{if(b.isConnected)b.remove()},15000)}
+function avMiniNext(now){now=now||Date.now();
+  try{const s=hhSlots(1).find(s=>s.k!=="cd"&&s.a>now&&s.a-now<=10*6e4&&!avHas("hh_"+s.a));if(s){const i=hhInfo(s);return{k:"hh_"+s.a,ic:"⏰",t:"En "+avQueda(s.a-now)+" empieza la hora feliz: "+i[0].replace(/^\S+\s*/,"")+" ("+avHora(s.a)+"–"+avHora(s.b)+")",goT:"Ver",go:()=>hubOpen("act","hhP")}}}catch(e){}
+  try{if(typeof HUBP!=="undefined"&&HUBP.svP){const m=avMid(now);for(const d of [0,1])for(const h of [13,17,20,22]){const st=m+d*AV_DAY+h*AV_H,op=st-30*6e4;
+    if(now>=op&&now<op+5*6e4&&!avHas("sv_"+st))return{k:"sv_"+st,ic:"👑",t:"¡Ya te puedes apuntar a la Supervivencia de las "+avHora(st)+"! Empieza en "+avQueda(st-now)+".",goT:"Apuntarme",go:()=>hubOpen("onl","svP")}}}}catch(e){}
+  return null}
+
+// ---------- códigos nuevos: solo se piden los publicados después del último visto (casi siempre, 0 documentos) ----------
+async function avCodeLoad(){if(AV.busy||!avLogged()||!(window.FB&&window.FB.codePubSince))return;if(AV.cd&&Date.now()-AV.cdAt<5*6e4)return;AV.busy=true;
+  try{const L=await window.FB.codePubSince(AV.from);AV.cdAt=Date.now();
+    const keep=(AV.cd||[]).filter(c=>!L.some(x=>x.id===c.id));AV.cd=keep.concat(L);if(L.length)AV.from=Math.max(AV.from,...L.map(c=>+c.at||0));
+    // los que ya conocías (por la lista pública) también cuentan para el aviso de «caduca pronto»
+    if(typeof CPUB!=="undefined"&&CPUB.L)CPUB.L.forEach(c=>{if(!AV.cd.some(x=>x.id===c.id))AV.cd.push(c)})}catch(e){AV.cdAt=Date.now();if(!AV.cd)AV.cd=[]}finally{AV.busy=false}}
+// la primera vez que entras con una cuenta, también se mira la lista de códigos activos para avisar de los que caducan pronto
+setTimeout(()=>{try{if(avLogged()&&typeof codePubLoad==="function")codePubLoad()}catch(e){}},20000);
+
+function avTick(){try{if(typeof S==="undefined"||!S)return;
+  if(avFree()){const o=avNext();if(o){avMark(o.k);(o.also||[]).forEach(avMark);evpShow(o);return}}
+  if(!$("avMini")&&!(typeof fcd!=="undefined"&&fcd)){const m=avMiniNext();if(m){avMark(m.k);avMini(m)}}}catch(e){}}
+setTimeout(()=>{avCodeLoad();setInterval(avTick,15000);setInterval(avCodeLoad,60000)},25000);
+
+// ---------- Ajustes › Juego: silenciar los avisos cortos ----------
+setInterval(()=>{const op=$("optp"),ref=op&&op.querySelector('[data-o="lite"]');if(!ref||op.querySelector('[data-o="avQuiet"]'))return;
+  ref.closest("label").insertAdjacentHTML("afterend",'<label><input type="checkbox" data-o="avQuiet"> Silenciar los avisos cortos (horas felices e inscripción de la Supervivencia)</label>');
+  const c=op.querySelector('[data-o="avQuiet"]');if(c)c.checked=!!O.avQuiet},3000);
+
+// =====================================================================================
 // GUÍA COMPLETA DEL JUEGO (9.47)
 // Capítulos con pasos que se enseñan en pantalla (foco amarillo + explicación) y que también se leen
 // enteros en Menú → Más → 📖 Guía. El tutorial básico (p_tut.js) enlaza aquí al terminar.
@@ -29954,6 +30066,7 @@ const GUIA=[
   {go:"h:mas/newsP",t:"📰 Novedades",d:"Todo lo que cambia en cada versión del juego. Cuando hay algo nuevo, te sale un aviso al entrar."},
   {go:"h:mas/roadP",t:"🚀 Próximamente",d:"Lo que se está preparando. Vota las ideas que más te gusten para que lleguen antes."},
   {go:"h:mas/rafP",t:"🎉 Sorteos",d:"Pulsa «🎟️ ¡Apuntarme!» en cada sorteo: solo participa quien se apunta. No hace falta estar conectado cuando se sortea, y si te toca el premio te espera aquí sin caducar."},
+  {go:"h:mas/rafP",since:"9.65",t:"🔔 Avisos en pantalla",d:"El juego te avisa de lo que está a punto de pasar: cuando a un <b>sorteo</b> le queda un día o menos (si no estás apuntado, para que te apuntes; si ya lo estás, para recordártelo) y otra vez en su última hora; cuando sale un <b>código de regalo</b> nuevo o a uno que no has canjeado le queda poco; el día antes del <b>Día de la Comunidad</b> y de cada <b>evento de temporada</b>; y el último día del Torneo semanal, de la Guerra de Gremios y del pase. Antes de cada hora feliz y cuando se abre la inscripción de la Supervivencia sale un aviso corto arriba, que puedes silenciar en Ajustes › Juego."},
   {go:"h:mas/refP",t:"📨 Invitar amigos",d:"Comparte tu código: cuando alguien nuevo empieza con él, ganáis los dos, y tú sigues ganando cuando avanza."},
   {go:"h:mas/codeP",since:"9.50",t:"🎁 Canjear código",d:"Escribe los códigos de regalo que damos en sorteos, eventos y redes. Cada uno, una vez por cuenta. Algunos son <b>personales</b>: van a tu nombre de jugador y solo los puedes canjear tú, aunque otra persona sepa el código. Si el equipo del juego te manda uno, te llega por mensaje privado en el chat (🛡️) con un botón para canjearlo al momento."},
   {go:"h:mas/sugP",t:"💡 Sugerencias",d:"Manda ideas o fallos (con fotos si quieres). En «Mis sugerencias» ves en qué estado están y la respuesta."},
@@ -30238,6 +30351,7 @@ async function main(){
     async creadorGet(){const s=await S.getDoc(S.doc(db,"config","creador"));return s.exists()?s.data():null},
     async creadorSet(){await S.setDoc(S.doc(db,"config","creador"),{uid:uid,at:Date.now()})},
     async codePubList(){const sn=await S.getDocs(S.query(S.collection(db,"codesPub"),S.orderBy("at","desc"),S.limit(60)));return sn.docs.map(d=>Object.assign({id:d.id},d.data()))},
+    async codePubSince(t){const sn=await S.getDocs(S.query(S.collection(db,"codesPub"),S.where("at",">",t),S.orderBy("at","asc"),S.limit(5)));return sn.docs.map(d=>Object.assign({id:d.id},d.data()))},
     codePubSet:(c,d)=>S.setDoc(S.doc(db,"codesPub",c),d,{merge:true}),
     codePubDel:c=>S.deleteDoc(S.doc(db,"codesPub",c)),
     // avisa en Discord (solo administradores; el servidor comprueba el permiso y no repite avisos)
@@ -30433,7 +30547,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.64";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.65";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

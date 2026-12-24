@@ -134,7 +134,7 @@ async function rfWinCheck(){try{if(!rfOn()||$("rfWinM"))return;if(Date.now()-RF.
 // a cada jugador le sale una vez por sorteo abierto al que todavía no se ha apuntado
 async function rfAnnCheck(){try{if(!rfOn()||$("rfWinM")||$("rfAnnM"))return;if(Date.now()-RF.t>120000)await rfLoad();const now=Date.now(),seen=S.rfSeen||{};
   const sk=x=>"n_"+x.id+(x.up?"_"+x.up:""),r=RF.list.find(x=>x.st==="open"&&x.end>now+60000&&RF.inn[x.id]===false&&!seen[sk(x)]);if(!r)return;
-  if(typeof evpFree==="function"&&!evpFree())return;(S.rfSeen=S.rfSeen||{})[sk(r)]=1;try{save()}catch(e){}
+  if(typeof evpFree==="function"&&!evpFree())return;(S.rfSeen=S.rfSeen||{})[sk(r)]=1;if(r.end-now<=864e5&&typeof avMark==="function"){avMark("rf24_"+r.id);if(r.end-now<=36e5)avMark("rf1_"+r.id)}try{save()}catch(e){}
   const end=new Date(r.end),cnt=RF.cnt[r.id];
   const M=document.createElement("div");M.id="rfAnnM";M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
   M.innerHTML='<div class="nxmw"><div class="rfbig">'+(r.up?'✨':'🎉')+'</div><h3>'+(r.up?'¡Premio mejorado!':'¡Nuevo sorteo!')+'</h3><p><b>«'+esc(r.tt||"Sorteo")+'»</b></p><p class="rfp">🎁 '+esc(rfPrize(r))+'</p>'+

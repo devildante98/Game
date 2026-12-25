@@ -931,3 +931,11 @@ body.calm #tutSpot.gd{animation:none}
 #avMini .avmi{font-size:22px;line-height:1}#avMini .avmt{flex:1;font-size:14px;line-height:1.3}#avMini button{flex:none}
 #avMini .avmx{background:none;border:0;color:#fff;opacity:.7;font-size:16px;padding:4px 6px;cursor:pointer;box-shadow:none}
 @keyframes avIn{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* 9.68 Redes sociales */
+.redl{display:grid;gap:12px;max-width:640px;margin:6px auto}
+.redc{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border-radius:16px;background:var(--rc);color:#fff;border:0;box-shadow:0 4px 0 rgba(0,0,0,.25);cursor:pointer}
+.redc:hover{filter:brightness(1.08)}.redc:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.redi{font-size:34px;line-height:1;flex:none}.redt{flex:1;display:flex;flex-direction:column;gap:3px}.redt b{font-size:18px}.redt small{font-size:13px;opacity:.92;line-height:1.35}
+.redgo{flex:none;font-weight:700;font-size:13px;background:rgba(255,255,255,.2);padding:6px 10px;border-radius:999px}
+@media(max-width:480px){.redgo{display:none}}

@@ -1,7 +1,7 @@
 // =====================================================================================
 // GUÍA COMPLETA DEL JUEGO (9.47)
 // Capítulos con pasos que se enseñan en pantalla (foco amarillo + explicación) y que también se leen
-// enteros en Menú → Más → 📖 Guía. El tutorial básico (p_tut.js) enlaza aquí al terminar.
+// enteros en Menú → ❓ Ayuda sobre el juego → 📖 Guía. El tutorial básico (p_tut.js) enlaza aquí al terminar.
 //
 // ⚠️ AL AÑADIR UNA NOVEDAD AL JUEGO: añade (o actualiza) su paso en GUIA con since:"<versión>"
 //    (por ejemplo since:"9.48"). A quien ya había visto la guía le saldrá una vez el aviso
@@ -69,11 +69,14 @@ const GUIA=[
   {go:"h:xpl/explP",since:"9.60",t:"🔒🎲 Retos de partida (Modo Locke y Modo Random)",d:"Al empezar una partida de Exploración te despiertas en tu habitación y mamá sube a enseñarte <b>el PC de tu escritorio</b>. Ahí eliges los retos: el <b>Modo Locke</b> (solo el primer Pokémon de cada zona, motes y muerte permanente) y el <b>Modo Random</b> (Pokémon salvajes y entrenadores al azar). Son opcionales y solo se activan <b>antes de bajar la escalera</b>: después quedan fijados para toda la partida. Si ya empezaste, crea una Partida nueva para usarlos."},
   {go:"h:xpl/expP",t:"🧭 Expediciones",d:"Manda a explorar a los Pokémon que no usas (1, 4 u 8 horas). Vuelven con tickets, objetos y experiencia; si su tipo encaja con el lugar, traen más."},
   {go:"h:xpl/safP",t:"🌾 Zona Safari",d:"Una salida gratis al día con 20 Safari Balls. Aquí no se combate: lanza cebo para que no huyan, rocas para que sean más fáciles de atrapar, y apunta bien."}]},
- {k:"act",ic:"🎪",n:"Actividades y eventos",d:"Concursos, Adviento, horas felices y calendario.",steps:[
+ {k:"act",ic:"🎪",n:"Actividades y eventos",d:"Concursos, Adviento, horas felices, calendario, sorteos y códigos.",steps:[
   {go:"h:act/conP",t:"🎀 Concursos",d:"Luce a tus Pokémon en Belleza, Carisma, Dulzura, Ingenio y Dureza. Elige ataques que encajen con cada categoría para ganarte al público y conseguir cintas."},
   {go:"h:act/advP",t:"🎄 Calendario de Adviento",d:"Del 1 al 24 de diciembre se abre una casilla cada día, con regalos cada vez mayores. Solo se puede abrir la del día."},
   {go:"h:act/hhP",t:"🎉 Horas felices",d:"Cada día a las 13:00 y a las 20:00 de España hay una hora con un bonus distinto (experiencia, tickets, minijuegos, legendarios o variocolores ×3), y los sábados de 16:00 a 19:00, el Día de la Comunidad."},
-  {go:"h:act/calP",t:"📅 Calendario de eventos",d:"Todo lo que va a pasar en los próximos 7 días: jefes de incursión, horas felices, visitas del Mercader, eventos especiales… a la misma hora para todos."}]},
+  {go:"h:act/calP",t:"📅 Calendario de eventos",d:"Todo lo que va a pasar en los próximos 7 días: jefes de incursión, horas felices, visitas del Mercader, eventos especiales… a la misma hora para todos."},
+  {go:"h:act/rafP",t:"🎉 Sorteos",d:"Pulsa «🎟️ ¡Apuntarme!» en cada sorteo: solo participa quien se apunta. No hace falta estar conectado cuando se sortea, y si te toca el premio te espera aquí sin caducar."},
+  {go:"h:act/rafP",since:"9.67",t:"🔔 Avisos en pantalla",d:"El juego te avisa de lo que está a punto de pasar: cuando a un <b>sorteo</b> le queda un día o menos (si no estás apuntado, para que te apuntes; si ya lo estás, para recordártelo) y otra vez en su última hora; cuando se sortea, a todos les sale quién ha ganado (y si no te apuntaste, un botón para apuntarte al siguiente); cuando sale un <b>código de regalo</b> nuevo o a uno que no has canjeado le queda poco; el día antes del <b>Día de la Comunidad</b> y de cada <b>evento de temporada</b>; y el último día del Torneo semanal, de la Guerra de Gremios y del pase. Antes de cada hora feliz y cuando se abre la inscripción de la Supervivencia sale un aviso corto arriba, que puedes silenciar en Ajustes › Juego."},
+  {go:"h:act/codeP",since:"9.50",t:"🎁 Canjear código",d:"Escribe los códigos de regalo que damos en sorteos, eventos y redes. Cada uno, una vez por cuenta. Algunos son <b>personales</b>: van a tu nombre de jugador y solo los puedes canjear tú, aunque otra persona sepa el código. Si el equipo del juego te manda uno, te llega por mensaje privado en el chat (🛡️) con un botón para canjearlo al momento."}]},
  {k:"ret",ic:"🎯",n:"Retos",d:"Retos diarios y semanales con premio.",steps:[
   {go:"h:ret/cmuP",t:"🌍 Meta de la comunidad",d:"Una meta semanal de todos a la vez: cada tirada suma. Al llegar a cada marca, todos los que han participado se llevan premio."},
   {go:"h:ret/pddP",t:"🔎 Pokémon del día",d:"Adivina tu Pokémon del día en 6 intentos con pistas de tipo, generación, rareza y peso. Cada entrenador tiene el suyo."},
@@ -128,16 +131,17 @@ const GUIA=[
   {go:"h:trn/skinP",t:"🎨 Aspectos de Poké Ball",d:"Cambia el aspecto de la Poké Ball grande. Unos se compran, otros se ganan con logros, otros son de eventos y algunos solo los trae el Mercader."},
   {go:"h:trn/specP",t:"🎓 Especialidad",d:"Elige ser Criador, Coleccionista o Estratega. Cuanto más practiques, más sube y mejores ventajas da. Se desbloquea con la primera medalla o 50 Pokémon distintos."},
   {go:"h:trn/baseP",t:"🏠 Base secreta",d:"Tu habitación en 3D: decórala con muebles, peluches y trofeos, publícala y visita las de otros para dejarles un «me gusta»."}]},
- {k:"mas",ic:"⚙️",n:"Más: novedades, sorteos y ayuda",d:"Novedades, sorteos, códigos, sugerencias y ayuda.",steps:[
+ {k:"mas",ic:"⚙️",n:"Más: novedades y sugerencias",d:"Novedades, próximamente, invitar amigos, sugerencias y apoyo.",steps:[
   {go:"h:mas/newsP",t:"📰 Novedades",d:"Todo lo que cambia en cada versión del juego. Cuando hay algo nuevo, te sale un aviso al entrar."},
   {go:"h:mas/roadP",t:"🚀 Próximamente",d:"Lo que se está preparando. Vota las ideas que más te gusten para que lleguen antes."},
-  {go:"h:mas/rafP",t:"🎉 Sorteos",d:"Pulsa «🎟️ ¡Apuntarme!» en cada sorteo: solo participa quien se apunta. No hace falta estar conectado cuando se sortea, y si te toca el premio te espera aquí sin caducar."},
-  {go:"h:mas/rafP",since:"9.67",t:"🔔 Avisos en pantalla",d:"El juego te avisa de lo que está a punto de pasar: cuando a un <b>sorteo</b> le queda un día o menos (si no estás apuntado, para que te apuntes; si ya lo estás, para recordártelo) y otra vez en su última hora; cuando se sortea, a todos les sale quién ha ganado (y si no te apuntaste, un botón para apuntarte al siguiente); cuando sale un <b>código de regalo</b> nuevo o a uno que no has canjeado le queda poco; el día antes del <b>Día de la Comunidad</b> y de cada <b>evento de temporada</b>; y el último día del Torneo semanal, de la Guerra de Gremios y del pase. Antes de cada hora feliz y cuando se abre la inscripción de la Supervivencia sale un aviso corto arriba, que puedes silenciar en Ajustes › Juego."},
   {go:"h:mas/refP",t:"📨 Invitar amigos",d:"Comparte tu código: cuando alguien nuevo empieza con él, ganáis los dos, y tú sigues ganando cuando avanza."},
-  {go:"h:mas/codeP",since:"9.50",t:"🎁 Canjear código",d:"Escribe los códigos de regalo que damos en sorteos, eventos y redes. Cada uno, una vez por cuenta. Algunos son <b>personales</b>: van a tu nombre de jugador y solo los puedes canjear tú, aunque otra persona sepa el código. Si el equipo del juego te manda uno, te llega por mensaje privado en el chat (🛡️) con un botón para canjearlo al momento."},
   {go:"h:mas/sugP",t:"💡 Sugerencias",d:"Manda ideas o fallos (con fotos si quieres). En «Mis sugerencias» ves en qué estado están y la respuesta."},
-  {go:"h:mas/supP",t:"💝 Apoyar",d:"El juego es gratis. Si quieres, puedes donar para pagar los servidores; no da ninguna ventaja dentro del juego."},
-  {go:"h:mas/newsP",el:"#hubQ",t:"❓ La ayuda de cada sección",d:"En casi todas las pantallas hay un botón <b>(?)</b> arriba con la explicación detallada de esa sección. ¡Úsalo cuando tengas dudas! Y esta guía siempre está en Menú → Más → 📖 Guía."}]}
+  {go:"h:mas/supP",t:"💝 Apoyar",d:"El juego es gratis. Si quieres, puedes donar para pagar los servidores; no da ninguna ventaja dentro del juego."}]},
+ {k:"red",ic:"📣",n:"Redes sociales",d:"Discord, WhatsApp y la web del juego.",steps:[
+  {go:"h:red/redP",since:"9.68",t:"📣 Redes sociales",d:"En el menú <b>📣 Redes sociales</b> tienes el Discord, el grupo de WhatsApp y la web del juego, con lo que encontrarás en cada uno: avisos, sorteos, códigos y gente con la que jugar e intercambiar."}]},
+ {k:"ayu",ic:"❓",n:"Ayuda sobre el juego",d:"Esta guía y cómo se juega.",steps:[
+  {go:"h:ayu/guiaP",since:"9.68",t:"📖 Guía y cómo se juega",d:"En el menú <b>❓ Ayuda sobre el juego</b> está esta guía (cada capítulo se puede ver en pantalla con ▶) y el botón «❓ Cómo se juega» con lo básico para empezar."},
+  {go:"h:ayu/guiaP",el:"#hubQ",t:"❓ La ayuda de cada sección",d:"En casi todas las pantallas hay un botón <b>(?)</b> arriba con la explicación detallada de esa sección. ¡Úsalo cuando tengas dudas! Y esta guía siempre está en Menú → ❓ Ayuda sobre el juego → 📖 Guía."}]}
 ];
 // ---------- versiones ----------
 const gdVn=v=>{const p=String(v||"0").split(".").map(x=>parseInt(x)||0);return (p[0]||0)*1e6+(p[1]||0)*1e3+(p[2]||0)};
@@ -146,7 +150,7 @@ const gdNew=s=>S&&S.gdV&&gdVn(s.since||GUIA_V0)>S.gdV;
 // ---------- motor del recorrido en pantalla ----------
 const GDA={st:[],i:-1,ch:-1,title:"",iv:0,dir:1,t0:0};
 window.gdBusy=()=>GDA.i>=0; // las demás ventanas esperan mientras la guía está en pantalla
-function gdOk(s){if(!s.go||s.go.slice(0,2)!=="h:")return true;const [g,t]=s.go.slice(2).split("/");const h=hubG(g);return !!(h&&h.tabs.some(x=>x[0]===t)&&$(t))}
+function gdOk(s){if(!s.go||s.go.slice(0,2)!=="h:")return true;const [g,t]=s.go.slice(2).split("/");const h=hubG((typeof HUBP!=="undefined"&&HUBP[t])||g);return !!(h&&h.tabs.some(x=>x[0]===t)&&$(t))}
 function gdVis(e){if(!e)return false;const r=e.getBoundingClientRect();return e.getClientRects().length>0&&r.width>0&&r.height>0&&getComputedStyle(e).visibility!=="hidden"}
 function gdEl(s){let a=s.el;if(!a&&s.go&&s.go.slice(0,2)==="h:")a='#hubTabs [data-ht="'+s.go.split("/")[1]+'"]';if(!a)return null;a=Array.isArray(a)?a:[a];
   for(const q of a){for(const e of document.querySelectorAll(q))if(gdVis(e))return e}return null}
@@ -175,7 +179,7 @@ function gdShow(){
   TS.box.hidden=false;try{snd("ui")}catch(e){}
   gdPos();setTimeout(gdPos,120);setTimeout(gdPos,450)}
 function gdFin(){const nx=GDA.ch>=0&&GUIA[GDA.ch+1]?GDA.ch+1:-1;TS.spot.hidden=true;TS.box.className="gd fin";
-  TS.box.innerHTML='<b>✅ ¡'+(GDA.ch>=0?'Capítulo terminado':'Listo')+'!</b><p>'+(nx>=0?'Siguiente capítulo: <b>'+GUIA[nx].ic+' '+GUIA[nx].n+'</b> — '+GUIA[nx].d:'Puedes volver a ver cualquier capítulo en Menú → Más → 📖 Guía.')+'</p><div>'+
+  TS.box.innerHTML='<b>✅ ¡'+(GDA.ch>=0?'Capítulo terminado':'Listo')+'!</b><p>'+(nx>=0?'Siguiente capítulo: <b>'+GUIA[nx].ic+' '+GUIA[nx].n+'</b> — '+GUIA[nx].d:'Puedes volver a ver cualquier capítulo en Menú → ❓ Ayuda sobre el juego → 📖 Guía.')+'</p><div>'+
     (nx>=0?'<button class="red" data-gd="ch" data-c="'+nx+'">Siguiente capítulo ▶</button>':'')+'<button class="alt" data-gd="idx">📖 Ver la guía</button><button class="alt" data-gd="x">Cerrar</button></div>';
   TS.box.hidden=false;GDA.i=GDA.st.length;try{snd("lvl")}catch(e){}gdSeen()}
 function gdEnd(){clearInterval(GDA.iv);GDA.i=-1;GDA.ch=-1;if(TS.box){TS.box.hidden=true;TS.box.classList.remove("gd","fin")}if(TS.spot){TS.spot.hidden=true;TS.spot.classList.remove("gd")}}
@@ -205,7 +209,7 @@ document.addEventListener("keydown",e=>{if(GDA.i<0||!TS.box||TS.box.hidden)retur
 // recorrido con solo los pasos nuevos desde la última vez
 function gdNewList(){return GUIA.flatMap(c=>c.steps.filter(gdNew))}
 function gdNewTour(){const l=gdNewList();if(l.length){GDA.ch=-1;gdStart(l,"Novedades de la guía")}else hubOpen("mas","guiaP")}
-// ---------- guía escrita: Menú → Más → 📖 Guía ----------
+// ---------- guía escrita: Menú → ❓ Ayuda sobre el juego → 📖 Guía ----------
 nxPanel("guiaP","📖 Guía del juego","Todo lo que se puede hacer en PokeGacha, explicado paso a paso. Pulsa ▶ en un capítulo y te lo enseñamos en pantalla, o léelo aquí.");
 {const g=HUB.find(x=>x.k==="mas");if(g&&!g.tabs.some(t=>t[0]==="guiaP"))g.tabs.splice(1,0,["guiaP","📖 Guía"]);HUBP.guiaP="mas";HUBR.guiaP=()=>gdUI()}
 const GDU={q:"",open:{}};
@@ -238,7 +242,7 @@ setInterval(()=>{try{
   GDA.asked=1;const nw=S.gdV?gdNewList():[];tutEls();gdBind();
   TS.box.className="gd float";TS.spot.hidden=true;
   TS.box.innerHTML=nw.length?'<b>📖 Novedades en la guía</b><p>Hemos añadido a la guía '+(nw.length===1?'un paso nuevo':nw.length+' pasos nuevos')+': '+nw.slice(0,4).map(s=>strip0(s.t)).join(", ")+(nw.length>4?'…':'')+'.</p><div><button class="red" data-gd="tour">▶ Enséñamelo</button><button class="alt" data-gd="x">Ahora no</button></div>'
-    :'<b>📖 ¡Nueva guía del juego!</b><p>Ahora tienes una guía completa que te enseña en pantalla cada menú y cada novedad: Mercader, Bingo, Casino, PVP, Base secreta… Está siempre en Menú → Más → 📖 Guía.</p><div><button class="red" data-gd="idx">📖 Abrir la guía</button><button class="alt" data-gd="x">Ahora no</button></div>';
+    :'<b>📖 ¡Nueva guía del juego!</b><p>Ahora tienes una guía completa que te enseña en pantalla cada menú y cada novedad: Mercader, Bingo, Casino, PVP, Base secreta… Está siempre en Menú → ❓ Ayuda sobre el juego → 📖 Guía.</p><div><button class="red" data-gd="idx">📖 Abrir la guía</button><button class="alt" data-gd="x">Ahora no</button></div>';
   GDA.i=0;GDA.st=[{}];TS.box.hidden=false;try{snd("ui")}catch(e){}
   }catch(e){}},3000);
 function strip0(t){return String(t).replace(/<[^>]+>/g,"")}

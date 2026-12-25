@@ -1,6 +1,6 @@
 // =====================================================================================
 // SORTEOS
-// · Jugadores: en Más › 🎉 Sorteos ven los sorteos abiertos (premio, ganadores, cuánto falta y cuántos se han apuntado)
+// · Jugadores: en Actividades y eventos › 🎉 Sorteos ven los sorteos abiertos (premio, ganadores, cuánto falta y cuántos se han apuntado)
 //   y se apuntan con un toque (una vez por cuenta; pueden borrarse mientras siga abierto). Si ganan, al entrar les sale
 //   un aviso para reclamar el premio, que entrega el servidor (_server/sorteo.js).
 // · Administradores: ven la lista de apuntados (👥 Ver apuntados) y en el mismo apartado crean sorteos (título, premio, nº de ganadores y fecha de cierre), los sortean
@@ -129,7 +129,7 @@ async function rfWinCheck(){try{if(!rfOn()||$("rfWinM"))return;if(Date.now()-RF.
   const r=RF.list.find(x=>x.st==="done"&&Array.isArray(x.win)&&x.win.includes(me)&&RF.got[x.id]===false&&!(S.rfSeen||{})[x.id]);if(!r)return;
   if(typeof evpFree==="function"&&!evpFree())return;(S.rfSeen=S.rfSeen||{})[r.id]=1;
   const M=document.createElement("div");M.id="rfWinM";M.dataset.t0=Date.now();M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
-  M.innerHTML='<div class="nxmw"><div class="rfbig">🎉</div><h3>¡Has ganado un sorteo!</h3><p>Te ha tocado el sorteo <b>«'+esc(r.tt||"Sorteo")+'»</b>.</p><p class="rfp">🎁 '+esc(rfPrize(r))+'</p><button class="red" data-rfc="'+esc(r.id)+'">🎁 ¡Reclamar mi premio!</button><button class="alt" id="rfWinX">Más tarde</button><small class="mut">También lo puedes reclamar en Más › 🎉 Sorteos.</small></div>';
+  M.innerHTML='<div class="nxmw"><div class="rfbig">🎉</div><h3>¡Has ganado un sorteo!</h3><p>Te ha tocado el sorteo <b>«'+esc(r.tt||"Sorteo")+'»</b>.</p><p class="rfp">🎁 '+esc(rfPrize(r))+'</p><button class="red" data-rfc="'+esc(r.id)+'">🎁 ¡Reclamar mi premio!</button><button class="alt" id="rfWinX">Más tarde</button><small class="mut">También lo puedes reclamar en Actividades y eventos › 🎉 Sorteos.</small></div>';
   document.body.appendChild(M);snd("lvl")}catch(e){}}
 // ---------- aviso de sorteo nuevo ----------
 // a cada jugador le sale una vez por sorteo abierto al que todavía no se ha apuntado
@@ -140,7 +140,7 @@ async function rfAnnCheck(){try{if(!rfOn()||$("rfWinM")||$("rfAnnM"))return;if(D
   const M=document.createElement("div");M.id="rfAnnM";M.dataset.t0=Date.now();M.setAttribute("role","dialog");M.setAttribute("aria-modal","true");
   M.innerHTML='<div class="nxmw"><div class="rfbig">'+(r.up?'✨':'🎉')+'</div><h3>'+(r.up?'¡Premio mejorado!':'¡Nuevo sorteo!')+'</h3><p><b>«'+esc(r.tt||"Sorteo")+'»</b></p><p class="rfp">🎁 '+esc(rfPrize(r))+'</p>'+
     '<small class="mut">'+(r.nw|0)+' ganador'+((r.nw|0)===1?'':'es')+' · cierra el '+end.toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"})+' a las '+end.toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"})+(cnt?' · ya hay '+cnt+' apuntado'+(cnt===1?'':'s'):'')+'</small>'+
-    '<button class="red" data-rfj="'+esc(r.id)+'">🎟️ ¡Apuntarme!</button><button class="alt" id="rfAnnV">Ver sorteos</button><button class="alt" id="rfAnnX">Más tarde</button><small class="mut">Puedes apuntarte cuando quieras en Más › 🎉 Sorteos.</small></div>';
+    '<button class="red" data-rfj="'+esc(r.id)+'">🎟️ ¡Apuntarme!</button><button class="alt" id="rfAnnV">Ver sorteos</button><button class="alt" id="rfAnnX">Más tarde</button><small class="mut">Puedes apuntarte cuando quieras en Actividades y eventos › 🎉 Sorteos.</small></div>';
   document.body.appendChild(M);snd("lvl")}catch(e){}}
 document.addEventListener("click",e=>{const M=$("rfAnnM");if(!M||!e.target.closest)return;
   if(Date.now()-(+M.dataset.t0||0)<900){e.stopPropagation();return}if(e.target.closest("#rfAnnX"))M.remove();else if(e.target.closest("#rfAnnV")){M.remove();try{hubOpen("mas","rafP")}catch(x){}}});

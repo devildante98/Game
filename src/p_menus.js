@@ -10,28 +10,48 @@ const MENU_G={
   cen:{n:"Centro Pokémon",ic:"🏥",c:"#d93a4a",d:"Cura a tu equipo, Guardería, entrenamiento y compañero",tabs:["healP","dcP","tzP","budP"]},
   adv:{n:"Gimnasios y Liga",ic:"🏆",c:"#0e7f63",d:"Gimnasios, Liga, Torre Batalla y Salón de la Fama",tabs:["gymP","lgP","twP","totP","hofP"]},
   xpl:{n:"Exploración",ic:"🧭",c:"#1f8fb0",d:"La historia de Alba, expediciones y Zona Safari",tabs:["explP","expP","safP"]},
-  act:{n:"Actividades y eventos",ic:"🎪",c:"#e0782a",d:"Concursos, Adviento, horas felices y calendario",tabs:null}
+  act:{n:"Actividades y eventos",ic:"🎪",c:"#e0782a",d:"Concursos, horas felices, calendario, sorteos y códigos",tabs:null,add:["rafP","codeP","codeAP"]},
+  // (9.68) menús nuevos, al final de la cuadrícula junto a «Más»
+  red:{n:"Redes sociales",ic:"📣",c:"#5865f2",d:"Discord, WhatsApp y la web del juego",tabs:["redP"]},
+  ayu:{n:"Ayuda sobre el juego",ic:"❓",c:"#2f6fd8",d:"Guía paso a paso y cómo se juega",tabs:["guiaP"],act:[["❓ Cómo se juega","welc"]]}
 };
+const MENU_LAST=["red","ayu","mas"];
+// botones que ya no van en «Más» porque tienen su propio menú
+const MENU_ACT_OUT=["discord","whatsapp","web","welc"];
 const MENU_ORDER=["dex","bag","cen","adv","xpl","act"];
-const MENU_LBL={healP:"💊 Curar equipo",dcP:"🥚 Guardería",tzP:"🎯 Entrenamiento",budP:"🤝 Compañero",twP:"🗼 Torre Batalla",expP:"🧭 Expediciones",safP:"🌾 Zona Safari",explP:"🗺️ Exploración"};
+const MENU_LBL={redP:"📣 Redes sociales",guiaP:"📖 Guía",rafP:"🎉 Sorteos",codeP:"🎁 Canjear código",codeAP:"🛠️ Códigos (admin)",healP:"💊 Curar equipo",dcP:"🥚 Guardería",tzP:"🎯 Entrenamiento",budP:"🤝 Compañero",twP:"🗼 Torre Batalla",expP:"🧭 Expediciones",safP:"🌾 Zona Safari",explP:"🗺️ Exploración"};
 function menuReorg(){
   // todas las pestañas que existen ahora, con su nombre
   const all={};HUB.forEach(g=>g.tabs.forEach(t=>{all[t[0]]=t}));
   for(const k in MENU_G){const m=MENU_G[k];let g=HUB.find(x=>x.k===k);
     if(!g){g={k,n:m.n,ic:m.ic,c:m.c,d:m.d,tabs:[]};HUB.push(g)}
-    Object.assign(g,{n:m.n,ic:m.ic,c:m.c,d:m.d});
+    Object.assign(g,{n:m.n,ic:m.ic,c:m.c,d:m.d});if(m.act)g.act=m.act.slice();
+    // pestañas que se añaden al final de este menú (vengan de donde vengan)
+    if(m.add){HUB.forEach(x=>{if(x!==g)x.tabs=x.tabs.filter(t=>!m.add.includes(t[0]))});m.add.forEach(id=>{if(all[id]&&!g.tabs.some(t=>t[0]===id))g.tabs.push([id,MENU_LBL[id]||all[id][1]])})}
     if(!m.tabs)continue;
     // saca estas pestañas de donde estén y ponlas aquí, en este orden
     HUB.forEach(x=>{if(x!==g)x.tabs=x.tabs.filter(t=>!m.tabs.includes(t[0]))});
     const extra=g.tabs.filter(t=>!m.tabs.includes(t[0]));
-    g.tabs=m.tabs.filter(id=>all[id]).map(id=>[id,MENU_LBL[id]||all[id][1]]).concat(extra);
+    g.tabs=m.tabs.filter(id=>all[id]||(MENU_LBL[id]&&$(id))).map(id=>[id,MENU_LBL[id]||all[id][1]]).concat(extra);
   }
   // orden de la cuadrícula: los de MENU_ORDER primero y el resto como estaban
-  const first=MENU_ORDER.map(k=>HUB.find(x=>x.k===k)).filter(Boolean),rest=HUB.filter(x=>!MENU_ORDER.includes(x.k));
-  HUB.splice(0,HUB.length,...first,...rest);
+  {const mas=HUB.find(x=>x.k==="mas");if(mas&&mas.act)mas.act=mas.act.filter(a=>!MENU_ACT_OUT.includes(a[1]))}
+  const first=MENU_ORDER.map(k=>HUB.find(x=>x.k===k)).filter(Boolean),last=MENU_LAST.map(k=>HUB.find(x=>x.k===k)).filter(Boolean),rest=HUB.filter(x=>!MENU_ORDER.includes(x.k)&&!MENU_LAST.includes(x.k));
+  HUB.splice(0,HUB.length,...first,...rest,...last);
   HUB.forEach(g=>g.tabs.forEach(t=>{HUBP[t[0]]=g.k}));
 }
+// ---------- (9.68) Redes sociales: Discord, WhatsApp y la web, con su explicación ----------
+nxPanel("redP","📣 Redes sociales","Únete a la comunidad de Poke Gacha Online: avisos, sorteos, códigos y gente con la que jugar.");
+HUBR.redP=()=>redUI();
+function redUI(){const b=$("redPB");if(!b||b.querySelector(".redl"))return;
+  const C=[["discord","💬","Discord","El servidor de la comunidad: avisos del Mercader, la pista del tesoro del día siguiente, sorteos, códigos y canales para charlar y buscar intercambios.","#5865f2"],
+    ["whatsapp","🟢","WhatsApp","La comunidad de WhatsApp: los avisos importantes (eventos, sorteos y códigos nuevos) directamente en tu móvil.","#25a35a"],
+    ["web","🌐","Web del juego","La página del juego: qué es, novedades, guía y enlaces para compartirlo con tus amigos.","#2f6fd8"]];
+  b.innerHTML='<div class="redl">'+C.map(c=>'<button type="button" class="redc" data-red="'+c[0]+'" style="--rc:'+c[4]+'"><span class="redi">'+c[1]+'</span><span class="redt"><b>'+c[2]+'</b><small>'+c[3]+'</small></span><span class="redgo">Abrir ↗</span></button>').join("")+'</div>'}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-red]");if(!t)return;const k=t.dataset.red;try{if(k==="discord")dcOpen();else if(k==="whatsapp")waOpen();else if(k==="web")webOpen()}catch(x){}});
 menuReorg();setTimeout(menuReorg,3000);
+// el menú de códigos de los administradores aparece más tarde: se vuelve a colocar cada pocos segundos (no cuesta nada)
+setInterval(()=>{try{const g=HUB.find(x=>x.k==="mas");if(g&&g.tabs.some(t=>MENU_G.act.add.includes(t[0])))menuReorg()}catch(e){}},4000);
 // los enlaces antiguos abren el menú donde está ahora la pestaña
 {const _ho=hubOpen;hubOpen=function(k,tab){if(tab&&HUBP[tab]&&HUBP[tab]!==k)k=HUBP[tab];return _ho.call(this,k,tab)}}
 // avisos de los menús que han cambiado: la suma de los avisos de sus pestañas

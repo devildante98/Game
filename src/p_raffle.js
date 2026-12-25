@@ -15,7 +15,7 @@ async function rfLoad(){if(!rfOn())return;try{RF.list=await window.FB.rfList()}c
   await Promise.all(RF.list.map(async r=>{
     // los jugadores ven el contador del sorteo; los administradores cuentan la lista real y corrigen el contador si no cuadra
     if(adm){const c=await window.FB.rfCount(r.id);RF.cnt[r.id]=c;if(c!=null&&r.st==="open"&&(+r.n||0)!==c)try{await window.FB.rfSave(r.id,{n:c});r.n=c}catch(e){}}
-    else RF.cnt[r.id]=typeof r.n==="number"?Math.max(0,r.n):null;if(r.st==="open")try{RF.inn[r.id]=await window.FB.rfIn(r.id)}catch(e){}
+    else RF.cnt[r.id]=typeof r.n==="number"?Math.max(0,r.n):null;if(r.st==="open"||(r.st==="done"&&r.drawAt&&Date.now()-r.drawAt<3*864e5&&RF.inn[r.id]==null))try{RF.inn[r.id]=await window.FB.rfIn(r.id)}catch(e){}
     if(r.st==="done"&&Array.isArray(r.win)&&r.win.includes(me)&&RF.got[r.id]==null)RF.got[r.id]=await window.FB.rfClaimed(r.id)}));RF.t=Date.now()}
 function rfUI(){const b=$("rafPB");if(!b)return;if(!rfOn()){b.innerHTML='<p class="mut">Inicia sesión con tu cuenta para apuntarte a los sorteos.</p>';return}
   const me=window.FB.uid(),adm=typeof MOD!=="undefined"&&MOD.admin,now=Date.now();

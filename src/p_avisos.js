@@ -27,6 +27,16 @@ const avFree=()=>typeof evpFree==="function"&&evpFree()&&!$("evpM")&&!$("rfAnnM"
 
 // ---------- lo que toca avisar ahora (en orden de importancia) ----------
 function avRaffles(){const out=[];if(typeof RF==="undefined"||!avLogged())return out;const now=Date.now();
+  // resultado de cada sorteo para todos (a los ganadores ya les sale su propia ventana para reclamar el premio):
+  // a quien se apuntó, «suerte la próxima»; a quien no, una invitación a apuntarse al siguiente (con botón si ya hay otro abierto)
+  const me=window.FB.uid();RF.list.filter(r=>r.st==="done"&&r.drawAt&&now-r.drawAt<3*AV_DAY&&Array.isArray(r.wn)&&r.wn.length&&!(Array.isArray(r.win)&&r.win.includes(me))).forEach(r=>{const k="rfw_"+r.id,inn=RF.inn[r.id];if(avHas(k)||inn==null)return;
+    const W=r.wn.map(n=>pvClean(n||"Entrenador")),pr=typeof rfPrize==="function"?rfPrize(r):"",many=W.length>1;
+    const nx=RF.list.find(x=>x.st==="open"&&x.end>now+6e4&&RF.inn[x.id]===false);
+    const tail=inn?"No te ha tocado esta vez, pero gracias por participar. ¡Suerte en el próximo!":
+      "Tú no te habías apuntado a este. ¡Que no se te escape el próximo! Apuntarse es gratis y solo participa quien se apunta."+(nx?" Ya hay otro abierto: «"+(nx.tt||"Sorteo")+"».":" Te avisaremos en cuanto haya otro.");
+    out.push({k,cls:"rf",ic:"🏆",kind:"🎉 RESULTADO DEL SORTEO",t:(many?"¡Ya tenemos ganadores":"¡Ya tenemos ganador")+" de «"+(r.tt||"Sorteo")+"»!",
+      d:(many?"Los ganadores son: ":"Le ha tocado a: ")+W.join(", ")+". Premio: "+pr+". ¡Enhorabuena! "+tail,
+      when:"Sorteado "+avCuando(r.drawAt),goT:nx?"🎟️ Apuntarme al siguiente":"Ver sorteos",go:nx?()=>avJoin(nx.id):()=>hubOpen("mas","rafP")})});
   RF.list.filter(r=>r.st==="open"&&r.end>now).forEach(r=>{const left=r.end-now,inn=RF.inn[r.id];if(inn==null||left>AV_DAY)return;
     const last=left<=AV_H,k=(last?"rf1_":"rf24_")+r.id;if(avHas(k))return;
     const pr=typeof rfPrize==="function"?rfPrize(r):"",tt="«"+(r.tt||"Sorteo")+"»";

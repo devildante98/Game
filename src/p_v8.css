@@ -939,3 +939,8 @@ body.calm #tutSpot.gd{animation:none}
 .redi{font-size:34px;line-height:1;flex:none}.redt{flex:1;display:flex;flex-direction:column;gap:3px}.redt b{font-size:18px}.redt small{font-size:13px;opacity:.92;line-height:1.35}
 .redgo{flex:none;font-weight:700;font-size:13px;background:rgba(255,255,255,.2);padding:6px 10px;border-radius:999px}
 @media(max-width:480px){.redgo{display:none}}
+/* 9.69 menú en el móvil: si no cabe, empieza arriba del todo (antes se cortaba por arriba) y el reloj no tapa */
+#hubG{align-items:flex-start!important;justify-content:flex-start!important}
+#hubG>#hubGl{margin:auto}
+@media (max-width:700px){body.menuon #gclk,body.hubon #gclk{display:none!important}
+  body.gm #hubG{padding-top:12px}}

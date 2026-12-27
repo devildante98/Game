@@ -71,7 +71,7 @@ const lunes = (hoy) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(hoy |
 // Premios grandes que el servidor paga exactos y una sola vez (registro «cred» en users/{uid}, que el navegador no puede tocar):
 // casillas del Adviento (solo la de hoy; del 25 al 31 de diciembre, las que faltan) y el jefe del gremio (una vez por semana).
 function creditoFijos(prev, next, reg, hoy) {
-  const R = E.RMUL(prev), prod = E.tps(prev), out = {t: 0, mb: 0, cand: 0, adv: [], gbc: ""};
+  const R = E.RMUL(prev), prod = E.tps(prev), out = {t: 0, mb: 0, cand: 0, crys: 0, leg: 0, sh: 0, pk: 0, adv: [], gbc: "", bdy: 0};
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(hoy || ""));
   const a1 = next.adv && typeof next.adv === "object" ? next.adv : null, a0 = prev.adv && typeof prev.adv === "object" ? prev.adv : {};
   if (m && +m[2] === 12 && a1 && +a1.y === +m[1] && a1.o && typeof a1.o === "object") {
@@ -81,6 +81,20 @@ function creditoFijos(prev, next, reg, hoy) {
       if (!(d >= 1 && d <= 24) || ya.has(d) || !a1.o[k]) continue;
       if (!(+m[3] === d || (+m[3] >= 25 && +m[3] <= 31))) continue;
       out.t += Math.max(ADV_T[d - 1], prod * 3600 * ADV_H[d - 1]) * R; out.cand += 3; out.mb += d === 24 ? 3 : 0; out.adv.push(d);
+    }
+  }
+  // (9.70) regalo de cumpleaños (src/p_bday.js): una vez al año, el día del cumpleaños o en los 6 siguientes, y solo si la
+  // fecha ya estaba puesta al menos 7 días antes. Da 24 h de producción del juego (con sus extras, por eso aquí hasta ×3),
+  // 5 Master Ball, 3 Cristales, 30 Caramelos y un legendario variocolor. El registro (cred.bdz) guarda cuándo vio el
+  // servidor la fecha por primera vez (para las fechas puestas antes de esto se usa la que trae la partida anterior).
+  const by = Math.floor(n(next.bdy)), b1 = next.bday, b0 = prev.bday;
+  if (m && by && by !== Math.floor(n(prev.bdy)) && Math.floor(n(reg.bdy)) !== by && (by === +m[1] || by === +m[1] - 1) &&
+      b1 && typeof b1 === "object" && b0 && typeof b0 === "object" && +b1.d === +b0.d && +b1.m === +b0.m && +b1.m >= 1 && +b1.m <= 12 && +b1.d >= 1 && +b1.d <= 31) {
+    const bis = (y) => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+    const bd = Date.UTC(by, +b1.m - 1, +b1.m === 2 && +b1.d === 29 && !bis(by) ? 28 : +b1.d), hoyT = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    const visto = reg.bdz && +reg.bdz.d === +b1.d && +reg.bdz.m === +b1.m ? n(reg.bdz.at) : n(b0.at);
+    if (hoyT >= bd - DIA * 1000 && hoyT <= bd + 8 * DIA * 1000 && visto && visto <= bd - 6 * DIA * 1000) {
+      out.t += R * Math.max(1e8, prod * DIA * 3); out.mb += 5; out.cand += 30; out.crys += 3; out.leg += 1; out.sh += 1; out.pk += 1; out.bdy = by;
     }
   }
   const lu = lunes(hoy);
@@ -185,7 +199,7 @@ function revisar(prevIn, next, dtSeg, extra, op) {
   const reg0 = op && op.cred && typeof op.cred === "object" && op.cred.p === E.prs(prev) ? op.cred : {p: E.prs(prev), ach: Object.assign({}, prev.ach && typeof prev.ach === "object" ? prev.ach : {})};
   const logros = mismoPrs ? creditoLogros(prev, next, reg0.ach) : {t: 0, mb: 0, cand: 0, niveles: 0};
   if (logros.niveles) datos.logros = logros;
-  const fijos = mismoPrs && prevIn ? creditoFijos(prev, next, reg0, op && op.hoy) : {t: 0, mb: 0, cand: 0, adv: [], gbc: ""};
+  const fijos = mismoPrs && prevIn ? creditoFijos(prev, next, reg0, op && op.hoy) : {t: 0, mb: 0, cand: 0, crys: 0, leg: 0, sh: 0, pk: 0, adv: [], gbc: "", bdy: 0};
   if (fijos.t) datos.fijos = Math.round(fijos.t);
   // registro nuevo: niveles de logros pagados, casillas del Adviento y semana del jefe del gremio
   const cred = {p: E.prs(next), ach: {}};
@@ -197,6 +211,12 @@ function revisar(prevIn, next, dtSeg, extra, op) {
     if (y) cred.adv = {y, o: [...new Set(prevAdv.concat(fijos.adv))].slice(0, 24)};
     const gb = fijos.gbc || reg0.gbc;
     if (gb) cred.gbc = gb;
+    // cumpleaños: año ya pagado y cuándo vio el servidor la fecha por primera vez
+    const bdy = fijos.bdy || Math.floor(n(reg0.bdy));
+    if (bdy) cred.bdy = bdy;
+    const nb = next.bday;
+    if (reg0.bdz && typeof reg0.bdz === "object") cred.bdz = {d: +reg0.bdz.d || 0, m: +reg0.bdz.m || 0, at: n(reg0.bdz.at)};
+    else if (nb && typeof nb === "object" && +nb.d && +nb.m) { const pb = prev.bday && typeof prev.bday === "object" && +prev.bday.d === +nb.d && +prev.bday.m === +nb.m ? n(prev.bday.at) : 0; cred.bdz = {d: +nb.d, m: +nb.m, at: pb && pb < Date.now() ? pb : Date.now()}; }
   }
   // ---- 2. tickets: lo que tienes + lo que has gastado frente a lo que tenías + lo ganado jugando ----
   let gasto = 0, prodGanado = 0, usado = 0, base = 0;
@@ -246,13 +266,13 @@ function revisar(prevIn, next, dtSeg, extra, op) {
     for (const k in r1) if (r1[k] && !r0[k] && !(n(o0[k]) > 0) && !(n(o1[k]) > 0)) regNuevos++;}
   const suma = {
     tk: mismoPrs ? Math.max(0, usado - (base + prodGanado)) : 0,
-    pk: Math.max(0, nuevos - tiradas) + regNuevos,
-    leg: Math.max(0, leg - tiradas * 0.1),
-    sh: Math.max(0, shinies - tiradas * 0.01),
+    pk: Math.max(0, nuevos - tiradas - fijos.pk) + regNuevos,
+    leg: Math.max(0, leg - tiradas * 0.1 - fijos.leg),
+    sh: Math.max(0, shinies - tiradas * 0.01 - fijos.sh),
     mb: Math.max(0, n(bag.mb) - n(prevBag.mb) - logros.mb - fijos.mb),
     cand: Math.max(0, n(bag.cand) - n(prevBag.cand) - logros.cand - fijos.cand),
     ach: logros.niveles,
-    crys: Math.max(0, n(bag.crys) - n(prevBag.crys)),
+    crys: Math.max(0, n(bag.crys) - n(prevBag.crys) - fijos.crys),
   };
   const L = limites(prev, op && op.hoy);
   for (const k in L) {

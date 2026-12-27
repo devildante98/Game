@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.69"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.70"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1798314504">
+<meta name="game-build" content="1798381218">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4401,7 +4401,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.69</small>
+    <small class="pcver">Versión 9.70</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -9309,8 +9309,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.69";
+const GAME_VER="9.70";
 const NEWS=[
+{v:"2026-12-27-970",ver:"9.70",at:"2026-12-27T15:20",t:"Arreglado el regalo de cumpleaños",tt:"Arreglo",l:["Al abrir el regalo de cumpleaños, el servidor podía rechazar el guardado por «demasiados tickets de premios». Ya lo reconoce como un premio de verdad y se guarda bien.","Si te pasó, vuelve a cargar tu partida: el regalo de cumpleaños te saldrá otra vez para abrirlo (dentro de los 6 días siguientes a tu cumpleaños)."]},
 {v:"2026-12-26-969",ver:"9.69",at:"2026-12-26T20:48",t:"Menú bien visto en el móvil",tt:"Arreglo",l:["En el móvil, los primeros menús de la cuadrícula ya no se cortan por arriba: empieza desde arriba del todo y se desliza para ver el resto.","Con el menú o una ventana abiertos en el móvil, el reloj se esconde para no tapar los botones ni los títulos."]},
 {v:"2026-12-25-968",ver:"9.68",at:"2026-12-25T14:28",t:"Menús más ordenados",tt:"Sorteos, redes y ayuda en su sitio",l:["Los Sorteos y Canjear código están ahora en el menú 🎪 Actividades y eventos.","Nuevo menú 📣 Redes sociales, con el Discord, el WhatsApp y la web del juego, y lo que encontrarás en cada uno.","Nuevo menú ❓ Ayuda sobre el juego, con la Guía y «Cómo se juega».","El menú Más queda para las novedades, próximamente, invitar amigos, sugerencias, apoyo y ajustes."]},
 {v:"2026-12-25-967",ver:"9.67",at:"2026-12-25T14:10",t:"Todos ven quién gana cada sorteo",tt:"Resultados de los sorteos en pantalla",l:["Cuando se hace un sorteo, a todos los jugadores les sale un aviso con el nombre de los ganadores y el premio.","Si estabas apuntado y no te ha tocado: «¡Suerte en el próximo!».","Si no te habías apuntado, te animamos a no perderte el siguiente, y si ya hay otro abierto, puedes apuntarte desde el mismo aviso.","A los ganadores les sigue saliendo su propia ventana para reclamar el premio."]},
@@ -9908,7 +9909,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1798314504";
+const GAME_B="1798381218";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -30600,7 +30601,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.69";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.70";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

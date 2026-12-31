@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.72"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.73"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1798744679">
+<meta name="game-build" content="1798745138">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4401,7 +4401,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.72</small>
+    <small class="pcver">Versión 9.73</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -7526,7 +7526,10 @@ const TRX={},TRX_L=[
   ["bot","Falda de flores",2,{bc:19},{motif:{s:"flower",c:"#e63950",c2:"#ffd23f"}},"f","🌸 Primavera",5e7],
   ["top","Camiseta de playa",6,{tc:27},{stripes:"#3f86f0"},null,"☀️ Verano",5e7],
   ["top","Vestido playero",23,{tc:14},{motif:{s:"dots",c:"#ffe25a"}},"f","☀️ Verano",7e7],
-  ["bot","Bañador hawaiano",1,{bc:1},{motif:{s:"flower",c:"#fbfaff",c2:"#ffd23f"}},null,"☀️ Verano",5e7]
+  ["bot","Bañador hawaiano",1,{bc:1},{motif:{s:"flower",c:"#fbfaff",c2:"#ffd23f"}},null,"☀️ Verano",5e7],
+  ["bot","Pantalón de Papá Noel",6,{bc:0},{hem:"#fbfaff"},null,"🎄 Navidad",5e7],
+  ["bot","Falda de Mamá Noel",2,{bc:0},{hem:"#fbfaff"},"f","🎄 Navidad",5e7],
+  ["bot","Mallas de elfo",5,{bc:3},{stripes:"#e63950"},null,"🎄 Navidad",4e7]
 ];
 TRX_L.forEach(([k,n,b,c,fx,sx,ev,pr])=>{const o=TRO.find(x=>x[0]===k);if(!o)return;const v=o[2].length;o[2].push(n);(TRX[k]=TRX[k]||{})[v]={b,c,fx,n};
   if(sx){TRSEX[k]=TRSEX[k]||{};TRSEX[k][v]=sx}TRSHOP.push([k,v,pr,ev])});
@@ -7541,6 +7544,8 @@ function trFx2(FX,c){const{put,gtag,tone,back,TW,TH}=c,cx=Math.round(c.cx),T=FX.
   const scatter=(ok,m)=>{const S=TRX_SP[m.s]||TRX_SP.dots,h=S.length,w=S[0].length,i2=inn(ok);let r=0;for(let y=30;y<TH-4;y+=h+2,r++)for(let x=cx-22+(r%2?Math.ceil((w+3)/2):0);x<cx+22;x+=w+3)spr(S,Math.round(x),y,i2,m)};
   const hemOf=ok=>{const h={};for(let y=28;y<TH;y++)for(let x=0;x<TW;x++)if(ok(x,y)&&(h[x]==null||y>h[x]))h[x]=y;return h};
   if(B.motif)scatter(okB,B.motif);
+  if(B.stripes)for(let y=50;y<TH;y++)if(((y-50)>>1)%2===1)for(let x=cx-20;x<=cx+20;x++)if(okB(x,y))put(x,y,B.stripes);
+  if(B.hem){const h=hemOf(okB);for(const x in h){const X=+x,y=h[x];if(Math.abs(X-cx)>20)continue;for(let j=0;j<=2;j++)if(okB(X,y-j))put(X,y-j,j===0?tone(B.hem,2):B.hem)}}
   if(!Object.keys(T).length)return;
   const hem=hemOf(okT),fur=T.fur||"#fbfaff";
   if(T.stripes)for(let y=36;y<TH;y++)if(((y-36)>>1)%2===0)for(let x=cx-20;x<=cx+20;x++)if(inn(okT)(x,y))put(x,y,T.stripes);
@@ -9372,8 +9377,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.72";
+const GAME_VER="9.73";
 const NEWS=[
+{v:"2026-12-31-973",ver:"9.73",at:"2026-12-31T20:25",t:"Pantalones de Papá Noel y más",tt:"3 prendas navideñas nuevas",l:["🎄 Nuevo en la Tienda de Evento (hasta el 6 de enero): pantalón de Papá Noel, rojo y con el bajo de pelo blanco, que combina con el traje y se mete dentro de las botas.","Falda de Mamá Noel, roja y con el bajo de pelo blanco.","Mallas de elfo con rayas rojas y verdes, a juego con el disfraz de elfo.","Como toda la ropa de evento, puedes cambiarles el color."]},
 {v:"2026-12-31-972",ver:"9.72",at:"2026-12-31T20:17",t:"Ropa de evento arreglada y con más detalle",tt:"Gorro, botas y colores",l:["Arreglado: con algunas prendas nuevas, el gorro (y a veces el pelo) se veía cortado o deformado en el entrenador 3D.","Botas de Papá Noel rehechas: el pantalón se mete por dentro de la bota, la caña es más ancha y tiene un borde de pelo blanco mullido arriba.","Ahora puedes cambiar el color de todas las prendas de evento (la bota, el traje, el vestido…). Al ponértelas salen con su color de siempre y luego eliges el que quieras.","Estampados más grandes y nítidos (copos, corazones, estrellas, flores), sin deformarse por la espalda ni por las mangas, y el bajo en zigzag es ahora un zigzag de verdad.","El peto de jardinero en 3D se ve igual que en el dibujo: peto y tirantes de su color, camiseta debajo y la flor en el centro."]},
 {v:"2026-12-31-971",ver:"9.71",at:"2026-12-31T19:55",t:"Mucha más ropa en la Tienda de Evento",tt:"21 prendas de temporada nuevas",l:["🎄 Navidad (ya a la venta, hasta el 6 de enero): traje de Papá Noel, vestido de Mamá Noel, disfraz de elfo, jersey navideño con copos, abrigo de invierno con pelo y botas de Papá Noel.","🎃 Halloween: disfraz de esqueleto, traje de vampiro con capa, vestido de bruja con estrellas y jersey de calabaza.","💘 San Valentín: vestido y camisa de corazones, jersey de corazón y traje de San Valentín.","🌸 Primavera: vestido, camisa y falda de flores y peto de jardinero.","☀️ Verano: camiseta de playa, vestido playero y bañador hawaiano.","Cada prenda se ve con todos sus detalles en tu entrenador 3D, en combate, en el mapa y en tu tarjeta. Lo de cada evento solo se vende durante ese evento, y lo que compras es tuyo para siempre."]},
 {v:"2026-12-27-970",ver:"9.70",at:"2026-12-27T15:20",t:"Arreglado el regalo de cumpleaños",tt:"Arreglo",l:["Al abrir el regalo de cumpleaños, el servidor podía rechazar el guardado por «demasiados tickets de premios». Ya lo reconoce como un premio de verdad y se guarda bien.","Si te pasó, vuelve a cargar tu partida: el regalo de cumpleaños te saldrá otra vez para abrirlo (dentro de los 6 días siguientes a tu cumpleaños)."]},
@@ -9974,7 +9980,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1798744679";
+const GAME_B="1798745138";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -22944,7 +22950,10 @@ function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H
     return null};
   const out={key:JSON.stringify(FX),geo,w:p=>of.get(p),cf(p,c,cf0){const w=of.get(p);if(!w)return null;
     if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur),top=sc.has(p)?cut:sy1;return(y,x,z)=>y>top-.062?fc:cf0?cf0(y,x,z):c}
-    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif),q=ctr(p);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.072,q);return k?M[k-1]:cf0?cf0(y,x,z):c}}
+    if(w==="bot"){if(!(B.motif||B.hem||B.stripes)||!/^bot/.test(p.slot))return null;const M=B.motif?mc(B.motif):null,q=ctr(p),HM=B.hem?H(B.hem):null,SB=B.stripes?H(B.stripes):null;
+      const bm=[...of.keys()].filter(b=>of.get(b)==="bot"&&b.seg===p.seg),y0=ext(bm,()=>1)[0];
+      const legs=[...of.keys()].some(b=>of.get(b)==="bot"&&b.seg!=="body");
+      return(y,x,z)=>{if(HM&&(p.seg!=="body"||!legs)&&y<y0+(p.seg==="body"?.04:.05))return HM;if(SB&&Math.floor(y/.05)%2)return SB;const k=M?pat(B.motif,y,x,z,.072,q):0;return k?M[k-1]:cf0?cf0(y,x,z):c}}
     if(T.peto){const PN0=T.pin?mc(T.pin):null;if(p.slot==="bot")return p.name==="bib"&&PN0?(y,x,z)=>{const k=SHP[T.pin.s](x/.05,(y-1.15)/.05);return k?PN0[k-1]:o.tc}:()=>o.tc;
       if(p.slot==="top")return p.seg==="body"?((y,x,z)=>{const ax=Math.abs(x);return y<1.03||(z>0&&ax<.088&&y<1.255)||(ax>.062&&ax<.112&&y<1.37)?o.tc:o.ac}):()=>o.ac;if(p.slot==="topd")return()=>av3Mix(o.ac,[0,0,0],.2);return null}
     if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p),q=ctr(p);
@@ -30235,7 +30244,7 @@ const GUIA=[
  {k:"trn",ic:"🧑",n:"Tu entrenador",d:"Aspecto, tarjeta, vitrina, aspectos de Poké Ball y base secreta.",steps:[
   {go:"h:trn/trP",t:"🧑 Tu entrenador",d:"Personaliza cara, pelo, ropa y accesorios. Sale en tus combates y los demás lo ven en el PVP. Guarda hasta 5 conjuntos."},
   {go:"h:trn/myCardP",since:"9.64",t:"🪪 Mi tarjeta",d:"Así ven tu perfil los demás. Elige una pose, animada o fija. Las animadas (Saludar, ¡Victoria!, Lanzar Poké Ball, Señalar, Bailar y Pensativo) se mueven con naturalidad: el codo y la mano siguen al hombro, la cabeza acompaña y el cuerpo gira y bota con el gesto."},
-  {go:"h:trn/trShopP",since:"9.72",t:"🛍️ Tienda de Evento",d:"Ropa, fondos y marcos animados para tu tarjeta y títulos. En cada evento hay disfraces y ropa típica: en <b>Navidad</b>, el traje de Papá Noel, el vestido de Mamá Noel, el disfraz de elfo, el jersey navideño, el abrigo con pelo y las botas de Papá Noel; en <b>Halloween</b>, esqueleto, vampiro con capa, bruja y calabaza; en <b>San Valentín</b>, ropa de corazones; en <b>Primavera</b>, de flores; y en <b>Verano</b>, ropa de playa. Puedes cambiarles el color como al resto de la ropa. Lo de temporada solo se vende durante su evento, y lo que compras es tuyo para siempre."},
+  {go:"h:trn/trShopP",since:"9.73",t:"🛍️ Tienda de Evento",d:"Ropa, fondos y marcos animados para tu tarjeta y títulos. En cada evento hay disfraces y ropa típica: en <b>Navidad</b>, el traje y el pantalón de Papá Noel, el vestido y la falda de Mamá Noel, el disfraz y las mallas de elfo, el jersey navideño, el abrigo con pelo y las botas de Papá Noel; en <b>Halloween</b>, esqueleto, vampiro con capa, bruja y calabaza; en <b>San Valentín</b>, ropa de corazones; en <b>Primavera</b>, de flores; y en <b>Verano</b>, ropa de playa. Puedes cambiarles el color como al resto de la ropa. Lo de temporada solo se vende durante su evento, y lo que compras es tuyo para siempre."},
   {go:"h:trn/trAchP",t:"🏆 Logros conseguidos",d:"Los logros que ya has reclamado."},
   {go:"h:trn/shwP",t:"🖼️ Vitrina y estadísticas",d:"Elige los 3 Pokémon y el título que verán los demás, y mira todas tus estadísticas."},
   {go:"h:trn/diaP",t:"📔 Diario",d:"Tus grandes momentos se apuntan solos: primeros variocolores y legendarios, medallas, Liga, récords… y puedes compartirlos."},
@@ -30728,7 +30737,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.72";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.73";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

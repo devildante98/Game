@@ -76,7 +76,10 @@ const TRX={},TRX_L=[
   ["bot","Falda de flores",2,{bc:19},{motif:{s:"flower",c:"#e63950",c2:"#ffd23f"}},"f","🌸 Primavera",5e7],
   ["top","Camiseta de playa",6,{tc:27},{stripes:"#3f86f0"},null,"☀️ Verano",5e7],
   ["top","Vestido playero",23,{tc:14},{motif:{s:"dots",c:"#ffe25a"}},"f","☀️ Verano",7e7],
-  ["bot","Bañador hawaiano",1,{bc:1},{motif:{s:"flower",c:"#fbfaff",c2:"#ffd23f"}},null,"☀️ Verano",5e7]
+  ["bot","Bañador hawaiano",1,{bc:1},{motif:{s:"flower",c:"#fbfaff",c2:"#ffd23f"}},null,"☀️ Verano",5e7],
+  ["bot","Pantalón de Papá Noel",6,{bc:0},{hem:"#fbfaff"},null,"🎄 Navidad",5e7],
+  ["bot","Falda de Mamá Noel",2,{bc:0},{hem:"#fbfaff"},"f","🎄 Navidad",5e7],
+  ["bot","Mallas de elfo",5,{bc:3},{stripes:"#e63950"},null,"🎄 Navidad",4e7]
 ];
 TRX_L.forEach(([k,n,b,c,fx,sx,ev,pr])=>{const o=TRO.find(x=>x[0]===k);if(!o)return;const v=o[2].length;o[2].push(n);(TRX[k]=TRX[k]||{})[v]={b,c,fx,n};
   if(sx){TRSEX[k]=TRSEX[k]||{};TRSEX[k][v]=sx}TRSHOP.push([k,v,pr,ev])});
@@ -91,6 +94,8 @@ function trFx2(FX,c){const{put,gtag,tone,back,TW,TH}=c,cx=Math.round(c.cx),T=FX.
   const scatter=(ok,m)=>{const S=TRX_SP[m.s]||TRX_SP.dots,h=S.length,w=S[0].length,i2=inn(ok);let r=0;for(let y=30;y<TH-4;y+=h+2,r++)for(let x=cx-22+(r%2?Math.ceil((w+3)/2):0);x<cx+22;x+=w+3)spr(S,Math.round(x),y,i2,m)};
   const hemOf=ok=>{const h={};for(let y=28;y<TH;y++)for(let x=0;x<TW;x++)if(ok(x,y)&&(h[x]==null||y>h[x]))h[x]=y;return h};
   if(B.motif)scatter(okB,B.motif);
+  if(B.stripes)for(let y=50;y<TH;y++)if(((y-50)>>1)%2===1)for(let x=cx-20;x<=cx+20;x++)if(okB(x,y))put(x,y,B.stripes);
+  if(B.hem){const h=hemOf(okB);for(const x in h){const X=+x,y=h[x];if(Math.abs(X-cx)>20)continue;for(let j=0;j<=2;j++)if(okB(X,y-j))put(X,y-j,j===0?tone(B.hem,2):B.hem)}}
   if(!Object.keys(T).length)return;
   const hem=hemOf(okT),fur=T.fur||"#fbfaff";
   if(T.stripes)for(let y=36;y<TH;y++)if(((y-36)>>1)%2===0)for(let x=cx-20;x<=cx+20;x++)if(inn(okT)(x,y))put(x,y,T.stripes);

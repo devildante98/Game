@@ -273,7 +273,10 @@ function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H
     return null};
   const out={key:JSON.stringify(FX),geo,w:p=>of.get(p),cf(p,c,cf0){const w=of.get(p);if(!w)return null;
     if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur),top=sc.has(p)?cut:sy1;return(y,x,z)=>y>top-.062?fc:cf0?cf0(y,x,z):c}
-    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif),q=ctr(p);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.072,q);return k?M[k-1]:cf0?cf0(y,x,z):c}}
+    if(w==="bot"){if(!(B.motif||B.hem||B.stripes)||!/^bot/.test(p.slot))return null;const M=B.motif?mc(B.motif):null,q=ctr(p),HM=B.hem?H(B.hem):null,SB=B.stripes?H(B.stripes):null;
+      const bm=[...of.keys()].filter(b=>of.get(b)==="bot"&&b.seg===p.seg),y0=ext(bm,()=>1)[0];
+      const legs=[...of.keys()].some(b=>of.get(b)==="bot"&&b.seg!=="body");
+      return(y,x,z)=>{if(HM&&(p.seg!=="body"||!legs)&&y<y0+(p.seg==="body"?.04:.05))return HM;if(SB&&Math.floor(y/.05)%2)return SB;const k=M?pat(B.motif,y,x,z,.072,q):0;return k?M[k-1]:cf0?cf0(y,x,z):c}}
     if(T.peto){const PN0=T.pin?mc(T.pin):null;if(p.slot==="bot")return p.name==="bib"&&PN0?(y,x,z)=>{const k=SHP[T.pin.s](x/.05,(y-1.15)/.05);return k?PN0[k-1]:o.tc}:()=>o.tc;
       if(p.slot==="top")return p.seg==="body"?((y,x,z)=>{const ax=Math.abs(x);return y<1.03||(z>0&&ax<.088&&y<1.255)||(ax>.062&&ax<.112&&y<1.37)?o.tc:o.ac}):()=>o.ac;if(p.slot==="topd")return()=>av3Mix(o.ac,[0,0,0],.2);return null}
     if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p),q=ctr(p);

@@ -99,12 +99,12 @@ function av3mModel(E,L,o){L=trBase(L);const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],
   // pelo rapado y barba van pintados sobre la propia cabeza (siguen su forma exacta)
   const thinH=[5,10,27].includes(L.hs)?av3Mix(sk,hc,.6):null,beardC=L.brd===1?av3Mix(sk,hc,.3):L.brd===4||L.brd===6?hc:null;
   const headCf=thinH||beardC?(y,x,z)=>{const v=(y-hcy)/hr[2],u=Math.abs(x/hr[0]),w=z/hr[1];if(beardC&&v<-.44&&w>-.02&&!(u<.27&&v>-.8))return beardC;if(thinH&&v>(w>0?-.36+w:-.36+w*.55))return thinH;return sk}:null;
-  const FX3=L._fx?trFx3(L,{TP,PB:dress?null:PC("bot"+L.bot),PS:PC("shoe"+L.shs)}):null;
+  const FX3=L._fx?trFx3(L,{tc,ac,TP,PB:dress?null:PC("bot"+L.bot),PS:PC("shoe"+L.shs)}):null;
   const put=(parts,isBase)=>{for(const p of parts){let c=COL[p.slot]||[1,0,1],cf=null;if(p.name==="head"&&headCf)cf=headCf;
       if(isBase&&p.tag){if(p.tag==="torso"&&!showTorso)continue;if(hide[p.tag])continue;if(p.tag==="foot"&&!ms.foot)continue;
         if(p.tag==="palm"&&[1,2,4].includes(L.glv))c=glc;else if(p.tag==="finger"&&[2,4].includes(L.glv))c=glc;else if(p.tag==="farm"&&L.glv===4)c=glc;else if(tights&&(p.tag==="thigh"||p.tag==="shin"||p.tag==="foot"))c=tights}
       if(stripes&&p.slot==="top"&&(p.seg==="body"||p.name.indexOf("sleeve")===0))cf=y=>Math.floor((y-.9)/.055)%2?sc2:tc;
-      let PP=p.P,NN=p.N;let II=p.I;if(FX3){const f=FX3.cf(p,c,cf);if(f){cf=f;if(!p._sd)p._sd=trFxSub(p.P,p.N,p.I);PP=p._sd.P;NN=p._sd.N;II=p._sd.I}}if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
+      let PP=p.P,NN=p.N;let II=p.I;if(FX3){const g=FX3.geo(p);if(g){PP=g.P;NN=g.N;II=g.I}const f=FX3.cf(p,c,cf);if(f){cf=f;const q=trFxSub(PP,NN,II,f,p,FX3.key+"|"+c.join(),(o&&o.lo?1:2)+(FX3.w(p)==="bot"&&!(L._fx.top&&L._fx.top.motif)?1:0));PP=q.P;NN=q.N;II=q.I}}if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
       const hM=(p.tag==="finger"||p.tag==="palm")&&(p.seg==="armL2"?MS.handL:p.seg==="armR2"?MS.handR:null);
       E.mesh(p.seg==="head"?MH:hM||MS[p.seg]||G,PP,NN,II,c,cf)}};
   const fsn=L.fs===1||L.fs===2?L.fs:0;put(PC("head"+fsn));put(PC(girl?"base_f":"base_m"),true);put(TP);if(!dress)put(PC("bot"+L.bot));put(PC("shoe"+L.shs));if(FX3&&FX3.cape)FX3.cape(E,G);
@@ -250,17 +250,36 @@ function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H
   const ext=(parts,f)=>{let a=9,b=-9;for(const p of parts||[])if(f(p))for(let i=1;i<p.P.length;i+=3){const y=p.P[i];if(y<a)a=y;if(y>b)b=y}return[a,b]};
   const [ty0,ty1]=ext(o.TP,p=>p.seg==="body"),[,sy1]=ext(o.PS,p=>/^shoe/.test(p.slot)),pmin=new Map();
   (o.TP||[]).forEach(p=>{if(p.seg==="armL2"||p.seg==="armR2")pmin.set(p,ext([p],()=>1)[0])});
-  const SHP={heart:(a,b)=>{a*=1.2;b=b*1.2+.3;const q=a*a+b*b-1;return q*q*q-a*a*b*b*b<=0?1:0},flower:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(b,a);return r<.33?2:r<.6+.38*Math.cos(5*t)?1:0},
+  const SHP={heart:(a,b)=>{a*=1.2;b=b*1.2+.3;const q=a*a+b*b-1;return q*q*q-a*a*b*b*b<=0?1:0},flower:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(b,a);return r<.34?2:r<.66+.34*Math.cos(5*t)?1:0},
     star:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(a,b);return r<.38+.6*Math.pow(Math.max(0,Math.cos(5*t)),3)?1:0},snow:(a,b)=>{const r=Math.hypot(a,b),A=Math.abs(a),Bb=Math.abs(b);return r<.95&&(A<.17||Bb<.17||Math.abs(A-Bb)<.2)?1:0},dots:(a,b)=>Math.hypot(a,b)<.6?1:0};
-  const pat=(m,y,x,z,cel)=>{const f=SHP[m.s]||SHP.dots,s=Math.atan2(x/.15,z/.1)*.125,C=cel||.072,ix=Math.round(s/C),off=(ix&1)?.5:0,iy=Math.round(y/C-off),a=(s-ix*C)/(C*.36),b=(y-(iy+off)*C)/(C*.36);return f(a,b)};
+  const CT=new Map(),ctr=p=>{if(!CT.has(p)){let x0=9,x1=-9,z0=9,z1=-9;for(let i=0;i<p.P.length;i+=3){x0=Math.min(x0,p.P[i]);x1=Math.max(x1,p.P[i]);z0=Math.min(z0,p.P[i+2]);z1=Math.max(z1,p.P[i+2])}CT.set(p,[p.seg==="body"?0:(x0+x1)/2,(z0+z1)/2,Math.max(.02,(x1-x0)/2),Math.max(.02,(z1-z0)/2)])}return CT.get(p)};
+  const pat=(m,y,x,z,cel,q)=>{const f=SHP[m.s]||SHP.dots,dx=x-(q?q[0]:0),dz=z-(q?q[1]:0),fb=!q||Math.abs(dz)/q[3]>=Math.abs(dx)/q[2],s=fb?dx+(dz<0?.5:0):dz+(dx<0?1.5:1),C=(cel||.072)*(m.s==="dots"?1.1:1.3),ix=Math.round(s/C),off=(ix&1)?.5:0,iy=Math.round(y/C-off),a=(s-ix*C)/(C*.36),b=(y-(iy+off)*C)/(C*.36);return f(a,b)};
   const by0=Math.max(.962,ty0+(T.hem?.075:.03)),fur=H(T.fur||"#fbfaff"),cuffC=H(T.cuffc||T.fur||"#fbfaff"),blk=H("#1c1424"),gold=H("#f2c84a"),mc=m=>[H(m.c),H(m.c2||"#ffd23f")];
-  const out={cf(p,c,cf0){const w=of.get(p);if(!w)return null;
-    if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur);return(y,x,z)=>y>sy1-.035?fc:cf0?cf0(y,x,z):c}
-    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.062);return k?M[k-1]:cf0?cf0(y,x,z):c}}
-    if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p);
+  // botas altas: el pantalón se mete por dentro (se quitan sus trozos bajo la caña) y la caña se ensancha lo justo para taparlo, con un borde de pelo mullido arriba
+  const tall=!!SH.bootfur,sh=[],sc=new Map();let cut=-9;
+  if(tall){(o.PS||[]).forEach(p=>{if(/^shaft/.test(p.name))sh.push(p)});cut=ext(sh,()=>1)[1];
+    for(const p of sh){let x0=9,x1=-9,z0=9,z1=-9;for(let i=0;i<p.P.length;i+=3){x0=Math.min(x0,p.P[i]);x1=Math.max(x1,p.P[i]);z0=Math.min(z0,p.P[i+2]);z1=Math.max(z1,p.P[i+2])}
+      const cx=(x0+x1)/2,cz=(z0+z1)/2;let rs=0,rp=0;for(let i=0;i<p.P.length;i+=3)if(p.P[i+1]>cut-.06)rs=Math.max(rs,Math.hypot(p.P[i]-cx,p.P[i+2]-cz));
+      for(const b of o.PB||[])if(b.seg===p.seg)for(let i=0;i<b.P.length;i+=3){const y=b.P[i+1];if(y>cut-.08&&y<cut+.03)rp=Math.max(rp,Math.hypot(b.P[i]-cx,b.P[i+2]-cz))}
+      sc.set(p,{cx,cz,k:Math.max(1.12,(rp+.012)/(rs||.08))})}}
+  const gk=p=>p._geo||(p._geo=new Map());
+  const geo=p=>{if(!tall)return null;const w=of.get(p);
+    if(w==="shoe"&&sc.has(p)){const S=sc.get(p),key=S.k.toFixed(3),G=gk(p);if(G.has(key))return G.get(key);const P2=new Float32Array(p.P);
+      for(let i=0;i<P2.length;i+=3){const y=P2[i+1],t=Math.min(1,Math.max(0,(y-(cut-.06))/.03)),k=S.k*(1+.16*t);P2[i]=S.cx+(P2[i]-S.cx)*k;P2[i+2]=S.cz+(P2[i+2]-S.cz)*k}
+      const R={P:P2,N:p.N,I:p.I};G.set(key,R);return R}
+    if(w==="bot"&&(p.seg==="legL"||p.seg==="legR")){const key="c"+cut.toFixed(3),G=gk(p);if(G.has(key))return G.get(key);const I2=[];
+      for(let k=0;k+2<p.I.length;k+=3){const a=p.P[p.I[k]*3+1],b=p.P[p.I[k+1]*3+1],c=p.P[p.I[k+2]*3+1];if(Math.max(a,b,c)>cut-.04)I2.push(p.I[k],p.I[k+1],p.I[k+2])}
+      const R={P:p.P,N:p.N,I:new Uint32Array(I2)};G.set(key,R);return R}
+    return null};
+  const out={key:JSON.stringify(FX),geo,w:p=>of.get(p),cf(p,c,cf0){const w=of.get(p);if(!w)return null;
+    if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur),top=sc.has(p)?cut:sy1;return(y,x,z)=>y>top-.062?fc:cf0?cf0(y,x,z):c}
+    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif),q=ctr(p);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.072,q);return k?M[k-1]:cf0?cf0(y,x,z):c}}
+    if(T.peto){const PN0=T.pin?mc(T.pin):null;if(p.slot==="bot")return p.name==="bib"&&PN0?(y,x,z)=>{const k=SHP[T.pin.s](x/.05,(y-1.15)/.05);return k?PN0[k-1]:o.tc}:()=>o.tc;
+      if(p.slot==="top")return p.seg==="body"?((y,x,z)=>{const ax=Math.abs(x);return y<1.03||(z>0&&ax<.088&&y<1.255)||(ax>.062&&ax<.112&&y<1.37)?o.tc:o.ac}):()=>o.ac;if(p.slot==="topd")return()=>av3Mix(o.ac,[0,0,0],.2);return null}
+    if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p),q=ctr(p);
     const M=T.motif?mc(T.motif):null,BG=T.big?mc(T.big):null,PN=T.pin?mc(T.pin):null,ST=T.stripes?H(T.stripes):null,ZG=T.zig?H(T.zig):null,BN=T.bones?H(T.bones):null,PK=T.pumpkin?H(T.pumpkin):null;
     return(y,x,z)=>{
-      if(body){if(T.hem&&y<ty0+.055)return fur;if(ZG&&y<ty0+.02+(Math.sin(Math.atan2(x,z)*9)>0?.035:0))return ZG;if(T.collar&&y>ty1-.035)return fur;
+      if(body){if(T.hem&&y<ty0+.055)return fur;if(ZG){const u=Math.atan2(x,z)*Math.hypot(x,z)/.05,w=Math.abs(u-Math.floor(u)-.5)*2;if(y<ty0+.018+.04*w)return ZG}if(T.collar&&y>ty1-.035)return fur;
         if(T.belt&&y>by0&&y<by0+.044){if(z>0&&Math.abs(x)<.034)return Math.abs(x)<.021&&y>by0+.009&&y<by0+.035?blk:gold;return blk}
         if(T.front&&z>0&&Math.abs(x)<.022)return fur;
         if(z>0&&BG){const a=x/.075,b=(y-1.19)/.075;if(SHP[T.big.s](a,b))return BG[0]}
@@ -269,13 +288,18 @@ function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H
         if(PK&&z>0){const a=x/.16,b=(y-1.15)/.16;for(const ex of[-.42,.42])if(b>.12&&b<.5&&Math.abs(a-ex)<(.5-b)*.75)return PK;if(b>-.12&&b<.08&&Math.abs(a)<(.08-b)*.6)return PK;if(b>-.6&&b<-.28&&Math.abs(a)<.62&&!(b>-.4&&(Math.floor((a+.62)*5)%2)))return PK}}
       if(fore&&T.cuff&&y<pm+.035)return cuffC;
       if(ST&&Math.floor((y-.9)/.045)%2)return ST;
-      if(M){const k=pat(T.motif,y,x,z);if(k)return M[k-1]}
+      if(M){const k=pat(T.motif,y,x,z,0,q);if(k)return M[k-1]}
       return cf0?cf0(y,x,z):c}}};
   if(T.cape){const co=H(T.cape.o),ci=H(T.cape.i);out.cape=(E,G)=>{E.lathe(G,[[1.42,.12,.09,co],[1.33,.215,.15,co],[1.0,.25,.19,co],[.6,.31,.23,co],[.585,.3,.22,av3Mix(co,[0,0,0],.3)]],22,null,Math.PI+.12,Math.PI*2-.12);
     E.lathe(G,[[1.4,.115,.085,ci],[1.33,.205,.142,ci],[1.0,.24,.18,ci],[.6,.3,.22,ci]],22,null,Math.PI+.16,Math.PI*2-.16);
     for(const s of[-1,1])E.box(m4RZ(m4T(G,s*.1,1.47,-.03),s*.3),.05,.07,.006,ci)}}
   return out}
-function trFxSub(P,N,I){const p=[],n=[],q=(A,i)=>[A[i*3],A[i*3+1],A[i*3+2]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],u=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
-  for(let k=0;k+2<I.length;k+=3){const a=q(P,I[k]),b=q(P,I[k+1]),c=q(P,I[k+2]),na=q(N,I[k]),nb=q(N,I[k+1]),nc=q(N,I[k+2]),ab=m(a,b),bc=m(b,c),ca=m(c,a),nab=u(m(na,nb)),nbc=u(m(nb,nc)),nca=u(m(nc,na));
-    for(const [x,y,z,X,Y,Z] of [[a,ab,ca,na,nab,nca],[ab,b,bc,nab,nb,nbc],[ca,bc,c,nca,nbc,nc],[ab,bc,ca,nab,nbc,nca]]){p.push(...x,...y,...z);n.push(...X,...Y,...Z)}}
-  const P2=new Float32Array(p),N2=new Float32Array(n),I2=new Uint32Array(P2.length/3);for(let i=0;i<I2.length;i++)I2[i]=i;return{P:P2,N:N2,I:I2}}
+function trFxSub(P,N,I,cf,p,key,lv){key+="|"+lv;const C=p._sdc||(p._sdc=new Map());if(C.has(key))return C.get(key);if(C.size>8)C.clear();
+  const pp=[],nn=[],q=(A,i)=>[A[i*3],A[i*3+1],A[i*3+2]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],u=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
+  const ck=v=>{const c=cf(v[1],v[0],v[2]);return c?((c[0]*255|0)<<16)+((c[1]*255|0)<<8)+(c[2]*255|0):-1};
+  const tri=(a,b,c,na,nb,nc,lv)=>{const ab=m(a,b),bc=m(b,c),ca=m(c,a);
+    if(lv>0){const k=ck(a);if(ck(b)!==k||ck(c)!==k||ck(ab)!==k||ck(bc)!==k||ck(ca)!==k||ck([(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3])!==k){
+      const nab=u(m(na,nb)),nbc=u(m(nb,nc)),nca=u(m(nc,na));tri(a,ab,ca,na,nab,nca,lv-1);tri(ab,b,bc,nab,nb,nbc,lv-1);tri(ca,bc,c,nca,nbc,nc,lv-1);tri(ab,bc,ca,nab,nbc,nca,lv-1);return}}
+    pp.push(...a,...b,...c);nn.push(...na,...nb,...nc)};
+  for(let k=0;k+2<I.length;k+=3)tri(q(P,I[k]),q(P,I[k+1]),q(P,I[k+2]),q(N,I[k]),q(N,I[k+1]),q(N,I[k+2]),lv);
+  const P2=new Float32Array(pp),N2=new Float32Array(nn),I2=new Uint32Array(P2.length/3);for(let i=0;i<I2.length;i++)I2[i]=i;const R={P:P2,N:N2,I:I2};C.set(key,R);return R}

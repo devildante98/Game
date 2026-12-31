@@ -23,7 +23,7 @@ function AV3(cv,keep){let gl=null;try{const o={antialias:true,alpha:true,premult
     gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec3 vn;varying vec3 vc;uniform vec3 L;void main(){float u=step(.01,dot(vn,vn));vec3 n=normalize(vn+vec3(0.,0.,.0001));float d=dot(n,L);float s=smoothstep(-.35,.55,d);float rim=pow(1.-max(n.z,0.),3.)*.1;vec3 lit=vc*(.66+.34*s)+vec3(rim)*s;gl_FragColor=vec4(mix(vc,lit,u),1.);}"));
     gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null}catch(e){return null}
   gl.useProgram(pr);const uM=gl.getUniformLocation(pr,"m"),uL=gl.getUniformLocation(pr,"L"),aP=gl.getAttribLocation(pr,"p"),aN=gl.getAttribLocation(pr,"n"),aC=gl.getAttribLocation(pr,"c");
-  const MAXV=260000,buf=new Float32Array(MAXV*9),vbo=gl.createBuffer();let nv=0;gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,buf.byteLength,gl.DYNAMIC_DRAW);
+  const MAXV=520000,buf=new Float32Array(MAXV*9),vbo=gl.createBuffer();let nv=0;gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,buf.byteLength,gl.DYNAMIC_DRAW);
   gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aN);gl.enableVertexAttribArray(aC);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,36,0);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,36,12);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,36,24);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   let R0=m4I();// giro del modelo (las normales se dejan en el espacio de la cámara para que la luz no gire con él)

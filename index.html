@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.71"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.72"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1798743329">
+<meta name="game-build" content="1798744679">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4401,7 +4401,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.71</small>
+    <small class="pcver">Versión 9.72</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -7522,7 +7522,7 @@ const TRX={},TRX_L=[
   ["top","Jersey de corazón",9,{tc:8},{big:{s:"heart",c:"#fbfaff"}},null,"💘 San Valentín",6e7],
   ["top","Vestido de flores",23,{tc:21},{motif:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},"f","🌸 Primavera",8e7],
   ["top","Camisa de flores",5,{tc:15,ac:27},{motif:{s:"flower",c:"#e86aa8",c2:"#fbfaff"}},null,"🌸 Primavera",6e7],
-  ["top","Peto de jardinero",13,{tc:24,ac:21},{pin:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},null,"🌸 Primavera",6e7],
+  ["top","Peto de jardinero",13,{tc:24,ac:21},{peto:1,pin:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},null,"🌸 Primavera",6e7],
   ["bot","Falda de flores",2,{bc:19},{motif:{s:"flower",c:"#e63950",c2:"#ffd23f"}},"f","🌸 Primavera",5e7],
   ["top","Camiseta de playa",6,{tc:27},{stripes:"#3f86f0"},null,"☀️ Verano",5e7],
   ["top","Vestido playero",23,{tc:14},{motif:{s:"dots",c:"#ffe25a"}},"f","☀️ Verano",7e7],
@@ -7531,7 +7531,7 @@ const TRX={},TRX_L=[
 TRX_L.forEach(([k,n,b,c,fx,sx,ev,pr])=>{const o=TRO.find(x=>x[0]===k);if(!o)return;const v=o[2].length;o[2].push(n);(TRX[k]=TRX[k]||{})[v]={b,c,fx,n};
   if(sx){TRSEX[k]=TRSEX[k]||{};TRSEX[k][v]=sx}TRSHOP.push([k,v,pr,ev])});
 // la apariencia «para dibujar»: cada prenda de evento pasa a su forma base, con sus colores y sus detalles en L._fx
-function trBase(L){if(!L||L._fx)return L;let R=null;for(const k in TRX){const e=TRX[k][L[k]];if(!e)continue;if(!R)R=Object.assign({},L,{_fx:{}});R[k]=e.b;Object.assign(R,e.c);R._fx[k]=e.fx}return R||L}
+function trBase(L){if(!L||L._fx)return L;let R=null;for(const k in TRX){const e=TRX[k][L[k]];if(!e)continue;if(!R)R=Object.assign({},L,{_fx:{}});R[k]=e.b;R._fx[k]=e.fx}return R||L}
 // detalles en el dibujo (pixel art): se pintan sobre la ropa ya dibujada
 const TRX_SP={heart:[".p.p.","ppppp","ppppp",".ppp.","..p.."],flower:[".p.","pcp",".p."],snow:["p.p.p",".ppp.","pp.pp",".ppp.","p.p.p"],star:["..p..","ppppp",".ppp.",".p.p."],dots:["pp","pp"],
   big:[".pp.pp.","ppppppp","ppppppp",".ppppp.","..ppp..","...p..."],pin:["p.p","ppp",".p."]};
@@ -7546,7 +7546,7 @@ function trFx2(FX,c){const{put,gtag,tone,back,TW,TH}=c,cx=Math.round(c.cx),T=FX.
   if(T.stripes)for(let y=36;y<TH;y++)if(((y-36)>>1)%2===0)for(let x=cx-20;x<=cx+20;x++)if(inn(okT)(x,y))put(x,y,T.stripes);
   if(T.motif)scatter(okT,T.motif);
   if(!back&&T.big)spr(TRX_SP.big,cx-3,40,inn(okT),T.big);
-  if(!back&&T.pin)spr(TRX_SP.pin,cx+3,38,inn(okT),T.pin);
+  if(!back&&T.pin&&T.peto)spr(TRX_SP.flower,cx-1,47,()=>1,T.pin);else if(!back&&T.pin)spr(TRX_SP.pin,cx+3,38,inn(okT),T.pin);
   if(T.bones){const W=T.bones,i2=inn(okT);for(let y=36;y<=54;y++)if(i2(cx,y))put(cx,y,W);
     if(!back){[38,41,44,47].forEach((y,k)=>{for(let x=cx-8+k;x<=cx+8-k;x++)if(Math.abs(x-cx)>=2&&i2(x,y))put(x,y,W)});for(let x=cx-4;x<=cx+4;x++)if(i2(x,53))put(x,53,W)}}
   if(T.pumpkin&&!back){const k=T.pumpkin,i2=inn(okT),P=(x,y,c2)=>{if(i2(x,y))put(x,y,c2||k)};
@@ -7564,7 +7564,7 @@ const trPrsItems=l=>{const r=[];Object.keys(TRLOCK).forEach(k=>{const o=TRO.find
 const TRTABS=[["c","🙂 Cara y cuerpo"],["p","💇 Pelo"],["r","👕 Ropa"],["a","🎒 Accesorios"]];
 const TRDEF={b:0,sk:1,fs:0,ey:0,ec:0,mo:0,bl:0,hs:1,hc:1,hat:1,hac:4,gl:0,top:1,tc:1,ac:9,bot:0,bc:6,sh:11,bp:1,bpc:3,shs:0,pat:0,pc:9,nk:0,nkc:0,glv:0,glc:11,blt:0,ear:0,mch:0,mcc:4,brw:0,brd:0,mk:0,mkc:0,ha:0,sck:0,sckc:9,wst:0,wsc:5,wr:0,wrc:2};
 const trN=o=>Array.isArray(o[2])?o[2].length:TRP[o[2]].length;
-const myLook=()=>Object.assign({},TRDEF,S.tr||{});
+const myLook=()=>{if(S&&S.tr&&!S.trxc){S.trxc=1;for(const k in TRX){const e=TRX[k][S.tr[k]];if(e)Object.assign(S.tr,e.c)}}return Object.assign({},TRDEF,S.tr||{})};
 const trEnc=L=>TRO.map(o=>{const v=+L[o[0]]||0;return v<36?v.toString(36):"~"+v.toString(36).padStart(2,"0")}).join("");
 function trDec(s){const L=Object.assign({},TRDEF);if(typeof s!=="string")return L;let q=0;TRO.forEach(o=>{if(q>=s.length)return;let v;if(s[q]==="~"){v=parseInt(s.substr(q+1,2),36);q+=3}else{v=parseInt(s[q],36);q++}if(v>=0&&v<trN(o))L[o[0]]=v});return L}
 function trRandom(){const L={};TRO.forEach(o=>{const n=trN(o),r=Math.random();
@@ -8118,7 +8118,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 // el aspecto se publica a los demás jugadores cuando dejas de cambiar de ropa unos segundos (cada publicación cuesta una lectura por jugador conectado)
 let _trPubT=0;function trPubSoon(){clearTimeout(_trPubT);_trPubT=setTimeout(()=>{if(typeof pvPub==="function")pvPub()},6000)}
 // (9.4.3) guardar la partida entera en cada clic hacía que el editor se trabase: ahora se guarda cuando paras de tocar
-function trSet(k,v){S.tr=Object.assign(myLook(),{[k]:v});clearTimeout(trSet.t);trSet.t=setTimeout(()=>{try{save()}catch(e){}},700);trUI.fast=1;trUI();trPubSoon()}
+function trSet(k,v){const L0=myLook(),e=TRX[k]&&TRX[k][v];S.tr=Object.assign(L0,{[k]:v},e&&L0[k]!==v?e.c:{});clearTimeout(trSet.t);trSet.t=setTimeout(()=>{try{save()}catch(e){}},700);trUI.fast=1;trUI();trPubSoon()}
 addEventListener("pagehide",()=>{if(trSet.t){clearTimeout(trSet.t);trSet.t=0;try{save()}catch(e){}}});
 async function trDemo(){
   // el lanzamiento se ve en el muñeco «En combate», de espaldas (como en los combates); los del mapa no cambian
@@ -9372,8 +9372,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.71";
+const GAME_VER="9.72";
 const NEWS=[
+{v:"2026-12-31-972",ver:"9.72",at:"2026-12-31T20:17",t:"Ropa de evento arreglada y con más detalle",tt:"Gorro, botas y colores",l:["Arreglado: con algunas prendas nuevas, el gorro (y a veces el pelo) se veía cortado o deformado en el entrenador 3D.","Botas de Papá Noel rehechas: el pantalón se mete por dentro de la bota, la caña es más ancha y tiene un borde de pelo blanco mullido arriba.","Ahora puedes cambiar el color de todas las prendas de evento (la bota, el traje, el vestido…). Al ponértelas salen con su color de siempre y luego eliges el que quieras.","Estampados más grandes y nítidos (copos, corazones, estrellas, flores), sin deformarse por la espalda ni por las mangas, y el bajo en zigzag es ahora un zigzag de verdad.","El peto de jardinero en 3D se ve igual que en el dibujo: peto y tirantes de su color, camiseta debajo y la flor en el centro."]},
 {v:"2026-12-31-971",ver:"9.71",at:"2026-12-31T19:55",t:"Mucha más ropa en la Tienda de Evento",tt:"21 prendas de temporada nuevas",l:["🎄 Navidad (ya a la venta, hasta el 6 de enero): traje de Papá Noel, vestido de Mamá Noel, disfraz de elfo, jersey navideño con copos, abrigo de invierno con pelo y botas de Papá Noel.","🎃 Halloween: disfraz de esqueleto, traje de vampiro con capa, vestido de bruja con estrellas y jersey de calabaza.","💘 San Valentín: vestido y camisa de corazones, jersey de corazón y traje de San Valentín.","🌸 Primavera: vestido, camisa y falda de flores y peto de jardinero.","☀️ Verano: camiseta de playa, vestido playero y bañador hawaiano.","Cada prenda se ve con todos sus detalles en tu entrenador 3D, en combate, en el mapa y en tu tarjeta. Lo de cada evento solo se vende durante ese evento, y lo que compras es tuyo para siempre."]},
 {v:"2026-12-27-970",ver:"9.70",at:"2026-12-27T15:20",t:"Arreglado el regalo de cumpleaños",tt:"Arreglo",l:["Al abrir el regalo de cumpleaños, el servidor podía rechazar el guardado por «demasiados tickets de premios». Ya lo reconoce como un premio de verdad y se guarda bien.","Si te pasó, vuelve a cargar tu partida: el regalo de cumpleaños te saldrá otra vez para abrirlo (dentro de los 6 días siguientes a tu cumpleaños)."]},
 {v:"2026-12-26-969",ver:"9.69",at:"2026-12-26T20:48",t:"Menú bien visto en el móvil",tt:"Arreglo",l:["En el móvil, los primeros menús de la cuadrícula ya no se cortan por arriba: empieza desde arriba del todo y se desliza para ver el resto.","Con el menú o una ventana abiertos en el móvil, el reloj se esconde para no tapar los botones ni los títulos."]},
@@ -9973,7 +9974,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1798743329";
+const GAME_B="1798744679";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -22280,7 +22281,7 @@ function AV3(cv,keep){let gl=null;try{const o={antialias:true,alpha:true,premult
     gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision mediump float;varying vec3 vn;varying vec3 vc;uniform vec3 L;void main(){float u=step(.01,dot(vn,vn));vec3 n=normalize(vn+vec3(0.,0.,.0001));float d=dot(n,L);float s=smoothstep(-.35,.55,d);float rim=pow(1.-max(n.z,0.),3.)*.1;vec3 lit=vc*(.66+.34*s)+vec3(rim)*s;gl_FragColor=vec4(mix(vc,lit,u),1.);}"));
     gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null}catch(e){return null}
   gl.useProgram(pr);const uM=gl.getUniformLocation(pr,"m"),uL=gl.getUniformLocation(pr,"L"),aP=gl.getAttribLocation(pr,"p"),aN=gl.getAttribLocation(pr,"n"),aC=gl.getAttribLocation(pr,"c");
-  const MAXV=260000,buf=new Float32Array(MAXV*9),vbo=gl.createBuffer();let nv=0;gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,buf.byteLength,gl.DYNAMIC_DRAW);
+  const MAXV=520000,buf=new Float32Array(MAXV*9),vbo=gl.createBuffer();let nv=0;gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferData(gl.ARRAY_BUFFER,buf.byteLength,gl.DYNAMIC_DRAW);
   gl.enableVertexAttribArray(aP);gl.enableVertexAttribArray(aN);gl.enableVertexAttribArray(aC);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,36,0);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,36,12);gl.vertexAttribPointer(aC,3,gl.FLOAT,false,36,24);
   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
   let R0=m4I();// giro del modelo (las normales se dejan en el espacio de la cámara para que la luz no gire con él)
@@ -22769,12 +22770,12 @@ function av3mModel(E,L,o){L=trBase(L);const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],
   // pelo rapado y barba van pintados sobre la propia cabeza (siguen su forma exacta)
   const thinH=[5,10,27].includes(L.hs)?av3Mix(sk,hc,.6):null,beardC=L.brd===1?av3Mix(sk,hc,.3):L.brd===4||L.brd===6?hc:null;
   const headCf=thinH||beardC?(y,x,z)=>{const v=(y-hcy)/hr[2],u=Math.abs(x/hr[0]),w=z/hr[1];if(beardC&&v<-.44&&w>-.02&&!(u<.27&&v>-.8))return beardC;if(thinH&&v>(w>0?-.36+w:-.36+w*.55))return thinH;return sk}:null;
-  const FX3=L._fx?trFx3(L,{TP,PB:dress?null:PC("bot"+L.bot),PS:PC("shoe"+L.shs)}):null;
+  const FX3=L._fx?trFx3(L,{tc,ac,TP,PB:dress?null:PC("bot"+L.bot),PS:PC("shoe"+L.shs)}):null;
   const put=(parts,isBase)=>{for(const p of parts){let c=COL[p.slot]||[1,0,1],cf=null;if(p.name==="head"&&headCf)cf=headCf;
       if(isBase&&p.tag){if(p.tag==="torso"&&!showTorso)continue;if(hide[p.tag])continue;if(p.tag==="foot"&&!ms.foot)continue;
         if(p.tag==="palm"&&[1,2,4].includes(L.glv))c=glc;else if(p.tag==="finger"&&[2,4].includes(L.glv))c=glc;else if(p.tag==="farm"&&L.glv===4)c=glc;else if(tights&&(p.tag==="thigh"||p.tag==="shin"||p.tag==="foot"))c=tights}
       if(stripes&&p.slot==="top"&&(p.seg==="body"||p.name.indexOf("sleeve")===0))cf=y=>Math.floor((y-.9)/.055)%2?sc2:tc;
-      let PP=p.P,NN=p.N;let II=p.I;if(FX3){const f=FX3.cf(p,c,cf);if(f){cf=f;if(!p._sd)p._sd=trFxSub(p.P,p.N,p.I);PP=p._sd.P;NN=p._sd.N;II=p._sd.I}}if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
+      let PP=p.P,NN=p.N;let II=p.I;if(FX3){const g=FX3.geo(p);if(g){PP=g.P;NN=g.N;II=g.I}const f=FX3.cf(p,c,cf);if(f){cf=f;const q=trFxSub(PP,NN,II,f,p,FX3.key+"|"+c.join(),(o&&o.lo?1:2)+(FX3.w(p)==="bot"&&!(L._fx.top&&L._fx.top.motif)?1:0));PP=q.P;NN=q.N;II=q.I}}if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
       const hM=(p.tag==="finger"||p.tag==="palm")&&(p.seg==="armL2"?MS.handL:p.seg==="armR2"?MS.handR:null);
       E.mesh(p.seg==="head"?MH:hM||MS[p.seg]||G,PP,NN,II,c,cf)}};
   const fsn=L.fs===1||L.fs===2?L.fs:0;put(PC("head"+fsn));put(PC(girl?"base_f":"base_m"),true);put(TP);if(!dress)put(PC("bot"+L.bot));put(PC("shoe"+L.shs));if(FX3&&FX3.cape)FX3.cape(E,G);
@@ -22920,17 +22921,36 @@ function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H
   const ext=(parts,f)=>{let a=9,b=-9;for(const p of parts||[])if(f(p))for(let i=1;i<p.P.length;i+=3){const y=p.P[i];if(y<a)a=y;if(y>b)b=y}return[a,b]};
   const [ty0,ty1]=ext(o.TP,p=>p.seg==="body"),[,sy1]=ext(o.PS,p=>/^shoe/.test(p.slot)),pmin=new Map();
   (o.TP||[]).forEach(p=>{if(p.seg==="armL2"||p.seg==="armR2")pmin.set(p,ext([p],()=>1)[0])});
-  const SHP={heart:(a,b)=>{a*=1.2;b=b*1.2+.3;const q=a*a+b*b-1;return q*q*q-a*a*b*b*b<=0?1:0},flower:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(b,a);return r<.33?2:r<.6+.38*Math.cos(5*t)?1:0},
+  const SHP={heart:(a,b)=>{a*=1.2;b=b*1.2+.3;const q=a*a+b*b-1;return q*q*q-a*a*b*b*b<=0?1:0},flower:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(b,a);return r<.34?2:r<.66+.34*Math.cos(5*t)?1:0},
     star:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(a,b);return r<.38+.6*Math.pow(Math.max(0,Math.cos(5*t)),3)?1:0},snow:(a,b)=>{const r=Math.hypot(a,b),A=Math.abs(a),Bb=Math.abs(b);return r<.95&&(A<.17||Bb<.17||Math.abs(A-Bb)<.2)?1:0},dots:(a,b)=>Math.hypot(a,b)<.6?1:0};
-  const pat=(m,y,x,z,cel)=>{const f=SHP[m.s]||SHP.dots,s=Math.atan2(x/.15,z/.1)*.125,C=cel||.072,ix=Math.round(s/C),off=(ix&1)?.5:0,iy=Math.round(y/C-off),a=(s-ix*C)/(C*.36),b=(y-(iy+off)*C)/(C*.36);return f(a,b)};
+  const CT=new Map(),ctr=p=>{if(!CT.has(p)){let x0=9,x1=-9,z0=9,z1=-9;for(let i=0;i<p.P.length;i+=3){x0=Math.min(x0,p.P[i]);x1=Math.max(x1,p.P[i]);z0=Math.min(z0,p.P[i+2]);z1=Math.max(z1,p.P[i+2])}CT.set(p,[p.seg==="body"?0:(x0+x1)/2,(z0+z1)/2,Math.max(.02,(x1-x0)/2),Math.max(.02,(z1-z0)/2)])}return CT.get(p)};
+  const pat=(m,y,x,z,cel,q)=>{const f=SHP[m.s]||SHP.dots,dx=x-(q?q[0]:0),dz=z-(q?q[1]:0),fb=!q||Math.abs(dz)/q[3]>=Math.abs(dx)/q[2],s=fb?dx+(dz<0?.5:0):dz+(dx<0?1.5:1),C=(cel||.072)*(m.s==="dots"?1.1:1.3),ix=Math.round(s/C),off=(ix&1)?.5:0,iy=Math.round(y/C-off),a=(s-ix*C)/(C*.36),b=(y-(iy+off)*C)/(C*.36);return f(a,b)};
   const by0=Math.max(.962,ty0+(T.hem?.075:.03)),fur=H(T.fur||"#fbfaff"),cuffC=H(T.cuffc||T.fur||"#fbfaff"),blk=H("#1c1424"),gold=H("#f2c84a"),mc=m=>[H(m.c),H(m.c2||"#ffd23f")];
-  const out={cf(p,c,cf0){const w=of.get(p);if(!w)return null;
-    if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur);return(y,x,z)=>y>sy1-.035?fc:cf0?cf0(y,x,z):c}
-    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.062);return k?M[k-1]:cf0?cf0(y,x,z):c}}
-    if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p);
+  // botas altas: el pantalón se mete por dentro (se quitan sus trozos bajo la caña) y la caña se ensancha lo justo para taparlo, con un borde de pelo mullido arriba
+  const tall=!!SH.bootfur,sh=[],sc=new Map();let cut=-9;
+  if(tall){(o.PS||[]).forEach(p=>{if(/^shaft/.test(p.name))sh.push(p)});cut=ext(sh,()=>1)[1];
+    for(const p of sh){let x0=9,x1=-9,z0=9,z1=-9;for(let i=0;i<p.P.length;i+=3){x0=Math.min(x0,p.P[i]);x1=Math.max(x1,p.P[i]);z0=Math.min(z0,p.P[i+2]);z1=Math.max(z1,p.P[i+2])}
+      const cx=(x0+x1)/2,cz=(z0+z1)/2;let rs=0,rp=0;for(let i=0;i<p.P.length;i+=3)if(p.P[i+1]>cut-.06)rs=Math.max(rs,Math.hypot(p.P[i]-cx,p.P[i+2]-cz));
+      for(const b of o.PB||[])if(b.seg===p.seg)for(let i=0;i<b.P.length;i+=3){const y=b.P[i+1];if(y>cut-.08&&y<cut+.03)rp=Math.max(rp,Math.hypot(b.P[i]-cx,b.P[i+2]-cz))}
+      sc.set(p,{cx,cz,k:Math.max(1.12,(rp+.012)/(rs||.08))})}}
+  const gk=p=>p._geo||(p._geo=new Map());
+  const geo=p=>{if(!tall)return null;const w=of.get(p);
+    if(w==="shoe"&&sc.has(p)){const S=sc.get(p),key=S.k.toFixed(3),G=gk(p);if(G.has(key))return G.get(key);const P2=new Float32Array(p.P);
+      for(let i=0;i<P2.length;i+=3){const y=P2[i+1],t=Math.min(1,Math.max(0,(y-(cut-.06))/.03)),k=S.k*(1+.16*t);P2[i]=S.cx+(P2[i]-S.cx)*k;P2[i+2]=S.cz+(P2[i+2]-S.cz)*k}
+      const R={P:P2,N:p.N,I:p.I};G.set(key,R);return R}
+    if(w==="bot"&&(p.seg==="legL"||p.seg==="legR")){const key="c"+cut.toFixed(3),G=gk(p);if(G.has(key))return G.get(key);const I2=[];
+      for(let k=0;k+2<p.I.length;k+=3){const a=p.P[p.I[k]*3+1],b=p.P[p.I[k+1]*3+1],c=p.P[p.I[k+2]*3+1];if(Math.max(a,b,c)>cut-.04)I2.push(p.I[k],p.I[k+1],p.I[k+2])}
+      const R={P:p.P,N:p.N,I:new Uint32Array(I2)};G.set(key,R);return R}
+    return null};
+  const out={key:JSON.stringify(FX),geo,w:p=>of.get(p),cf(p,c,cf0){const w=of.get(p);if(!w)return null;
+    if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur),top=sc.has(p)?cut:sy1;return(y,x,z)=>y>top-.062?fc:cf0?cf0(y,x,z):c}
+    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif),q=ctr(p);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.072,q);return k?M[k-1]:cf0?cf0(y,x,z):c}}
+    if(T.peto){const PN0=T.pin?mc(T.pin):null;if(p.slot==="bot")return p.name==="bib"&&PN0?(y,x,z)=>{const k=SHP[T.pin.s](x/.05,(y-1.15)/.05);return k?PN0[k-1]:o.tc}:()=>o.tc;
+      if(p.slot==="top")return p.seg==="body"?((y,x,z)=>{const ax=Math.abs(x);return y<1.03||(z>0&&ax<.088&&y<1.255)||(ax>.062&&ax<.112&&y<1.37)?o.tc:o.ac}):()=>o.ac;if(p.slot==="topd")return()=>av3Mix(o.ac,[0,0,0],.2);return null}
+    if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p),q=ctr(p);
     const M=T.motif?mc(T.motif):null,BG=T.big?mc(T.big):null,PN=T.pin?mc(T.pin):null,ST=T.stripes?H(T.stripes):null,ZG=T.zig?H(T.zig):null,BN=T.bones?H(T.bones):null,PK=T.pumpkin?H(T.pumpkin):null;
     return(y,x,z)=>{
-      if(body){if(T.hem&&y<ty0+.055)return fur;if(ZG&&y<ty0+.02+(Math.sin(Math.atan2(x,z)*9)>0?.035:0))return ZG;if(T.collar&&y>ty1-.035)return fur;
+      if(body){if(T.hem&&y<ty0+.055)return fur;if(ZG){const u=Math.atan2(x,z)*Math.hypot(x,z)/.05,w=Math.abs(u-Math.floor(u)-.5)*2;if(y<ty0+.018+.04*w)return ZG}if(T.collar&&y>ty1-.035)return fur;
         if(T.belt&&y>by0&&y<by0+.044){if(z>0&&Math.abs(x)<.034)return Math.abs(x)<.021&&y>by0+.009&&y<by0+.035?blk:gold;return blk}
         if(T.front&&z>0&&Math.abs(x)<.022)return fur;
         if(z>0&&BG){const a=x/.075,b=(y-1.19)/.075;if(SHP[T.big.s](a,b))return BG[0]}
@@ -22939,16 +22959,21 @@ function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H
         if(PK&&z>0){const a=x/.16,b=(y-1.15)/.16;for(const ex of[-.42,.42])if(b>.12&&b<.5&&Math.abs(a-ex)<(.5-b)*.75)return PK;if(b>-.12&&b<.08&&Math.abs(a)<(.08-b)*.6)return PK;if(b>-.6&&b<-.28&&Math.abs(a)<.62&&!(b>-.4&&(Math.floor((a+.62)*5)%2)))return PK}}
       if(fore&&T.cuff&&y<pm+.035)return cuffC;
       if(ST&&Math.floor((y-.9)/.045)%2)return ST;
-      if(M){const k=pat(T.motif,y,x,z);if(k)return M[k-1]}
+      if(M){const k=pat(T.motif,y,x,z,0,q);if(k)return M[k-1]}
       return cf0?cf0(y,x,z):c}}};
   if(T.cape){const co=H(T.cape.o),ci=H(T.cape.i);out.cape=(E,G)=>{E.lathe(G,[[1.42,.12,.09,co],[1.33,.215,.15,co],[1.0,.25,.19,co],[.6,.31,.23,co],[.585,.3,.22,av3Mix(co,[0,0,0],.3)]],22,null,Math.PI+.12,Math.PI*2-.12);
     E.lathe(G,[[1.4,.115,.085,ci],[1.33,.205,.142,ci],[1.0,.24,.18,ci],[.6,.3,.22,ci]],22,null,Math.PI+.16,Math.PI*2-.16);
     for(const s of[-1,1])E.box(m4RZ(m4T(G,s*.1,1.47,-.03),s*.3),.05,.07,.006,ci)}}
   return out}
-function trFxSub(P,N,I){const p=[],n=[],q=(A,i)=>[A[i*3],A[i*3+1],A[i*3+2]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],u=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
-  for(let k=0;k+2<I.length;k+=3){const a=q(P,I[k]),b=q(P,I[k+1]),c=q(P,I[k+2]),na=q(N,I[k]),nb=q(N,I[k+1]),nc=q(N,I[k+2]),ab=m(a,b),bc=m(b,c),ca=m(c,a),nab=u(m(na,nb)),nbc=u(m(nb,nc)),nca=u(m(nc,na));
-    for(const [x,y,z,X,Y,Z] of [[a,ab,ca,na,nab,nca],[ab,b,bc,nab,nb,nbc],[ca,bc,c,nca,nbc,nc],[ab,bc,ca,nab,nbc,nca]]){p.push(...x,...y,...z);n.push(...X,...Y,...Z)}}
-  const P2=new Float32Array(p),N2=new Float32Array(n),I2=new Uint32Array(P2.length/3);for(let i=0;i<I2.length;i++)I2[i]=i;return{P:P2,N:N2,I:I2}}
+function trFxSub(P,N,I,cf,p,key,lv){key+="|"+lv;const C=p._sdc||(p._sdc=new Map());if(C.has(key))return C.get(key);if(C.size>8)C.clear();
+  const pp=[],nn=[],q=(A,i)=>[A[i*3],A[i*3+1],A[i*3+2]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],u=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
+  const ck=v=>{const c=cf(v[1],v[0],v[2]);return c?((c[0]*255|0)<<16)+((c[1]*255|0)<<8)+(c[2]*255|0):-1};
+  const tri=(a,b,c,na,nb,nc,lv)=>{const ab=m(a,b),bc=m(b,c),ca=m(c,a);
+    if(lv>0){const k=ck(a);if(ck(b)!==k||ck(c)!==k||ck(ab)!==k||ck(bc)!==k||ck(ca)!==k||ck([(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3,(a[2]+b[2]+c[2])/3])!==k){
+      const nab=u(m(na,nb)),nbc=u(m(nb,nc)),nca=u(m(nc,na));tri(a,ab,ca,na,nab,nca,lv-1);tri(ab,b,bc,nab,nb,nbc,lv-1);tri(ca,bc,c,nca,nbc,nc,lv-1);tri(ab,bc,ca,nab,nbc,nca,lv-1);return}}
+    pp.push(...a,...b,...c);nn.push(...na,...nb,...nc)};
+  for(let k=0;k+2<I.length;k+=3)tri(q(P,I[k]),q(P,I[k+1]),q(P,I[k+2]),q(N,I[k]),q(N,I[k+1]),q(N,I[k+2]),lv);
+  const P2=new Float32Array(pp),N2=new Float32Array(nn),I2=new Uint32Array(P2.length/3);for(let i=0;i<I2.length;i++)I2[i]=i;const R={P:P2,N:N2,I:I2};C.set(key,R);return R}
 
 // =====================================================================================
 // TIRADAS Y MEJORAS EN EL SERVIDOR (versión 7.2)
@@ -30210,7 +30235,7 @@ const GUIA=[
  {k:"trn",ic:"🧑",n:"Tu entrenador",d:"Aspecto, tarjeta, vitrina, aspectos de Poké Ball y base secreta.",steps:[
   {go:"h:trn/trP",t:"🧑 Tu entrenador",d:"Personaliza cara, pelo, ropa y accesorios. Sale en tus combates y los demás lo ven en el PVP. Guarda hasta 5 conjuntos."},
   {go:"h:trn/myCardP",since:"9.64",t:"🪪 Mi tarjeta",d:"Así ven tu perfil los demás. Elige una pose, animada o fija. Las animadas (Saludar, ¡Victoria!, Lanzar Poké Ball, Señalar, Bailar y Pensativo) se mueven con naturalidad: el codo y la mano siguen al hombro, la cabeza acompaña y el cuerpo gira y bota con el gesto."},
-  {go:"h:trn/trShopP",since:"9.71",t:"🛍️ Tienda de Evento",d:"Ropa, fondos y marcos animados para tu tarjeta y títulos. En cada evento hay disfraces y ropa típica: en <b>Navidad</b>, el traje de Papá Noel, el vestido de Mamá Noel, el disfraz de elfo, el jersey navideño, el abrigo con pelo y las botas de Papá Noel; en <b>Halloween</b>, esqueleto, vampiro con capa, bruja y calabaza; en <b>San Valentín</b>, ropa de corazones; en <b>Primavera</b>, de flores; y en <b>Verano</b>, ropa de playa. Lo de temporada solo se vende durante su evento, y lo que compras es tuyo para siempre."},
+  {go:"h:trn/trShopP",since:"9.72",t:"🛍️ Tienda de Evento",d:"Ropa, fondos y marcos animados para tu tarjeta y títulos. En cada evento hay disfraces y ropa típica: en <b>Navidad</b>, el traje de Papá Noel, el vestido de Mamá Noel, el disfraz de elfo, el jersey navideño, el abrigo con pelo y las botas de Papá Noel; en <b>Halloween</b>, esqueleto, vampiro con capa, bruja y calabaza; en <b>San Valentín</b>, ropa de corazones; en <b>Primavera</b>, de flores; y en <b>Verano</b>, ropa de playa. Puedes cambiarles el color como al resto de la ropa. Lo de temporada solo se vende durante su evento, y lo que compras es tuyo para siempre."},
   {go:"h:trn/trAchP",t:"🏆 Logros conseguidos",d:"Los logros que ya has reclamado."},
   {go:"h:trn/shwP",t:"🖼️ Vitrina y estadísticas",d:"Elige los 3 Pokémon y el título que verán los demás, y mira todas tus estadísticas."},
   {go:"h:trn/diaP",t:"📔 Diario",d:"Tus grandes momentos se apuntan solos: primeros variocolores y legendarios, medallas, Liga, récords… y puedes compartirlos."},
@@ -30703,7 +30728,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.71";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.72";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

@@ -72,7 +72,7 @@ const TRX={},TRX_L=[
   ["top","Jersey de corazón",9,{tc:8},{big:{s:"heart",c:"#fbfaff"}},null,"💘 San Valentín",6e7],
   ["top","Vestido de flores",23,{tc:21},{motif:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},"f","🌸 Primavera",8e7],
   ["top","Camisa de flores",5,{tc:15,ac:27},{motif:{s:"flower",c:"#e86aa8",c2:"#fbfaff"}},null,"🌸 Primavera",6e7],
-  ["top","Peto de jardinero",13,{tc:24,ac:21},{pin:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},null,"🌸 Primavera",6e7],
+  ["top","Peto de jardinero",13,{tc:24,ac:21},{peto:1,pin:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},null,"🌸 Primavera",6e7],
   ["bot","Falda de flores",2,{bc:19},{motif:{s:"flower",c:"#e63950",c2:"#ffd23f"}},"f","🌸 Primavera",5e7],
   ["top","Camiseta de playa",6,{tc:27},{stripes:"#3f86f0"},null,"☀️ Verano",5e7],
   ["top","Vestido playero",23,{tc:14},{motif:{s:"dots",c:"#ffe25a"}},"f","☀️ Verano",7e7],
@@ -81,7 +81,7 @@ const TRX={},TRX_L=[
 TRX_L.forEach(([k,n,b,c,fx,sx,ev,pr])=>{const o=TRO.find(x=>x[0]===k);if(!o)return;const v=o[2].length;o[2].push(n);(TRX[k]=TRX[k]||{})[v]={b,c,fx,n};
   if(sx){TRSEX[k]=TRSEX[k]||{};TRSEX[k][v]=sx}TRSHOP.push([k,v,pr,ev])});
 // la apariencia «para dibujar»: cada prenda de evento pasa a su forma base, con sus colores y sus detalles en L._fx
-function trBase(L){if(!L||L._fx)return L;let R=null;for(const k in TRX){const e=TRX[k][L[k]];if(!e)continue;if(!R)R=Object.assign({},L,{_fx:{}});R[k]=e.b;Object.assign(R,e.c);R._fx[k]=e.fx}return R||L}
+function trBase(L){if(!L||L._fx)return L;let R=null;for(const k in TRX){const e=TRX[k][L[k]];if(!e)continue;if(!R)R=Object.assign({},L,{_fx:{}});R[k]=e.b;R._fx[k]=e.fx}return R||L}
 // detalles en el dibujo (pixel art): se pintan sobre la ropa ya dibujada
 const TRX_SP={heart:[".p.p.","ppppp","ppppp",".ppp.","..p.."],flower:[".p.","pcp",".p."],snow:["p.p.p",".ppp.","pp.pp",".ppp.","p.p.p"],star:["..p..","ppppp",".ppp.",".p.p."],dots:["pp","pp"],
   big:[".pp.pp.","ppppppp","ppppppp",".ppppp.","..ppp..","...p..."],pin:["p.p","ppp",".p."]};
@@ -96,7 +96,7 @@ function trFx2(FX,c){const{put,gtag,tone,back,TW,TH}=c,cx=Math.round(c.cx),T=FX.
   if(T.stripes)for(let y=36;y<TH;y++)if(((y-36)>>1)%2===0)for(let x=cx-20;x<=cx+20;x++)if(inn(okT)(x,y))put(x,y,T.stripes);
   if(T.motif)scatter(okT,T.motif);
   if(!back&&T.big)spr(TRX_SP.big,cx-3,40,inn(okT),T.big);
-  if(!back&&T.pin)spr(TRX_SP.pin,cx+3,38,inn(okT),T.pin);
+  if(!back&&T.pin&&T.peto)spr(TRX_SP.flower,cx-1,47,()=>1,T.pin);else if(!back&&T.pin)spr(TRX_SP.pin,cx+3,38,inn(okT),T.pin);
   if(T.bones){const W=T.bones,i2=inn(okT);for(let y=36;y<=54;y++)if(i2(cx,y))put(cx,y,W);
     if(!back){[38,41,44,47].forEach((y,k)=>{for(let x=cx-8+k;x<=cx+8-k;x++)if(Math.abs(x-cx)>=2&&i2(x,y))put(x,y,W)});for(let x=cx-4;x<=cx+4;x++)if(i2(x,53))put(x,53,W)}}
   if(T.pumpkin&&!back){const k=T.pumpkin,i2=inn(okT),P=(x,y,c2)=>{if(i2(x,y))put(x,y,c2||k)};
@@ -114,7 +114,7 @@ const trPrsItems=l=>{const r=[];Object.keys(TRLOCK).forEach(k=>{const o=TRO.find
 const TRTABS=[["c","🙂 Cara y cuerpo"],["p","💇 Pelo"],["r","👕 Ropa"],["a","🎒 Accesorios"]];
 const TRDEF={b:0,sk:1,fs:0,ey:0,ec:0,mo:0,bl:0,hs:1,hc:1,hat:1,hac:4,gl:0,top:1,tc:1,ac:9,bot:0,bc:6,sh:11,bp:1,bpc:3,shs:0,pat:0,pc:9,nk:0,nkc:0,glv:0,glc:11,blt:0,ear:0,mch:0,mcc:4,brw:0,brd:0,mk:0,mkc:0,ha:0,sck:0,sckc:9,wst:0,wsc:5,wr:0,wrc:2};
 const trN=o=>Array.isArray(o[2])?o[2].length:TRP[o[2]].length;
-const myLook=()=>Object.assign({},TRDEF,S.tr||{});
+const myLook=()=>{if(S&&S.tr&&!S.trxc){S.trxc=1;for(const k in TRX){const e=TRX[k][S.tr[k]];if(e)Object.assign(S.tr,e.c)}}return Object.assign({},TRDEF,S.tr||{})};
 const trEnc=L=>TRO.map(o=>{const v=+L[o[0]]||0;return v<36?v.toString(36):"~"+v.toString(36).padStart(2,"0")}).join("");
 function trDec(s){const L=Object.assign({},TRDEF);if(typeof s!=="string")return L;let q=0;TRO.forEach(o=>{if(q>=s.length)return;let v;if(s[q]==="~"){v=parseInt(s.substr(q+1,2),36);q+=3}else{v=parseInt(s[q],36);q++}if(v>=0&&v<trN(o))L[o[0]]=v});return L}
 function trRandom(){const L={};TRO.forEach(o=>{const n=trN(o),r=Math.random();
@@ -668,7 +668,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 // el aspecto se publica a los demás jugadores cuando dejas de cambiar de ropa unos segundos (cada publicación cuesta una lectura por jugador conectado)
 let _trPubT=0;function trPubSoon(){clearTimeout(_trPubT);_trPubT=setTimeout(()=>{if(typeof pvPub==="function")pvPub()},6000)}
 // (9.4.3) guardar la partida entera en cada clic hacía que el editor se trabase: ahora se guarda cuando paras de tocar
-function trSet(k,v){S.tr=Object.assign(myLook(),{[k]:v});clearTimeout(trSet.t);trSet.t=setTimeout(()=>{try{save()}catch(e){}},700);trUI.fast=1;trUI();trPubSoon()}
+function trSet(k,v){const L0=myLook(),e=TRX[k]&&TRX[k][v];S.tr=Object.assign(L0,{[k]:v},e&&L0[k]!==v?e.c:{});clearTimeout(trSet.t);trSet.t=setTimeout(()=>{try{save()}catch(e){}},700);trUI.fast=1;trUI();trPubSoon()}
 addEventListener("pagehide",()=>{if(trSet.t){clearTimeout(trSet.t);trSet.t=0;try{save()}catch(e){}}});
 async function trDemo(){
   // el lanzamiento se ve en el muñeco «En combate», de espaldas (como en los combates); los del mapa no cambian

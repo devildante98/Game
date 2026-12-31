@@ -70,7 +70,7 @@ const TXN_ROW={d:0,l:1,r:2,u:3};
   // faldas largas, botas, calcetines, barba, boca, mejillas, maquillaje, mechas, adornos del pelo y pendientes.
   const OPEN=[1,8,11,12,15,18,19,25,27,28],LONGSL=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28],NOSL=[3,6,10,13,23],COAT=[8,12],
     BOOT={1:1,4:2,5:1,6:1,7:2,11:1},HATBARE=[0,5,6,7,12,13,14,16,21,26,27,29,32,33,35,37,38,41,44];
-  ovSprite=function(code){if(OVS[code])return OVS[code];const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0],CL=i=>P("cl",i);
+  ovSprite=function(code){if(OVS[code])return OVS[code];const L=trBase(trDec(code)),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0],CL=i=>P("cl",i);
   const C={sk:P("skin",L.sk),hc:P("hair",L.hc),tc:CL(L.tc),ac:CL(L.ac),bc:CL(L.bc),sh:CL(L.sh),ht:CL(L.hac),bp:CL(L.bpc),ey:P("eye",L.ec),
     nk:CL(L.nkc),gv:CL(L.glc),wr:CL(L.wrc),pc:CL(L.pc),sc:CL(L.sckc),ws:CL(L.wsc),mk:CL(L.mkc),mc:P("hair",L.mcc)};
   // (9.6.3) entrenadores con imagen de combate de la saga: pelo y ropa con los colores sacados de esa imagen

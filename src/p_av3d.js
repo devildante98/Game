@@ -210,7 +210,7 @@ function av3Hat(E,L,C){const{HM,hrx,hry,hrz,hac,hc,ac,hk}=C,W=[1,1,1],dk=(c,k)=>
 // Proporciones de figura de la saga: cabeza grande (unas 5 cabezas de alto), cuerpo robusto, ropa holgada y manos y
 // zapatillas grandes. o.pose: i quieto · t preparando el lanzamiento · m brazo arriba · u lanzando · f después de lanzar ·
 // w victoria · l derrota.
-function av3Model(E,L,o){const P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),chibi=!!o.chibi,wk=o.walk||0,I=chibi?new Float32Array([1.1,0,0,0,0,.6,0,0,0,0,1.1,0,0,0,0,1]):m4I(),T=(x,y,z)=>m4T(I,x,y,z);
+function av3Model(E,L,o){L=trBase(L);const P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),chibi=!!o.chibi,wk=o.walk||0,I=chibi?new Float32Array([1.1,0,0,0,0,.6,0,0,0,0,1.1,0,0,0,0,1]):m4I(),T=(x,y,z)=>m4T(I,x,y,z);
   const sk=P("skin",L.sk),hc=P("hair",L.hc),ec=P("eye",L.ec),tc=P("cl",L.tc),ac=P("cl",L.ac),bc=P("cl",L.bc),shc=P("cl",L.sh),hac=P("cl",L.hac),bpc=P("cl",L.bpc),nkc=P("cl",L.nkc),glc=P("cl",L.glc),pcc=P("cl",L.pc),sckc=P("cl",L.sckc),wrc=P("cl",L.wrc);
   const girl=L.b===1,t=o.t||0,br=Math.sin(t*1.6)*.006,top=L.top,bot=L.bot,pose=o.pose||"i";
   const SH=girl?.172:.2,WA=girl?.122:.148,HIP=girl?.168:.164,TZ=girl?.105:.118;

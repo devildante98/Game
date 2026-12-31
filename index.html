@@ -58,7 +58,7 @@
 // ===== idioma: carga el traductor antes de que se pinte nada y, la primera vez, deja elegir =====
 (function(){var L=null;try{L=localStorage.getItem("pgc-lang")}catch(e){}
   window.PGC_LANG=L||"es";
-  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.70"><\/script>')}
+  if(L==="en"){document.documentElement.lang="en";document.write('<script src="i18n/en.js?v=9.71"><\/script>')}
   window.pgcSetLang=function(l){try{localStorage.setItem("pgc-lang",l)}catch(e){}if(l!==(L||"es"))location.reload()};
   var isNew=function(){try{for(var i=0;i<localStorage.length;i++){if(/^gacha-pkmn-v3/.test(localStorage.key(i)||""))return false}}catch(e){return false}return true};
   document.addEventListener("DOMContentLoaded",function(){
@@ -93,7 +93,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="game-build" content="1798381218">
+<meta name="game-build" content="1798743329">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Poke Gacha Online · Juego gacha de Pokémon gratis en el navegador</title>
 <link rel="canonical" href="https://pokegachaonline.es/">
@@ -4401,7 +4401,7 @@ html.gmpre body:not(.gm):has(#auth[hidden])>*:not(#gLoad):not(#auth){visibility:
     </div>
     <p id="amsg" role="alert">Comprobando sesión…</p>
     <a id="aweb" href="/web/" target="_blank" rel="noopener">🌐 ¿Aún no conoces el juego? Visita nuestra web</a>
-    <small class="pcver">Versión 9.70</small>
+    <small class="pcver">Versión 9.71</small>
     <small class="afan">Fangame gratuito y sin ánimo de lucro. Pokémon y sus personajes son marcas de Nintendo, Game Freak y The Pokémon Company; este juego no es oficial ni tiene relación con ellas.</small>
   </form>
 </div>
@@ -7500,6 +7500,65 @@ const TRLOCK={hat:{25:1,26:2,27:3,28:4,29:5,30:6},nk:{6:1,7:3}};
 const TRSHOP=[["hat",31,25e6,"🎃 Halloween"],["nk",8,25e6,"🎃 Halloween"],["hat",32,25e6,"🎄 Navidad"],["hat",33,25e6,"💘 San Valentín"],["hat",34,25e6,"🌸 Primavera"],["hat",35,25e6,"☀️ Verano"],
   ["wr",4,5e7,null],["gl",7,1e8,null],["gl",6,2.5e8,null],["bp",6,5e8,null]];
 const trShopIt=(k,v)=>TRSHOP.find(x=>x[0]===k&&x[1]===v)||null,trOwn=(k,v)=>!!(S.trOwn&&S.trOwn[k+":"+v]);
+// ---------- (9.71) ROPA DE EVENTO: disfraces y prendas típicas de cada temporada (Tienda de Evento) ----------
+// Cada prenda usa la forma de una prenda que ya existe (b) con sus colores propios (c: índices de la paleta) y detalles
+// encima (fx): ribetes de pelo blanco, cinturón con hebilla, capa, estampados de corazones, flores, copos, estrellas,
+// esqueleto o calabaza… Así se ven igual en el dibujo, en el muñeco 3D y en el mapa. Se añaden al final de cada lista
+// para no cambiar los entrenadores guardados. [clave, nombre, base, colores, detalles, chico/chica, evento, precio]
+const TRX={},TRX_L=[
+  ["top","Traje de Papá Noel",9,{tc:0},{fur:"#fbfaff",hem:1,cuff:1,front:1,collar:1,belt:1},"m","🎄 Navidad",8e7],
+  ["top","Vestido de Mamá Noel",4,{tc:0,ac:26},{fur:"#fbfaff",hem:1,collar:1,belt:1},"f","🎄 Navidad",8e7],
+  ["top","Jersey navideño",9,{tc:0},{motif:{s:"snow",c:"#fbfaff"},zig:"#2fa36b"},null,"🎄 Navidad",6e7],
+  ["top","Disfraz de elfo",9,{tc:3},{zig:"#e63950",belt:1,cuff:1,cuffc:"#e63950",collar:1,fur:"#e63950"},null,"🎄 Navidad",6e7],
+  ["top","Abrigo de invierno con pelo",8,{},{fur:"#fbfaff",hem:1,cuff:1,collar:1},null,"🎄 Navidad",1e8],
+  ["shs","Botas de Papá Noel",1,{sh:26},{bootfur:"#fbfaff"},null,"🎄 Navidad",4e7],
+  ["top","Disfraz de esqueleto",2,{tc:26},{bones:"#f4f2ff"},null,"🎃 Halloween",8e7],
+  ["top","Traje de vampiro",18,{tc:26,ac:0},{cape:{o:"#1c1424",i:"#c42a3a"}},"m","🎃 Halloween",1e8],
+  ["top","Vestido de bruja",26,{tc:7},{motif:{s:"star",c:"#ffd23f"},zig:"#2b2b34"},"f","🎃 Halloween",1e8],
+  ["top","Jersey de calabaza",9,{tc:1},{pumpkin:"#2b1a12"},null,"🎃 Halloween",6e7],
+  ["top","Vestido de corazones",4,{tc:19,ac:0},{motif:{s:"heart",c:"#e63950"}},"f","💘 San Valentín",8e7],
+  ["top","Camisa de corazones",5,{tc:27,ac:0},{motif:{s:"heart",c:"#e63950"}},null,"💘 San Valentín",6e7],
+  ["top","Traje de San Valentín",18,{tc:17,ac:19},{pin:{s:"heart",c:"#ff5a7a"}},"m","💘 San Valentín",1e8],
+  ["top","Jersey de corazón",9,{tc:8},{big:{s:"heart",c:"#fbfaff"}},null,"💘 San Valentín",6e7],
+  ["top","Vestido de flores",23,{tc:21},{motif:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},"f","🌸 Primavera",8e7],
+  ["top","Camisa de flores",5,{tc:15,ac:27},{motif:{s:"flower",c:"#e86aa8",c2:"#fbfaff"}},null,"🌸 Primavera",6e7],
+  ["top","Peto de jardinero",13,{tc:24,ac:21},{pin:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},null,"🌸 Primavera",6e7],
+  ["bot","Falda de flores",2,{bc:19},{motif:{s:"flower",c:"#e63950",c2:"#ffd23f"}},"f","🌸 Primavera",5e7],
+  ["top","Camiseta de playa",6,{tc:27},{stripes:"#3f86f0"},null,"☀️ Verano",5e7],
+  ["top","Vestido playero",23,{tc:14},{motif:{s:"dots",c:"#ffe25a"}},"f","☀️ Verano",7e7],
+  ["bot","Bañador hawaiano",1,{bc:1},{motif:{s:"flower",c:"#fbfaff",c2:"#ffd23f"}},null,"☀️ Verano",5e7]
+];
+TRX_L.forEach(([k,n,b,c,fx,sx,ev,pr])=>{const o=TRO.find(x=>x[0]===k);if(!o)return;const v=o[2].length;o[2].push(n);(TRX[k]=TRX[k]||{})[v]={b,c,fx,n};
+  if(sx){TRSEX[k]=TRSEX[k]||{};TRSEX[k][v]=sx}TRSHOP.push([k,v,pr,ev])});
+// la apariencia «para dibujar»: cada prenda de evento pasa a su forma base, con sus colores y sus detalles en L._fx
+function trBase(L){if(!L||L._fx)return L;let R=null;for(const k in TRX){const e=TRX[k][L[k]];if(!e)continue;if(!R)R=Object.assign({},L,{_fx:{}});R[k]=e.b;Object.assign(R,e.c);R._fx[k]=e.fx}return R||L}
+// detalles en el dibujo (pixel art): se pintan sobre la ropa ya dibujada
+const TRX_SP={heart:[".p.p.","ppppp","ppppp",".ppp.","..p.."],flower:[".p.","pcp",".p."],snow:["p.p.p",".ppp.","pp.pp",".ppp.","p.p.p"],star:["..p..","ppppp",".ppp.",".p.p."],dots:["pp","pp"],
+  big:[".pp.pp.","ppppppp","ppppppp",".ppppp.","..ppp..","...p..."],pin:["p.p","ppp",".p."]};
+function trFx2(FX,c){const{put,gtag,tone,back,TW,TH}=c,cx=Math.round(c.cx),T=FX.top||{},B=FX.bot||{};
+  const okT=(x,y)=>{const t=gtag(x,y);return t==="top"||t==="topc"},okB=(x,y)=>gtag(x,y)==="bot",inn=ok=>(x,y)=>ok(x,y)&&ok(x-1,y)&&ok(x+1,y)&&ok(x,y-1)&&ok(x,y+1);
+  const spr=(S,x0,y0,ok,m)=>{const pts=[];S.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!==".")pts.push([x0+i,y0+j,ch])}));if(!pts.every(q=>ok(q[0],q[1])))return;pts.forEach(q=>put(q[0],q[1],q[2]==="c"?(m.c2||"#ffd23f"):m.c))};
+  const scatter=(ok,m)=>{const S=TRX_SP[m.s]||TRX_SP.dots,h=S.length,w=S[0].length,i2=inn(ok);let r=0;for(let y=30;y<TH-4;y+=h+2,r++)for(let x=cx-22+(r%2?Math.ceil((w+3)/2):0);x<cx+22;x+=w+3)spr(S,Math.round(x),y,i2,m)};
+  const hemOf=ok=>{const h={};for(let y=28;y<TH;y++)for(let x=0;x<TW;x++)if(ok(x,y)&&(h[x]==null||y>h[x]))h[x]=y;return h};
+  if(B.motif)scatter(okB,B.motif);
+  if(!Object.keys(T).length)return;
+  const hem=hemOf(okT),fur=T.fur||"#fbfaff";
+  if(T.stripes)for(let y=36;y<TH;y++)if(((y-36)>>1)%2===0)for(let x=cx-20;x<=cx+20;x++)if(inn(okT)(x,y))put(x,y,T.stripes);
+  if(T.motif)scatter(okT,T.motif);
+  if(!back&&T.big)spr(TRX_SP.big,cx-3,40,inn(okT),T.big);
+  if(!back&&T.pin)spr(TRX_SP.pin,cx+3,38,inn(okT),T.pin);
+  if(T.bones){const W=T.bones,i2=inn(okT);for(let y=36;y<=54;y++)if(i2(cx,y))put(cx,y,W);
+    if(!back){[38,41,44,47].forEach((y,k)=>{for(let x=cx-8+k;x<=cx+8-k;x++)if(Math.abs(x-cx)>=2&&i2(x,y))put(x,y,W)});for(let x=cx-4;x<=cx+4;x++)if(i2(x,53))put(x,53,W)}}
+  if(T.pumpkin&&!back){const k=T.pumpkin,i2=inn(okT),P=(x,y,c2)=>{if(i2(x,y))put(x,y,c2||k)};
+    [[cx-5,41],[cx+3,41]].forEach(([x,y])=>{P(x+1,y);P(x,y+1);P(x+1,y+1);P(x+2,y+1)});P(cx,44);for(let x=cx-5;x<=cx+5;x++){P(x,47);if(x%2)P(x,48)}}
+  if(T.zig)for(const x in hem){const X=+x,y=hem[x];if(Math.abs(X-cx)>20)continue;const d=((X>>1)%2)?3:1;for(let j=0;j<=d;j++)if(okT(X,y-j))put(X,y-j,j===0?tone(T.zig,3):T.zig)}
+  if(T.hem)for(const x in hem){const X=+x,y=hem[x];if(Math.abs(X-cx)>20)continue;for(let j=0;j<=2;j++)if(okT(X,y-j))put(X,y-j,j===0?tone(fur,2):fur)}
+  if(T.collar)for(let y=33;y<=35;y++)for(let x=cx-7;x<=cx+7;x++)if(okT(x,y))put(x,y,y===35?tone(fur,2):fur);
+  if(T.front&&!back)for(let y=36;y<=(hem[cx]||58);y++)for(let x=cx-1;x<=cx+1;x++)if(okT(x,y))put(x,y,x===cx+1?tone(fur,2):fur);
+  if(T.belt){const y0=c.dress?50:54,blk="#1c1424";for(let y=y0;y<=y0+2;y++)for(let x=cx-20;x<=cx+20;x++)if(okT(x,y))put(x,y,blk);
+    if(!back)for(let j=-1;j<=3;j++)for(let i=-2;i<=2;i++){const e=Math.abs(i)===2||j===-1||j===3;put(cx+i,y0+j,e?"#f2c84a":blk)}}
+}
+
 const trLk=(k,v)=>(TRLOCK[k]&&TRLOCK[k][v])||0,trOk=(k,v)=>trLk(k,v)<=(S.prs||0)&&(!trShopIt(k,v)||trOwn(k,v));
 const trPrsItems=l=>{const r=[];Object.keys(TRLOCK).forEach(k=>{const o=TRO.find(x=>x[0]===k);Object.keys(TRLOCK[k]).forEach(v=>{if(TRLOCK[k][v]===l)r.push(o[2][v])})});return r};
 const TRTABS=[["c","🙂 Cara y cuerpo"],["p","💇 Pelo"],["r","👕 Ropa"],["a","🎒 Accesorios"]];
@@ -7532,7 +7591,7 @@ const _trc={};
 const TW=64,TH=96,TCX=31.5;
 // view: "f" frente, "b" espaldas · pose: "i" quieto, "t" preparando el lanzamiento, "m" brazo arriba, "u" lanzando, "w" victoria, "l" derrota
 function trURL(L,view,pose){
-  const key=trEnc(L)+view+pose;if(_trc[key]&&!trURL.want)return _trc[key];
+  const key=trEnc(L)+view+pose;if(_trc[key]&&!trURL.want)return _trc[key];L=trBase(L);const FX=L._fx||{},FXT=FX.top||{};
   const px=new Array(TW*TH).fill(null),tg=new Array(TW*TH).fill(null);
   const put=(x,y,c,t)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<TW&&y<TH&&c){px[y*TW+x]=c;if(t!==undefined)tg[y*TW+x]=t}};
   const get=(x,y)=>x>=0&&y>=0&&x<TW&&y<TH?px[y*TW+x]:null,gtag=(x,y)=>x>=0&&y>=0&&x<TW&&y<TH?tg[y*TW+x]:null;
@@ -7619,6 +7678,7 @@ function trURL(L,view,pose){
     if(L.hs===21){for(const s of[-1,1])for(let i=0;i<5;i++)ell(cx+s*(10.5+i*.3),HY+1+i*3.6,2.6-i*.18,2.1,c,o)}
   }
   hairBack();gDraw(HBG,hc,{tag:"hair",sx:.7,lx:.3});
+  if(FXT.cape){const C=FXT.cape,cs=(x,y)=>y>=33&&y<=84&&Math.abs(x-cx)<=10+(y-33)*.22;shp(cs,cx-23,33,cx+23,84,back?C.o:C.i,{tag:"cape",olc:tone(C.o,4)});if(!back)shp((x,y)=>cs(x,y)&&Math.abs(x-cx)>=8.6+(y-33)*.22,cx-23,33,cx+23,84,C.o,{tag:"cape",ol:false,flat:true})}
   // ---- piernas ----
   const legX=[cx-5,cx+5],legW=girl?3.4:3.9;
   const legT=(lx,y0,y1,w,fl)=>(x,y)=>y>=y0&&y<=y1&&Math.abs(x-lx)<=w+(fl||0)*(y-y0)/Math.max(1,y1-y0)+(y<62?(62-y)*.12:0)-(y>y1-6?(y-(y1-6))*.12:0)-(y>70&&y<74&&!fl?.4:0);
@@ -7669,6 +7729,7 @@ function trURL(L,view,pose){
     else{ell(lx+s*.9,89.8,legW+1.9,2.8,shc);for(let x=lx-legW-1.5;x<=lx+legW+2.5;x++)put(x+s*.9,92.4,white);put(lx-1+s*.9,88,white);put(lx+s*.9,88,white);put(lx+1+s*.9,88,white)}
   };
   shoe(legX[0],back?.2:-1);shoe(legX[1],back?-.2:1);if(lateSk)lateSk();
+  if(FX.shs&&FX.shs.bootfur){const y0={1:80,4:72,5:78,7:70,11:76}[L.shs]||80,fc=FX.shs.bootfur;legX.forEach(lx=>rect(Math.round(lx-legW-1.5),y0-1,Math.round(2*legW+4),3,fc,{olc:tone(fc,4)}))}
   // ---- torso y ropa ----
   const sleeveLong=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28].includes(L.top),noSleeve=L.top===6;
   const topTag={tag:"top"};
@@ -7727,6 +7788,7 @@ function trURL(L,view,pose){
     else{const I={2:["..p..",".ppp.","ppppp",".ppp.","p...p"],3:["...pp","..pp.",".ppp.","..pp.",".pp..","pp..."],4:[".p.p.","ppppp","ppppp",".ppp.","..p.."],5:["...pp","..ppp",".ppp.","ppp..","p...."],6:["..p..",".pp..",".ppp.","ppppp",".ppp."],7:["..p..",".ppp.","ppppp","ppppp",".ppp."],8:[".pp.","ppp.",".pp.",".pp.","pppp"]}[pt];
       if(I){const X0=Math.round(cx-2+(T===1||T===15?5:0)),Y0=40;I.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==="p"&&ok(X0+i,Y0+j))put(X0+i,Y0+j,pcc)}))}}
   }
+  if(L._fx)trFx2(FX,{put,gtag,tone,cx,back,TW,TH,dress});
   // ---- cinturon y cuello ----
   if(L.blt&&!dress&&T!==10){for(let x=cx-hpw;x<=cx+hpw;x++){put(x,56,tone(shc===ink?"#3a2a20":"#4a3426",1));put(x,57,"#3a2618")}
     if(!back){rect(cx-1.5,55,4,4,"#f2d27a",{ol:"#8a6a22",olc:"#8a6a22"});}
@@ -7757,6 +7819,7 @@ function trURL(L,view,pose){
     if(!full&&!bare){const k=.55;seg(sh[0],sh[1],sh[0]+(el[0]-sh[0])*k,sh[1]+(el[1]-sh[1])*k,aw+.9,aw+.6,sleeveC,{tag:"top"})}
     if(T===11&&full){const dx=hd[0]-sh[0],dy=hd[1]-sh[1];for(let i=0;i<=20;i++){put(sh[0]+dx*i/20+(side<0?-1:1)*.6,sh[1]+dy*i/20,ac)}}
     if(T===9&&full||T===2){seg(hd[0]-(hd[0]-el[0])*.18,hd[1]-(hd[1]-el[1])*.18,hd[0],hd[1],aw-.4,aw-.4,tone(sleeveC,2))}
+    if(FXT.cuff&&full)seg(hd[0]-(hd[0]-el[0])*.24,hd[1]-(hd[1]-el[1])*.24,hd[0],hd[1],aw+.5,aw+.2,FXT.cuffc||FXT.fur||"#fbfaff");
     const hcx=hd[0]+(hd[0]-el[0])*.22,hcy=hd[1]+(hd[1]-el[1])*.22;
     const gc=L.glv===2||L.glv===4?glc:sk;if(L.glv===4)seg(el[0],el[1],hd[0],hd[1],aw-.2,aw-.8,glc);ell(hcx,hcy,2.9,3.1,gc,{tag:"hand"});
     if(L.glv===1){ell(hcx,hcy-.3,2.9,1.9,glc,{tag:"hand"})}
@@ -9309,8 +9372,9 @@ $("prsGo").onclick=()=>$("reset").click();
 // ===== VERSIÓN DEL JUEGO =====
 // X.0 → actualización enorme (un modo o una experiencia nueva) · X.Y → novedades normales · X.Y.Z → arreglos pequeños (no se anuncian)
 // Al publicar novedades, pon "ver" en la entrada y actualiza GAME_VER. «tt» (opcional): el titular del aviso en Discord.
-const GAME_VER="9.70";
+const GAME_VER="9.71";
 const NEWS=[
+{v:"2026-12-31-971",ver:"9.71",at:"2026-12-31T19:55",t:"Mucha más ropa en la Tienda de Evento",tt:"21 prendas de temporada nuevas",l:["🎄 Navidad (ya a la venta, hasta el 6 de enero): traje de Papá Noel, vestido de Mamá Noel, disfraz de elfo, jersey navideño con copos, abrigo de invierno con pelo y botas de Papá Noel.","🎃 Halloween: disfraz de esqueleto, traje de vampiro con capa, vestido de bruja con estrellas y jersey de calabaza.","💘 San Valentín: vestido y camisa de corazones, jersey de corazón y traje de San Valentín.","🌸 Primavera: vestido, camisa y falda de flores y peto de jardinero.","☀️ Verano: camiseta de playa, vestido playero y bañador hawaiano.","Cada prenda se ve con todos sus detalles en tu entrenador 3D, en combate, en el mapa y en tu tarjeta. Lo de cada evento solo se vende durante ese evento, y lo que compras es tuyo para siempre."]},
 {v:"2026-12-27-970",ver:"9.70",at:"2026-12-27T15:20",t:"Arreglado el regalo de cumpleaños",tt:"Arreglo",l:["Al abrir el regalo de cumpleaños, el servidor podía rechazar el guardado por «demasiados tickets de premios». Ya lo reconoce como un premio de verdad y se guarda bien.","Si te pasó, vuelve a cargar tu partida: el regalo de cumpleaños te saldrá otra vez para abrirlo (dentro de los 6 días siguientes a tu cumpleaños)."]},
 {v:"2026-12-26-969",ver:"9.69",at:"2026-12-26T20:48",t:"Menú bien visto en el móvil",tt:"Arreglo",l:["En el móvil, los primeros menús de la cuadrícula ya no se cortan por arriba: empieza desde arriba del todo y se desliza para ver el resto.","Con el menú o una ventana abiertos en el móvil, el reloj se esconde para no tapar los botones ni los títulos."]},
 {v:"2026-12-25-968",ver:"9.68",at:"2026-12-25T14:28",t:"Menús más ordenados",tt:"Sorteos, redes y ayuda en su sitio",l:["Los Sorteos y Canjear código están ahora en el menú 🎪 Actividades y eventos.","Nuevo menú 📣 Redes sociales, con el Discord, el WhatsApp y la web del juego, y lo que encontrarás en cada uno.","Nuevo menú ❓ Ayuda sobre el juego, con la Guía y «Cómo se juega».","El menú Más queda para las novedades, próximamente, invitar amigos, sugerencias, apoyo y ajustes."]},
@@ -9909,7 +9973,7 @@ $("newsOk").onclick=newsClose;$("newsX").onclick=newsClose;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("newsM").hidden){e.preventDefault();newsClose()}});
 function newsInit(){if(S.newsV!==GAME_V&&$("welc").hidden)newsShow(false);else if($("welc").hidden===false){S.newsV=GAME_V;save()}}
 // si el juego se actualiza mientras lo tienes abierto, avisa para recargar
-const GAME_B="1798381218";
+const GAME_B="1798743329";
 function verURL(){const u=new URL(location.href);u.hash="";u.searchParams.set("_v",Date.now());return u.toString()}
 function verCheck(auto){
   if(!/^https?:/.test(location.protocol))return;
@@ -14554,7 +14618,7 @@ const OVHS={short:[0,14,15,18,27,31],spiky:[1,10,23,29],long:[2,7,11,16,17,19,24
 const ovHair=hs=>{for(const k in OVHS)if(OVHS[k].includes(hs))return k;return "short"};
 const OVHAT={cap:[1,2,9,10,22,24,25,39,40],beanie:[3,15,20,31,43],wide:[4,11,17,19,23,28,34,36,42],band:[5,14,16,26,37,41,44,6,12,33],crown:[27,29,30,38],top:[18]};
 const ovHat=h=>{for(const k in OVHAT)if(OVHAT[k].includes(h))return k;return ""};
-function ovSprite(code){if(OVS[code])return OVS[code];const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
+function ovSprite(code){if(OVS[code])return OVS[code];const L=trBase(trDec(code)),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
   const C={sk:P("skin",L.sk),hc:P("hair",L.hc),tc:P("cl",L.tc),ac:P("cl",L.ac),bc:P("cl",L.bc),sh:P("cl",L.sh),ht:P("cl",L.hac),bp:P("cl",L.bpc),ey:P("eye",L.ec)};
   const hair=ovHair(L.hs),hat=ovHat(L.hat),girl=L.b===1,skirt=[2,4,9,12,13].includes(L.bot)||[4,23,26].includes(L.top),shorts=[1,7,15].includes(L.bot),dress=[4,23,26].includes(L.top),bag=L.bp>0,longSl=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28].includes(L.top);
   const D=t=>tone(t,2),DD=t=>tone(t,3),Lt=t=>tone(t,0);
@@ -19316,7 +19380,7 @@ const chDk=(h,k)=>chMix(h,"#000000",k==null?.28:k),chLt=(h,k)=>chMix(h,"#ffffff"
 const CH_LONG=[2,3,4,8,11,12,16,17,20,21,23,24,25,26,28,29,30],CH_SKIRT=[2,4,9,12,13],CH_SHORT=[1,7,15],CH_DRESS=[4,23,26],CH_OPEN=[1,8,11,15,19,20,25,27];
 function chHatKind(h){if(!h)return"";if([1,2,9,24,25,26,27,28].includes(h))return"cap";if([3,8,20].includes(h))return"beanie";if([4,10,11,19].includes(h))return"wide";
   if([5,14,15,22,12].includes(h))return"band";if(h===6)return"bow";if(h===16)return"ears";if(h===17)return"hard";if([18,23].includes(h))return"top";if([7,13,21].includes(h))return"";return"cap"}
-function chTraits(code){const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
+function chTraits(code){const L=trBase(trDec(code)),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
   const t={skin:P("skin",L.sk),hair:P("hair",L.hc),eye:P("eye",L.ec),hatC:P("cl",L.hac),top:P("cl",L.tc),acc:P("cl",L.ac),bot:P("cl",L.bc),shoe:P("cl",L.sh),bag:P("cl",L.bpc),
     girl:L.b===1,long:CH_LONG.includes(L.hs),bald:L.hs===22,hat:chHatKind(L.hat),beard:L.brd>0&&L.brd!==1,glasses:L.gl>0&&L.gl!==5,shades:L.gl===3||L.hat===7,
     coat:L.top===12||L.top===8,dress:CH_DRESS.includes(L.top),skirt:CH_SKIRT.includes(L.bot),shorts:CH_SHORT.includes(L.bot),open:CH_OPEN.includes(L.top),
@@ -22403,7 +22467,7 @@ function av3Hat(E,L,C){const{HM,hrx,hry,hrz,hac,hc,ac,hk}=C,W=[1,1,1],dk=(c,k)=>
 // Proporciones de figura de la saga: cabeza grande (unas 5 cabezas de alto), cuerpo robusto, ropa holgada y manos y
 // zapatillas grandes. o.pose: i quieto · t preparando el lanzamiento · m brazo arriba · u lanzando · f después de lanzar ·
 // w victoria · l derrota.
-function av3Model(E,L,o){const P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),chibi=!!o.chibi,wk=o.walk||0,I=chibi?new Float32Array([1.1,0,0,0,0,.6,0,0,0,0,1.1,0,0,0,0,1]):m4I(),T=(x,y,z)=>m4T(I,x,y,z);
+function av3Model(E,L,o){L=trBase(L);const P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),chibi=!!o.chibi,wk=o.walk||0,I=chibi?new Float32Array([1.1,0,0,0,0,.6,0,0,0,0,1.1,0,0,0,0,1]):m4I(),T=(x,y,z)=>m4T(I,x,y,z);
   const sk=P("skin",L.sk),hc=P("hair",L.hc),ec=P("eye",L.ec),tc=P("cl",L.tc),ac=P("cl",L.ac),bc=P("cl",L.bc),shc=P("cl",L.sh),hac=P("cl",L.hac),bpc=P("cl",L.bpc),nkc=P("cl",L.nkc),glc=P("cl",L.glc),pcc=P("cl",L.pc),sckc=P("cl",L.sckc),wrc=P("cl",L.wrc);
   const girl=L.b===1,t=o.t||0,br=Math.sin(t*1.6)*.006,top=L.top,bot=L.bot,pose=o.pose||"i";
   const SH=girl?.172:.2,WA=girl?.122:.148,HIP=girl?.168:.164,TZ=girl?.105:.118;
@@ -22643,7 +22707,7 @@ function av3mGet(n){const s=AV3M.st[n];if(s===2)return true;if(!s){AV3M.st[n]=1;
 const AV3M_NOHAIR=[5,22];
 // gorros con pieza (las gafas de sol y de aviador se dibujan como gafas)
 const av3mHat=L=>L.hat>0&&L.hat!==7&&L.hat!==13;
-function av3mNeed(L,lo){return["tr_meta","head"+(L.fs===1||L.fs===2?L.fs:0)].concat(AV3M_NOHAIR.includes(L.hs)?[]:["hair"+L.hs]).concat(av3mHat(L)?["hat"+L.hat]:[]).concat([L.b===1?"base_f":"base_m","top"+L.top,"shoe"+L.shs]).concat([4,23,26].includes(L.top)?[]:["bot"+L.bot]).map(n=>lo&&n!=="tr_meta"?"lo/"+n:n)}
+function av3mNeed(L,lo){L=trBase(L);return["tr_meta","head"+(L.fs===1||L.fs===2?L.fs:0)].concat(AV3M_NOHAIR.includes(L.hs)?[]:["hair"+L.hs]).concat(av3mHat(L)?["hat"+L.hat]:[]).concat([L.b===1?"base_f":"base_m","top"+L.top,"shoe"+L.shs]).concat([4,23,26].includes(L.top)?[]:["bot"+L.bot]).map(n=>lo&&n!=="tr_meta"?"lo/"+n:n)}
 function av3mReady(L,lo){if(typeof fetch!=="function")return false;let ok=true;for(const n of av3mNeed(L,lo))if(!av3mGet(n))ok=false;return ok}
 // ¿están ya todas las piezas descargadas? (sin pedir ninguna)
 const av3mHas=(L,lo)=>av3mNeed(L,lo).every(n=>AV3M.st[n]===2);
@@ -22681,7 +22745,7 @@ const av3mAx=(a,t)=>{const c=Math.cos(t),s=Math.sin(t),C=1-c,x=a[0],y=a[1],z=a[2
 function av3mWrist(B,left,flex,dev){const A=AV3WR,m=v=>left?[-v[0],v[1],v[2]]:v,k=left?-1:1,W=m(A.W);
   return m4T(m4Mul(m4Mul(m4T(B,W[0],W[1],W[2]),av3mAx(m(A.wd),k*(flex||0))),av3mAx(m(A.pn),k*(dev||0))),-W[0],-W[1],-W[2])}
 // ---------- el modelo ----------
-function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),I=m4I();
+function av3mModel(E,L,o){L=trBase(L);const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),I=m4I();
   const sk=P("skin",L.sk),hc=P("hair",L.hc),ec=P("eye",L.ec),tc=P("cl",L.tc),ac=P("cl",L.ac),bc=P("cl",L.bc),shc=P("cl",L.sh),hac=P("cl",L.hac),bpc=P("cl",L.bpc),nkc=P("cl",L.nkc),glc=P("cl",L.glc),pcc=P("cl",L.pc),sckc=P("cl",L.sckc),wrc=P("cl",L.wrc);
   const meta=AV3M.meta,t=o.t||0,pose=o.pose||"i",girl=L.b===1,top=L.top,dress=[4,23,26].includes(top),mt=meta.pieces["top"+top],mb=dress?{hide:[]}:meta.pieces["bot"+L.bot],ms=meta.pieces["shoe"+L.shs],TP=PC("top"+top);
   const hide={};mt.hide.concat(mb.hide).forEach(k=>hide[k]=1);const showTorso=(mt.show||[]).includes("torso"),open=[1,3,8,11,12,15,19,20,25,27,18,16].includes(top);
@@ -22705,14 +22769,15 @@ function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3
   // pelo rapado y barba van pintados sobre la propia cabeza (siguen su forma exacta)
   const thinH=[5,10,27].includes(L.hs)?av3Mix(sk,hc,.6):null,beardC=L.brd===1?av3Mix(sk,hc,.3):L.brd===4||L.brd===6?hc:null;
   const headCf=thinH||beardC?(y,x,z)=>{const v=(y-hcy)/hr[2],u=Math.abs(x/hr[0]),w=z/hr[1];if(beardC&&v<-.44&&w>-.02&&!(u<.27&&v>-.8))return beardC;if(thinH&&v>(w>0?-.36+w:-.36+w*.55))return thinH;return sk}:null;
+  const FX3=L._fx?trFx3(L,{TP,PB:dress?null:PC("bot"+L.bot),PS:PC("shoe"+L.shs)}):null;
   const put=(parts,isBase)=>{for(const p of parts){let c=COL[p.slot]||[1,0,1],cf=null;if(p.name==="head"&&headCf)cf=headCf;
       if(isBase&&p.tag){if(p.tag==="torso"&&!showTorso)continue;if(hide[p.tag])continue;if(p.tag==="foot"&&!ms.foot)continue;
         if(p.tag==="palm"&&[1,2,4].includes(L.glv))c=glc;else if(p.tag==="finger"&&[2,4].includes(L.glv))c=glc;else if(p.tag==="farm"&&L.glv===4)c=glc;else if(tights&&(p.tag==="thigh"||p.tag==="shin"||p.tag==="foot"))c=tights}
       if(stripes&&p.slot==="top"&&(p.seg==="body"||p.name.indexOf("sleeve")===0))cf=y=>Math.floor((y-.9)/.055)%2?sc2:tc;
-      let PP=p.P,NN=p.N;if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
+      let PP=p.P,NN=p.N;let II=p.I;if(FX3){const f=FX3.cf(p,c,cf);if(f){cf=f;if(!p._sd)p._sd=trFxSub(p.P,p.N,p.I);PP=p._sd.P;NN=p._sd.N;II=p._sd.I}}if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
       const hM=(p.tag==="finger"||p.tag==="palm")&&(p.seg==="armL2"?MS.handL:p.seg==="armR2"?MS.handR:null);
-      E.mesh(p.seg==="head"?MH:hM||MS[p.seg]||G,PP,NN,p.I,c,cf)}};
-  const fsn=L.fs===1||L.fs===2?L.fs:0;put(PC("head"+fsn));put(PC(girl?"base_f":"base_m"),true);put(TP);if(!dress)put(PC("bot"+L.bot));put(PC("shoe"+L.shs));
+      E.mesh(p.seg==="head"?MH:hM||MS[p.seg]||G,PP,NN,II,c,cf)}};
+  const fsn=L.fs===1||L.fs===2?L.fs:0;put(PC("head"+fsn));put(PC(girl?"base_f":"base_m"),true);put(TP);if(!dress)put(PC("bot"+L.bot));put(PC("shoe"+L.shs));if(FX3&&FX3.cape)FX3.cape(E,G);
   // ----- cara -----
   const fg=meta.faces[fsn],zAt=(x,y)=>{const gx=(x-fg.x0)/fg.d,gy=(y-fg.y0)/fg.d,ix=Math.max(0,Math.min(fg.g[0].length-2,Math.floor(gx))),iy=Math.max(0,Math.min(fg.g.length-2,Math.floor(gy))),fx=Math.max(0,Math.min(1,gx-ix)),fy=Math.max(0,Math.min(1,gy-iy)),v=(a,b)=>fg.g[b][a]==null?.02:fg.g[b][a];
       return(v(ix,iy)*(1-fx)+v(ix+1,iy)*fx)*(1-fy)+(v(ix,iy+1)*(1-fx)+v(ix+1,iy+1)*fx)*fy};
@@ -22847,6 +22912,43 @@ function av3mFace(E,L,C){const{MH,zAt,hcy,hr,sk,hc,ec,t,P,dk,lt,K,W}=C,B0=.0036,
   av3Model.nowarp=(L,o)=>!(o&&(o.chibi||o.old))&&(av3mReady(L,o&&o.lo)||!!(o&&o.lo&&av3mHas(L,false)))}
 // las piezas de tu aspecto se piden nada más entrar
 setTimeout(()=>{try{av3mReady(myLook(),av3mLo())}catch(e){}},1200);
+
+// (9.71) detalles de la ropa de evento en el muñeco 3D: se pintan en los vértices de las piezas (ribetes, cinturón,
+// estampados) y la capa es una pieza más. Las coordenadas son las del modelo en reposo (de pie, brazos abajo, z = frente).
+function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H=c=>av3Hex(c),of=new Map();
+  (o.TP||[]).forEach(p=>of.set(p,"top"));(o.PB||[]).forEach(p=>of.set(p,"bot"));(o.PS||[]).forEach(p=>of.set(p,"shoe"));
+  const ext=(parts,f)=>{let a=9,b=-9;for(const p of parts||[])if(f(p))for(let i=1;i<p.P.length;i+=3){const y=p.P[i];if(y<a)a=y;if(y>b)b=y}return[a,b]};
+  const [ty0,ty1]=ext(o.TP,p=>p.seg==="body"),[,sy1]=ext(o.PS,p=>/^shoe/.test(p.slot)),pmin=new Map();
+  (o.TP||[]).forEach(p=>{if(p.seg==="armL2"||p.seg==="armR2")pmin.set(p,ext([p],()=>1)[0])});
+  const SHP={heart:(a,b)=>{a*=1.2;b=b*1.2+.3;const q=a*a+b*b-1;return q*q*q-a*a*b*b*b<=0?1:0},flower:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(b,a);return r<.33?2:r<.6+.38*Math.cos(5*t)?1:0},
+    star:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(a,b);return r<.38+.6*Math.pow(Math.max(0,Math.cos(5*t)),3)?1:0},snow:(a,b)=>{const r=Math.hypot(a,b),A=Math.abs(a),Bb=Math.abs(b);return r<.95&&(A<.17||Bb<.17||Math.abs(A-Bb)<.2)?1:0},dots:(a,b)=>Math.hypot(a,b)<.6?1:0};
+  const pat=(m,y,x,z,cel)=>{const f=SHP[m.s]||SHP.dots,s=Math.atan2(x/.15,z/.1)*.125,C=cel||.072,ix=Math.round(s/C),off=(ix&1)?.5:0,iy=Math.round(y/C-off),a=(s-ix*C)/(C*.36),b=(y-(iy+off)*C)/(C*.36);return f(a,b)};
+  const by0=Math.max(.962,ty0+(T.hem?.075:.03)),fur=H(T.fur||"#fbfaff"),cuffC=H(T.cuffc||T.fur||"#fbfaff"),blk=H("#1c1424"),gold=H("#f2c84a"),mc=m=>[H(m.c),H(m.c2||"#ffd23f")];
+  const out={cf(p,c,cf0){const w=of.get(p);if(!w)return null;
+    if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur);return(y,x,z)=>y>sy1-.035?fc:cf0?cf0(y,x,z):c}
+    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.062);return k?M[k-1]:cf0?cf0(y,x,z):c}}
+    if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p);
+    const M=T.motif?mc(T.motif):null,BG=T.big?mc(T.big):null,PN=T.pin?mc(T.pin):null,ST=T.stripes?H(T.stripes):null,ZG=T.zig?H(T.zig):null,BN=T.bones?H(T.bones):null,PK=T.pumpkin?H(T.pumpkin):null;
+    return(y,x,z)=>{
+      if(body){if(T.hem&&y<ty0+.055)return fur;if(ZG&&y<ty0+.02+(Math.sin(Math.atan2(x,z)*9)>0?.035:0))return ZG;if(T.collar&&y>ty1-.035)return fur;
+        if(T.belt&&y>by0&&y<by0+.044){if(z>0&&Math.abs(x)<.034)return Math.abs(x)<.021&&y>by0+.009&&y<by0+.035?blk:gold;return blk}
+        if(T.front&&z>0&&Math.abs(x)<.022)return fur;
+        if(z>0&&BG){const a=x/.075,b=(y-1.19)/.075;if(SHP[T.big.s](a,b))return BG[0]}
+        if(z>0&&PN){const a=(x+.075)/.028,b=(y-1.25)/.028,k=SHP[T.pin.s](a,b);if(k)return PN[k-1]}
+        if(BN){const a=x/.1,b=(y-1.15)/.1;if(Math.abs(a)<.14&&b>-1.2&&b<1.15)return BN;if(z>0){for(let k=0;k<3;k++){const r=.85-k*.6;if(Math.abs(b-r)<.17&&Math.abs(a)<1.05-.14*k)return BN}if(b<-.95&&b>-1.3&&Math.abs(a)<.7)return BN}}
+        if(PK&&z>0){const a=x/.16,b=(y-1.15)/.16;for(const ex of[-.42,.42])if(b>.12&&b<.5&&Math.abs(a-ex)<(.5-b)*.75)return PK;if(b>-.12&&b<.08&&Math.abs(a)<(.08-b)*.6)return PK;if(b>-.6&&b<-.28&&Math.abs(a)<.62&&!(b>-.4&&(Math.floor((a+.62)*5)%2)))return PK}}
+      if(fore&&T.cuff&&y<pm+.035)return cuffC;
+      if(ST&&Math.floor((y-.9)/.045)%2)return ST;
+      if(M){const k=pat(T.motif,y,x,z);if(k)return M[k-1]}
+      return cf0?cf0(y,x,z):c}}};
+  if(T.cape){const co=H(T.cape.o),ci=H(T.cape.i);out.cape=(E,G)=>{E.lathe(G,[[1.42,.12,.09,co],[1.33,.215,.15,co],[1.0,.25,.19,co],[.6,.31,.23,co],[.585,.3,.22,av3Mix(co,[0,0,0],.3)]],22,null,Math.PI+.12,Math.PI*2-.12);
+    E.lathe(G,[[1.4,.115,.085,ci],[1.33,.205,.142,ci],[1.0,.24,.18,ci],[.6,.3,.22,ci]],22,null,Math.PI+.16,Math.PI*2-.16);
+    for(const s of[-1,1])E.box(m4RZ(m4T(G,s*.1,1.47,-.03),s*.3),.05,.07,.006,ci)}}
+  return out}
+function trFxSub(P,N,I){const p=[],n=[],q=(A,i)=>[A[i*3],A[i*3+1],A[i*3+2]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],u=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
+  for(let k=0;k+2<I.length;k+=3){const a=q(P,I[k]),b=q(P,I[k+1]),c=q(P,I[k+2]),na=q(N,I[k]),nb=q(N,I[k+1]),nc=q(N,I[k+2]),ab=m(a,b),bc=m(b,c),ca=m(c,a),nab=u(m(na,nb)),nbc=u(m(nb,nc)),nca=u(m(nc,na));
+    for(const [x,y,z,X,Y,Z] of [[a,ab,ca,na,nab,nca],[ab,b,bc,nab,nb,nbc],[ca,bc,c,nca,nbc,nc],[ab,bc,ca,nab,nbc,nca]]){p.push(...x,...y,...z);n.push(...X,...Y,...Z)}}
+  const P2=new Float32Array(p),N2=new Float32Array(n),I2=new Uint32Array(P2.length/3);for(let i=0;i<I2.length;i++)I2[i]=i;return{P:P2,N:N2,I:I2}}
 
 // =====================================================================================
 // TIRADAS Y MEJORAS EN EL SERVIDOR (versión 7.2)
@@ -26878,7 +26980,7 @@ const TXN_ROW={d:0,l:1,r:2,u:3};
   // faldas largas, botas, calcetines, barba, boca, mejillas, maquillaje, mechas, adornos del pelo y pendientes.
   const OPEN=[1,8,11,12,15,18,19,25,27,28],LONGSL=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28],NOSL=[3,6,10,13,23],COAT=[8,12],
     BOOT={1:1,4:2,5:1,6:1,7:2,11:1},HATBARE=[0,5,6,7,12,13,14,16,21,26,27,29,32,33,35,37,38,41,44];
-  ovSprite=function(code){if(OVS[code])return OVS[code];const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0],CL=i=>P("cl",i);
+  ovSprite=function(code){if(OVS[code])return OVS[code];const L=trBase(trDec(code)),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0],CL=i=>P("cl",i);
   const C={sk:P("skin",L.sk),hc:P("hair",L.hc),tc:CL(L.tc),ac:CL(L.ac),bc:CL(L.bc),sh:CL(L.sh),ht:CL(L.hac),bp:CL(L.bpc),ey:P("eye",L.ec),
     nk:CL(L.nkc),gv:CL(L.glc),wr:CL(L.wrc),pc:CL(L.pc),sc:CL(L.sckc),ws:CL(L.wsc),mk:CL(L.mkc),mc:P("hair",L.mcc)};
   // (9.6.3) entrenadores con imagen de combate de la saga: pelo y ropa con los colores sacados de esa imagen
@@ -30108,7 +30210,7 @@ const GUIA=[
  {k:"trn",ic:"🧑",n:"Tu entrenador",d:"Aspecto, tarjeta, vitrina, aspectos de Poké Ball y base secreta.",steps:[
   {go:"h:trn/trP",t:"🧑 Tu entrenador",d:"Personaliza cara, pelo, ropa y accesorios. Sale en tus combates y los demás lo ven en el PVP. Guarda hasta 5 conjuntos."},
   {go:"h:trn/myCardP",since:"9.64",t:"🪪 Mi tarjeta",d:"Así ven tu perfil los demás. Elige una pose, animada o fija. Las animadas (Saludar, ¡Victoria!, Lanzar Poké Ball, Señalar, Bailar y Pensativo) se mueven con naturalidad: el codo y la mano siguen al hombro, la cabeza acompaña y el cuerpo gira y bota con el gesto."},
-  {go:"h:trn/trShopP",t:"🛍️ Tienda de Evento",d:"Ropa, fondos y marcos animados para tu tarjeta y títulos. Lo de temporada solo se vende durante su evento, y lo que compras es tuyo para siempre."},
+  {go:"h:trn/trShopP",since:"9.71",t:"🛍️ Tienda de Evento",d:"Ropa, fondos y marcos animados para tu tarjeta y títulos. En cada evento hay disfraces y ropa típica: en <b>Navidad</b>, el traje de Papá Noel, el vestido de Mamá Noel, el disfraz de elfo, el jersey navideño, el abrigo con pelo y las botas de Papá Noel; en <b>Halloween</b>, esqueleto, vampiro con capa, bruja y calabaza; en <b>San Valentín</b>, ropa de corazones; en <b>Primavera</b>, de flores; y en <b>Verano</b>, ropa de playa. Lo de temporada solo se vende durante su evento, y lo que compras es tuyo para siempre."},
   {go:"h:trn/trAchP",t:"🏆 Logros conseguidos",d:"Los logros que ya has reclamado."},
   {go:"h:trn/shwP",t:"🖼️ Vitrina y estadísticas",d:"Elige los 3 Pokémon y el título que verán los demás, y mira todas tus estadísticas."},
   {go:"h:trn/diaP",t:"📔 Diario",d:"Tus grandes momentos se apuntan solos: primeros variocolores y legendarios, medallas, Liga, récords… y puedes compartirlos."},
@@ -30601,7 +30703,7 @@ async function main(){
   // Todo lo que se envía al servidor (guardar, tirar, mejorar) va en fila: cada petición se prepara justo cuando le
   // toca, con la partida ya al día, y la siguiente no sale hasta que la anterior se ha aplicado. Así nunca llega al
   // servidor una partida sin la tirada o la mejora que él mismo acaba de hacer. q: número creciente de cada petición.
-  const CV="9.70";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
+  const CV="9.71";let SQ=Promise.resolve(),seq=0;const nq=()=>(seq=Math.max(seq+1,Date.now()));
   const srvRun=job=>{const p=SQ.then(job);SQ=p.catch(()=>{});return p};
   // la partida está abierta en otro dispositivo → aquí se pausa; progreso imposible → se vuelve a la última partida buena
   const srvBad=r=>{if(r.why==="sesion"){sessLock({d:r.d});return true}if(r.why==="rechazado"){saveBack(r);return true}return false};

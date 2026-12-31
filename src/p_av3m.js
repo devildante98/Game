@@ -37,7 +37,7 @@ function av3mGet(n){const s=AV3M.st[n];if(s===2)return true;if(!s){AV3M.st[n]=1;
 const AV3M_NOHAIR=[5,22];
 // gorros con pieza (las gafas de sol y de aviador se dibujan como gafas)
 const av3mHat=L=>L.hat>0&&L.hat!==7&&L.hat!==13;
-function av3mNeed(L,lo){return["tr_meta","head"+(L.fs===1||L.fs===2?L.fs:0)].concat(AV3M_NOHAIR.includes(L.hs)?[]:["hair"+L.hs]).concat(av3mHat(L)?["hat"+L.hat]:[]).concat([L.b===1?"base_f":"base_m","top"+L.top,"shoe"+L.shs]).concat([4,23,26].includes(L.top)?[]:["bot"+L.bot]).map(n=>lo&&n!=="tr_meta"?"lo/"+n:n)}
+function av3mNeed(L,lo){L=trBase(L);return["tr_meta","head"+(L.fs===1||L.fs===2?L.fs:0)].concat(AV3M_NOHAIR.includes(L.hs)?[]:["hair"+L.hs]).concat(av3mHat(L)?["hat"+L.hat]:[]).concat([L.b===1?"base_f":"base_m","top"+L.top,"shoe"+L.shs]).concat([4,23,26].includes(L.top)?[]:["bot"+L.bot]).map(n=>lo&&n!=="tr_meta"?"lo/"+n:n)}
 function av3mReady(L,lo){if(typeof fetch!=="function")return false;let ok=true;for(const n of av3mNeed(L,lo))if(!av3mGet(n))ok=false;return ok}
 // ¿están ya todas las piezas descargadas? (sin pedir ninguna)
 const av3mHas=(L,lo)=>av3mNeed(L,lo).every(n=>AV3M.st[n]===2);
@@ -75,7 +75,7 @@ const av3mAx=(a,t)=>{const c=Math.cos(t),s=Math.sin(t),C=1-c,x=a[0],y=a[1],z=a[2
 function av3mWrist(B,left,flex,dev){const A=AV3WR,m=v=>left?[-v[0],v[1],v[2]]:v,k=left?-1:1,W=m(A.W);
   return m4T(m4Mul(m4Mul(m4T(B,W[0],W[1],W[2]),av3mAx(m(A.wd),k*(flex||0))),av3mAx(m(A.pn),k*(dev||0))),-W[0],-W[1],-W[2])}
 // ---------- el modelo ----------
-function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),I=m4I();
+function av3mModel(E,L,o){L=trBase(L);const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3Hex(TRP[k][i]!=null?TRP[k][i]:TRP[k][0]),W=[1,1,1],K=[.1,.09,.12],dk=(c,k)=>av3Mix(c,[0,0,0],k==null?.25:k),lt=(c,k)=>av3Mix(c,W,k==null?.25:k),I=m4I();
   const sk=P("skin",L.sk),hc=P("hair",L.hc),ec=P("eye",L.ec),tc=P("cl",L.tc),ac=P("cl",L.ac),bc=P("cl",L.bc),shc=P("cl",L.sh),hac=P("cl",L.hac),bpc=P("cl",L.bpc),nkc=P("cl",L.nkc),glc=P("cl",L.glc),pcc=P("cl",L.pc),sckc=P("cl",L.sckc),wrc=P("cl",L.wrc);
   const meta=AV3M.meta,t=o.t||0,pose=o.pose||"i",girl=L.b===1,top=L.top,dress=[4,23,26].includes(top),mt=meta.pieces["top"+top],mb=dress?{hide:[]}:meta.pieces["bot"+L.bot],ms=meta.pieces["shoe"+L.shs],TP=PC("top"+top);
   const hide={};mt.hide.concat(mb.hide).forEach(k=>hide[k]=1);const showTorso=(mt.show||[]).includes("torso"),open=[1,3,8,11,12,15,19,20,25,27,18,16].includes(top);
@@ -99,14 +99,15 @@ function av3mModel(E,L,o){const PC=n=>AV3M.pc[(o&&o.lo?"lo/":"")+n],P=(k,i)=>av3
   // pelo rapado y barba van pintados sobre la propia cabeza (siguen su forma exacta)
   const thinH=[5,10,27].includes(L.hs)?av3Mix(sk,hc,.6):null,beardC=L.brd===1?av3Mix(sk,hc,.3):L.brd===4||L.brd===6?hc:null;
   const headCf=thinH||beardC?(y,x,z)=>{const v=(y-hcy)/hr[2],u=Math.abs(x/hr[0]),w=z/hr[1];if(beardC&&v<-.44&&w>-.02&&!(u<.27&&v>-.8))return beardC;if(thinH&&v>(w>0?-.36+w:-.36+w*.55))return thinH;return sk}:null;
+  const FX3=L._fx?trFx3(L,{TP,PB:dress?null:PC("bot"+L.bot),PS:PC("shoe"+L.shs)}):null;
   const put=(parts,isBase)=>{for(const p of parts){let c=COL[p.slot]||[1,0,1],cf=null;if(p.name==="head"&&headCf)cf=headCf;
       if(isBase&&p.tag){if(p.tag==="torso"&&!showTorso)continue;if(hide[p.tag])continue;if(p.tag==="foot"&&!ms.foot)continue;
         if(p.tag==="palm"&&[1,2,4].includes(L.glv))c=glc;else if(p.tag==="finger"&&[2,4].includes(L.glv))c=glc;else if(p.tag==="farm"&&L.glv===4)c=glc;else if(tights&&(p.tag==="thigh"||p.tag==="shin"||p.tag==="foot"))c=tights}
       if(stripes&&p.slot==="top"&&(p.seg==="body"||p.name.indexOf("sleeve")===0))cf=y=>Math.floor((y-.9)/.055)%2?sc2:tc;
-      let PP=p.P,NN=p.N;if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
+      let PP=p.P,NN=p.N;let II=p.I;if(FX3){const f=FX3.cf(p,c,cf);if(f){cf=f;if(!p._sd)p._sd=trFxSub(p.P,p.N,p.I);PP=p._sd.P;NN=p._sd.N;II=p._sd.I}}if(p.tag==="finger"&&PZ){const hm=p.seg==="armL2"?PZ.hL:p.seg==="armR2"?PZ.hR:null;if(hm){const q=av3mHand(p,hm,girl);PP=q.P;NN=q.N}}
       const hM=(p.tag==="finger"||p.tag==="palm")&&(p.seg==="armL2"?MS.handL:p.seg==="armR2"?MS.handR:null);
-      E.mesh(p.seg==="head"?MH:hM||MS[p.seg]||G,PP,NN,p.I,c,cf)}};
-  const fsn=L.fs===1||L.fs===2?L.fs:0;put(PC("head"+fsn));put(PC(girl?"base_f":"base_m"),true);put(TP);if(!dress)put(PC("bot"+L.bot));put(PC("shoe"+L.shs));
+      E.mesh(p.seg==="head"?MH:hM||MS[p.seg]||G,PP,NN,II,c,cf)}};
+  const fsn=L.fs===1||L.fs===2?L.fs:0;put(PC("head"+fsn));put(PC(girl?"base_f":"base_m"),true);put(TP);if(!dress)put(PC("bot"+L.bot));put(PC("shoe"+L.shs));if(FX3&&FX3.cape)FX3.cape(E,G);
   // ----- cara -----
   const fg=meta.faces[fsn],zAt=(x,y)=>{const gx=(x-fg.x0)/fg.d,gy=(y-fg.y0)/fg.d,ix=Math.max(0,Math.min(fg.g[0].length-2,Math.floor(gx))),iy=Math.max(0,Math.min(fg.g.length-2,Math.floor(gy))),fx=Math.max(0,Math.min(1,gx-ix)),fy=Math.max(0,Math.min(1,gy-iy)),v=(a,b)=>fg.g[b][a]==null?.02:fg.g[b][a];
       return(v(ix,iy)*(1-fx)+v(ix+1,iy)*fx)*(1-fy)+(v(ix,iy+1)*(1-fx)+v(ix+1,iy+1)*fx)*fy};
@@ -241,3 +242,40 @@ function av3mFace(E,L,C){const{MH,zAt,hcy,hr,sk,hc,ec,t,P,dk,lt,K,W}=C,B0=.0036,
   av3Model.nowarp=(L,o)=>!(o&&(o.chibi||o.old))&&(av3mReady(L,o&&o.lo)||!!(o&&o.lo&&av3mHas(L,false)))}
 // las piezas de tu aspecto se piden nada más entrar
 setTimeout(()=>{try{av3mReady(myLook(),av3mLo())}catch(e){}},1200);
+
+// (9.71) detalles de la ropa de evento en el muñeco 3D: se pintan en los vértices de las piezas (ribetes, cinturón,
+// estampados) y la capa es una pieza más. Las coordenadas son las del modelo en reposo (de pie, brazos abajo, z = frente).
+function trFx3(L,o){const FX=L._fx||{},T=FX.top||{},B=FX.bot||{},SH=FX.shs||{},H=c=>av3Hex(c),of=new Map();
+  (o.TP||[]).forEach(p=>of.set(p,"top"));(o.PB||[]).forEach(p=>of.set(p,"bot"));(o.PS||[]).forEach(p=>of.set(p,"shoe"));
+  const ext=(parts,f)=>{let a=9,b=-9;for(const p of parts||[])if(f(p))for(let i=1;i<p.P.length;i+=3){const y=p.P[i];if(y<a)a=y;if(y>b)b=y}return[a,b]};
+  const [ty0,ty1]=ext(o.TP,p=>p.seg==="body"),[,sy1]=ext(o.PS,p=>/^shoe/.test(p.slot)),pmin=new Map();
+  (o.TP||[]).forEach(p=>{if(p.seg==="armL2"||p.seg==="armR2")pmin.set(p,ext([p],()=>1)[0])});
+  const SHP={heart:(a,b)=>{a*=1.2;b=b*1.2+.3;const q=a*a+b*b-1;return q*q*q-a*a*b*b*b<=0?1:0},flower:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(b,a);return r<.33?2:r<.6+.38*Math.cos(5*t)?1:0},
+    star:(a,b)=>{const r=Math.hypot(a,b),t=Math.atan2(a,b);return r<.38+.6*Math.pow(Math.max(0,Math.cos(5*t)),3)?1:0},snow:(a,b)=>{const r=Math.hypot(a,b),A=Math.abs(a),Bb=Math.abs(b);return r<.95&&(A<.17||Bb<.17||Math.abs(A-Bb)<.2)?1:0},dots:(a,b)=>Math.hypot(a,b)<.6?1:0};
+  const pat=(m,y,x,z,cel)=>{const f=SHP[m.s]||SHP.dots,s=Math.atan2(x/.15,z/.1)*.125,C=cel||.072,ix=Math.round(s/C),off=(ix&1)?.5:0,iy=Math.round(y/C-off),a=(s-ix*C)/(C*.36),b=(y-(iy+off)*C)/(C*.36);return f(a,b)};
+  const by0=Math.max(.962,ty0+(T.hem?.075:.03)),fur=H(T.fur||"#fbfaff"),cuffC=H(T.cuffc||T.fur||"#fbfaff"),blk=H("#1c1424"),gold=H("#f2c84a"),mc=m=>[H(m.c),H(m.c2||"#ffd23f")];
+  const out={cf(p,c,cf0){const w=of.get(p);if(!w)return null;
+    if(w==="shoe"){if(!SH.bootfur||!/^shoe/.test(p.slot))return null;const fc=H(SH.bootfur);return(y,x,z)=>y>sy1-.035?fc:cf0?cf0(y,x,z):c}
+    if(w==="bot"){if(!B.motif||!/^bot/.test(p.slot))return null;const M=mc(B.motif);return(y,x,z)=>{const k=pat(B.motif,y,x,z,.062);return k?M[k-1]:cf0?cf0(y,x,z):c}}
+    if(!/^top/.test(p.slot))return null;const body=p.seg==="body",fore=pmin.has(p),pm=pmin.get(p);
+    const M=T.motif?mc(T.motif):null,BG=T.big?mc(T.big):null,PN=T.pin?mc(T.pin):null,ST=T.stripes?H(T.stripes):null,ZG=T.zig?H(T.zig):null,BN=T.bones?H(T.bones):null,PK=T.pumpkin?H(T.pumpkin):null;
+    return(y,x,z)=>{
+      if(body){if(T.hem&&y<ty0+.055)return fur;if(ZG&&y<ty0+.02+(Math.sin(Math.atan2(x,z)*9)>0?.035:0))return ZG;if(T.collar&&y>ty1-.035)return fur;
+        if(T.belt&&y>by0&&y<by0+.044){if(z>0&&Math.abs(x)<.034)return Math.abs(x)<.021&&y>by0+.009&&y<by0+.035?blk:gold;return blk}
+        if(T.front&&z>0&&Math.abs(x)<.022)return fur;
+        if(z>0&&BG){const a=x/.075,b=(y-1.19)/.075;if(SHP[T.big.s](a,b))return BG[0]}
+        if(z>0&&PN){const a=(x+.075)/.028,b=(y-1.25)/.028,k=SHP[T.pin.s](a,b);if(k)return PN[k-1]}
+        if(BN){const a=x/.1,b=(y-1.15)/.1;if(Math.abs(a)<.14&&b>-1.2&&b<1.15)return BN;if(z>0){for(let k=0;k<3;k++){const r=.85-k*.6;if(Math.abs(b-r)<.17&&Math.abs(a)<1.05-.14*k)return BN}if(b<-.95&&b>-1.3&&Math.abs(a)<.7)return BN}}
+        if(PK&&z>0){const a=x/.16,b=(y-1.15)/.16;for(const ex of[-.42,.42])if(b>.12&&b<.5&&Math.abs(a-ex)<(.5-b)*.75)return PK;if(b>-.12&&b<.08&&Math.abs(a)<(.08-b)*.6)return PK;if(b>-.6&&b<-.28&&Math.abs(a)<.62&&!(b>-.4&&(Math.floor((a+.62)*5)%2)))return PK}}
+      if(fore&&T.cuff&&y<pm+.035)return cuffC;
+      if(ST&&Math.floor((y-.9)/.045)%2)return ST;
+      if(M){const k=pat(T.motif,y,x,z);if(k)return M[k-1]}
+      return cf0?cf0(y,x,z):c}}};
+  if(T.cape){const co=H(T.cape.o),ci=H(T.cape.i);out.cape=(E,G)=>{E.lathe(G,[[1.42,.12,.09,co],[1.33,.215,.15,co],[1.0,.25,.19,co],[.6,.31,.23,co],[.585,.3,.22,av3Mix(co,[0,0,0],.3)]],22,null,Math.PI+.12,Math.PI*2-.12);
+    E.lathe(G,[[1.4,.115,.085,ci],[1.33,.205,.142,ci],[1.0,.24,.18,ci],[.6,.3,.22,ci]],22,null,Math.PI+.16,Math.PI*2-.16);
+    for(const s of[-1,1])E.box(m4RZ(m4T(G,s*.1,1.47,-.03),s*.3),.05,.07,.006,ci)}}
+  return out}
+function trFxSub(P,N,I){const p=[],n=[],q=(A,i)=>[A[i*3],A[i*3+1],A[i*3+2]],m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2],u=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
+  for(let k=0;k+2<I.length;k+=3){const a=q(P,I[k]),b=q(P,I[k+1]),c=q(P,I[k+2]),na=q(N,I[k]),nb=q(N,I[k+1]),nc=q(N,I[k+2]),ab=m(a,b),bc=m(b,c),ca=m(c,a),nab=u(m(na,nb)),nbc=u(m(nb,nc)),nca=u(m(nc,na));
+    for(const [x,y,z,X,Y,Z] of [[a,ab,ca,na,nab,nca],[ab,b,bc,nab,nb,nbc],[ca,bc,c,nca,nbc,nc],[ab,bc,ca,nab,nbc,nca]]){p.push(...x,...y,...z);n.push(...X,...Y,...Z)}}
+  const P2=new Float32Array(p),N2=new Float32Array(n),I2=new Uint32Array(P2.length/3);for(let i=0;i<I2.length;i++)I2[i]=i;return{P:P2,N:N2,I:I2}}

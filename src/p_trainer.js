@@ -50,6 +50,65 @@ const TRLOCK={hat:{25:1,26:2,27:3,28:4,29:5,30:6},nk:{6:1,7:3}};
 const TRSHOP=[["hat",31,25e6,"🎃 Halloween"],["nk",8,25e6,"🎃 Halloween"],["hat",32,25e6,"🎄 Navidad"],["hat",33,25e6,"💘 San Valentín"],["hat",34,25e6,"🌸 Primavera"],["hat",35,25e6,"☀️ Verano"],
   ["wr",4,5e7,null],["gl",7,1e8,null],["gl",6,2.5e8,null],["bp",6,5e8,null]];
 const trShopIt=(k,v)=>TRSHOP.find(x=>x[0]===k&&x[1]===v)||null,trOwn=(k,v)=>!!(S.trOwn&&S.trOwn[k+":"+v]);
+// ---------- (9.71) ROPA DE EVENTO: disfraces y prendas típicas de cada temporada (Tienda de Evento) ----------
+// Cada prenda usa la forma de una prenda que ya existe (b) con sus colores propios (c: índices de la paleta) y detalles
+// encima (fx): ribetes de pelo blanco, cinturón con hebilla, capa, estampados de corazones, flores, copos, estrellas,
+// esqueleto o calabaza… Así se ven igual en el dibujo, en el muñeco 3D y en el mapa. Se añaden al final de cada lista
+// para no cambiar los entrenadores guardados. [clave, nombre, base, colores, detalles, chico/chica, evento, precio]
+const TRX={},TRX_L=[
+  ["top","Traje de Papá Noel",9,{tc:0},{fur:"#fbfaff",hem:1,cuff:1,front:1,collar:1,belt:1},"m","🎄 Navidad",8e7],
+  ["top","Vestido de Mamá Noel",4,{tc:0,ac:26},{fur:"#fbfaff",hem:1,collar:1,belt:1},"f","🎄 Navidad",8e7],
+  ["top","Jersey navideño",9,{tc:0},{motif:{s:"snow",c:"#fbfaff"},zig:"#2fa36b"},null,"🎄 Navidad",6e7],
+  ["top","Disfraz de elfo",9,{tc:3},{zig:"#e63950",belt:1,cuff:1,cuffc:"#e63950",collar:1,fur:"#e63950"},null,"🎄 Navidad",6e7],
+  ["top","Abrigo de invierno con pelo",8,{},{fur:"#fbfaff",hem:1,cuff:1,collar:1},null,"🎄 Navidad",1e8],
+  ["shs","Botas de Papá Noel",1,{sh:26},{bootfur:"#fbfaff"},null,"🎄 Navidad",4e7],
+  ["top","Disfraz de esqueleto",2,{tc:26},{bones:"#f4f2ff"},null,"🎃 Halloween",8e7],
+  ["top","Traje de vampiro",18,{tc:26,ac:0},{cape:{o:"#1c1424",i:"#c42a3a"}},"m","🎃 Halloween",1e8],
+  ["top","Vestido de bruja",26,{tc:7},{motif:{s:"star",c:"#ffd23f"},zig:"#2b2b34"},"f","🎃 Halloween",1e8],
+  ["top","Jersey de calabaza",9,{tc:1},{pumpkin:"#2b1a12"},null,"🎃 Halloween",6e7],
+  ["top","Vestido de corazones",4,{tc:19,ac:0},{motif:{s:"heart",c:"#e63950"}},"f","💘 San Valentín",8e7],
+  ["top","Camisa de corazones",5,{tc:27,ac:0},{motif:{s:"heart",c:"#e63950"}},null,"💘 San Valentín",6e7],
+  ["top","Traje de San Valentín",18,{tc:17,ac:19},{pin:{s:"heart",c:"#ff5a7a"}},"m","💘 San Valentín",1e8],
+  ["top","Jersey de corazón",9,{tc:8},{big:{s:"heart",c:"#fbfaff"}},null,"💘 San Valentín",6e7],
+  ["top","Vestido de flores",23,{tc:21},{motif:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},"f","🌸 Primavera",8e7],
+  ["top","Camisa de flores",5,{tc:15,ac:27},{motif:{s:"flower",c:"#e86aa8",c2:"#fbfaff"}},null,"🌸 Primavera",6e7],
+  ["top","Peto de jardinero",13,{tc:24,ac:21},{pin:{s:"flower",c:"#ff7ab6",c2:"#ffd23f"}},null,"🌸 Primavera",6e7],
+  ["bot","Falda de flores",2,{bc:19},{motif:{s:"flower",c:"#e63950",c2:"#ffd23f"}},"f","🌸 Primavera",5e7],
+  ["top","Camiseta de playa",6,{tc:27},{stripes:"#3f86f0"},null,"☀️ Verano",5e7],
+  ["top","Vestido playero",23,{tc:14},{motif:{s:"dots",c:"#ffe25a"}},"f","☀️ Verano",7e7],
+  ["bot","Bañador hawaiano",1,{bc:1},{motif:{s:"flower",c:"#fbfaff",c2:"#ffd23f"}},null,"☀️ Verano",5e7]
+];
+TRX_L.forEach(([k,n,b,c,fx,sx,ev,pr])=>{const o=TRO.find(x=>x[0]===k);if(!o)return;const v=o[2].length;o[2].push(n);(TRX[k]=TRX[k]||{})[v]={b,c,fx,n};
+  if(sx){TRSEX[k]=TRSEX[k]||{};TRSEX[k][v]=sx}TRSHOP.push([k,v,pr,ev])});
+// la apariencia «para dibujar»: cada prenda de evento pasa a su forma base, con sus colores y sus detalles en L._fx
+function trBase(L){if(!L||L._fx)return L;let R=null;for(const k in TRX){const e=TRX[k][L[k]];if(!e)continue;if(!R)R=Object.assign({},L,{_fx:{}});R[k]=e.b;Object.assign(R,e.c);R._fx[k]=e.fx}return R||L}
+// detalles en el dibujo (pixel art): se pintan sobre la ropa ya dibujada
+const TRX_SP={heart:[".p.p.","ppppp","ppppp",".ppp.","..p.."],flower:[".p.","pcp",".p."],snow:["p.p.p",".ppp.","pp.pp",".ppp.","p.p.p"],star:["..p..","ppppp",".ppp.",".p.p."],dots:["pp","pp"],
+  big:[".pp.pp.","ppppppp","ppppppp",".ppppp.","..ppp..","...p..."],pin:["p.p","ppp",".p."]};
+function trFx2(FX,c){const{put,gtag,tone,back,TW,TH}=c,cx=Math.round(c.cx),T=FX.top||{},B=FX.bot||{};
+  const okT=(x,y)=>{const t=gtag(x,y);return t==="top"||t==="topc"},okB=(x,y)=>gtag(x,y)==="bot",inn=ok=>(x,y)=>ok(x,y)&&ok(x-1,y)&&ok(x+1,y)&&ok(x,y-1)&&ok(x,y+1);
+  const spr=(S,x0,y0,ok,m)=>{const pts=[];S.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!==".")pts.push([x0+i,y0+j,ch])}));if(!pts.every(q=>ok(q[0],q[1])))return;pts.forEach(q=>put(q[0],q[1],q[2]==="c"?(m.c2||"#ffd23f"):m.c))};
+  const scatter=(ok,m)=>{const S=TRX_SP[m.s]||TRX_SP.dots,h=S.length,w=S[0].length,i2=inn(ok);let r=0;for(let y=30;y<TH-4;y+=h+2,r++)for(let x=cx-22+(r%2?Math.ceil((w+3)/2):0);x<cx+22;x+=w+3)spr(S,Math.round(x),y,i2,m)};
+  const hemOf=ok=>{const h={};for(let y=28;y<TH;y++)for(let x=0;x<TW;x++)if(ok(x,y)&&(h[x]==null||y>h[x]))h[x]=y;return h};
+  if(B.motif)scatter(okB,B.motif);
+  if(!Object.keys(T).length)return;
+  const hem=hemOf(okT),fur=T.fur||"#fbfaff";
+  if(T.stripes)for(let y=36;y<TH;y++)if(((y-36)>>1)%2===0)for(let x=cx-20;x<=cx+20;x++)if(inn(okT)(x,y))put(x,y,T.stripes);
+  if(T.motif)scatter(okT,T.motif);
+  if(!back&&T.big)spr(TRX_SP.big,cx-3,40,inn(okT),T.big);
+  if(!back&&T.pin)spr(TRX_SP.pin,cx+3,38,inn(okT),T.pin);
+  if(T.bones){const W=T.bones,i2=inn(okT);for(let y=36;y<=54;y++)if(i2(cx,y))put(cx,y,W);
+    if(!back){[38,41,44,47].forEach((y,k)=>{for(let x=cx-8+k;x<=cx+8-k;x++)if(Math.abs(x-cx)>=2&&i2(x,y))put(x,y,W)});for(let x=cx-4;x<=cx+4;x++)if(i2(x,53))put(x,53,W)}}
+  if(T.pumpkin&&!back){const k=T.pumpkin,i2=inn(okT),P=(x,y,c2)=>{if(i2(x,y))put(x,y,c2||k)};
+    [[cx-5,41],[cx+3,41]].forEach(([x,y])=>{P(x+1,y);P(x,y+1);P(x+1,y+1);P(x+2,y+1)});P(cx,44);for(let x=cx-5;x<=cx+5;x++){P(x,47);if(x%2)P(x,48)}}
+  if(T.zig)for(const x in hem){const X=+x,y=hem[x];if(Math.abs(X-cx)>20)continue;const d=((X>>1)%2)?3:1;for(let j=0;j<=d;j++)if(okT(X,y-j))put(X,y-j,j===0?tone(T.zig,3):T.zig)}
+  if(T.hem)for(const x in hem){const X=+x,y=hem[x];if(Math.abs(X-cx)>20)continue;for(let j=0;j<=2;j++)if(okT(X,y-j))put(X,y-j,j===0?tone(fur,2):fur)}
+  if(T.collar)for(let y=33;y<=35;y++)for(let x=cx-7;x<=cx+7;x++)if(okT(x,y))put(x,y,y===35?tone(fur,2):fur);
+  if(T.front&&!back)for(let y=36;y<=(hem[cx]||58);y++)for(let x=cx-1;x<=cx+1;x++)if(okT(x,y))put(x,y,x===cx+1?tone(fur,2):fur);
+  if(T.belt){const y0=c.dress?50:54,blk="#1c1424";for(let y=y0;y<=y0+2;y++)for(let x=cx-20;x<=cx+20;x++)if(okT(x,y))put(x,y,blk);
+    if(!back)for(let j=-1;j<=3;j++)for(let i=-2;i<=2;i++){const e=Math.abs(i)===2||j===-1||j===3;put(cx+i,y0+j,e?"#f2c84a":blk)}}
+}
+
 const trLk=(k,v)=>(TRLOCK[k]&&TRLOCK[k][v])||0,trOk=(k,v)=>trLk(k,v)<=(S.prs||0)&&(!trShopIt(k,v)||trOwn(k,v));
 const trPrsItems=l=>{const r=[];Object.keys(TRLOCK).forEach(k=>{const o=TRO.find(x=>x[0]===k);Object.keys(TRLOCK[k]).forEach(v=>{if(TRLOCK[k][v]===l)r.push(o[2][v])})});return r};
 const TRTABS=[["c","🙂 Cara y cuerpo"],["p","💇 Pelo"],["r","👕 Ropa"],["a","🎒 Accesorios"]];
@@ -82,7 +141,7 @@ const _trc={};
 const TW=64,TH=96,TCX=31.5;
 // view: "f" frente, "b" espaldas · pose: "i" quieto, "t" preparando el lanzamiento, "m" brazo arriba, "u" lanzando, "w" victoria, "l" derrota
 function trURL(L,view,pose){
-  const key=trEnc(L)+view+pose;if(_trc[key]&&!trURL.want)return _trc[key];
+  const key=trEnc(L)+view+pose;if(_trc[key]&&!trURL.want)return _trc[key];L=trBase(L);const FX=L._fx||{},FXT=FX.top||{};
   const px=new Array(TW*TH).fill(null),tg=new Array(TW*TH).fill(null);
   const put=(x,y,c,t)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<TW&&y<TH&&c){px[y*TW+x]=c;if(t!==undefined)tg[y*TW+x]=t}};
   const get=(x,y)=>x>=0&&y>=0&&x<TW&&y<TH?px[y*TW+x]:null,gtag=(x,y)=>x>=0&&y>=0&&x<TW&&y<TH?tg[y*TW+x]:null;
@@ -169,6 +228,7 @@ function trURL(L,view,pose){
     if(L.hs===21){for(const s of[-1,1])for(let i=0;i<5;i++)ell(cx+s*(10.5+i*.3),HY+1+i*3.6,2.6-i*.18,2.1,c,o)}
   }
   hairBack();gDraw(HBG,hc,{tag:"hair",sx:.7,lx:.3});
+  if(FXT.cape){const C=FXT.cape,cs=(x,y)=>y>=33&&y<=84&&Math.abs(x-cx)<=10+(y-33)*.22;shp(cs,cx-23,33,cx+23,84,back?C.o:C.i,{tag:"cape",olc:tone(C.o,4)});if(!back)shp((x,y)=>cs(x,y)&&Math.abs(x-cx)>=8.6+(y-33)*.22,cx-23,33,cx+23,84,C.o,{tag:"cape",ol:false,flat:true})}
   // ---- piernas ----
   const legX=[cx-5,cx+5],legW=girl?3.4:3.9;
   const legT=(lx,y0,y1,w,fl)=>(x,y)=>y>=y0&&y<=y1&&Math.abs(x-lx)<=w+(fl||0)*(y-y0)/Math.max(1,y1-y0)+(y<62?(62-y)*.12:0)-(y>y1-6?(y-(y1-6))*.12:0)-(y>70&&y<74&&!fl?.4:0);
@@ -219,6 +279,7 @@ function trURL(L,view,pose){
     else{ell(lx+s*.9,89.8,legW+1.9,2.8,shc);for(let x=lx-legW-1.5;x<=lx+legW+2.5;x++)put(x+s*.9,92.4,white);put(lx-1+s*.9,88,white);put(lx+s*.9,88,white);put(lx+1+s*.9,88,white)}
   };
   shoe(legX[0],back?.2:-1);shoe(legX[1],back?-.2:1);if(lateSk)lateSk();
+  if(FX.shs&&FX.shs.bootfur){const y0={1:80,4:72,5:78,7:70,11:76}[L.shs]||80,fc=FX.shs.bootfur;legX.forEach(lx=>rect(Math.round(lx-legW-1.5),y0-1,Math.round(2*legW+4),3,fc,{olc:tone(fc,4)}))}
   // ---- torso y ropa ----
   const sleeveLong=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28].includes(L.top),noSleeve=L.top===6;
   const topTag={tag:"top"};
@@ -277,6 +338,7 @@ function trURL(L,view,pose){
     else{const I={2:["..p..",".ppp.","ppppp",".ppp.","p...p"],3:["...pp","..pp.",".ppp.","..pp.",".pp..","pp..."],4:[".p.p.","ppppp","ppppp",".ppp.","..p.."],5:["...pp","..ppp",".ppp.","ppp..","p...."],6:["..p..",".pp..",".ppp.","ppppp",".ppp."],7:["..p..",".ppp.","ppppp","ppppp",".ppp."],8:[".pp.","ppp.",".pp.",".pp.","pppp"]}[pt];
       if(I){const X0=Math.round(cx-2+(T===1||T===15?5:0)),Y0=40;I.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==="p"&&ok(X0+i,Y0+j))put(X0+i,Y0+j,pcc)}))}}
   }
+  if(L._fx)trFx2(FX,{put,gtag,tone,cx,back,TW,TH,dress});
   // ---- cinturon y cuello ----
   if(L.blt&&!dress&&T!==10){for(let x=cx-hpw;x<=cx+hpw;x++){put(x,56,tone(shc===ink?"#3a2a20":"#4a3426",1));put(x,57,"#3a2618")}
     if(!back){rect(cx-1.5,55,4,4,"#f2d27a",{ol:"#8a6a22",olc:"#8a6a22"});}
@@ -307,6 +369,7 @@ function trURL(L,view,pose){
     if(!full&&!bare){const k=.55;seg(sh[0],sh[1],sh[0]+(el[0]-sh[0])*k,sh[1]+(el[1]-sh[1])*k,aw+.9,aw+.6,sleeveC,{tag:"top"})}
     if(T===11&&full){const dx=hd[0]-sh[0],dy=hd[1]-sh[1];for(let i=0;i<=20;i++){put(sh[0]+dx*i/20+(side<0?-1:1)*.6,sh[1]+dy*i/20,ac)}}
     if(T===9&&full||T===2){seg(hd[0]-(hd[0]-el[0])*.18,hd[1]-(hd[1]-el[1])*.18,hd[0],hd[1],aw-.4,aw-.4,tone(sleeveC,2))}
+    if(FXT.cuff&&full)seg(hd[0]-(hd[0]-el[0])*.24,hd[1]-(hd[1]-el[1])*.24,hd[0],hd[1],aw+.5,aw+.2,FXT.cuffc||FXT.fur||"#fbfaff");
     const hcx=hd[0]+(hd[0]-el[0])*.22,hcy=hd[1]+(hd[1]-el[1])*.22;
     const gc=L.glv===2||L.glv===4?glc:sk;if(L.glv===4)seg(el[0],el[1],hd[0],hd[1],aw-.2,aw-.8,glc);ell(hcx,hcy,2.9,3.1,gc,{tag:"hand"});
     if(L.glv===1){ell(hcx,hcy-.3,2.9,1.9,glc,{tag:"hand"})}

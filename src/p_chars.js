@@ -15,7 +15,7 @@ const chDk=(h,k)=>chMix(h,"#000000",k==null?.28:k),chLt=(h,k)=>chMix(h,"#ffffff"
 const CH_LONG=[2,3,4,8,11,12,16,17,20,21,23,24,25,26,28,29,30],CH_SKIRT=[2,4,9,12,13],CH_SHORT=[1,7,15],CH_DRESS=[4,23,26],CH_OPEN=[1,8,11,15,19,20,25,27];
 function chHatKind(h){if(!h)return"";if([1,2,9,24,25,26,27,28].includes(h))return"cap";if([3,8,20].includes(h))return"beanie";if([4,10,11,19].includes(h))return"wide";
   if([5,14,15,22,12].includes(h))return"band";if(h===6)return"bow";if(h===16)return"ears";if(h===17)return"hard";if([18,23].includes(h))return"top";if([7,13,21].includes(h))return"";return"cap"}
-function chTraits(code){const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
+function chTraits(code){const L=trBase(trDec(code)),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
   const t={skin:P("skin",L.sk),hair:P("hair",L.hc),eye:P("eye",L.ec),hatC:P("cl",L.hac),top:P("cl",L.tc),acc:P("cl",L.ac),bot:P("cl",L.bc),shoe:P("cl",L.sh),bag:P("cl",L.bpc),
     girl:L.b===1,long:CH_LONG.includes(L.hs),bald:L.hs===22,hat:chHatKind(L.hat),beard:L.brd>0&&L.brd!==1,glasses:L.gl>0&&L.gl!==5,shades:L.gl===3||L.hat===7,
     coat:L.top===12||L.top===8,dress:CH_DRESS.includes(L.top),skirt:CH_SKIRT.includes(L.bot),shorts:CH_SHORT.includes(L.bot),open:CH_OPEN.includes(L.top),

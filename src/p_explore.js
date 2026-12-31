@@ -379,7 +379,7 @@ const OVHS={short:[0,14,15,18,27,31],spiky:[1,10,23,29],long:[2,7,11,16,17,19,24
 const ovHair=hs=>{for(const k in OVHS)if(OVHS[k].includes(hs))return k;return "short"};
 const OVHAT={cap:[1,2,9,10,22,24,25,39,40],beanie:[3,15,20,31,43],wide:[4,11,17,19,23,28,34,36,42],band:[5,14,16,26,37,41,44,6,12,33],crown:[27,29,30,38],top:[18]};
 const ovHat=h=>{for(const k in OVHAT)if(OVHAT[k].includes(h))return k;return ""};
-function ovSprite(code){if(OVS[code])return OVS[code];const L=trDec(code),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
+function ovSprite(code){if(OVS[code])return OVS[code];const L=trBase(trDec(code)),P=(k,i)=>TRP[k][i]!=null?TRP[k][i]:TRP[k][0];
   const C={sk:P("skin",L.sk),hc:P("hair",L.hc),tc:P("cl",L.tc),ac:P("cl",L.ac),bc:P("cl",L.bc),sh:P("cl",L.sh),ht:P("cl",L.hac),bp:P("cl",L.bpc),ey:P("eye",L.ec)};
   const hair=ovHair(L.hs),hat=ovHat(L.hat),girl=L.b===1,skirt=[2,4,9,12,13].includes(L.bot)||[4,23,26].includes(L.top),shorts=[1,7,15].includes(L.bot),dress=[4,23,26].includes(L.top),bag=L.bp>0,longSl=[1,2,5,8,9,11,12,15,16,17,18,19,20,25,27,28].includes(L.top);
   const D=t=>tone(t,2),DD=t=>tone(t,3),Lt=t=>tone(t,0);
